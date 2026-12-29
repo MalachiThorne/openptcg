@@ -1,0 +1,66 @@
+import type { Card, CardSet, PriceLink, RawCard } from './types.ts'
+import { fold } from './query.ts'
+
+export type Dataset = { sets: CardSet[]; cards: Record<string, RawCard[]> }
+export type Images = 'original' | 'tcgdex'
+export type Store = {
+  sets: CardSet[]
+  /** By release date, then number. */
+  cards: Card[]
+  /** The default order for card searches: by the digits in the number, then release date. */
+  cardsByNumber: Card[]
+  setById: Map<string, CardSet>
+  cardById: Map<string, Card>
+  links: Record<string, PriceLink>
+  lists: { types: string[]; subtypes: string[]; supertypes: string[]; rarities: string[] }
+}
+
+/** Later datasets win, card by card, so corrections and new sets layer over the base data. */
+export function buildStore(datasets: Dataset[], links: Record<string, PriceLink>, images: Images = 'original'): Store {
+  const setById = new Map<string, CardSet>()
+  const raw = new Map<string, Map<string, RawCard>>()
+  for (const data of datasets) {
+    for (const set of data.sets) setById.set(set.id, { ...set, printedTotal: set.printedTotal ?? set.total })
+    for (const [setId, cards] of Object.entries(data.cards)) {
+      const merged = raw.get(setId) ?? new Map<string, RawCard>()
+      for (const card of cards) merged.set(card.id, card)
+      raw.set(setId, merged)
+    }
+  }
+  const sets = [...setById.values()].sort((a, b) => compare(a.releaseDate, b.releaseDate))
+  const cards: Card[] = []
+  for (const set of sets) {
+    const members = [...(raw.get(set.id)?.values() ?? [])].sort((a, b) => compare(a.number, b.number))
+    for (const card of members) cards.push(embed(card, set, images === 'tcgdex' ? links[card.id]?.img : undefined))
+  }
+  const distinct = (pick: (card: Card) => string | string[] | undefined) =>
+    [...new Set(cards.flatMap((card) => pick(card) ?? []))].sort()
+  return {
+    sets, cards, setById, links,
+    cardsByNumber: [...cards].sort((a, b) => digits(a.number) - digits(b.number) || 0),
+    cardById: new Map(cards.map((card) => [card.id, card])),
+    lists: { types: distinct((c) => c.types), subtypes: distinct((c) => c.subtypes), supertypes: distinct((c) => c.supertype), rarities: distinct((c) => c.rarity) },
+  }
+}
+
+const ORDER = ['id', 'name', 'supertype', 'subtypes', 'level', 'hp', 'types', 'evolvesFrom', 'evolvesTo', 'rules', 'ancientTrait', 'abilities', 'attacks', 'weaknesses', 'resistances', 'retreatCost', 'convertedRetreatCost', 'set', 'number', 'artist', 'rarity', 'flavorText', 'nationalPokedexNumbers', 'legalities', 'regulationMark', 'images'] as const
+
+function embed(raw: RawCard, set: CardSet, image: string | undefined): Card {
+  // A few recent source cards leave these out, and the official SDKs fail without them.
+  const attacks = raw.attacks?.map((attack) => ({ ...attack, cost: attack.cost ?? [], damage: attack.damage ?? '', text: attack.text ?? '' }))
+  const source: Card = { ...raw, attacks, legalities: raw.legalities ?? set.legalities, set }
+  if (image) source.images = { small: `https://assets.tcgdex.net/en/${image}/low.png`, large: `https://assets.tcgdex.net/en/${image}/high.png` }
+  const card: Record<string, unknown> = {}
+  for (const key of ORDER) if (source[key] !== undefined) card[key] = source[key]
+  return card as Card
+}
+
+const collator = new Intl.Collator('en', { numeric: true })
+/** Orders numbers by value and text without regard to case or accents. Missing values are handled by the caller. */
+export function compare(a: unknown, b: unknown): number {
+  if (typeof a === 'number' && typeof b === 'number') return a - b
+  return collator.compare(fold(String(a)), fold(String(b)))
+}
+
+/** "TG04", "4" and "H4" all sort as 4, as they did in the original API. */
+export const digits = (cardNumber: unknown): number => Number(/\d+/.exec(String(cardNumber))?.[0] ?? Number.MAX_SAFE_INTEGER)

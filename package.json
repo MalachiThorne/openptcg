@@ -1,0 +1,17 @@
+{
+  "name": "openptcg",
+  "version": "0.1.0",
+  "description": "Self-hostable, drop-in replacement for the Pokémon TCG API (api.pokemontcg.io)",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "data": "node scripts/fetch-data.ts",
+    "mapping": "node scripts/build-mapping.ts",
+    "import-set": "node scripts/import-tcgdex.ts",
+    "start": "node src/server.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc"
+  },
+  "devDependencies": { "@types/node": "22.18.0", "typescript": "5.9.2" }
+}

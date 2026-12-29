@@ -1,0 +1,2437 @@
+{
+ "sets": [
+  {
+   "id": "fut20",
+   "name": "Pokémon Futsal Collection",
+   "series": "Other",
+   "printedTotal": 5,
+   "total": 5,
+   "legalities": {
+    "unlimited": "Legal",
+    "standard": "Legal",
+    "expanded": "Legal"
+   },
+   "ptcgoCode": "FUT20",
+   "releaseDate": "2020/09/11",
+   "updatedAt": "2022/10/10 15:12:00",
+   "images": {
+    "symbol": "https://images.pokemontcg.io/fut20/symbol.png",
+    "logo": "https://images.pokemontcg.io/fut20/logo.png"
+   }
+  },
+  {
+   "id": "svp",
+   "name": "Scarlet & Violet Black Star Promos",
+   "series": "Scarlet & Violet",
+   "printedTotal": 215,
+   "total": 196,
+   "legalities": {
+    "unlimited": "Legal",
+    "standard": "Legal",
+    "expanded": "Legal"
+   },
+   "ptcgoCode": "PR-SV",
+   "releaseDate": "2023/01/01",
+   "updatedAt": "2024/11/07 22:00:00",
+   "images": {
+    "symbol": "https://images.pokemontcg.io/svp/symbol.png",
+    "logo": "https://images.pokemontcg.io/svp/logo.png"
+   }
+  }
+ ],
+ "cards": {
+  "svp": [
+   {
+    "id": "svp-166",
+    "name": "Teal Mask Ogerpon ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "Tera",
+     "ex"
+    ],
+    "hp": "210",
+    "types": [
+     "Grass"
+    ],
+    "rules": [
+     "As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent's).",
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "abilities": [
+     {
+      "name": "Teal Dance",
+      "text": "Once during your turn, you may attach a Basic Grass Energy card from your hand to this Pokémon. If you attached Energy to a Pokémon in this way, draw a card.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Myriad Leaf Shower",
+      "cost": [
+       "Grass",
+       "Grass",
+       "Grass"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "30+",
+      "text": "This attack does 30 more damage for each Energy attached to both Active Pokémon."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "166",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     1017
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/166.png",
+     "large": "https://images.pokemontcg.io/svp/166_hires.png"
+    }
+   },
+   {
+    "id": "svp-167",
+    "name": "Flareon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "130",
+    "types": [
+     "Fire"
+    ],
+    "evolvesFrom": "Eevee",
+    "attacks": [
+     {
+      "name": "Destructive Flame",
+      "cost": [
+       "Fire"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30",
+      "text": "Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon."
+     },
+     {
+      "name": "Fighting Blaze",
+      "cost": [
+       "Fire",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "90+",
+      "text": "If your opponent's Active Pokémon is a Pokémon ex or Pokémon V, this attack does 90 more damage."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "167",
+    "artist": "SIE NANAHARA",
+    "rarity": "Promo",
+    "flavorText": "Inhaled air is carried to its flame sac, heated, and exhaled as fire that reaches over 3,000 degrees Fahrenheit.",
+    "nationalPokedexNumbers": [
+     136
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "G",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/167.png",
+     "large": "https://images.pokemontcg.io/svp/167_hires.png"
+    }
+   },
+   {
+    "id": "svp-168",
+    "name": "Vaporeon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "130",
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Eevee",
+    "attacks": [
+     {
+      "name": "Spiral Drain",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30",
+      "text": "Heal 30 damage from this Pokémon."
+     },
+     {
+      "name": "Fighting Whirlpool",
+      "cost": [
+       "Water",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "90+",
+      "text": "If your opponent's Active Pokémon is a Pokémon ex or Pokémon V, this attack does 90 more damage."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "168",
+    "artist": "Taira Akitsu",
+    "rarity": "Promo",
+    "flavorText": "It lives close to water. Its long tail is ridged with a fin, which is often mistaken for a mermaid's.",
+    "nationalPokedexNumbers": [
+     134
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "G",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/168.png",
+     "large": "https://images.pokemontcg.io/svp/168_hires.png"
+    }
+   },
+   {
+    "id": "svp-169",
+    "name": "Jolteon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "110",
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Eevee",
+    "attacks": [
+     {
+      "name": "Linear Attack",
+      "cost": [
+       "Lightning"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "This attack does 30 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     },
+     {
+      "name": "Fighting Lightning",
+      "cost": [
+       "Lightning",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "90+",
+      "text": "If your opponent's Active Pokémon is a Pokémon ex or Pokémon V, this attack does 90 more damage."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "number": "169",
+    "artist": "Nisota Niso",
+    "rarity": "Promo",
+    "flavorText": "It concentrates the weak electric charges emitted by its cells and launches wicked lightning bolts.",
+    "nationalPokedexNumbers": [
+     135
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "G",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/169.png",
+     "large": "https://images.pokemontcg.io/svp/169_hires.png"
+    }
+   },
+   {
+    "id": "svp-170",
+    "name": "Leafeon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "120",
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Eevee",
+    "attacks": [
+     {
+      "name": "Leaflet Blessings",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Attach a Basic Grass Energy card from your hand to 1 of your Benched Pokémon. If you do, heal all damage from that Pokémon."
+     },
+     {
+      "name": "Solar Beam",
+      "cost": [
+       "Grass",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "70",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "170",
+    "artist": "Iori Suzuki",
+    "rarity": "Promo",
+    "flavorText": "The younger they are, the more they smell like fresh grass. With age, their fragrance takes on the odor of fallen leaves.",
+    "nationalPokedexNumbers": [
+     470
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/170.png",
+     "large": "https://images.pokemontcg.io/svp/170_hires.png"
+    }
+   },
+   {
+    "id": "svp-171",
+    "name": "Glaceon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "120",
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Eevee",
+    "attacks": [
+     {
+      "name": "Permeating Chill",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30",
+      "text": "At the end of your opponent's next turn, put 9 damage counters on the Defending Pokémon."
+     },
+     {
+      "name": "Icicle Missile",
+      "cost": [
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "70",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "171",
+    "artist": "Keisin",
+    "rarity": "Promo",
+    "flavorText": "It lowers its body heat to freeze its fur. The hairs then become like needles it can fire.",
+    "nationalPokedexNumbers": [
+     471
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/171.png",
+     "large": "https://images.pokemontcg.io/svp/171_hires.png"
+    }
+   },
+   {
+    "id": "svp-172",
+    "name": "Sylveon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "120",
+    "types": [
+     "Psychic"
+    ],
+    "evolvesFrom": "Eevee",
+    "attacks": [
+     {
+      "name": "Mystical Return",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Flip a coin. If heads, choose 1 of your opponent's Benched Pokémon. Shuffle that Pokémon and all attached cards into their deck."
+     },
+     {
+      "name": "Disarming Voice",
+      "cost": [
+       "Psychic",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "90",
+      "text": "Your opponent's Active Pokémon is now Confused."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "172",
+    "artist": "Susumu Maeya",
+    "rarity": "Promo",
+    "flavorText": "Sylveon cuts an elegant figure as it dances lightly around, feelers fluttering, but its piercing moves aim straight for its opponents' weak spots.",
+    "nationalPokedexNumbers": [
+     700
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/172.png",
+     "large": "https://images.pokemontcg.io/svp/172_hires.png"
+    }
+   },
+   {
+    "id": "svp-173",
+    "name": "Eevee",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Vaporeon",
+     "Jolteon",
+     "Flareon",
+     "Sylveon",
+     "Espeon",
+     "Umbreon",
+     "Leafeon",
+     "Glaceon"
+    ],
+    "abilities": [
+     {
+      "name": "Boosted Evolution",
+      "text": "As long as this Pokémon is in the Active Spot, it can evolve during your first turn or the turn you play it.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Reckless Charge",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": "This Pokémon also does 10 damage to itself."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "173",
+    "artist": "Makura Tami",
+    "rarity": "Promo",
+    "flavorText": "Its genetic code is irregular. It may mutate if it is exposed to radiation from element stones.",
+    "nationalPokedexNumbers": [
+     133
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/173.png",
+     "large": "https://images.pokemontcg.io/svp/173_hires.png"
+    }
+   },
+   {
+    "id": "svp-174",
+    "name": "Eevee ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "Tera",
+     "ex"
+    ],
+    "hp": "200",
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Vaporeon",
+     "Jolteon",
+     "Flareon",
+     "Sylveon",
+     "Espeon",
+     "Umbreon",
+     "Leafeon",
+     "Glaceon"
+    ],
+    "rules": [
+     "As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent's).",
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "abilities": [
+     {
+      "name": "Rainbow DNA",
+      "text": "This Pokémon can evolve into any Pokémon ex that evolves from Eevee if you play it from your hand onto this Pokémon. (This Pokémon can't evolve during your first turn or the turn you play it.)",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Coruscating Quartz",
+      "cost": [
+       "Fire",
+       "Water",
+       "Lightning"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "200",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "174",
+    "artist": "Natsuko Shoji été",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     133
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/174.png",
+     "large": "https://images.pokemontcg.io/svp/174_hires.png"
+    }
+   },
+   {
+    "id": "svp-177",
+    "name": "Bloodmoon Ursaluna ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "ex"
+    ],
+    "hp": "260",
+    "types": [
+     "Colorless"
+    ],
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "abilities": [
+     {
+      "name": "Seasoned Skill",
+      "text": "Blood Moon used by this Pokémon costs Colorless less for each Prize card your opponent has taken.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Blood Moon",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 5,
+      "damage": "240",
+      "text": "During your next turn, this Pokémon can't attack."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "177",
+    "artist": "aky CG Works",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     901
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/177.png",
+     "large": "https://images.pokemontcg.io/svp/177_hires.png"
+    }
+   },
+   {
+    "id": "svp-178",
+    "name": "Kyogre ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "ex"
+    ],
+    "hp": "230",
+    "types": [
+     "Water"
+    ],
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "attacks": [
+     {
+      "name": "Winding Waves",
+      "cost": [
+       "Water",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "80",
+      "text": "You may switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+     },
+     {
+      "name": "Tidal Surge",
+      "cost": [
+       "Water",
+       "Water",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "230",
+      "text": "Discard 2 Energy from this Pokémon."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "178",
+    "artist": "takuyoa",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     382
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/178.png",
+     "large": "https://images.pokemontcg.io/svp/178_hires.png"
+    }
+   },
+   {
+    "id": "svp-179",
+    "name": "Xerneas ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "ex"
+    ],
+    "hp": "210",
+    "types": [
+     "Psychic"
+    ],
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "attacks": [
+     {
+      "name": "Aurora Beam",
+      "cost": [
+       "Psychic",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "50",
+      "text": ""
+     },
+     {
+      "name": "Rising Horns",
+      "cost": [
+       "Psychic",
+       "Psychic",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "120+",
+      "text": "If your opponent's Active Pokémon is a Pokémon ex, this attack does 100 more damage."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "179",
+    "artist": "PLANETA Igarashi",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     716
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/179.png",
+     "large": "https://images.pokemontcg.io/svp/179_hires.png"
+    }
+   },
+   {
+    "id": "svp-180",
+    "name": "Dialga ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "ex"
+    ],
+    "hp": "220",
+    "types": [
+     "Metal"
+    ],
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "attacks": [
+     {
+      "name": "Time Bellow",
+      "cost": [
+       "Metal"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "Draw a card."
+     },
+     {
+      "name": "Metal Blast",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "100+",
+      "text": "This attack does 20 more damage for each Metal Energy attached to this Pokémon."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Grass",
+      "value": "-30"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "180",
+    "artist": "PLANETA Tsuji",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     483
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/180.png",
+     "large": "https://images.pokemontcg.io/svp/180_hires.png"
+    }
+   },
+   {
+    "id": "svp-181",
+    "name": "N's Darmanitan",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "140",
+    "types": [
+     "Fire"
+    ],
+    "evolvesFrom": "N's Darumaka",
+    "attacks": [
+     {
+      "name": "Back Draft",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30×",
+      "text": "This attack does 30 damage for each Basic Energy card in your opponent's discard pile."
+     },
+     {
+      "name": "Flamebody Cannon",
+      "cost": [
+       "Fire",
+       "Fire",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "90",
+      "text": "Discard all Energy from this Pokémon, and this attack also does 90 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "181",
+    "artist": "Takeshi Nakamura",
+    "rarity": "Promo",
+    "flavorText": "This Pokémon's power level rises along with the temperature of its fire, which can reach 2,500 degrees Fahrenheit.",
+    "nationalPokedexNumbers": [
+     555
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/181.png",
+     "large": "https://images.pokemontcg.io/svp/181_hires.png"
+    }
+   },
+   {
+    "id": "svp-182",
+    "name": "Iono's Kilowattrel",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "120",
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Iono's Wattrel",
+    "abilities": [
+     {
+      "name": "Flashing Draw",
+      "text": "You must discard a Basic Lightning Energy from this Pokémon in order to use this Ability. Once during your turn, you may draw cards until you have 6 cards in your hand.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Mach Bolt",
+      "cost": [
+       "Lightning",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "70",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "182",
+    "artist": "DOM",
+    "rarity": "Promo",
+    "flavorText": "Kilowattrel inflates its throat sac to amplify its electricity. By riding the wind, this Pokémon can fly over 430 miles in a day.",
+    "nationalPokedexNumbers": [
+     941
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/182.png",
+     "large": "https://images.pokemontcg.io/svp/182_hires.png"
+    }
+   },
+   {
+    "id": "svp-183",
+    "name": "Lillie's Ribombee",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "70",
+    "types": [
+     "Psychic"
+    ],
+    "evolvesFrom": "Lillie's Cutiefly",
+    "abilities": [
+     {
+      "name": "Inviting Wink",
+      "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may have your opponent reveal their hand and you put any number of Basic Pokémon you find there onto their Bench.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Magical Shot",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "number": "183",
+    "artist": "tono",
+    "rarity": "Promo",
+    "flavorText": "Ribombee can sense when people or Pokémon are feeling down, and it will cheer them up with handmade pollen puffs.",
+    "nationalPokedexNumbers": [
+     743
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/183.png",
+     "large": "https://images.pokemontcg.io/svp/183_hires.png"
+    }
+   },
+   {
+    "id": "svp-184",
+    "name": "Hop's Snorlax",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "150",
+    "types": [
+     "Colorless"
+    ],
+    "abilities": [
+     {
+      "name": "Extra Helpings",
+      "text": "Attacks used by your Hop's Pokémon do 30 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance). The effect of Extra Helpings doesn't stack.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Dynamic Press",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "140",
+      "text": "This Pokémon also does 80 damage to itself."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 4,
+    "number": "184",
+    "artist": "OKACHEKE",
+    "rarity": "Promo",
+    "flavorText": "This gluttonous Pokémon eats constantly, apart from when it's asleep. It devours nearly 900 pounds of food per day.",
+    "nationalPokedexNumbers": [
+     143
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/184.png",
+     "large": "https://images.pokemontcg.io/svp/184_hires.png"
+    }
+   },
+   {
+    "id": "svp-185",
+    "name": "Yanma",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Grass"
+    ],
+    "evolvesTo": [
+     "Yanmega"
+    ],
+    "attacks": [
+     {
+      "name": "Silent Wing",
+      "cost": [
+       "Grass",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": "Your opponent reveals their hand."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "185",
+    "artist": "Dsuke",
+    "rarity": "Promo",
+    "flavorText": "It can see in all directions without moving its big eyes, helping it spot both attackers and prey right away.",
+    "nationalPokedexNumbers": [
+     193
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/185.png",
+     "large": "https://images.pokemontcg.io/svp/185_hires.png"
+    }
+   },
+   {
+    "id": "svp-186",
+    "name": "Scraggy",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Darkness"
+    ],
+    "evolvesTo": [
+     "Scrafty"
+    ],
+    "attacks": [
+     {
+      "name": "Kick Shot",
+      "cost": [
+       "Darkness"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30",
+      "text": "Flip a coin. If tails, this attack does nothing."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "186",
+    "artist": "OKUBO",
+    "rarity": "Promo",
+    "flavorText": "If it locks eyes with you, watch out! Nothing and no one is safe from the reckless headbutts of this troublesome Pokémon.",
+    "nationalPokedexNumbers": [
+     559
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/186.png",
+     "large": "https://images.pokemontcg.io/svp/186_hires.png"
+    }
+   },
+   {
+    "id": "svp-187",
+    "name": "Yanmega",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "130",
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Yanma",
+    "attacks": [
+     {
+      "name": "Gyro Shockwave",
+      "cost": [
+       "Grass",
+       "Grass",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "110",
+      "text": "Switch this Pokémon with 1 of your Benched Pokémon."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "187",
+    "artist": "Dsuke",
+    "rarity": "Promo",
+    "flavorText": "Its jaw power is incredible. It is adept at biting apart foes while flying by at high speed.",
+    "nationalPokedexNumbers": [
+     469
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/187.png",
+     "large": "https://images.pokemontcg.io/svp/187_hires.png"
+    }
+   },
+   {
+    "id": "svp-188",
+    "name": "Scrafty",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "120",
+    "types": [
+     "Darkness"
+    ],
+    "evolvesFrom": "Scraggy",
+    "attacks": [
+     {
+      "name": "Nab 'n' Dash",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your deck for a number of cards up to the number of your Benched Pokémon and put them into your hand. Then, shuffle your deck."
+     },
+     {
+      "name": "High Jump Kick",
+      "cost": [
+       "Darkness",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "100",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "188",
+    "artist": "OKUBO",
+    "rarity": "Promo",
+    "flavorText": "As halfhearted as this Pokémon's kicks may seem, they pack enough power to shatter Conkeldurr's concrete pillars.",
+    "nationalPokedexNumbers": [
+     560
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/188.png",
+     "large": "https://images.pokemontcg.io/svp/188_hires.png"
+    }
+   },
+   {
+    "id": "svp-189",
+    "name": "N's Zorua",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Darkness"
+    ],
+    "evolvesTo": [
+     "Zoroark"
+    ],
+    "attacks": [
+     {
+      "name": "Scratch",
+      "cost": [
+       "Darkness"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "189",
+    "artist": "Megumi Mizutani",
+    "rarity": "Promo",
+    "flavorText": "It changes into the forms of others to surprise them. Apparently, it often transforms into a silent child.",
+    "nationalPokedexNumbers": [
+     570
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/189.png",
+     "large": "https://images.pokemontcg.io/svp/189_hires.png"
+    }
+   },
+   {
+    "id": "svp-193",
+    "name": "Hop's Zacian ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "ex"
+    ],
+    "hp": "230",
+    "types": [
+     "Metal"
+    ],
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "attacks": [
+     {
+      "name": "Insta-Strike",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30",
+      "text": "This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     },
+     {
+      "name": "Brave Slash",
+      "cost": [
+       "Metal",
+       "Metal",
+       "Metal",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "240",
+      "text": "During your next turn, this Pokémon can't use Brave Slash."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Grass",
+      "value": "-30"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "193",
+    "artist": "PLANETA Mochizuki",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     888
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/193.png",
+     "large": "https://images.pokemontcg.io/svp/193_hires.png"
+    }
+   },
+   {
+    "id": "svp-194",
+    "name": "Iono's Bellibolt ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1",
+     "ex"
+    ],
+    "hp": "280",
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Iono's Tadbulb",
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "abilities": [
+     {
+      "name": "Electric Streamer",
+      "text": "As often as you like during your turn, you may attach a Basic Lightning Energy card from your hand to 1 of your Iono's Pokémon.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Thunderous Bolt",
+      "cost": [
+       "Lightning",
+       "Lightning",
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "230",
+      "text": "During your next turn, this Pokémon can't attack."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "194",
+    "artist": "PLANETA Mochizuki",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     939
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/194.png",
+     "large": "https://images.pokemontcg.io/svp/194_hires.png"
+    }
+   },
+   {
+    "id": "svp-195",
+    "name": "Lillie's Clefairy ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "ex"
+    ],
+    "hp": "190",
+    "types": [
+     "Psychic"
+    ],
+    "evolvesTo": [
+     "Clefable"
+    ],
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "abilities": [
+     {
+      "name": "Fairy Zone",
+      "text": "The Weakness of each of your opponent's Dragon Pokémon in play is now Psychic. (Apply Weakness as ×2.)",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Full Moon Rondo",
+      "cost": [
+       "Psychic",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20+",
+      "text": "This attack does 20 more damage for each Benched Pokémon (both yours and your opponent's)."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "195",
+    "artist": "PLANETA Tsuji",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     35
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/195.png",
+     "large": "https://images.pokemontcg.io/svp/195_hires.png"
+    }
+   },
+   {
+    "id": "svp-196",
+    "name": "Charizard ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2",
+     "Tera",
+     "ex"
+    ],
+    "hp": "330",
+    "types": [
+     "Darkness"
+    ],
+    "evolvesFrom": "Charmeleon",
+    "rules": [
+     "As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent's).",
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "abilities": [
+     {
+      "name": "Infernal Reign",
+      "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may search your deck for up to 3 Basic Fire Energy cards and attach them to your Pokémon in any way you like. Then, shuffle your deck.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Burning Darkness",
+      "cost": [
+       "Fire",
+       "Fire"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "180+",
+      "text": "This attack does 30 more damage for each Prize card your opponent has taken."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "196",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     6
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "G",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/196.png",
+     "large": "https://images.pokemontcg.io/svp/196_hires.png"
+    }
+   },
+   {
+    "id": "svp-197",
+    "name": "Koraidon ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "ex"
+    ],
+    "hp": "230",
+    "types": [
+     "Fighting"
+    ],
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "attacks": [
+     {
+      "name": "Claw Slash",
+      "cost": [
+       "Fighting",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "50",
+      "text": ""
+     },
+     {
+      "name": "Revenge Buster",
+      "cost": [
+       "Fighting",
+       "Fighting",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "100+",
+      "text": "If your Benched Pokémon have any damage counters on them, this attack does 120 more damage."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "197",
+    "artist": "PLANETA Tsuji",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     1007
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/197.png",
+     "large": "https://images.pokemontcg.io/svp/197_hires.png"
+    }
+   },
+   {
+    "id": "svp-198",
+    "name": "Zacian ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "ex"
+    ],
+    "hp": "220",
+    "types": [
+     "Metal"
+    ],
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "attacks": [
+     {
+      "name": "Steel Armament",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "Search your deck for a Basic Metal Energy card and attach it to this Pokémon. Then, shuffle your deck."
+     },
+     {
+      "name": "Slashing Strike",
+      "cost": [
+       "Metal",
+       "Metal",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "210",
+      "text": "During your next turn, this Pokémon can't use Slashing Strike."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Grass",
+      "value": "-30"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "198",
+    "artist": "PLANETA Mochizuki",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     888
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/198.png",
+     "large": "https://images.pokemontcg.io/svp/198_hires.png"
+    }
+   },
+   {
+    "id": "svp-199",
+    "name": "Zarude",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "120",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Pluck Off",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your deck for up to 3 Basic Grass Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+     },
+     {
+      "name": "Hammer Whip",
+      "cost": [
+       "Grass",
+       "Grass",
+       "Grass"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "130",
+      "text": "During your next turn, this Pokémon can't attack."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "199",
+    "artist": "Uninori",
+    "rarity": "Promo",
+    "flavorText": "Within dense forests, this Pokémon lives in a pack with others of its kind. It's incredibly aggressive, and the other Pokémon of the forest fear it.",
+    "nationalPokedexNumbers": [
+     893
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/199.png",
+     "large": "https://images.pokemontcg.io/svp/199_hires.png"
+    }
+   },
+   {
+    "id": "svp-200",
+    "name": "Eevee",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Vaporeon",
+     "Jolteon",
+     "Flareon",
+     "Sylveon",
+     "Espeon",
+     "Umbreon",
+     "Leafeon",
+     "Glaceon"
+    ],
+    "attacks": [
+     {
+      "name": "Call for Family",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your deck for a Basic Pokémon and put it onto your Bench. Then, shuffle your deck."
+     },
+     {
+      "name": "Gnaw",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "200",
+    "artist": "Kariya",
+    "rarity": "Promo",
+    "flavorText": "It can evolve into a variety of forms. Eevee's genes are the key to solving the mysteries of Pokémon evolution.",
+    "nationalPokedexNumbers": [
+     133
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/200.png",
+     "large": "https://images.pokemontcg.io/svp/200_hires.png"
+    }
+   },
+   {
+    "id": "svp-201",
+    "name": "Zebstrika",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "120",
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Blitzle",
+    "attacks": [
+     {
+      "name": "Full Speed",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Discard your hand and draw 6 cards."
+     },
+     {
+      "name": "Head Bolt",
+      "cost": [
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "70",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "201",
+    "artist": "Krgc",
+    "rarity": "Promo",
+    "flavorText": "Once the herd hears thunder, it chases after the storm clouds so that the Blitzle in the group can use the lightning to charge up.",
+    "nationalPokedexNumbers": [
+     523
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/201.png",
+     "large": "https://images.pokemontcg.io/svp/201_hires.png"
+    }
+   },
+   {
+    "id": "svp-202",
+    "name": "Kangaskhan",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "130",
+    "types": [
+     "Colorless"
+    ],
+    "attacks": [
+     {
+      "name": "Call for Family",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your deck for a Basic Pokémon and put it onto your Bench. Then, shuffle your deck."
+     },
+     {
+      "name": "Mega Punch",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "100",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "202",
+    "artist": "Uta",
+    "rarity": "Promo",
+    "flavorText": "Although it's carrying its baby in a pouch on its belly, Kangaskhan is swift on its feet. It intimidates its opponents with quick jabs.",
+    "nationalPokedexNumbers": [
+     115
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/202.png",
+     "large": "https://images.pokemontcg.io/svp/202_hires.png"
+    }
+   },
+   {
+    "id": "svp-203",
+    "name": "Team Rocket's Wobbuffet",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "110",
+    "types": [
+     "Psychic"
+    ],
+    "attacks": [
+     {
+      "name": "Rocket Mirror",
+      "cost": [
+       "Psychic",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "",
+      "text": "Move all damage counters from 1 of your Benched Team Rocket's Pokémon to your opponent's Active Pokémon."
+     },
+     {
+      "name": "Headbutt Bounce",
+      "cost": [
+       "Psychic",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "70",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "203",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "flavorText": "To keep its pitch-black tail hidden, it lives quietly in the darkness. It is never first to attack.",
+    "nationalPokedexNumbers": [
+     202
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/203.png",
+     "large": "https://images.pokemontcg.io/svp/203_hires.png"
+    }
+   },
+   {
+    "id": "svp-206",
+    "name": "Marnie's Morpeko",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Darkness"
+    ],
+    "attacks": [
+     {
+      "name": "Spiky Wheel",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "20+",
+      "text": "This attack does 40 more damage for each Darkness Energy attached to this Pokémon."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "number": "206",
+    "artist": "Susumu Maeya",
+    "rarity": "Promo",
+    "flavorText": "Morpeko eats seeds constantly to keep its hunger at bay. If it's hungry for too long, it grows wild and brutish.",
+    "nationalPokedexNumbers": [
+     877
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/206.png",
+     "large": "https://images.pokemontcg.io/svp/206_hires.png"
+    }
+   },
+   {
+    "id": "svp-207",
+    "name": "Steven's Beldum",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Metal"
+    ],
+    "evolvesTo": [
+     "Metang"
+    ],
+    "attacks": [
+     {
+      "name": "Ram",
+      "cost": [
+       "Metal",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Grass",
+      "value": "-30"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "207",
+    "artist": "hncl",
+    "rarity": "Promo",
+    "flavorText": "The magnetic force generated by its body repels the ground's natural magnetism, letting it float.",
+    "nationalPokedexNumbers": [
+     374
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://images.pokemontcg.io/svp/207.png",
+     "large": "https://images.pokemontcg.io/svp/207_hires.png"
+    }
+   }
+  ]
+ },
+ "links": {
+  "svp-166": {
+   "img": "sv/svp/166",
+   "tp": 596439,
+   "cm": 796946
+  },
+  "svp-167": {
+   "img": "sv/svp/167",
+   "tp": 611826,
+   "cm": 805364
+  },
+  "svp-168": {
+   "img": "sv/svp/168",
+   "tp": 611827,
+   "cm": 805365
+  },
+  "svp-169": {
+   "img": "sv/svp/169",
+   "tp": 653353,
+   "cm": 805366
+  },
+  "svp-170": {
+   "img": "sv/svp/170",
+   "tp": 611829,
+   "cm": 805367
+  },
+  "svp-171": {
+   "img": "sv/svp/171",
+   "tp": 611830,
+   "cm": 805368
+  },
+  "svp-172": {
+   "img": "sv/svp/172",
+   "tp": 611831,
+   "cm": 805369
+  },
+  "svp-173": {
+   "img": "sv/svp/173",
+   "tp": 610757,
+   "cm": 805370
+  },
+  "svp-174": {
+   "img": "sv/svp/174",
+   "tp": 632083,
+   "cm": 810392
+  },
+  "svp-177": {
+   "img": "sv/svp/177",
+   "tp": 595473,
+   "cm": 796948
+  },
+  "svp-178": {
+   "img": "sv/svp/178",
+   "tp": 619580,
+   "cm": 810393
+  },
+  "svp-179": {
+   "img": "sv/svp/179",
+   "tp": 619584,
+   "cm": 810394
+  },
+  "svp-180": {
+   "img": "sv/svp/180",
+   "tp": 619587,
+   "cm": 810395
+  },
+  "svp-181": {
+   "img": "sv/svp/181",
+   "tp": 623233,
+   "cm": 816614
+  },
+  "svp-182": {
+   "img": "sv/svp/182",
+   "tp": 623234,
+   "cm": 816615
+  },
+  "svp-183": {
+   "img": "sv/svp/183",
+   "tp": 623235,
+   "cm": 816616
+  },
+  "svp-184": {
+   "img": "sv/svp/184",
+   "tp": 623238,
+   "cm": 816617
+  },
+  "svp-185": {
+   "img": "sv/svp/185",
+   "tp": 627706,
+   "cm": 817776
+  },
+  "svp-186": {
+   "img": "sv/svp/186",
+   "tp": 627707,
+   "cm": 817777
+  },
+  "svp-187": {
+   "img": "sv/svp/187",
+   "tp": 627724,
+   "cm": 817778
+  },
+  "svp-188": {
+   "img": "sv/svp/188",
+   "tp": 627725,
+   "cm": 817779
+  },
+  "svp-189": {
+   "img": "sv/svp/189",
+   "tp": 625181,
+   "cm": 817780
+  },
+  "svp-193": {
+   "img": "sv/svp/193",
+   "tp": 625631,
+   "cm": 819265
+  },
+  "svp-194": {
+   "img": "sv/svp/194",
+   "tp": 628320,
+   "cm": 819266
+  },
+  "svp-195": {
+   "img": "sv/svp/195",
+   "tp": 628317,
+   "cm": 810396
+  },
+  "svp-196": {
+   "img": "sv/svp/196",
+   "tp": 641610,
+   "cm": 821616
+  },
+  "svp-197": {
+   "img": "sv/svp/197",
+   "tp": 634348,
+   "cm": 813956
+  },
+  "svp-198": {
+   "img": "sv/svp/198",
+   "tp": 632678,
+   "cm": 813957
+  },
+  "svp-199": {
+   "img": "sv/svp/199",
+   "tp": 637662,
+   "cm": 826137
+  },
+  "svp-200": {
+   "img": "sv/svp/200",
+   "tp": 637077,
+   "cm": 826138
+  },
+  "svp-201": {
+   "img": "sv/svp/201",
+   "tp": 637669,
+   "cm": 826139
+  },
+  "svp-202": {
+   "img": "sv/svp/202",
+   "tp": 637413,
+   "cm": 826141
+  },
+  "svp-203": {
+   "img": "sv/svp/203",
+   "tp": 635467,
+   "cm": 826852
+  },
+  "svp-206": {
+   "img": "sv/svp/206",
+   "tp": 635456,
+   "cm": 813958
+  },
+  "svp-207": {
+   "img": "sv/svp/207",
+   "tp": 635457,
+   "cm": 813959
+  }
+ }
+}
