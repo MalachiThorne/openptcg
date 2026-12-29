@@ -1,4 +1,5 @@
 import type { Card, CardSet, PriceLink, RawCard } from './types.ts'
+import { standardFormat, withStandard } from './legality.ts'
 import { fold } from './query.ts'
 
 export type Dataset = { sets: CardSet[]; cards: Record<string, RawCard[]> }
@@ -27,11 +28,17 @@ export function buildStore(datasets: Dataset[], links: Record<string, PriceLink>
       raw.set(setId, merged)
     }
   }
+  const standard = standardFormat([...raw.values()].flatMap((cards) => [...cards.values()]))
+  for (const [id, set] of setById) {
+    const members = [...(raw.get(id)?.values() ?? [])]
+    // Apps page through a set until they reach its total, so it can never be less than the cards there are.
+    setById.set(id, { ...set, total: Math.max(set.total, members.length), legalities: withStandard(set.legalities, standard.set(members)) })
+  }
   const sets = [...setById.values()].sort((a, b) => compare(a.releaseDate, b.releaseDate))
   const cards: Card[] = []
   for (const set of sets) {
     const members = [...(raw.get(set.id)?.values() ?? [])].sort((a, b) => compare(a.number, b.number))
-    for (const card of members) cards.push(embed(card, set, images === 'tcgdex' ? links[card.id]?.img : undefined))
+    for (const card of members) cards.push(embed({ ...card, legalities: withStandard(card.legalities ?? set.legalities, standard.card(card)) }, set, images === 'tcgdex' ? links[card.id]?.img : undefined))
   }
   const distinct = (pick: (card: Card) => string | string[] | undefined) =>
     [...new Set(cards.flatMap((card) => pick(card) ?? []))].sort()

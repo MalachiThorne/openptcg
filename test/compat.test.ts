@@ -15,6 +15,7 @@ const DIFFERENT: Record<string, string> = {
   hp_low: 'the original search index was missing HP for the newest sets, so it left cards out',
   not_kw: 'the original ignored the NOT keyword; here it works like "-"',
   price: 'prices change every day',
+  sets_legal: 'the original never applied the 2025 and 2026 Standard rotations',
 }
 
 for (const expected of recorded) {
