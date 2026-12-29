@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { acceptsGzip } from '../src/http.ts'
 import { createLimiter } from '../src/limit.ts'
 import { acceptPrices } from '../src/prices.ts'
 import { numberSetting } from '../src/settings.ts'
@@ -183,6 +184,31 @@ test('answers are compressed, and HEAD has no body', async (t) => {
   const head = await server.get('/v2/cards/base1-4', { method: 'HEAD' })
   assert.equal(head.status, 200)
   assert.equal(await head.text(), '')
+})
+
+test('an answer the app already has is not sent again', async (t) => {
+  const server = await start(t, { FAKE_SHOPS: 'good' }, saved)
+  const path = `/v2/cards/${CARD}`
+  const before = await server.get(path)
+  await server.until(/Prices updated/)
+  const first = await server.get(path)
+  const etag = first.headers.get('etag')!
+  assert.ok(etag)
+  if (((await before.json()) as any).data.tcgplayer.updatedAt !== today) assert.notEqual(before.headers.get('etag'), etag, 'new prices change the tag')
+  for (const tag of [etag, etag.replace('W/', ''), `"other", ${etag}`, '*']) {
+    const again = await server.get(path, { headers: { 'If-None-Match': tag, 'Accept-Encoding': 'gzip' } })
+    assert.equal(again.status, 304, tag)
+    assert.equal(await again.text(), '')
+    assert.deepEqual(['etag', 'cache-control', 'access-control-allow-origin'].map((name) => again.headers.get(name)), [etag, 'public, max-age=300', '*'])
+  }
+  assert.equal((await server.get(path, { headers: { 'If-None-Match': '"other"' } })).status, 200)
+  assert.equal((await server.get('/v2/cards/none', { headers: { 'If-None-Match': '*' } })).status, 404)
+  assert.equal((await server.get('/health')).headers.get('etag'), null)
+})
+
+test('gzip is only used when the client accepts it', () => {
+  for (const header of ['gzip', 'gzip, deflate, br', 'deflate, GZIP;q=0.5', 'gzip; q=1.0', 'gzip;q=0.01']) assert.ok(acceptsGzip(header), header)
+  for (const header of [undefined, '', 'br', 'gzip;q=0', 'deflate, gzip; q=0.000', 'notgzip']) assert.ok(!acceptsGzip(header), header)
 })
 
 test('a stop request finishes the answer in progress and exits cleanly', { skip: process.platform === 'win32' && 'Windows has no SIGTERM' }, async (t) => {

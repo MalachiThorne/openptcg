@@ -45,6 +45,15 @@ test('Standard follows the 2026 rotation', () => {
   assert.ok(store.cards.every((card) => card.legalities!.standard === undefined || card.legalities!.standard === 'Legal'))
 })
 
+test('cards checked against their picture stay right', () => {
+  const card = (id: string) => store.cardById.get(id)!
+  assert.equal(card('me55c-69').supertype, 'Pokémon')
+  assert.deepEqual(card('me5-42').subtypes, ['Basic'])
+  for (const [name, number] of [['Pawmot', 923], ['Klinklang', 601], ["Iono's Kilowattrel", 941], ['Azumarill ex', 184], ["Larry's Dudunsparce ex", 982]] as const) {
+    assert.deepEqual(new Set(store.cards.filter((c) => c.name === name).flatMap((c) => c.nationalPokedexNumbers)), new Set([number]), name)
+  }
+})
+
 test("a set's total covers every card in it", () => {
   for (const set of store.sets) assert.ok(store.cards.filter((card) => card.set.id === set.id).length <= set.total, set.id)
 })
