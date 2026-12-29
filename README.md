@@ -44,7 +44,7 @@ Search supports everything in the original docs: words, `"phrases"`, wildcards, 
 - `legalities`, `printedTotal` and attack `damage` are always present. The original data leaves them out of a few recent cards.
 - Cardmarket's public price guide has no separate "EX or better" price, so `lowPriceExPlus` repeats `lowPrice`. `germanProLow` and `suggestedPrice` are always 0, as they were in the responses we recorded.
 - There is no rate limit built in. Put a proxy or CDN in front of a public server.
-- `/v1` was rebuilt mostly from its documented shape. Only a single-card response was compared with the original.
+- `/v1` card and set details, searches and errors are tested against 9 recorded responses. The original v1 stopped getting new sets, returned searches in no fixed order and had older wording for some card fields; here it serves every set with the current data.
 
 ## Adding new sets
 

@@ -7,10 +7,16 @@ import type { Card, CardSet } from './types.ts'
 const MAX_PAGE_SIZE = 1000
 type V1Card = Record<string, unknown>
 
+/** v1 has a single subtype: "MEGA" for Mega Evolutions and the stage for Pokémon Star, otherwise the most specific one. */
+const v1Subtype = (subtypes: string[] = []) => (subtypes.includes('MEGA') ? 'MEGA' : subtypes.filter((s) => s !== 'Star').at(-1) ?? subtypes.at(-1))
+
+/** "2020/08/14 09:35:00" to "08/14/2020 09:35:00" */
+const v1Date = (date: string) => date.replace(/^(\d+)\/(\d+)\/(\d+)/, '$2/$3/$1')
+
 function toV1(card: Card): V1Card {
   const out: V1Card = {
     id: card.id, name: card.name, nationalPokedexNumber: card.nationalPokedexNumbers?.[0], imageUrl: card.images.small, imageUrlHiRes: card.images.large,
-    types: card.types, supertype: card.supertype, subtype: card.subtypes?.at(-1), evolvesFrom: card.evolvesFrom, ability: card.abilities?.[0], ancientTrait: card.ancientTrait,
+    types: card.types, supertype: card.supertype, subtype: v1Subtype(card.subtypes), evolvesFrom: card.evolvesFrom, ability: card.abilities?.[0], ancientTrait: card.ancientTrait,
     level: card.level, hp: card.hp, retreatCost: card.retreatCost, convertedRetreatCost: card.convertedRetreatCost, number: card.number, artist: card.artist, rarity: card.rarity,
     series: card.set.series, set: card.set.name, setCode: card.set.id, text: card.rules, attacks: card.attacks, resistances: card.resistances, weaknesses: card.weaknesses,
   }
@@ -21,7 +27,7 @@ function toV1(card: Card): V1Card {
 const toV1Set = (set: CardSet) => ({
   code: set.id, ptcgoCode: set.ptcgoCode, name: set.name, series: set.series, totalCards: set.total,
   standardLegal: set.legalities.standard === 'Legal', expandedLegal: set.legalities.expanded === 'Legal',
-  releaseDate: set.releaseDate.replace(/^(\d+)\/(\d+)\/(\d+)$/, '$2/$3/$1'), symbolUrl: set.images.symbol, logoUrl: set.images.logo, updatedAt: set.updatedAt,
+  releaseDate: v1Date(set.releaseDate), symbolUrl: set.images.symbol, logoUrl: set.images.logo, updatedAt: v1Date(set.updatedAt),
 })
 
 /** "a|b" means either, "a,b" means both. Numbers take gt, gte, lt and lte prefixes. */
@@ -71,7 +77,7 @@ function allCards(store: Store): V1Card[] {
 }
 
 export function handleV1(store: Store, resource: string | undefined, id: string | undefined, params: URLSearchParams): Response {
-  const missing = () => json({ status: '404', error: 'Not Found' }, 404)
+  const missing = () => json({ status: 404, error: 'Not Found' }, 404)
   if (resource === 'cards') {
     if (id === undefined) return list('cards', allCards(store), params, 100)
     const card = store.cardById.get(id)
