@@ -64,6 +64,7 @@ Search supports everything in the original docs: words, `"phrases"`, wildcards, 
 The original data stops at Delta Reign (November 2026). New sets can be converted from [TCGdex](https://github.com/tcgdex/cards-database):
 
 ```bash
+npm install
 git clone --depth 1 https://github.com/tcgdex/cards-database ../tcgdex
 npm run import-set -- ../tcgdex me07 me7     # TCGdex set ID, then the ID to use here
 ```

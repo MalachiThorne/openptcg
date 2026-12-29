@@ -2,7 +2,7 @@
 import { existsSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { runInNewContext } from 'node:vm'
+import ts from 'typescript'
 
 type Text = Record<string, string | undefined>
 type Shops = { tcgplayer?: unknown; cardmarket?: unknown }
@@ -38,15 +38,45 @@ export type DexSource = {
 export type DexCard = Omit<DexSource, 'name'> & { number: string; name: string }
 export type DexSet = { id: string; serie: string; serieName: string; name: string; releaseDate: string; official: number; code?: string; cards: DexCard[] }
 
-/** Each file is one object literal plus imports. Evaluate just the literal, with no access to Node. */
-async function read(file: string): Promise<DexSource> {
-  const source = (await readFile(file, 'utf8'))
-    .replace(/^\s*import .*$/gm, '')
-    .replace(/^\s*(set|serie)\s*:\s*\w+\s*,?\s*$/gm, '')
-    .replace(/export default\s+(\w+)\s*;?/, '$1')
-    .replace(/const (\w+)\s*:\s*\w+\s*=/g, 'var $1 =')
-  return runInNewContext(source, Object.create(null), { timeout: 1000 }) as DexSource
+/** Turns a literal into data. Anything that would have to be run, such as a function call, is refused. */
+function literal(node: ts.Expression, file: string): unknown {
+  if (ts.isStringLiteralLike(node)) return node.text
+  if (ts.isNumericLiteral(node)) return Number(node.text)
+  if (ts.isPrefixUnaryExpression(node) && node.operator === ts.SyntaxKind.MinusToken && ts.isNumericLiteral(node.operand)) return -Number(node.operand.text)
+  if (node.kind === ts.SyntaxKind.TrueKeyword) return true
+  if (node.kind === ts.SyntaxKind.FalseKeyword) return false
+  if (node.kind === ts.SyntaxKind.NullKeyword) return null
+  if (ts.isIdentifier(node) && node.text === 'undefined') return undefined
+  if (ts.isAsExpression(node) || ts.isSatisfiesExpression(node) || ts.isParenthesizedExpression(node)) return literal(node.expression, file)
+  if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+    const parts = [literal(node.left, file), literal(node.right, file)]
+    if (parts.every((part) => typeof part === 'string')) return parts.join('')
+  }
+  if (ts.isArrayLiteralExpression(node)) return node.elements.map((element) => literal(element, file))
+  if (ts.isObjectLiteralExpression(node)) {
+    return Object.fromEntries(node.properties.flatMap((property) => {
+      // "set: Set" and "serie: Serie" point at another file, which the folder already tells us.
+      if (ts.isShorthandPropertyAssignment(property) && (property.name.text === 'set' || property.name.text === 'serie')) return []
+      if (!ts.isPropertyAssignment(property) || ts.isComputedPropertyName(property.name)) throw new Error(`${file}: expected plain data, found ${property.getText()}`)
+      const name = property.name.text
+      if ((name === 'set' || name === 'serie') && ts.isIdentifier(property.initializer)) return []
+      return [[name, literal(property.initializer, file)]]
+    }))
+  }
+  throw new Error(`${file}: expected plain data, found ${node.getText().slice(0, 80)}`)
 }
+
+/** Each file is "const card: Card = { ... }". It is only parsed, never run, because anyone can propose changes to that repository. */
+export function parseSource(text: string, file: string): DexSource {
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true)
+  for (const statement of source.statements) {
+    if (!ts.isVariableStatement(statement)) continue
+    const value = statement.declarationList.declarations[0]?.initializer
+    if (value) return literal(value, file) as DexSource
+  }
+  throw new Error(`${file}: no data found`)
+}
+const read = async (file: string) => parseSource(await readFile(file, 'utf8'), file)
 
 export async function loadTcgdex(clone: string, only?: string): Promise<DexSet[]> {
   const root = join(clone, 'data')
