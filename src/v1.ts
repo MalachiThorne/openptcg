@@ -1,5 +1,5 @@
 /** The older v1 API. It was deprecated years ago, but apps still call it, so the same shapes are served from the v2 data. */
-import { fold } from './query.ts'
+import { filterWithinLimit, fold } from './query.ts'
 import { json } from './app.ts'
 import type { Store } from './store.ts'
 import type { Card, CardSet } from './types.ts'
@@ -64,7 +64,7 @@ function list(key: string, items: V1Card[], params: URLSearchParams, defaultSize
   const page = Math.max(1, Number(params.get('page')) || 1)
   const pageSize = Math.min(MAX_PAGE_SIZE, Math.max(1, Number(params.get('pageSize')) || defaultSize))
   const filters = [...params].filter(([name, value]) => name !== 'page' && name !== 'pageSize' && value !== '')
-  const found = items.filter((item) => filters.every(([name, wanted]) => (WHOLE_VALUE.has(name) ? equals(item[name], wanted) : matches(SPECIAL[name] ? SPECIAL[name](item) : item[name], wanted))))
+  const found = filterWithinLimit(items, (item) => filters.every(([name, wanted]) => (WHOLE_VALUE.has(name) ? equals(item[name], wanted) : matches(SPECIAL[name] ? SPECIAL[name](item) : item[name], wanted))))
   const data = found.slice((page - 1) * pageSize, page * pageSize)
   return json({ [key]: data }, 200, { 'Page-Size': String(pageSize), Count: String(data.length), 'Total-Count': String(found.length), 'Access-Control-Expose-Headers': 'Page-Size, Count, Total-Count' })
 }

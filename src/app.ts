@@ -1,5 +1,5 @@
 /** The HTTP API as a plain Request -> Response function, so it runs on Node, Bun, Deno or a worker. */
-import { compile, parseQuery, QueryError, valuesAt } from './query.ts'
+import { compile, filterWithinLimit, parseQuery, QueryError, valuesAt } from './query.ts'
 import { shopUrl } from './prices.ts'
 import { compare, digits, type Store } from './store.ts'
 import { handleV1 } from './v1.ts'
@@ -8,10 +8,12 @@ const MESSAGES: Record<number, string> = {
   400: 'Bad Request. Your request is either malformed, or is missing one or more required fields.',
   404: 'The requested resource was not found.',
   405: 'Method not allowed.',
+  429: 'Too many requests. Please slow down.',
   500: 'Something went wrong on our end.',
 }
 const CORS = { 'Access-Control-Allow-Origin': '*' }
 export const MAX_PAGE_SIZE = 250
+const MAX_SORT_FIELDS = 10
 
 export function json(body: unknown, status = 200, headers: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
@@ -19,7 +21,7 @@ export function json(body: unknown, status = 200, headers: Record<string, string
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': status === 200 ? 'public, max-age=300' : 'no-cache', ...CORS, ...headers },
   })
 }
-export const failure = (status: number) => json({ error: { message: MESSAGES[status], code: status } }, status)
+export const failure = (status: number, headers: Record<string, string> = {}) => json({ error: { message: MESSAGES[status], code: status } }, status, headers)
 
 function positive(text: string | null, fallback: number): number {
   if (text === null || text === '') return fallback
@@ -27,9 +29,9 @@ function positive(text: string | null, fallback: number): number {
   return Number(text)
 }
 
-
 function sorter(orderBy: string): (a: object, b: object) => number {
   const keys = orderBy.split(',').map((key) => key.trim()).filter(Boolean).map((key) => ({ path: key.replace(/^[-+]/, '').split('.'), sign: key.startsWith('-') ? -1 : 1 }))
+  if (keys.length > MAX_SORT_FIELDS) throw new QueryError(`Sort by at most ${MAX_SORT_FIELDS} fields`)
   const cache = new Map<object, unknown[]>()
   const read = (item: object) => {
     let found = cache.get(item)
@@ -73,7 +75,7 @@ function search(items: readonly object[], params: URLSearchParams): Response {
   const orderBy = params.get('orderBy')
   const page = positive(params.get('page'), 1)
   const pageSize = Math.min(positive(params.get('pageSize'), MAX_PAGE_SIZE), MAX_PAGE_SIZE)
-  let found = q ? items.filter(compile(parseQuery(q))) : items
+  let found = q ? filterWithinLimit(items, compile(parseQuery(q))) : items
   if (orderBy) found = [...found].sort(sorter(orderBy))
   let data = found.slice((page - 1) * pageSize, page * pageSize)
   const fields = params.get('select')?.split(',').map((f) => f.trim()).filter(Boolean)
@@ -87,6 +89,15 @@ function one(item: object | undefined, params: URLSearchParams): Response {
   return json({ data: fields?.length ? project(item, fields) : item })
 }
 
+const STALE_AFTER = 3 * 24 * 60 * 60 * 1000
+function health(store: Store): Response {
+  const shop = (key: 'tcgplayer' | 'cardmarket') => {
+    const updatedAt = store.cards.find((card) => card[key])?.[key]?.updatedAt ?? null
+    return { updatedAt, stale: updatedAt === null || Date.now() - Date.parse(`${updatedAt.replaceAll('/', '-')}T00:00:00Z`) > STALE_AFTER }
+  }
+  return json({ ok: true, sets: store.sets.length, cards: store.cards.length, prices: { tcgplayer: shop('tcgplayer'), cardmarket: shop('cardmarket') } }, 200, { 'Cache-Control': 'no-store' })
+}
+
 export function createApp(getStore: () => Store): (request: Request) => Response {
   return (request) => {
     if (request.method === 'OPTIONS') {
@@ -97,7 +108,7 @@ export function createApp(getStore: () => Store): (request: Request) => Response
       const store = getStore()
       const url = new URL(request.url)
       const [version, resource, id, extra] = url.pathname.split('/').filter(Boolean).map(decodeURIComponent)
-      if (version === 'health') return json({ ok: true, sets: store.sets.length, cards: store.cards.length, prices: { tcgplayer: store.cards.find((c) => c.tcgplayer)?.tcgplayer?.updatedAt ?? null, cardmarket: store.cards.find((c) => c.cardmarket)?.cardmarket?.updatedAt ?? null } }, 200, { 'Cache-Control': 'no-store' })
+      if (version === 'health') return health(store)
       if (extra !== undefined) return failure(404)
       if (version === 'prices' && resource && id) {
         const target = shopUrl(store, resource, id)
