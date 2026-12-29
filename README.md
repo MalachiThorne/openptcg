@@ -24,7 +24,7 @@ Or with Docker: `docker build -t openptcg . && docker run -p 3000:3000 -v openpt
 | `PORT` | `3000` | Port to listen on |
 | `PUBLIC_URL` | `http://localhost:PORT` | Your public address. Used in price links, so set it when you host this |
 | `PRICES` | on | `off` stops the daily price download |
-| `IMAGE_SOURCE` | `original` | `tcgdex` serves card image links from TCGdex, in case the original image host closes |
+| `IMAGE_SOURCE` | `original` | `tcgdex` serves card image links from TCGdex, in case the original image host closes. TCGdex has no picture for some older and promo cards: 22 of 132 image links sampled were missing |
 
 `GET /health` reports how many cards are loaded and how old the prices are.
 
