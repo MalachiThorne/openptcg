@@ -51,5 +51,8 @@ export type Card = RawCard & {
   cardmarket?: PriceBlock<Record<string, number>>
 }
 
+/** Only the fields to change. `null` removes a field. The two product numbers set the card's price links. */
+export type Correction = { [K in keyof Omit<RawCard, 'id'>]?: RawCard[K] | null } & { tcgplayerProduct?: number | null; cardmarketProduct?: number | null }
+
 /** Where a card lives on the price sites. Keys are kept short because there are 20,000 of these. */
 export type PriceLink = { tp?: number; cm?: number; reverse?: 1; img?: string }

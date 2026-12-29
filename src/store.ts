@@ -1,8 +1,10 @@
-import type { Card, CardSet, PriceLink, RawCard } from './types.ts'
+import type { Card, CardSet, Correction, PriceLink, RawCard } from './types.ts'
 import { standardFormat, withStandard } from './legality.ts'
 import { fold } from './query.ts'
 
 export type Dataset = { sets: CardSet[]; cards: Record<string, RawCard[]> }
+/** By card ID. */
+export type Corrections = Record<string, Correction>
 export type Images = 'original' | 'tcgdex'
 export type Store = {
   sets: CardSet[]
@@ -16,8 +18,14 @@ export type Store = {
   lists: { types: string[]; subtypes: string[]; supertypes: string[]; rarities: string[] }
 }
 
+function correct(card: RawCard, link: PriceLink, { tcgplayerProduct: tp, cardmarketProduct: cm, ...fields }: Correction): { card: RawCard; link: PriceLink } {
+  const kept = <T extends object>(value: T) => Object.fromEntries(Object.entries(value).filter(([, v]) => v !== null && v !== undefined)) as T
+  return { card: kept({ ...card, ...fields }) as RawCard, link: kept({ ...link, ...(tp !== undefined && { tp }), ...(cm !== undefined && { cm }) }) as PriceLink }
+}
+
 /** Later datasets win, card by card, so corrections and new sets layer over the base data. */
-export function buildStore(datasets: Dataset[], links: Record<string, PriceLink>, images: Images = 'original'): Store {
+export function buildStore(datasets: Dataset[], priceLinks: Record<string, PriceLink>, images: Images = 'original', corrections: Corrections[] = []): Store {
+  const links = { ...priceLinks }
   const setById = new Map<string, CardSet>()
   const raw = new Map<string, Map<string, RawCard>>()
   for (const data of datasets) {
@@ -26,6 +34,17 @@ export function buildStore(datasets: Dataset[], links: Record<string, PriceLink>
       const merged = raw.get(setId) ?? new Map<string, RawCard>()
       for (const card of cards) merged.set(card.id, card)
       raw.set(setId, merged)
+    }
+  }
+  for (const members of raw.values()) {
+    for (const id of members.keys()) {
+      for (const file of corrections) {
+        const correction = file[id]
+        if (!correction) continue
+        const fixed = correct(members.get(id)!, links[id] ?? {}, correction)
+        members.set(id, fixed.card)
+        links[id] = fixed.link
+      }
     }
   }
   const standard = standardFormat([...raw.values()].flatMap((cards) => [...cards.values()]))

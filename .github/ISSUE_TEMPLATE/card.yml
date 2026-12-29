@@ -1,0 +1,17 @@
+name: A card is wrong or missing
+description: Wrong text, HP, artist, price, legality or picture
+labels: [card data]
+body:
+  - type: input
+    id: card
+    attributes: { label: Card ID, description: Such as sv3-125. The card's name and set are fine too., placeholder: sv3-125 }
+    validations: { required: true }
+  - type: textarea
+    id: wrong
+    attributes: { label: What is wrong, and what should it be? }
+    validations: { required: true }
+  - type: textarea
+    id: proof
+    attributes: { label: How do you know?, description: A picture of the card or a link to the shop page is best. }
+  - type: markdown
+    attributes: { value: "You can also fix it yourself without any coding: see [CONTRIBUTING.md](https://github.com/MalachiThorne/openptcg/blob/main/CONTRIBUTING.md)." }
