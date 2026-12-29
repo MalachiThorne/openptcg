@@ -4,6 +4,7 @@ import type { Socket } from 'node:net'
 import { promisify } from 'node:util'
 import { gzip } from 'node:zlib'
 import { createApp } from './app.ts'
+import { acceptsGzip, alreadyHas, etagOf } from './http.ts'
 import { createLimiter, tooMany } from './limit.ts'
 import { loadStore } from './load.ts'
 import { acceptPrices, applyPrices, fetchCardmarket, fetchTcgplayer, readSaved, type Prices } from './prices.ts'
@@ -87,7 +88,15 @@ const server = createServer(async (incoming, outgoing) => {
     let body: Buffer = Buffer.from(await response.arrayBuffer())
     const headers = Object.fromEntries(response.headers)
     headers.vary = 'Accept-Encoding'
-    if (body.length > 1024 && /\bgzip\b/.test(String(incoming.headers['accept-encoding'] ?? ''))) {
+    if (response.status === 200 && headers['cache-control'] !== 'no-store') {
+      headers.etag = etagOf(body)
+      if (alreadyHas(incoming.headers['if-none-match'], headers.etag)) {
+        delete headers['content-type']
+        outgoing.writeHead(304, headers).end()
+        return
+      }
+    }
+    if (body.length > 1024 && acceptsGzip(String(incoming.headers['accept-encoding'] ?? ''))) {
       body = await compress(body)
       headers['content-encoding'] = 'gzip'
     }

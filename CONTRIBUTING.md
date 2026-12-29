@@ -50,7 +50,7 @@ npm start           # http://localhost:3000/v2/cards
 | `src/store.ts` | Puts cards, sets and corrections together |
 | `src/prices.ts` | Daily price downloads |
 | `src/legality.ts` | The Standard rotation |
-| `src/server.ts`, `src/limit.ts` | The Node server and request limits |
+| `src/server.ts`, `src/http.ts`, `src/limit.ts` | The Node server, caching and request limits |
 | `scripts/` | Tools that prepare data. The server never runs them |
 | `corrections/` | Card fixes made by hand |
 | `mapping/`, `imported/` | Written by scripts. Don't edit these files: a correction does the same and is never overwritten |
