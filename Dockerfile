@@ -5,6 +5,7 @@ COPY src ./src
 COPY scripts ./scripts
 COPY mapping ./mapping
 COPY extra ./extra
+COPY corrections ./corrections
 RUN node scripts/fetch-data.ts && mkdir prices && chown node:node prices
 USER node
 ENV PORT=3000 PRICES_DIR=/app/prices

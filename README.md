@@ -8,6 +8,8 @@ Change the web address your app calls and keep everything else: the same card ID
 https://api.pokemontcg.io/v2/cards?q=name:charizard   →   https://your-server/v2/cards?q=name:charizard
 ```
 
+Found a wrong card, or want to help? See [CONTRIBUTING.md](CONTRIBUTING.md). Many fixes need no programming.
+
 ## Run it
 
 Needs Node 24 or newer. There are no runtime dependencies.
@@ -32,6 +34,8 @@ Or with Docker: `docker build -t openptcg . && docker run -p 3000:3000 -v openpt
 | `PRICES_DIR` | `data` | Where the last prices are kept, so a restart has prices straight away |
 
 `GET /health` reports how many cards are loaded and the date of each shop's prices. `stale` turns true when prices are more than 3 days old, so point your monitoring at that. A failed price update is tried again after an hour, and the last good prices stay until it works. A download that has lost more than a tenth of the products counts as failed.
+
+Using an SDK? See [`docs/sdks`](docs/sdks) for how to point it at your server.
 
 ## What is the same
 
@@ -70,7 +74,8 @@ This writes `extra/me7.json`. Check it before you commit it: set the Expanded le
 
 - **Cards:** [PokemonTCG/pokemon-tcg-data](https://github.com/PokemonTCG/pokemon-tcg-data), downloaded at a fixed version. That repository has no license file, so this project does not include a copy.
 - **35 promo cards** missing from that repository (`extra/recovered.json`), saved from the original API.
-- **New sets and picture links:** TCGdex, MIT licensed. See `NOTICE`.
+- **New sets, picture links, and artists, Pokédex numbers and flavor text the source leaves out:** TCGdex, MIT licensed. See `NOTICE`. `npm run fill-gaps -- <TCGdex clone>` fills the gaps again.
+- **Corrections:** made by hand, in `corrections/`. These win over everything else.
 - **Price links:** `npm run mapping -- <TCGdex clone>` takes TCGdex's suggestions and checks each one against the shops' product lists.
 - **Prices:** [tcgcsv.com](https://tcgcsv.com) for TCGplayer and Cardmarket's public price guide. Each server downloads its own copy. Check both sites' terms before you use prices commercially.
 

@@ -1,0 +1,15 @@
+name: The API behaves differently or fails
+description: Your app worked with api.pokemontcg.io and does not work here, or the server has a problem
+labels: [bug]
+body:
+  - type: input
+    id: request
+    attributes: { label: The address you called, placeholder: "/v2/cards?q=name:charizard" }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What did you expect, and what happened? }
+    validations: { required: true }
+  - type: input
+    id: app
+    attributes: { label: App or SDK, description: If you use one. }
