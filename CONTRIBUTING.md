@@ -26,7 +26,7 @@ An automatic check reads your file and tells you in plain words if something is 
 
 ### Fix a price
 
-`tcgplayerProduct` and `cardmarketProduct` say which shop product a card's price comes from. For TCGplayer, it is the number in the address: `tcgplayer.com/product/84198/…` is `84198`. For Cardmarket, it is the `idProduct` number in the link that `/prices/cardmarket/<card id>` on this API sends you to, or in Cardmarket's public product list.
+`tcgplayerProduct` and `cardmarketProduct` say which shop product a card's price comes from. For TCGplayer, it is the number in the address: `tcgplayer.com/product/84198/…` is `84198`. For Cardmarket, it is the `idProduct` number in the link that `/prices/cardmarket/<card id>` on this API sends you to, or in [Cardmarket's public product list](https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_6.json).
 
 Pick the ordinary print, not a first edition, stamped or oversized one. No price is better than another card's price, so leave a card out when you cannot tell.
 
