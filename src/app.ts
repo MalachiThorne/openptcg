@@ -71,7 +71,8 @@ function project(item: object, fields: string[]): object {
 }
 
 function search(items: readonly object[], params: URLSearchParams): Response {
-  const q = params.get('q')?.trim()
+  const asked = params.get('q')?.trim()
+  const q = asked === '*' || asked === '*:*' ? undefined : asked
   const orderBy = params.get('orderBy')
   const page = positive(params.get('page'), 1)
   const pageSize = Math.min(positive(params.get('pageSize'), MAX_PAGE_SIZE), MAX_PAGE_SIZE)

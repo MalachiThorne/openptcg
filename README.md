@@ -49,6 +49,9 @@ Search supports everything in the original docs: words, `"phrases"`, wildcards, 
 - Cardmarket's public price guide has no separate "EX or better" price, so `lowPriceExPlus` repeats `lowPrice`. `germanProLow` and `suggestedPrice` are always 0, as they were in the responses we recorded.
 - The request limit is off until you set `RATE_LIMIT`.
 - `orderBy` takes at most 10 fields.
+- `legalities.standard` follows the current rotation (marks H, I and J). The original stopped at 2024 and never marked its newest cards. The list is one line in `src/legality.ts`. The Expanded ban list is still the original's.
+- A set's `total` counts every card in it. The original was a few cards short for six sets.
+- Prices belong to the ordinary print of each card. The original sometimes used a rarer print, such as the shadowless Base Set. Every link agrees with the shop's own list on name and number, or name and attacks. A card that cannot be told apart from another print has no price: about 1 in 75 at TCGplayer and 1 in 60 at Cardmarket.
 - `/v1` card and set details, searches and errors are tested against 9 recorded responses. The original v1 stopped getting new sets, returned searches in no fixed order and had older wording for some card fields; here it serves every set with the current data.
 
 ## Adding new sets
@@ -66,7 +69,8 @@ This writes `extra/me7.json`. Check it before you commit it: set the legalities 
 
 - **Cards:** [PokemonTCG/pokemon-tcg-data](https://github.com/PokemonTCG/pokemon-tcg-data), downloaded at a fixed version. That repository has no license file, so this project does not include a copy.
 - **35 promo cards** missing from that repository (`extra/recovered.json`), saved from the original API.
-- **Price links and new sets:** TCGdex, MIT licensed. See `NOTICE`.
+- **New sets and picture links:** TCGdex, MIT licensed. See `NOTICE`.
+- **Price links:** `npm run mapping -- <TCGdex clone>` takes TCGdex's suggestions and checks each one against the shops' product lists.
 - **Prices:** [tcgcsv.com](https://tcgcsv.com) for TCGplayer and Cardmarket's public price guide. Each server downloads its own copy. Check both sites' terms before you use prices commercially.
 
 The code is MIT licensed. That license does not cover card text, names or images. Pokémon and its trademarks belong to Nintendo, Creatures and GAME FREAK. This is an unofficial fan project, not affiliated with them, the Pokémon TCG API, Scrydex, TCGplayer or Cardmarket.
