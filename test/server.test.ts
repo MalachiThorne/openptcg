@@ -1,12 +1,15 @@
 /** End to end: starts the real server on a free port with its own data folder and talks to it over HTTP. */
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import { copyFile, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { connect } from 'node:net'
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { createLimiter } from '../src/limit.ts'
+import { acceptPrices } from '../src/prices.ts'
+import { numberSetting } from '../src/settings.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const fake = new URL('fixtures/fake-shops.mjs', import.meta.url).href
@@ -22,9 +25,8 @@ const saved = JSON.stringify({
 
 async function start(t: TestContext, env: Record<string, string>, savedPrices?: string) {
   const dir = await mkdtemp(join(tmpdir(), 'openptcg-'))
-  await copyFile(join(root, 'data/base.json'), join(dir, 'base.json'))
   if (savedPrices !== undefined) await writeFile(join(dir, 'prices.json'), savedPrices)
-  const child = spawn(process.execPath, ['--import', fake, 'src/server.ts'], { cwd: root, env: { ...process.env, PORT: '0', PUBLIC_URL: 'https://cards.example', DATA_DIR: dir, FAKE_CARDMARKET: cardmarket, ...env } })
+  const child = spawn(process.execPath, ['--import', fake, 'src/server.ts'], { cwd: root, env: { ...process.env, PORT: '0', PUBLIC_URL: 'https://cards.example', PRICES_DIR: dir, FAKE_CARDMARKET: cardmarket, ...env } })
   let log = ''
   child.stdout.on('data', (chunk) => { log += chunk })
   child.stderr.on('data', (chunk) => { log += chunk })
@@ -41,7 +43,7 @@ async function start(t: TestContext, env: Record<string, string>, savedPrices?: 
   }
   const port = (await until(/on port (\d+)/))[1]
   const get = (path: string, init?: RequestInit) => fetch(`http://localhost:${port}${path}`, { redirect: 'manual', ...init })
-  return { child, exited, until, get, dir, card: async () => ((await (await get(`/v2/cards/${CARD}`)).json()) as any).data }
+  return { child, exited, port: Number(port), until, get, dir, card: async () => ((await (await get(`/v2/cards/${CARD}`)).json()) as any).data }
 }
 
 test('a fresh start loads prices, saves them and reports them as current', async (t) => {
@@ -77,10 +79,60 @@ test('one shop changing its format does not stop the other', async (t) => {
   assert.equal(card.cardmarket.prices.averageSellPrice, 9)
 })
 
-test('a damaged price file does not stop the server from starting', async (t) => {
-  const server = await start(t, { FAKE_SHOPS: 'good' }, '{"tcgplayer":{"upd')
+for (const damaged of ['{"tcgplayer":{"upd', 'null', '{"tcgplayer":{}}', '{"cardmarket":{"updatedAt":5,"products":[]}}']) {
+  test(`a damaged price file does not stop the server from starting: ${damaged}`, async (t) => {
+    const server = await start(t, { FAKE_SHOPS: 'good' }, damaged)
+    await server.until(/Prices updated/)
+    assert.equal((await server.card()).tcgplayer.prices.holofoil.market, 2.5)
+  })
+}
+
+test('nonsense values and dates from a shop are not passed on', async (t) => {
+  const server = await start(t, { FAKE_SHOPS: 'nonsense' }, saved)
+  await server.until(/Cardmarket price refresh failed/)
   await server.until(/Prices updated/)
-  assert.equal((await server.card()).tcgplayer.prices.holofoil.market, 2.5)
+  const card = await server.card()
+  assert.equal(card.tcgplayer.prices.holofoil.market, null)
+  assert.equal(card.cardmarket.updatedAt, '2026/12/01')
+})
+
+test('a download missing part of the shop does not replace the old prices', () => {
+  const list = (n: number) => ({ products: Object.fromEntries(Array.from({ length: n }, (_, i) => [i, {}])) })
+  const wanted = (n: number) => new Set(Array.from({ length: n }, (_, i) => i))
+  assert.throws(() => acceptPrices(list(50), list(100), wanted(100)), /Only 50 products, 100 before/)
+  assert.ok(acceptPrices(list(95), list(100), wanted(100)))
+  assert.ok(acceptPrices(list(50), list(100), wanted(50)), 'products we no longer link to do not count')
+})
+
+test('a mistyped limit stops the server from starting', () => {
+  for (const text of ['60/min', '1s', '-1', 'NaN']) assert.throws(() => numberSetting('RATE_LIMIT', 0, { RATE_LIMIT: text }), /RATE_LIMIT must be a whole number/)
+  assert.equal(numberSetting('RATE_LIMIT', 7, { RATE_LIMIT: '' }), 7)
+  assert.equal(numberSetting('RATE_LIMIT', 7, { RATE_LIMIT: '60' }), 60)
+})
+
+test('one visitor sending slow searches is cut off before others have to wait long', async (t) => {
+  const server = await start(t, { PRICES: 'off', RATE_LIMIT: '60', CLIENT_IP_HEADER: 'X-Forwarded-For', MAX_SEARCH_MS: '300', MAX_VISITOR_MS: '600' })
+  const slow = `/v2/cards?q=${Array.from({ length: 150 }, () => `attacks.text:*${'?'.repeat(60)}~`).join('+OR+')}`
+  const attack = Promise.all(Array.from({ length: 40 }, async () => (await server.get(slow, { headers: { 'X-Forwarded-For': '203.0.113.1' } })).status))
+  await new Promise((resolve) => setTimeout(resolve, 50))
+  const started = performance.now()
+  assert.equal((await server.get('/v2/cards/base1-4', { headers: { 'X-Forwarded-For': '203.0.113.2' } })).status, 200)
+  assert.ok(performance.now() - started < 2500, `waited ${Math.round(performance.now() - started)} ms`)
+  const statuses = await attack
+  assert.ok(statuses.filter((status) => status === 400).length <= 4, String(statuses))
+  assert.ok(statuses.includes(429))
+})
+
+test('many requests at once on one connection are answered in turn, or the connection is closed', async (t) => {
+  const server = await start(t, { PRICES: 'off' })
+  const send = (count: number) => new Promise<string>((resolve) => {
+    let text = ''
+    const socket = connect(server.port, '127.0.0.1', () => socket.write('GET /v2/types HTTP/1.1\r\nHost: a\r\n\r\n'.repeat(count - 1) + 'GET /v2/types HTTP/1.1\r\nHost: a\r\nConnection: close\r\n\r\n'))
+    socket.on('data', (chunk) => { text += chunk }).on('error', () => {}).on('close', () => resolve(text))
+  })
+  assert.equal((await send(5)).split('HTTP/1.1 200').length - 1, 5)
+  assert.ok((await send(600)).split('HTTP/1.1 200').length - 1 < 30)
+  assert.equal((await server.get('/v2/types')).status, 200)
 })
 
 test('one heavy search cannot hold up other visitors', async (t) => {
@@ -115,7 +167,7 @@ test('the request limit is per visitor and never blocks health checks', async (t
 
 test('the request limit resets each minute and groups an IPv6 network', () => {
   let time = 0
-  const limit = createLimiter(1, () => time)
+  const { wait: limit } = createLimiter(1, 1000, () => time)
   assert.equal(limit('2001:db8:1:2::1'), 0)
   assert.equal(limit('2001:db8:1:2:aaaa::9'), 60)
   assert.equal(limit('2001:db8:1:3::1'), 0)

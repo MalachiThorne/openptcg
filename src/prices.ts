@@ -30,6 +30,8 @@ async function get<T>(url: string): Promise<T> {
 }
 
 const slashDate = (iso: string) => new Date(iso).toISOString().slice(0, 10).replaceAll('-', '/')
+/** Apps expect a number or null, whatever the shop sends. */
+const number = (value: unknown) => (typeof value === 'number' && Number.isFinite(value) ? value : null)
 /** "Reverse Holofoil" becomes "reverseHolofoil", "1st Edition Holofoil" becomes "1stEditionHolofoil". */
 export const priceType = (name: string) => name.replaceAll(' ', '').replace(/^[A-Z]/, (c) => c.toLowerCase())
 
@@ -43,7 +45,7 @@ export async function fetchTcgplayer(wanted: Set<number>): Promise<NonNullable<P
       for (const row of rows) {
         if (!wanted.has(row.productId)) continue
         const entry = (products[row.productId] ??= {})
-        entry[priceType(row.subTypeName)] = { low: row.lowPrice, mid: row.midPrice, high: row.highPrice, market: row.marketPrice, directLow: row.directLowPrice }
+        entry[priceType(row.subTypeName)] = { low: number(row.lowPrice), mid: number(row.midPrice), high: number(row.highPrice), market: number(row.marketPrice), directLow: number(row.directLowPrice) }
       }
     }
   }))
@@ -54,13 +56,14 @@ export async function fetchCardmarket(wanted: Set<number>): Promise<NonNullable<
   const guide = await get<{ createdAt: string; priceGuides: CmRow[] }>(CARDMARKET)
   const products: Record<string, CmRow> = {}
   for (const row of guide.priceGuides) if (wanted.has(row.idProduct)) products[row.idProduct] = row
+  if (!/^\d{4}-\d\d-\d\d/.test(guide.createdAt)) throw new Error(`Cardmarket sent the date "${guide.createdAt}"`)
   return { updatedAt: guide.createdAt.slice(0, 10).replaceAll('-', '/'), products }
 }
 
 /** The original API sent 0.0 for values Cardmarket did not have, and apps rely on numbers being there. */
 function cardmarketPrices(row: CmRow, reverse: boolean): Record<string, number> {
-  const normal = (key: string) => row[key] ?? 0
-  const foil = (key: string) => (reverse ? row[`${key}-holo`] ?? 0 : 0)
+  const normal = (key: string) => number(row[key]) ?? 0
+  const foil = (key: string) => (reverse ? number(row[`${key}-holo`]) ?? 0 : 0)
   return {
     averageSellPrice: normal('avg'), lowPrice: normal('low'), trendPrice: normal('trend'),
     germanProLow: 0, suggestedPrice: 0,
@@ -72,13 +75,21 @@ function cardmarketPrices(row: CmRow, reverse: boolean): Record<string, number> 
 }
 
 /**
- * Keeps the old prices when a download is empty or has lost most of its products.
- * A shop's file can be cut short or change format, and that must not wipe every price.
+ * Keeps the old prices when a download is empty or has lost more than a tenth of the products we want.
+ * A shop's file can be cut short or change format, and that must not wipe good prices.
  */
-export function acceptPrices<T extends { products: object }>(fresh: T, old: T | undefined): T {
-  const now = Object.keys(fresh.products).length, before = Object.keys(old?.products ?? {}).length
-  if (now === 0 || now < before / 2) throw new Error(`Only ${now} products, ${before} before`)
+export function acceptPrices<T extends { products: object }>(fresh: T, old: T | undefined, wanted: Set<number>): T {
+  const now = Object.keys(fresh.products).length, before = Object.keys(old?.products ?? {}).filter((id) => wanted.has(Number(id))).length
+  if (now === 0 || now < before * 0.9) throw new Error(`Only ${now} products, ${before} before. If the shop really dropped them, delete prices.json and restart`)
   return fresh
+}
+
+/** Reads saved prices. A shop whose part is damaged is left out, and the next download replaces it. */
+export function readSaved(text: string): Prices {
+  const saved = JSON.parse(text) as Prices | null
+  const usable = (shop: { updatedAt?: unknown; products?: unknown } | undefined) =>
+    typeof shop?.updatedAt === 'string' && /^\d{4}\/\d\d\/\d\d$/.test(shop.updatedAt) && typeof shop.products === 'object' && shop.products !== null
+  return { tcgplayer: usable(saved?.tcgplayer) ? saved!.tcgplayer : undefined, cardmarket: usable(saved?.cardmarket) ? saved!.cardmarket : undefined }
 }
 
 export function applyPrices(store: Store, prices: Prices, publicUrl: string): void {

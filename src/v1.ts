@@ -1,5 +1,5 @@
 /** The older v1 API. It was deprecated years ago, but apps still call it, so the same shapes are served from the v2 data. */
-import { filterWithinLimit, fold } from './query.ts'
+import { filterWithinLimit, fold, foldInput } from './query.ts'
 import { json } from './app.ts'
 import type { Store } from './store.ts'
 import type { Card, CardSet } from './types.ts'
@@ -39,12 +39,12 @@ function matches(value: unknown, wanted: string): boolean {
       if (value === undefined || !Number.isFinite(have)) return false
       return bound[1] === 'gte' ? have >= limit : bound[1] === 'gt' ? have > limit : bound[1] === 'lte' ? have <= limit : have < limit
     }
-    return Array.isArray(value) ? value.some((v) => fold(String(v)).includes(fold(text))) : value !== undefined && fold(String(value)).includes(fold(text))
+    return Array.isArray(value) ? value.some((v) => fold(String(v)).includes(foldInput(text))) : value !== undefined && fold(String(value)).includes(foldInput(text))
   }
   return wanted.includes('|') ? wanted.split('|').some(single) : wanted.split(',').every(single)
 }
 const WHOLE_VALUE = new Set(['id', 'code', 'setCode', 'number', 'supertype', 'subtype', 'rarity', 'nationalPokedexNumber', 'hp', 'retreatCost', 'convertedRetreatCost', 'ptcgoCode', 'standardLegal', 'expandedLegal'])
-const equals = (value: unknown, wanted: string) => wanted.split(/[|,]/).some((text) => (/^(gt|lt)e?\d+$/.test(text) ? matches(value, text) : fold(String(value ?? '')) === fold(text)))
+const equals = (value: unknown, wanted: string) => wanted.split(/[|,]/).some((text) => (/^(gt|lt)e?\d+$/.test(text) ? matches(value, text) : fold(String(value ?? '')) === foldInput(text)))
 
 /** Friendly parameter names that point at something other than a top-level field. */
 const SPECIAL: Record<string, (card: V1Card) => unknown> = {
@@ -64,7 +64,7 @@ function list(key: string, items: V1Card[], params: URLSearchParams, defaultSize
   const page = Math.max(1, Number(params.get('page')) || 1)
   const pageSize = Math.min(MAX_PAGE_SIZE, Math.max(1, Number(params.get('pageSize')) || defaultSize))
   const filters = [...params].filter(([name, value]) => name !== 'page' && name !== 'pageSize' && value !== '')
-  const found = filterWithinLimit(items, (item) => filters.every(([name, wanted]) => (WHOLE_VALUE.has(name) ? equals(item[name], wanted) : matches(SPECIAL[name] ? SPECIAL[name](item) : item[name], wanted))))
+  const found = filterWithinLimit(items, (item) => filters.every(([name, wanted]) => (WHOLE_VALUE.has(name) ? equals(item[name], wanted) : matches(Object.hasOwn(SPECIAL, name) ? SPECIAL[name]!(item) : item[name], wanted))))
   const data = found.slice((page - 1) * pageSize, page * pageSize)
   return json({ [key]: data }, 200, { 'Page-Size': String(pageSize), Count: String(data.length), 'Total-Count': String(found.length), 'Access-Control-Expose-Headers': 'Page-Size, Count, Total-Count' })
 }

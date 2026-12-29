@@ -1,10 +1,12 @@
 /** The Lucene-style search language used by the `q` parameter. */
 
+import { numberSetting } from './settings.ts'
+
 export class QueryError extends Error {}
 
 const MAX_DEPTH = 50
 /** Searches run on the one thread that serves everybody, so a search that takes longer than this is refused. */
-const MAX_SEARCH_MS = Number(process.env.MAX_SEARCH_MS ?? 1000)
+const MAX_SEARCH_MS = numberSetting('MAX_SEARCH_MS', 1000)
 
 export function filterWithinLimit<T>(items: readonly T[], keep: (item: T) => boolean): T[] {
   const deadline = performance.now() + MAX_SEARCH_MS
@@ -24,17 +26,30 @@ export type Query =
   | { kind: 'not'; part: Query }
   | { kind: 'field'; field: string; match: Match }
 
+/** Ignores accents and case. Use this for text from a request: remembering that would let visitors fill the memory. */
+export const foldInput = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').replace(/[’‘]/g, "'").toLowerCase()
+
 const foldCache = new Map<string, string>()
+/** The same for card data, which repeats, so the answer is remembered. */
 export function fold(text: string): string {
   let folded = foldCache.get(text)
   if (folded === undefined) {
-    folded = text.normalize('NFD').replace(/\p{M}/gu, '').replace(/[’‘]/g, "'").toLowerCase()
+    folded = foldInput(text)
     if (foldCache.size > 200_000) foldCache.clear()
     foldCache.set(text, folded)
   }
   return folded
 }
-const wordsOf = (folded: string) => folded.match(/[\p{L}\p{N}']+/gu) ?? []
+const wordsOf = (folded: string): string[] => folded.match(/[\p{L}\p{N}']+/gu) ?? []
+const wordCache = new Map<string, string[]>()
+function wordsOfCard(folded: string): string[] {
+  let words = wordCache.get(folded)
+  if (!words) {
+    if (wordCache.size > 200_000) wordCache.clear()
+    wordCache.set(folded, (words = wordsOf(folded)))
+  }
+  return words
+}
 
 export function parseQuery(input: string): Query {
   let at = 0
@@ -76,14 +91,14 @@ export function parseQuery(input: string): Query {
     if (!parts) fail()
     at += end
     const to = input[at++] === ']'
-    const value = (text: string) => (text === '*' ? null : fold(text.replace(/^"|"$/g, '')))
+    const value = (text: string) => (text === '*' ? null : foldInput(text.replace(/^"|"$/g, '')))
     return { kind: 'range', from: { value: value(parts![1]!), inclusive: from }, to: { value: value(parts![2]!), inclusive: to } }
   }
   function value(field: string, exact: boolean): Query {
     const c = input[at]
     if (c === '(') return group(field)
     if (c === '[' || c === '{') return { kind: 'field', field, match: range() }
-    const text = fold(c === '"' ? quoted() : bare())
+    const text = foldInput(c === '"' ? quoted() : bare())
     return { kind: 'field', field, match: { kind: exact ? 'exact' : 'words', text } }
   }
   function group(field: string | null): Query {
@@ -180,7 +195,7 @@ function matcher(match: Match): (value: unknown) => boolean {
     return (v) => glob(text, fold(String(v)))
   }
   if (/[*?]/.test(text)) {
-    return (v) => { const folded = fold(String(v)); return glob(text, folded) || wordsOf(folded).some((word) => glob(text, word)) }
+    return (v) => { const folded = fold(String(v)); return glob(text, folded) || wordsOfCard(folded).some((word) => glob(text, word)) }
   }
   const wanted = wordsOf(text)
   if (wanted.length === 0) return (v) => fold(String(v)) === text
@@ -189,12 +204,31 @@ function matcher(match: Match): (value: unknown) => boolean {
   return (v) => {
     const folded = fold(String(v))
     if (hyphenated && !folded.includes(text)) return false
-    const words = wordsOf(folded)
+    const words = wordsOfCard(folded)
     for (let start = 0; start + wanted.length <= words.length; start++) {
       if (wanted.every((word, i) => words[start + i] === word)) return true
     }
     return false
   }
+}
+
+/**
+ * Apps look up whole decks with "id:a OR id:b OR ...". Grouping the parts by their first word means
+ * each card is tried against the few parts that could match it, not against the whole list.
+ */
+function anyOfWords(parts: Query[]): ((item: object) => boolean) | undefined {
+  const byFirstWord = new Map<string, ((value: unknown) => boolean)[]>()
+  let field: string | undefined
+  for (const part of parts) {
+    if (part.kind !== 'field' || part.match.kind !== 'words' || /[*?]/.test(part.match.text) || part.field !== (field ??= part.field)) return undefined
+    const word = wordsOf(part.match.text)[0]
+    if (word === undefined) return undefined
+    const group = byFirstWord.get(word)
+    if (group) group.push(matcher(part.match))
+    else byFirstWord.set(word, [matcher(part.match)])
+  }
+  const path = field!.split('.')
+  return (item) => valuesAt(item, path).some((value) => wordsOfCard(fold(String(value))).some((word) => byFirstWord.get(word)?.some((test) => test(value))))
 }
 
 export function compile(query: Query): (item: object) => boolean {
@@ -205,5 +239,6 @@ export function compile(query: Query): (item: object) => boolean {
     return (item) => valuesAt(item, path).some(test)
   }
   const parts = query.parts.map(compile)
-  return query.kind === 'and' ? (item) => parts.every((p) => p(item)) : (item) => parts.some((p) => p(item))
+  if (query.kind === 'and') return (item) => parts.every((p) => p(item))
+  return anyOfWords(query.parts) ?? ((item) => parts.some((p) => p(item)))
 }

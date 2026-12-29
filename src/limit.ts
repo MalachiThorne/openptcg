@@ -13,18 +13,36 @@ const groupOf = (address: string) => {
   return full.slice(0, 4).join(':')
 }
 
-/** Counts requests per address in one-minute windows. Returns 0 when allowed, or the seconds to wait. */
-export function createLimiter(perMinute: number, now: () => number = Date.now): (address: string) => number {
-  if (!(perMinute > 0)) return () => 0
+export type Limiter = {
+  /** Counts a request. Returns 0 when allowed, or the seconds to wait. */
+  wait(address: string): number
+  /** Records how long the server worked on a request. */
+  spend(address: string, ms: number): void
+}
+
+/**
+ * Limits each address to a number of requests, and an amount of the server's time, in one-minute windows.
+ * Counting requests alone is not enough: a few slow searches can cost as much as thousands of ordinary requests.
+ */
+export function createLimiter(perMinute: number, busyMs: number, now: () => number = Date.now): Limiter {
+  if (perMinute === 0) return { wait: () => 0, spend: () => {} }
   let windowEnds = 0
-  let counts = new Map<string, number>()
-  return (address) => {
-    const time = now()
-    if (time >= windowEnds) { windowEnds = time + MINUTE; counts = new Map() }
+  let used = new Map<string, { requests: number; ms: number }>()
+  const usage = (address: string) => {
     const key = groupOf(address)
-    const count = (counts.get(key) ?? 0) + 1
-    counts.set(key, count)
-    return count <= perMinute ? 0 : Math.ceil((windowEnds - time) / 1000)
+    let entry = used.get(key)
+    if (!entry) used.set(key, (entry = { requests: 0, ms: 0 }))
+    return entry
+  }
+  return {
+    wait(address) {
+      const time = now()
+      if (time >= windowEnds) { windowEnds = time + MINUTE; used = new Map() }
+      const entry = usage(address)
+      entry.requests++
+      return entry.requests <= perMinute && entry.ms < busyMs ? 0 : Math.ceil((windowEnds - time) / 1000)
+    },
+    spend(address, ms) { usage(address).ms += ms },
   }
 }
 

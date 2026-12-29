@@ -5,9 +5,9 @@ COPY src ./src
 COPY scripts ./scripts
 COPY mapping ./mapping
 COPY extra ./extra
-RUN node scripts/fetch-data.ts && chown -R node:node data
+RUN node scripts/fetch-data.ts && mkdir prices && chown node:node prices
 USER node
-ENV PORT=3000
+ENV PORT=3000 PRICES_DIR=/app/prices
 EXPOSE 3000
 HEALTHCHECK CMD wget -qO- http://localhost:3000/health || exit 1
 CMD ["node", "src/server.ts"]

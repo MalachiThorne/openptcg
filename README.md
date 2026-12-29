@@ -17,7 +17,7 @@ npm run data     # downloads the card data once
 npm start        # http://localhost:3000/v2/cards
 ```
 
-Or with Docker: `docker build -t openptcg . && docker run -p 3000:3000 -v openptcg:/app/data openptcg`
+Or with Docker: `docker build -t openptcg . && docker run -p 3000:3000 -v openptcg:/app/prices openptcg`
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -27,10 +27,11 @@ Or with Docker: `docker build -t openptcg . && docker run -p 3000:3000 -v openpt
 | `IMAGE_SOURCE` | `original` | `tcgdex` serves card image links from TCGdex, in case the original image host closes. TCGdex has no picture for some older and promo cards: 22 of 132 image links sampled were missing |
 | `RATE_LIMIT` | off | Requests allowed per minute from one address. Over that, the answer is a 429 with `Retry-After` |
 | `CLIENT_IP_HEADER` | none | The header your proxy puts the visitor's address in, such as `X-Forwarded-For` or `CF-Connecting-IP`. Set it when you use `RATE_LIMIT` behind a proxy, and only then, because visitors can fake it otherwise |
+| `MAX_VISITOR_MS` | `5000` | With `RATE_LIMIT` on, how much of the server's time one address may use per minute, so that a few slow searches cannot hold up everybody else. An ordinary name search takes about 10, and downloading every card about 1000 |
 | `MAX_SEARCH_MS` | `1000` | A search that runs longer gets a 400, so that one search cannot hold up everybody else |
-| `DATA_DIR` | `data` | Where the downloaded cards and the last prices are kept |
+| `PRICES_DIR` | `data` | Where the last prices are kept, so a restart has prices straight away |
 
-`GET /health` reports how many cards are loaded and the date of each shop's prices. `stale` turns true when prices are more than 3 days old, so point your monitoring at that. A failed price update is tried again after an hour, and the last good prices stay until it works.
+`GET /health` reports how many cards are loaded and the date of each shop's prices. `stale` turns true when prices are more than 3 days old, so point your monitoring at that. A failed price update is tried again after an hour, and the last good prices stay until it works. A download that has lost more than a tenth of the products counts as failed.
 
 ## What is the same
 
@@ -47,7 +48,7 @@ Search supports everything in the original docs: words, `"phrases"`, wildcards, 
 - `NOT` works like `-`. The original ignored it.
 - `legalities`, `printedTotal` and attack `damage` are always present. The original data leaves them out of a few recent cards.
 - Cardmarket's public price guide has no separate "EX or better" price, so `lowPriceExPlus` repeats `lowPrice`. `germanProLow` and `suggestedPrice` are always 0, as they were in the responses we recorded.
-- The request limit is off until you set `RATE_LIMIT`.
+- The request limit is off until you set `RATE_LIMIT`. Set it on any public server.
 - `orderBy` takes at most 10 fields.
 - `legalities.standard` follows the current rotation (marks H, I and J). The original stopped at 2024 and never marked its newest cards. The list is one line in `src/legality.ts`. The Expanded ban list is still the original's.
 - A set's `total` counts every card in it. The original was a few cards short for six sets.
@@ -63,7 +64,7 @@ git clone --depth 1 https://github.com/tcgdex/cards-database ../tcgdex
 npm run import-set -- ../tcgdex me07 me7     # TCGdex set ID, then the ID to use here
 ```
 
-This writes `extra/me7.json`. Check it before you commit it: set the legalities by hand, and look for missing flavor text or rules.
+This writes `extra/me7.json`. Check it before you commit it: set the Expanded legality by hand (Standard follows from the regulation mark), and look for missing flavor text or rules.
 
 ## Where the data comes from
 

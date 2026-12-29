@@ -2,7 +2,7 @@ import type { CardSet, RawCard } from './types.ts'
 
 /**
  * Regulation marks allowed in the Standard format. This changes about once a year, usually in April.
- * G left on 2026-04-10: https://www.pokemon.com/us/news/2026-pokemon-tcg-standard-format-rotation-announcement
+ * G left on 2026-04-10: https://bulbapedia.bulbagarden.net/wiki/2026-27_Standard_format_(TCG)
  */
 const STANDARD_MARKS = ['H', 'I', 'J']
 

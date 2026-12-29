@@ -98,5 +98,5 @@ if (import.meta.main) {
   for (const [i, card] of cards.entries()) links[card.id] = link(chosen[i]!, source)
   await mkdir(new URL('../extra/', import.meta.url), { recursive: true })
   await writeFile(new URL(`../extra/${setId}.json`, import.meta.url), `${JSON.stringify({ sets: known ? [] : [set], cards: { [setId]: cards }, links }, null, 1)}\n`)
-  console.log(`Wrote ${cards.length} cards to extra/${setId}.json. New sets default to Unlimited-legal only: set standard and expanded by hand.`)
+  console.log(`Wrote ${cards.length} cards to extra/${setId}.json. Set the Expanded legality by hand; Standard follows from the regulation mark.`)
 }
