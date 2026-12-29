@@ -20,5 +20,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker build -t openptcg .
       - run: |
-          docker run -d -p 3000:3000 -e PRICES=off openptcg
-          for i in $(seq 20); do curl -sf localhost:3000/v2/cards/base1-4 && exit 0; sleep 1; done; exit 1
+          docker run -d -p 3000:3000 -e PRICES=off -v prices:/app/prices --name api openptcg
+          for i in $(seq 20); do curl -sf localhost:3000/v2/cards/base1-4 && break; [ $i = 20 ] && exit 1; sleep 1; done
+          docker exec api sh -c 'touch /app/prices/test && rm /app/prices/test'
+          time docker stop api
+          test "$(docker inspect -f '{{.State.ExitCode}}' api)" = 0

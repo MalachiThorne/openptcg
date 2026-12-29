@@ -7,7 +7,8 @@ globalThis.fetch = async (input) => {
   if (mode === 'down') throw new Error('network down')
   if (url.endsWith('last-updated.txt')) return reply(new Date().toISOString())
   if (url.endsWith('/groups')) return reply({ results: mode === 'empty' ? [] : [{ groupId: 1 }] })
-  if (url.endsWith('/prices')) return reply({ results: [{ productId: 509879, subTypeName: 'Holofoil', lowPrice: 1, midPrice: 2, highPrice: 3, marketPrice: 2.5, directLowPrice: null }] })
+  if (url.endsWith('/prices')) return reply({ results: [{ productId: 509879, subTypeName: 'Holofoil', lowPrice: 1, midPrice: 2, highPrice: 3, marketPrice: mode === 'nonsense' ? 'N/A' : 2.5, directLowPrice: null }] })
   if (mode === 'changed') return reply({ somethingElse: true })
+  if (mode === 'nonsense') return reply({ createdAt: 'garbage', priceGuides: JSON.parse(process.env.FAKE_CARDMARKET) })
   return reply({ createdAt: new Date().toISOString(), priceGuides: mode === 'empty' ? [] : JSON.parse(process.env.FAKE_CARDMARKET ?? '[]') })
 }

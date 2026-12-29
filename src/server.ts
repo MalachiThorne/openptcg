@@ -1,20 +1,22 @@
-import { createServer, type IncomingMessage } from 'node:http'
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import type { Socket } from 'node:net'
 import { promisify } from 'node:util'
 import { gzip } from 'node:zlib'
 import { createApp } from './app.ts'
 import { createLimiter, tooMany } from './limit.ts'
-import { dataDir, loadStore } from './load.ts'
-import { acceptPrices, applyPrices, fetchCardmarket, fetchTcgplayer, type Prices } from './prices.ts'
+import { loadStore } from './load.ts'
+import { acceptPrices, applyPrices, fetchCardmarket, fetchTcgplayer, readSaved, type Prices } from './prices.ts'
+import { numberSetting, pricesDir } from './settings.ts'
 
-const port = Number(process.env.PORT ?? 3000)
+const port = numberSetting('PORT', 3000)
 const publicUrl = (process.env.PUBLIC_URL ?? `http://localhost:${port}`).replace(/\/$/, '')
 const images = process.env.IMAGE_SOURCE === 'tcgdex' ? 'tcgdex' : 'original'
-const priceFile = new URL('prices.json', dataDir)
+const priceFile = new URL('prices.json', pricesDir)
 const HOUR = 60 * 60 * 1000
 
 const store = await loadStore(images)
-let prices: Prices = await readFile(priceFile, 'utf8').then((text) => JSON.parse(text) as Prices).catch((error: NodeJS.ErrnoException) => {
+let prices: Prices = await readFile(priceFile, 'utf8').then(readSaved).catch((error: NodeJS.ErrnoException) => {
   if (error.code !== 'ENOENT') console.error('Saved prices could not be read, starting without them:', error.message)
   return {}
 })
@@ -23,9 +25,10 @@ applyPrices(store, prices, publicUrl)
 /** Returns whether both shops updated. Each is independent: if one fails, the other still updates and the old prices stay. */
 async function refreshPrices(): Promise<boolean> {
   const wanted = (key: 'tp' | 'cm') => new Set(Object.values(store.links).flatMap((link) => link[key] ?? []))
+  const tp = wanted('tp'), cm = wanted('cm')
   const [tcgplayer, cardmarket] = await Promise.allSettled([
-    fetchTcgplayer(wanted('tp')).then((fresh) => acceptPrices(fresh, prices.tcgplayer)),
-    fetchCardmarket(wanted('cm')).then((fresh) => acceptPrices(fresh, prices.cardmarket)),
+    fetchTcgplayer(tp).then((fresh) => acceptPrices(fresh, prices.tcgplayer, tp)),
+    fetchCardmarket(cm).then((fresh) => acceptPrices(fresh, prices.cardmarket, cm)),
   ])
   if (tcgplayer.status === 'rejected') console.error('TCGplayer price refresh failed:', tcgplayer.reason)
   if (cardmarket.status === 'rejected') console.error('Cardmarket price refresh failed:', cardmarket.reason)
@@ -36,8 +39,8 @@ async function refreshPrices(): Promise<boolean> {
     cardmarket: cardmarket.status === 'fulfilled' ? cardmarket.value : prices.cardmarket,
   }
   applyPrices(store, prices, publicUrl)
-  await mkdir(dataDir, { recursive: true })
-  const temporary = new URL('prices.json.tmp', dataDir)
+  await mkdir(pricesDir, { recursive: true })
+  const temporary = new URL('prices.json.tmp', pricesDir)
   await writeFile(temporary, JSON.stringify(prices))
   await rename(temporary, priceFile)
   console.log(`Prices updated: TCGplayer ${prices.tcgplayer?.updatedAt ?? 'none'}, Cardmarket ${prices.cardmarket?.updatedAt ?? 'none'}`)
@@ -45,7 +48,7 @@ async function refreshPrices(): Promise<boolean> {
 }
 
 const app = createApp(() => store)
-const limit = createLimiter(Number(process.env.RATE_LIMIT ?? 0))
+const limiter = createLimiter(numberSetting('RATE_LIMIT', 0), numberSetting('MAX_VISITOR_MS', 5000))
 const ipHeader = process.env.CLIENT_IP_HEADER?.toLowerCase()
 /** Behind a proxy every connection comes from the proxy, so the visitor's address is read from the header it sets. */
 function clientOf(incoming: IncomingMessage): string {
@@ -53,12 +56,34 @@ function clientOf(incoming: IncomingMessage): string {
   return (header && String(header).split(',').at(-1)!.trim()) || (incoming.socket.remoteAddress ?? '')
 }
 
+/**
+ * Answers one request at a time per connection. Without this, a client that sends hundreds at once
+ * and never reads the answers makes the server hold all of them in memory.
+ */
+const MAX_WAITING = 20
+const connections = new WeakMap<Socket, { waiting: number; last: Promise<unknown> }>()
+async function takeTurn(socket: Socket, outgoing: ServerResponse): Promise<boolean> {
+  const line = connections.get(socket) ?? { waiting: 0, last: Promise.resolve() }
+  connections.set(socket, line)
+  if (line.waiting >= MAX_WAITING) { socket.destroy(); return false }
+  const before = line.last
+  line.waiting++
+  line.last = new Promise((resolve) => outgoing.once('close', resolve))
+  await before
+  line.waiting--
+  return !socket.destroyed
+}
+
 const compress = promisify(gzip)
 const server = createServer(async (incoming, outgoing) => {
+  if (!(await takeTurn(incoming.socket, outgoing))) return
   try {
     const request = new Request(new URL(incoming.url ?? '/', 'http://localhost'), { method: incoming.method, headers: incoming.headers as Record<string, string> })
-    const wait = new URL(request.url).pathname === '/health' ? 0 : limit(clientOf(incoming))
+    const client = clientOf(incoming)
+    const wait = new URL(request.url).pathname === '/health' ? 0 : limiter.wait(client)
+    const started = performance.now()
     const response = wait > 0 ? tooMany(wait) : app(request)
+    limiter.spend(client, performance.now() - started)
     let body: Buffer = Buffer.from(await response.arrayBuffer())
     const headers = Object.fromEntries(response.headers)
     headers.vary = 'Accept-Encoding'
