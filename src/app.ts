@@ -1,0 +1,118 @@
+/** The HTTP API as a plain Request -> Response function, so it runs on Node, Bun, Deno or a worker. */
+import { compile, parseQuery, QueryError, valuesAt } from './query.ts'
+import { shopUrl } from './prices.ts'
+import { compare, digits, type Store } from './store.ts'
+import { handleV1 } from './v1.ts'
+
+const MESSAGES: Record<number, string> = {
+  400: 'Bad Request. Your request is either malformed, or is missing one or more required fields.',
+  404: 'The requested resource was not found.',
+  405: 'Method not allowed.',
+  500: 'Something went wrong on our end.',
+}
+const CORS = { 'Access-Control-Allow-Origin': '*' }
+export const MAX_PAGE_SIZE = 250
+
+export function json(body: unknown, status = 200, headers: Record<string, string> = {}): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': status === 200 ? 'public, max-age=300' : 'no-cache', ...CORS, ...headers },
+  })
+}
+export const failure = (status: number) => json({ error: { message: MESSAGES[status], code: status } }, status)
+
+function positive(text: string | null, fallback: number): number {
+  if (text === null || text === '') return fallback
+  if (!/^\d+$/.test(text) || Number(text) < 1) throw new QueryError('Expected a positive whole number')
+  return Number(text)
+}
+
+
+function sorter(orderBy: string): (a: object, b: object) => number {
+  const keys = orderBy.split(',').map((key) => key.trim()).filter(Boolean).map((key) => ({ path: key.replace(/^[-+]/, '').split('.'), sign: key.startsWith('-') ? -1 : 1 }))
+  const cache = new Map<object, unknown[]>()
+  const read = (item: object) => {
+    let found = cache.get(item)
+    if (!found) cache.set(item, (found = keys.map((key) => { const value = valuesAt(item, key.path)[0]; return key.path[0] === 'number' && value !== undefined ? digits(value) : value })))
+    return found
+  }
+  return (a, b) => {
+    const left = read(a), right = read(b)
+    for (const [i, key] of keys.entries()) {
+      const x = left[i], y = right[i]
+      if (x === undefined && y === undefined) continue
+      if (x === undefined) return 1
+      if (y === undefined) return -1
+      const order = compare(x, y)
+      if (order !== 0) return order * key.sign
+    }
+    return 0
+  }
+}
+
+/** Keeps only the requested fields. "set.name" keeps that one field inside set. */
+function project(item: object, fields: string[]): object {
+  const out: Record<string, unknown> = {}
+  const source = item as Record<string, unknown>
+  for (const field of fields) {
+    const [head, ...rest] = field.split('.')
+    const value = source[head!]
+    if (value === undefined) continue
+    if (rest.length === 0) { out[head!] = value; continue }
+    const inner = (v: unknown): unknown => (Array.isArray(v) ? v.map(inner) : v && typeof v === 'object' ? project(v, [rest.join('.')]) : undefined)
+    const narrowed = inner(value)
+    if (narrowed === undefined) continue
+    const existing = out[head!]
+    out[head!] = existing && !Array.isArray(existing) && typeof existing === 'object' ? { ...existing, ...(narrowed as object) } : narrowed
+  }
+  return out
+}
+
+function search(items: readonly object[], params: URLSearchParams): Response {
+  const q = params.get('q')?.trim()
+  const orderBy = params.get('orderBy')
+  const page = positive(params.get('page'), 1)
+  const pageSize = Math.min(positive(params.get('pageSize'), MAX_PAGE_SIZE), MAX_PAGE_SIZE)
+  let found = q ? items.filter(compile(parseQuery(q))) : items
+  if (orderBy) found = [...found].sort(sorter(orderBy))
+  let data = found.slice((page - 1) * pageSize, page * pageSize)
+  const fields = params.get('select')?.split(',').map((f) => f.trim()).filter(Boolean)
+  if (fields?.length) data = data.map((item) => project(item, fields))
+  return json({ data, page, pageSize, count: data.length, totalCount: found.length })
+}
+
+function one(item: object | undefined, params: URLSearchParams): Response {
+  if (!item) return failure(404)
+  const fields = params.get('select')?.split(',').map((f) => f.trim()).filter(Boolean)
+  return json({ data: fields?.length ? project(item, fields) : item })
+}
+
+export function createApp(getStore: () => Store): (request: Request) => Response {
+  return (request) => {
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: { ...CORS, 'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS', 'Access-Control-Allow-Headers': request.headers.get('Access-Control-Request-Headers') ?? 'X-Api-Key, Content-Type', 'Access-Control-Max-Age': '86400' } })
+    }
+    if (request.method !== 'GET' && request.method !== 'HEAD') return failure(405)
+    try {
+      const store = getStore()
+      const url = new URL(request.url)
+      const [version, resource, id, extra] = url.pathname.split('/').filter(Boolean).map(decodeURIComponent)
+      if (version === 'health') return json({ ok: true, sets: store.sets.length, cards: store.cards.length, prices: { tcgplayer: store.cards.find((c) => c.tcgplayer)?.tcgplayer?.updatedAt ?? null, cardmarket: store.cards.find((c) => c.cardmarket)?.cardmarket?.updatedAt ?? null } }, 200, { 'Cache-Control': 'no-store' })
+      if (extra !== undefined) return failure(404)
+      if (version === 'prices' && resource && id) {
+        const target = shopUrl(store, resource, id)
+        return target ? new Response(null, { status: 302, headers: { Location: target, ...CORS } }) : failure(404)
+      }
+      if (version === 'v1') return handleV1(store, resource, id, url.searchParams)
+      if (version !== 'v2') return failure(404)
+      if (resource === 'cards') return id === undefined ? search(store.cardsByNumber, url.searchParams) : one(store.cardById.get(id), url.searchParams)
+      if (resource === 'sets') return id === undefined ? search(store.sets, url.searchParams) : one(store.setById.get(id), url.searchParams)
+      if (id === undefined && (resource === 'types' || resource === 'subtypes' || resource === 'supertypes' || resource === 'rarities')) return json({ data: store.lists[resource] })
+      return failure(404)
+    } catch (error) {
+      if (error instanceof QueryError || error instanceof URIError) return failure(400)
+      console.error(error)
+      return failure(500)
+    }
+  }
+}

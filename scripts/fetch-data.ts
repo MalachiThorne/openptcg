@@ -1,0 +1,33 @@
+/** Downloads the open card data at a pinned commit, so every install gets the same cards. */
+import { mkdir, writeFile, rename } from 'node:fs/promises'
+
+const COMMIT = process.env.DATA_COMMIT ?? '90f27d0e14cefe48ccb2b8922a7a356b2fcf0072'
+const BASE = `https://raw.githubusercontent.com/PokemonTCG/pokemon-tcg-data/${COMMIT}`
+const OUT = new URL('../data/', import.meta.url)
+
+async function get(path: string): Promise<unknown> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await fetch(`${BASE}/${path}`, { signal: AbortSignal.timeout(30_000) })
+      if (!response.ok) throw new Error(`${response.status} for ${path}`)
+      return await response.json()
+    } catch (error) {
+      if (attempt === 4) throw error
+      await new Promise((resolve) => setTimeout(resolve, attempt * 1000))
+    }
+  }
+}
+
+const sets = (await get('sets/en.json')) as { id: string }[]
+const cards: Record<string, unknown> = {}
+const queue = sets.map((set) => set.id)
+await Promise.all(Array.from({ length: 8 }, async () => {
+  for (let id = queue.shift(); id; id = queue.shift()) cards[id] = await get(`cards/en/${id}.json`)
+}))
+
+await mkdir(OUT, { recursive: true })
+const file = new URL('base.json', OUT)
+const temporary = new URL('base.json.tmp', OUT)
+await writeFile(temporary, JSON.stringify({ commit: COMMIT, sets, cards }))
+await rename(temporary, file)
+console.log(`Saved ${sets.length} sets and ${Object.values(cards).reduce<number>((n, c) => n + (c as unknown[]).length, 0)} cards`)

@@ -1,0 +1,67 @@
+# openptcg
+
+A drop-in replacement for the Pokémon TCG API (`api.pokemontcg.io`), which is scheduled to go offline on March 1, 2027.
+
+Change the web address your app calls and keep everything else: the same card IDs, the same search language, the same response shape, and current prices. No API key is needed. If your app sends one, it is ignored.
+
+```
+https://api.pokemontcg.io/v2/cards?q=name:charizard   →   https://your-server/v2/cards?q=name:charizard
+```
+
+## Run it
+
+Needs Node 24 or newer. There are no runtime dependencies.
+
+```bash
+npm run data     # downloads the card data once
+npm start        # http://localhost:3000/v2/cards
+```
+
+Or with Docker: `docker build -t openptcg . && docker run -p 3000:3000 -v openptcg:/app/data openptcg`
+
+| Setting | Default | What it does |
+|---|---|---|
+| `PORT` | `3000` | Port to listen on |
+| `PUBLIC_URL` | `http://localhost:PORT` | Your public address. Used in price links, so set it when you host this |
+| `PRICES` | on | `off` stops the daily price download |
+| `IMAGE_SOURCE` | `original` | `tcgdex` serves card image links from TCGdex, in case the original image host closes |
+
+`GET /health` reports how many cards are loaded and how old the prices are.
+
+## What is the same
+
+`/v2/cards`, `/v2/sets`, `/v2/types`, `/v2/subtypes`, `/v2/supertypes`, `/v2/rarities`, single cards and sets, and the older `/v1` endpoints.
+
+Search supports everything in the original docs: words, `"phrases"`, wildcards, `!exact`, ranges, nested fields, `OR`, `-`, parentheses, `orderBy`, `select`, `page` and `pageSize`.
+
+`npm test` replays requests recorded from the original API on 2026-12-29 and checks for the same answers.
+
+## What is different
+
+- Cards that tie in the sort order may come back in a different order.
+- `hp:` searches include the newest sets. The original's index left many of those cards out.
+- `NOT` works like `-`. The original ignored it.
+- `legalities`, `printedTotal` and attack `damage` are always present. The original data leaves them out of a few recent cards.
+- Cardmarket's public price guide has no separate "EX or better" price, so `lowPriceExPlus` repeats `lowPrice`. `germanProLow` and `suggestedPrice` are always 0, as they were in the responses we recorded.
+- There is no rate limit built in. Put a proxy or CDN in front of a public server.
+- `/v1` was rebuilt mostly from its documented shape. Only a single-card response was compared with the original.
+
+## Adding new sets
+
+The original data stops at Delta Reign (November 2026). New sets can be converted from [TCGdex](https://github.com/tcgdex/cards-database):
+
+```bash
+git clone --depth 1 https://github.com/tcgdex/cards-database ../tcgdex
+npm run import-set -- ../tcgdex me07 me7     # TCGdex set ID, then the ID to use here
+```
+
+This writes `extra/me7.json`. Check it before you commit it: set the legalities by hand, and look for missing flavor text or rules.
+
+## Where the data comes from
+
+- **Cards:** [PokemonTCG/pokemon-tcg-data](https://github.com/PokemonTCG/pokemon-tcg-data), downloaded at a fixed version. That repository has no license file, so this project does not include a copy.
+- **35 promo cards** missing from that repository (`extra/recovered.json`), saved from the original API.
+- **Price links and new sets:** TCGdex, MIT licensed. See `NOTICE`.
+- **Prices:** [tcgcsv.com](https://tcgcsv.com) for TCGplayer and Cardmarket's public price guide. Each server downloads its own copy. Check both sites' terms before you use prices commercially.
+
+The code is MIT licensed. That license does not cover card text, names or images. Pokémon and its trademarks belong to Nintendo, Creatures and GAME FREAK. This is an unofficial fan project, not affiliated with them, the Pokémon TCG API, Scrydex, TCGplayer or Cardmarket.
