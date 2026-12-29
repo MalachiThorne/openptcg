@@ -1,0 +1,45 @@
+# Once a week, looks for new cards. If there are any, pushes them to a branch and opens an issue to review it.
+# It never changes main: a person checks the cards and opens the pull request, which also runs the tests.
+name: New cards
+on:
+  schedule: [{ cron: '17 6 * * 1' }]
+  workflow_dispatch:
+permissions: { contents: write, issues: write }
+concurrency: new-cards
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run data
+      - run: npm run --silent update-cards | tee report.md
+      - run: npm test
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git add imported mapping
+          if git diff --cached --quiet; then echo 'No new cards.'; exit 0; fi
+          # The same changes may already be waiting for review.
+          if git fetch -q origin new-cards && git diff --cached --quiet FETCH_HEAD -- imported mapping; then echo 'Already waiting for review.'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm 'feat: new cards and price links'
+          git push -qf origin HEAD:new-cards
+          {
+            echo "New card data is on the \`new-cards\` branch and passed the tests."
+            echo
+            echo "[Look at the changes and open a pull request](https://github.com/$REPO/compare/main...new-cards?expand=1)"
+            echo
+            cat report.md
+          } > body.md
+          open=$(gh issue list --label new-cards --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then gh issue edit "$open" --body-file body.md
+          else
+            gh label create new-cards --color 0e8a16 --description 'Card data waiting for review' --force
+            gh issue create --title 'New card data to review' --label new-cards --body-file body.md
+          fi

@@ -1,0 +1,997 @@
+{
+ "sets": [
+  {
+   "id": "tkhsr",
+   "name": "HS Trainer Kit Raichu",
+   "series": "HeartGold & SoulSilver",
+   "printedTotal": 30,
+   "total": 30,
+   "legalities": {
+    "unlimited": "Legal"
+   },
+   "ptcgoCode": "TK4R",
+   "releaseDate": "2010/05/01",
+   "updatedAt": "2010/05/01 00:00:00",
+   "images": {
+    "symbol": "https://assets.tcgdex.net/en/tk/tk-hs-r/symbol.png",
+    "logo": "https://assets.tcgdex.net/en/tk/tk-hs-r/logo.png"
+   }
+  }
+ ],
+ "cards": {
+  "tkhsr": [
+   {
+    "rules": [
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkhsr-1",
+    "name": "Moomoo Milk",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "1",
+    "artist": "Noriko Hotta",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/1/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/1/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesTo": [
+     "Raichu"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     25
+    ],
+    "id": "tkhsr-2",
+    "name": "Pikachu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Tail Slap",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Quick Attack",
+      "cost": [
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20+",
+      "text": "Flip a coin. If heads, this attack does 20 damage plus 10 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "2",
+    "artist": "match",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/2/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/2/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Mareep",
+    "evolvesTo": [
+     "Ampharos"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     180
+    ],
+    "id": "tkhsr-3",
+    "name": "Flaaffy",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Thunder Spear",
+      "cost": [
+       "Lightning"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Choose 1 of your opponent's Pokémon. This attack does 20 damage to that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     },
+     {
+      "name": "Thundershock",
+      "cost": [
+       "Lightning",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "40",
+      "text": "Flip a coin. If heads, the Defending Pokémon is now Paralyzed."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "3",
+    "artist": "Masakazu Fukuda",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/3/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/3/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Persian"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     52
+    ],
+    "id": "tkhsr-4",
+    "name": "Meowth",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Pay Day",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": "Draw a card."
+     },
+     {
+      "name": "Dig Claws",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "4",
+    "artist": "Kagemaru Himeno",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/4/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/4/high.png"
+    }
+   },
+   {
+    "id": "tkhsr-5",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "5",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/5/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/5/high.png"
+    }
+   },
+   {
+    "id": "tkhsr-6",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "6",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/6/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/6/high.png"
+    }
+   },
+   {
+    "id": "tkhsr-7",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "7",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/7/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/7/high.png"
+    }
+   },
+   {
+    "id": "tkhsr-8",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "8",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/8/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/8/high.png"
+    }
+   },
+   {
+    "id": "tkhsr-9",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "9",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/9/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/9/high.png"
+    }
+   },
+   {
+    "id": "tkhsr-10",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "10",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/10/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/10/high.png"
+    }
+   },
+   {
+    "id": "tkhsr-11",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "11",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/11/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/11/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Persian"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     52
+    ],
+    "id": "tkhsr-12",
+    "name": "Meowth",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Pay Day",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": "Draw a card."
+     },
+     {
+      "name": "Dig Claws",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "12",
+    "artist": "Kagemaru Himeno",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/12/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/12/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesTo": [
+     "Flaaffy"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     179
+    ],
+    "id": "tkhsr-13",
+    "name": "Mareep",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "40",
+    "attacks": [
+     {
+      "name": "Static Electricity",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your deck for a number of Lightning Energy cards up to the number of Mareep in play (both yours and your opponent's) and attach them to Mareep. Shuffle your deck afterward."
+     },
+     {
+      "name": "Ram",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "13",
+    "artist": "Masakazu Fukuda",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/13/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/13/high.png"
+    }
+   },
+   {
+    "id": "tkhsr-14",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "14",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/14/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/14/high.png"
+    }
+   },
+   {
+    "id": "tkhsr-15",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "15",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/15/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/15/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesTo": [
+     "Raichu"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     25
+    ],
+    "id": "tkhsr-16",
+    "name": "Pikachu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Tail Slap",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Quick Attack",
+      "cost": [
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20+",
+      "text": "Flip a coin. If heads, this attack does 20 damage plus 10 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "16",
+    "artist": "match",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/16/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/16/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Mareep",
+    "evolvesTo": [
+     "Ampharos"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     180
+    ],
+    "id": "tkhsr-17",
+    "name": "Flaaffy",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Thunder Spear",
+      "cost": [
+       "Lightning"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Choose 1 of your opponent's Pokémon. This attack does 20 damage to that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     },
+     {
+      "name": "Thundershock",
+      "cost": [
+       "Lightning",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "40",
+      "text": "Flip a coin. If heads, the Defending Pokémon is now Paralyzed."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "17",
+    "artist": "Masakazu Fukuda",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/17/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/17/high.png"
+    }
+   },
+   {
+    "id": "tkhsr-18",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "18",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/18/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/18/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Pikachu",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     26
+    ],
+    "id": "tkhsr-19",
+    "name": "Raichu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Iron Tail",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30×",
+      "text": "Flip a coin until you get tails. This attack does 30 damage times the number of heads."
+     },
+     {
+      "name": "Thunderbolt",
+      "cost": [
+       "Lightning",
+       "Lightning"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "100",
+      "text": "Discard all Energy attached to Raichu."
+     }
+    ],
+    "number": "19",
+    "artist": "match",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/19/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/19/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesTo": [
+     "Flaaffy"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     179
+    ],
+    "id": "tkhsr-20",
+    "name": "Mareep",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "40",
+    "attacks": [
+     {
+      "name": "Static Electricity",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your deck for a number of Lightning Energy cards up to the number of Mareep in play (both yours and your opponent's) and attach them to Mareep. Shuffle your deck afterward."
+     },
+     {
+      "name": "Ram",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "20",
+    "artist": "Masakazu Fukuda",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/20/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/20/high.png"
+    }
+   },
+   {
+    "rules": [
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "tkhsr-21",
+    "name": "Copycat",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "number": "21",
+    "artist": "Kanako Eo",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/21/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/21/high.png"
+    }
+   },
+   {
+    "rules": [
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "tkhsr-22",
+    "name": "Pokémon Collector",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "number": "22",
+    "artist": "Masakazu Fukuda",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/22/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/22/high.png"
+    }
+   },
+   {
+    "id": "tkhsr-23",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "23",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/23/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/23/high.png"
+    }
+   },
+   {
+    "rules": [
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkhsr-24",
+    "name": "Switch",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "24",
+    "artist": "Hideaki Hakozaki",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/24/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/24/high.png"
+    }
+   },
+   {
+    "rules": [
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkhsr-25",
+    "name": "Poké Ball",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "25",
+    "artist": "Hideaki Hakozaki",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/25/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/25/high.png"
+    }
+   },
+   {
+    "rules": [
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkhsr-26",
+    "name": "Moomoo Milk",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "26",
+    "artist": "Noriko Hotta",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/26/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/26/high.png"
+    }
+   },
+   {
+    "rules": [
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "tkhsr-27",
+    "name": "Pokémon Collector",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "number": "27",
+    "artist": "Masakazu Fukuda",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/27/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/27/high.png"
+    }
+   },
+   {
+    "id": "tkhsr-28",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "28",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/28/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/28/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Move a Basic Energy from 1 of your Pokémon to another of your Pokémon."
+    ],
+    "id": "tkhsr-29",
+    "name": "Energy Switch",
+    "supertype": "Trainer",
+    "number": "29",
+    "artist": "Wataru Kawahara",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/29/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/29/high.png"
+    },
+    "subtypes": [
+     "Item"
+    ]
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Pikachu",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     26
+    ],
+    "id": "tkhsr-30",
+    "name": "Raichu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Iron Tail",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30×",
+      "text": "Flip a coin until you get tails. This attack does 30 damage times the number of heads."
+     },
+     {
+      "name": "Thunderbolt",
+      "cost": [
+       "Lightning",
+       "Lightning"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "100",
+      "text": "Discard all Energy attached to Raichu."
+     }
+    ],
+    "number": "30",
+    "artist": "match",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-hs-r/30/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-hs-r/30/high.png"
+    }
+   }
+  ]
+ }
+}

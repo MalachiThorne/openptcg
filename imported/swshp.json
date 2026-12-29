@@ -1,0 +1,216 @@
+{
+ "sets": [],
+ "cards": {
+  "swshp": [
+   {
+    "types": [
+     "Psychic"
+    ],
+    "rules": [
+     "V rule: When your Pokémon V is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     385
+    ],
+    "id": "swshp-SWSH299",
+    "name": "Jirachi V",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "V"
+    ],
+    "hp": "180",
+    "abilities": [
+     {
+      "name": "Wish Connector",
+      "text": "When 1 of your Basic Pokémon V is Knocked Out by damage from an attack from your opponent's Pokémon, you may move a basic Energy card from that Pokémon to another of your Pokémon.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Hypnostrike",
+      "cost": [
+       "Psychic",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "60",
+      "text": "Both Active Pokémon are now Asleep."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "SWSH299",
+    "artist": "N-DESIGN Inc.",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "F",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/swsh/swshp/SWSH299/low.png",
+     "large": "https://assets.tcgdex.net/en/swsh/swshp/SWSH299/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "rules": [
+     "V rule: When your Pokémon V is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     201
+    ],
+    "id": "swshp-SWSH300",
+    "name": "Unown V",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "V"
+    ],
+    "hp": "180",
+    "attacks": [
+     {
+      "name": "Shady Stamp",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30",
+      "text": "Your opponent's Active Pokémon is now Confused."
+     },
+     {
+      "name": "Victory Symbol",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "",
+      "text": "If you use this attack when you have only 1 Prize card remaining, you win this game."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "SWSH300",
+    "artist": "PLANETA Mochizuki",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "F",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/swsh/swshp/SWSH300/low.png",
+     "large": "https://assets.tcgdex.net/en/swsh/swshp/SWSH300/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "rules": [
+     "V rule: When your Pokémon V is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     249
+    ],
+    "id": "swshp-SWSH301",
+    "name": "Lugia V",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "V"
+    ],
+    "hp": "220",
+    "attacks": [
+     {
+      "name": "Read the Wind",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Discard a card from your hand. If you do, draw 3 cards."
+     },
+     {
+      "name": "Aero Dive",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "130",
+      "text": "You may discard a Stadium in play."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "SWSH301",
+    "artist": "PLANETA Mochizuki",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "F",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/swsh/swshp/SWSH301/low.png",
+     "large": "https://assets.tcgdex.net/en/swsh/swshp/SWSH301/high.png"
+    }
+   }
+  ]
+ }
+}

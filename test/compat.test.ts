@@ -7,7 +7,7 @@ import { loadStore } from '../src/load.ts'
 
 type Recorded = { name: string; path: string; status: number; error?: unknown; totalCount?: number; page?: number; pageSize?: number; count?: number; ids?: string[]; list?: string[]; fields?: string[] }
 const recorded = JSON.parse(await readFile(new URL('fixtures/original-api.json', import.meta.url), 'utf8')) as Recorded[]
-const app = createApp(await loadStore('original').then((store) => () => store))
+const app = createApp(await loadStore('original', ['extra/']).then((store) => () => store))
 
 /** Known differences, each on purpose. */
 const DIFFERENT: Record<string, string> = {

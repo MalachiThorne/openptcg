@@ -1,0 +1,72 @@
+{
+ "sets": [
+  {
+   "id": "miscp",
+   "name": "Miscellaneous Promos",
+   "series": "Other",
+   "printedTotal": 1,
+   "total": 1,
+   "legalities": {
+    "unlimited": "Legal"
+   },
+   "releaseDate": "1996/01/01",
+   "updatedAt": "1996/01/01 00:00:00",
+   "images": {
+    "symbol": "https://assets.tcgdex.net/en/misc/miscp/symbol.png",
+    "logo": "https://assets.tcgdex.net/en/misc/miscp/logo.png"
+   }
+  }
+ ],
+ "cards": {
+  "miscp": [
+   {
+    "id": "miscp-1",
+    "name": "Ancient Mew",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "30",
+    "types": [
+     "Psychic"
+    ],
+    "attacks": [
+     {
+      "name": "Psyche",
+      "cost": [
+       "Psychic",
+       "Psychic"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "40",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "1",
+    "rarity": "Promo",
+    "flavorText": "New Species. Little God or Evil?",
+    "nationalPokedexNumbers": [
+     151
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/misc/miscp/001/low.png",
+     "large": "https://assets.tcgdex.net/en/misc/miscp/001/high.png"
+    }
+   }
+  ]
+ }
+}

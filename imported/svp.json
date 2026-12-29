@@ -1,0 +1,1367 @@
+{
+ "sets": [],
+ "cards": {
+  "svp": [
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesFrom": "Eevee",
+    "rules": [
+     "As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent's).",
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     196
+    ],
+    "id": "svp-175",
+    "name": "Espeon ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1",
+     "Tera",
+     "ex"
+    ],
+    "hp": "270",
+    "attacks": [
+     {
+      "name": "Psych Out",
+      "cost": [
+       "Psychic",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "160",
+      "text": "Discard a random card from your opponent's hand."
+     },
+     {
+      "name": "Amazez",
+      "cost": [
+       "Grass",
+       "Psychic",
+       "Darkness"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "",
+      "text": "Devolve each of your opponent's evolved Pokémon by shuffling the highest Stage Evolution card on it into your opponent's deck."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "175",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/175/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/175/high.png"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "evolvesFrom": "Eevee",
+    "rules": [
+     "As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent's).",
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     197
+    ],
+    "id": "svp-176",
+    "name": "Umbreon ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1",
+     "Tera",
+     "ex"
+    ],
+    "hp": "280",
+    "attacks": [
+     {
+      "name": "Moon Mirage",
+      "cost": [
+       "Darkness",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "160",
+      "text": "Your opponent's Active Pokémon is now Confused."
+     },
+     {
+      "name": "Onyx",
+      "cost": [
+       "Lightning",
+       "Psychic",
+       "Darkness"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "",
+      "text": "Discard all Energy from this Pokémon, and take a Prize card."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "176",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/176/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/176/high.png"
+    }
+   },
+   {
+    "id": "svp-190",
+    "name": "Pikachu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "types": [
+     "Lightning"
+    ],
+    "attacks": [
+     {
+      "name": "Scrappy Spark",
+      "cost": [
+       "Lightning",
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "30+",
+      "text": "Flip a coin until you get tails. This attack does 30 more damage for each heads."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "190",
+    "artist": "Atsushi Furusawa",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     25
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/190/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/190/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     906
+    ],
+    "id": "svp-191",
+    "name": "Sprigatito",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Scratch",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Leafage",
+      "cost": [
+       "Grass",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "191",
+    "artist": "Yamazaki Rei",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "G",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/191/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/191/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     909
+    ],
+    "id": "svp-192",
+    "name": "Fuecoco",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Tackle",
+      "cost": [
+       "Fire"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "192",
+    "artist": "Ito Kyoko",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "G",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/192/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/192/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesFrom": "Cynthia's Gabite",
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     445
+    ],
+    "id": "svp-204",
+    "name": "Cynthia's Garchomp ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2",
+     "ex"
+    ],
+    "hp": "330",
+    "attacks": [
+     {
+      "name": "Corkscrew Dive",
+      "cost": [
+       "Fighting"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "100",
+      "text": "You may draw cards until you have 6 cards in your hand."
+     },
+     {
+      "name": "Draconic Buster",
+      "cost": [
+       "Fighting",
+       "Fighting"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "260",
+      "text": "Discard all Energy from this Pokémon."
+     }
+    ],
+    "number": "204",
+    "artist": "PLANETA Igarashi",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/204/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/204/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     150
+    ],
+    "id": "svp-205",
+    "name": "Team Rocket's Mewtwo ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "ex"
+    ],
+    "hp": "280",
+    "abilities": [
+     {
+      "name": "Power Saver",
+      "text": "This Pokémon can't attack unless you have 4 or more Team Rocket's Pokémon in play.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Erasure Ball",
+      "cost": [
+       "Psychic",
+       "Psychic",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "160+",
+      "text": "You may discard up to 2 Energy from your Benched Pokémon. This attack does 60 more damage for each card you discarded in this way."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "205",
+    "artist": "aky CG Works",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/205/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/205/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     494
+    ],
+    "id": "svp-208",
+    "name": "Victini",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "V-Force",
+      "cost": [
+       "Fire",
+       "Fire"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "120",
+      "text": "If you have 4 or fewer Benched Pokémon, this attack does nothing."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "208",
+    "artist": "Amelicart",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/208/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/208/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     642
+    ],
+    "id": "svp-209",
+    "name": "Thundurus",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "120",
+    "attacks": [
+     {
+      "name": "Charge",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your deck for a Basic Lightning Energy card and attach it to this Pokémon. Then, shuffle your deck."
+     },
+     {
+      "name": "Disaster Volt",
+      "cost": [
+       "Lightning",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "110",
+      "text": "Discard an Energy from this Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "209",
+    "artist": "Anesaki Dynamic",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/209/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/209/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     641
+    ],
+    "id": "svp-210",
+    "name": "Tornadus",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "120",
+    "attacks": [
+     {
+      "name": "Wrapped in Wind",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Attach a Basic Energy card from your hand to this Pokémon."
+     },
+     {
+      "name": "Hurricane",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "100",
+      "text": "Move a Basic Energy from this Pokémon to 1 of your Benched Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "210",
+    "artist": "Kouki Saitou",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/210/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/210/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesFrom": "Gothorita",
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     576
+    ],
+    "id": "svp-211",
+    "name": "Gothitelle",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "150",
+    "abilities": [
+     {
+      "name": "Distorted Future",
+      "text": "Once during your turn, if this Pokémon is in the Active Spot, you may have your opponent shuffle their hand into their deck and draw 3 cards.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Synchro Shot",
+      "cost": [
+       "Psychic",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "90+",
+      "text": "If you have the same number of cards in your hand as your opponent, this attack does 90 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "211",
+    "artist": "IKEDA Saki",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/211/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/211/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesFrom": "Duosion",
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     579
+    ],
+    "id": "svp-212",
+    "name": "Reuniclus",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "140",
+    "attacks": [
+     {
+      "name": "Cellular Ascension",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "For each of your Benched Pokémon, search your deck for a card that evolves from that Pokémon and put it onto that Pokémon to evolve it. Then, shuffle your deck."
+     },
+     {
+      "name": "Evo-Lariat",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "40+",
+      "text": "This attack does 40 more damage for each of your Evolution Pokémon in play."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "212",
+    "artist": "satoma",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/212/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/212/high.png"
+    }
+   },
+   {
+    "id": "svp-213",
+    "name": "Feraligatr",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "180",
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Croconaw",
+    "attacks": [
+     {
+      "name": "Deep Submergence",
+      "cost": [
+       "Water",
+       "Water",
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "140",
+      "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "213",
+    "artist": "Acorviart",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     160
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/213/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/213/high.png"
+    }
+   },
+   {
+    "id": "svp-214",
+    "name": "Pikachu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Lightning"
+    ],
+    "attacks": [
+     {
+      "name": "Unwind",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Heal 20 damage from this Pokémon."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "214",
+    "artist": "Kazuki Minami",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     25
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/214/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/214/high.png"
+    }
+   },
+   {
+    "id": "svp-215",
+    "name": "Toxtricity ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1",
+     "ex"
+    ],
+    "hp": "260",
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Toxel",
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "attacks": [
+     {
+      "name": "Strumming Thunder",
+      "cost": [
+       "Lightning",
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "240",
+      "text": "Discard 2 Energy from this Pokémon."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "215",
+    "artist": "Anderson",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     849
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/215/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/215/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     150
+    ],
+    "id": "svp-216",
+    "name": "Team Rocket's Mewtwo ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "ex"
+    ],
+    "hp": "280",
+    "abilities": [
+     {
+      "name": "Power Saver",
+      "text": "This Pokémon can't attack unless you have 4 or more Team Rocket's Pokémon in play.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Erasure Ball",
+      "cost": [
+       "Psychic",
+       "Psychic",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "160+",
+      "text": "You may discard up to 2 Energy from your Benched Pokémon. This attack does 60 more damage for each card you discarded in this way."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "216",
+    "artist": "aky CG Works",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/216/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/216/high.png"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "evolvesFrom": "Team Rocket's Nidorino",
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     34
+    ],
+    "id": "svp-217",
+    "name": "Team Rocket's Nidoking ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2",
+     "ex"
+    ],
+    "hp": "330",
+    "attacks": [
+     {
+      "name": "Tainted Horn",
+      "cost": [
+       "Darkness",
+       "Darkness",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "100",
+      "text": "Your opponent's Active Pokémon is now Poisoned. During Pokémon Checkup, put 8 damage counters on that Pokémon instead of 1."
+     },
+     {
+      "name": "Kingly Impact",
+      "cost": [
+       "Darkness",
+       "Darkness",
+       "Darkness",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "240",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "217",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/217/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/217/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesFrom": "Team Rocket's Meowth",
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     53
+    ],
+    "id": "svp-218",
+    "name": "Team Rocket's Persian ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1",
+     "ex"
+    ],
+    "hp": "260",
+    "attacks": [
+     {
+      "name": "Haughty Order",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "",
+      "text": "Reveal the top 10 cards of your opponent's deck. You may choose an attack from a Pokémon you find there and use it as this attack. Shuffle the revealed cards into your opponent's deck."
+     },
+     {
+      "name": "Cruel Slash",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "140",
+      "text": "Your opponent's Active Pokémon is now Confused."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "218",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/218/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/218/high.png"
+    }
+   },
+   {
+    "rules": [
+     "During this turn, attacks used by your Pokémon do 40 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "svp-219",
+    "name": "Black Belt's Training",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "number": "219",
+    "artist": "GOSSAN",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/219/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/219/high.png"
+    }
+   },
+   {
+    "rules": [
+     "During this turn, attacks used by your Pokémon do 40 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "svp-220",
+    "name": "Black Belt's Training",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "number": "220",
+    "artist": "GOSSAN",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "H",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/220/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/220/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Discard your hand and draw 7 cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "svp-221",
+    "name": "Professor's Research",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "number": "221",
+    "artist": "Hideki Ishikawa",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "G",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/221/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/221/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Discard your hand and draw 7 cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "svp-222",
+    "name": "Professor's Research",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "number": "222",
+    "artist": "Hideki Ishikawa",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "G",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/222/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/222/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Discard your hand and draw 7 cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "svp-223",
+    "name": "Professor's Research",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "number": "223",
+    "artist": "Taira Akitsu",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "G",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/223/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/223/high.png"
+    }
+   },
+   {
+    "rules": [
+     "The Retreat Cost of each Psyduck in play (both yours and your opponent's) is Colorless less.",
+     "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+    ],
+    "id": "svp-224",
+    "name": "Paradise Resort",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Stadium"
+    ],
+    "number": "224",
+    "artist": "Naoki Saito",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/224/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/224/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     25
+    ],
+    "id": "svp-225",
+    "name": "Pikachu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Scrappy Spark",
+      "cost": [
+       "Lightning",
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "30+",
+      "text": "Flip a coin until you get tails. This attack does 30 more damage for each heads."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "225",
+    "artist": "DOM",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/225/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/225/high.png"
+    }
+   },
+   {
+    "id": "svp-500",
+    "name": "Terapagos & Friends",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "90",
+    "types": [
+     "Colorless"
+    ],
+    "attacks": [
+     {
+      "name": "A Grand Adventure with Friends",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "100×",
+      "text": "This attack does 100 damage for each of your Pokémon in play."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "500",
+    "artist": "Yamazaki Rei",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     1024,
+     25,
+     906,
+     909,
+     912
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "standard": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/svp/500/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/svp/500/high.png"
+    }
+   }
+  ]
+ }
+}

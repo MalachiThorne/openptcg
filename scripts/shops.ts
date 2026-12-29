@@ -9,15 +9,15 @@ const CARDMARKET = 'https://downloads.s3.cardmarket.com/productCatalog/productLi
 export type TcgProduct = { id: number; group: number; name: string; number: string; plain: boolean }
 export type CmProduct = { id: number; expansion: number; name: string; moves: string[] }
 
-export const nameKey = (name: string) => name.toLowerCase().replace(/★|\bstar\b/g, ' star ').replace(/δ|\(?delta species\)?/g, ' delta ').replace(/♀/g, ' f ').replace(/♂/g, ' m ').normalize('NFD').replace(/[^a-z0-9]/g, '')
+export const nameKey = (name: string) => name.toLowerCase().replace(/[★☆]|\bstar\b/g, ' star ').replace(/δ|\(?delta species\)?/g, ' delta ').replace(/♀/g, ' f ').replace(/♂/g, ' m ').normalize('NFD').replace(/[^a-z0-9]/g, '')
 /** "TG05/TG30" and "005/185" become "tg5" and "5". */
 export const numberKey = (number: string) => number.split('/')[0]!.trim().toLowerCase().replace(/^([a-z]*)0+(?=\d)/, '$1')
 
 /** Prints sold as separate products beside the ordinary card. */
 const SPECIAL = /prerelease|staff|stamp|cosmos|pattern|ball\b|jumbo|league|winner|exclusive|cracked|reverse|promo|championship|error|sheen|mirror|play!|energy symbol|holiday|binder|deck|tournament|judge|worlds|\bgym\b|championships/i
 
-export async function tcgplayerProducts(cache: string): Promise<{ products: TcgProduct[]; groups: Map<number, string> }> {
-  const list = (await cached<{ results: { groupId: number; name: string }[] }>(cache, 'groups.json', `${TCGCSV}/groups`)).results
+export async function tcgplayerProducts(cache: string): Promise<{ products: TcgProduct[]; groups: Map<number, string>; released: Map<number, string> }> {
+  const list = (await cached<{ results: { groupId: number; name: string; publishedOn: string }[] }>(cache, 'groups.json', `${TCGCSV}/groups`)).results
   const products: TcgProduct[] = []
   const queue = [...list]
   await Promise.all(Array.from({ length: 5 }, async () => {
@@ -32,7 +32,7 @@ export async function tcgplayerProducts(cache: string): Promise<{ products: TcgP
       }
     }
   }))
-  return { products, groups: new Map(list.map((group) => [group.groupId, group.name])) }
+  return { products, groups: new Map(list.map((group) => [group.groupId, group.name])), released: new Map(list.map((group) => [group.groupId, group.publishedOn.slice(0, 10)])) }
 }
 
 export async function cardmarketProducts(cache: string): Promise<CmProduct[]> {

@@ -1,0 +1,887 @@
+{
+ "sets": [
+  {
+   "id": "mcd23",
+   "name": "McDonald's Collection 2023",
+   "series": "Other",
+   "printedTotal": 15,
+   "total": 15,
+   "legalities": {
+    "unlimited": "Legal",
+    "expanded": "Legal"
+   },
+   "ptcgoCode": "MCD23",
+   "releaseDate": "2023/08/01",
+   "updatedAt": "2023/08/01 00:00:00",
+   "images": {
+    "symbol": "https://assets.tcgdex.net/en/mc/2023sv/symbol.png",
+    "logo": "https://assets.tcgdex.net/en/mc/2023sv/logo.png"
+   }
+  }
+ ],
+ "cards": {
+  "mcd23": [
+   {
+    "types": [
+     "Grass"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     906
+    ],
+    "id": "mcd23-1",
+    "name": "Sprigatito",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Scratch",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Leafage",
+      "cost": [
+       "Grass",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "1",
+    "artist": "Saya Tsuruta",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2023sv/1/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2023sv/1/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     909
+    ],
+    "id": "mcd23-2",
+    "name": "Fuecoco",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Gnaw",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Combustion",
+      "cost": [
+       "Fire",
+       "Fire",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "2",
+    "artist": "Akira Komayama",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2023sv/2/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2023sv/2/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     912
+    ],
+    "id": "mcd23-3",
+    "name": "Quaxly",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Pound",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Kick",
+      "cost": [
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "3",
+    "artist": "Mizue",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2023sv/3/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2023sv/3/high.png"
+    }
+   },
+   {
+    "id": "mcd23-4",
+    "name": "Cetoddle",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "100",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Icicle",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Sharp Fin",
+      "cost": [
+       "Water",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "4",
+    "artist": "Kouki Saitou",
+    "nationalPokedexNumbers": [
+     974
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2023sv/4/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2023sv/4/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Cetoddle",
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     975
+    ],
+    "id": "mcd23-5",
+    "name": "Cetitan",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "180",
+    "attacks": [
+     {
+      "name": "Hammer In",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "50",
+      "text": ""
+     },
+     {
+      "name": "Sweeping Tackle",
+      "cost": [
+       "Water",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "200-",
+      "text": "This attack does 20 less damage for each damage counter on this"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "5",
+    "artist": "Anesaki Dynamic",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2023sv/5/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2023sv/5/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesTo": [
+     "Raichu"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     25
+    ],
+    "id": "mcd23-6",
+    "name": "Pikachu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Growl",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "During your opponent's next turn, the Defending Pokémon's attacks do 20 less damage (before applying Weakness and Resistance)."
+     },
+     {
+      "name": "Pika Bolt",
+      "cost": [
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "6",
+    "artist": "OKACHEKE",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2023sv/6/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2023sv/6/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     921
+    ],
+    "id": "mcd23-7",
+    "name": "Pawmi",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Light Punch",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Zap Kick",
+      "cost": [
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "7",
+    "artist": "kantaro",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2023sv/7/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2023sv/7/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Wattrel",
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     941
+    ],
+    "id": "mcd23-8",
+    "name": "Kilowattrel",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "120",
+    "attacks": [
+     {
+      "name": "Skill Dive",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "",
+      "text": "This attack does 50 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     },
+     {
+      "name": "Thunder Blast",
+      "cost": [
+       "Lightning",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "140",
+      "text": "Discard a Lightning Energy from this Pokémon"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "8",
+    "artist": "Kouki Saitou",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2023sv/8/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2023sv/8/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     955
+    ],
+    "id": "mcd23-9",
+    "name": "Flittle",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "30",
+    "attacks": [
+     {
+      "name": "Ram",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     }
+    ],
+    "number": "9",
+    "artist": "Hitoshi Ariga",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2023sv/9/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2023sv/9/high.png"
+    }
+   },
+   {
+    "id": "mcd23-10",
+    "name": "Sandaconda",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "140",
+    "types": [
+     "Fighting"
+    ],
+    "evolvesFrom": "Silicobra",
+    "attacks": [
+     {
+      "name": "Skull Bash",
+      "cost": [
+       "Fighting",
+       "Fighting",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Sandstorm Spray",
+      "cost": [
+       "Fighting",
+       "Fighting",
+       "Fighting",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "",
+      "text": "Discard 2 Energy from this Pokémon. If you discarded any Energy in this way, your opponent shuffles their Active Pokémon and all attached cards into their deck."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "10",
+    "artist": "Yuya Oka",
+    "nationalPokedexNumbers": [
+     844
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2023sv/10/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2023sv/10/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     950
+    ],
+    "id": "mcd23-11",
+    "name": "Klawf",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "130",
+    "attacks": [
+     {
+      "name": "Vise Grip",
+      "cost": [
+       "Fighting",
+       "Fighting"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "50",
+      "text": ""
+     },
+     {
+      "name": "Adrenaline Hammer",
+      "cost": [
+       "Fighting",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "130",
+      "text": "This Pokémon is now Confused."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "11",
+    "artist": "nagimiso",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2023sv/11/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2023sv/11/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesFrom": "Chansey",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     242
+    ],
+    "id": "mcd23-12",
+    "name": "Blissey",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "150",
+    "abilities": [
+     {
+      "name": "Busybody Nurse",
+      "text": "Once during your turn, you may use this Ability. Your Active Pokémon recovers from all Special Conditions.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Happy Cyclone",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "150",
+      "text": "Move all Energy from this Pokémon to 1 of your Benched Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "12",
+    "artist": "chibi",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2023sv/12/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2023sv/12/high.png"
+    }
+   },
+   {
+    "id": "mcd23-13",
+    "name": "Tandemaus",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "40",
+    "types": [
+     "Colorless"
+    ],
+    "attacks": [
+     {
+      "name": "Double Hit",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30x",
+      "text": "Flip 2 coins. This attack does 30 damage for each heads."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "13",
+    "artist": "yuu",
+    "nationalPokedexNumbers": [
+     924
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2023sv/13/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2023sv/13/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     967
+    ],
+    "id": "mcd23-14",
+    "name": "Cyclizar",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "110",
+    "attacks": [
+     {
+      "name": "Touring",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Draw 2 cards."
+     },
+     {
+      "name": "Speed Attack",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "100",
+      "text": ""
+     }
+    ],
+    "number": "14",
+    "artist": "Ryota Murayama",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2023sv/14/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2023sv/14/high.png"
+    }
+   },
+   {
+    "id": "mcd23-15",
+    "name": "Kirlia",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "types": [
+     "Psychic"
+    ],
+    "evolvesFrom": "Ralts",
+    "attacks": [
+     {
+      "name": "Magical Shot",
+      "cost": [
+       "Psychic",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Phychic",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "This attack does 20 more damage for each Energy attached to your opponent's Active Pokémon."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "15",
+    "artist": "kawayoo",
+    "nationalPokedexNumbers": [
+     281
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2023sv/15/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2023sv/15/high.png"
+    }
+   }
+  ]
+ }
+}

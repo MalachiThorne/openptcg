@@ -179,7 +179,7 @@ test('answers are compressed, and HEAD has no body', async (t) => {
   const server = await start(t, { PRICES: 'off' })
   const sets = await server.get('/v2/sets', { headers: { 'Accept-Encoding': 'gzip' } })
   assert.equal(sets.headers.get('content-encoding'), 'gzip')
-  assert.equal(((await sets.json()) as any).totalCount, 177)
+  assert.equal(((await sets.json()) as any).totalCount, 190)
   const head = await server.get('/v2/cards/base1-4', { method: 'HEAD' })
   assert.equal(head.status, 200)
   assert.equal(await head.text(), '')

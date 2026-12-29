@@ -53,7 +53,7 @@ npm start           # http://localhost:3000/v2/cards
 | `src/server.ts`, `src/limit.ts` | The Node server and request limits |
 | `scripts/` | Tools that prepare data. The server never runs them |
 | `corrections/` | Card fixes made by hand |
-| `mapping/` | Written by scripts. Don't edit these files: a correction does the same and is never overwritten |
+| `mapping/`, `imported/` | Written by scripts. Don't edit these files: a correction does the same and is never overwritten |
 
 A few rules keep this useful as a replacement:
 

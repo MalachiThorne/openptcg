@@ -1,0 +1,903 @@
+{
+ "sets": [
+  {
+   "id": "mcd24",
+   "name": "McDonald's Collection 2024",
+   "series": "Other",
+   "printedTotal": 15,
+   "total": 15,
+   "legalities": {
+    "unlimited": "Legal",
+    "expanded": "Legal"
+   },
+   "ptcgoCode": "MCD24",
+   "releaseDate": "2024/12/04",
+   "updatedAt": "2024/12/04 00:00:00",
+   "images": {
+    "symbol": "https://assets.tcgdex.net/en/mc/2024sv/symbol.png",
+    "logo": "https://assets.tcgdex.net/en/mc/2024sv/logo.png"
+   }
+  }
+ ],
+ "cards": {
+  "mcd24": [
+   {
+    "types": [
+     "Fire"
+    ],
+    "evolvesFrom": "Charmeleon",
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     6
+    ],
+    "id": "mcd24-1",
+    "name": "Charizard",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "170",
+    "abilities": [
+     {
+      "name": "Battle Sense",
+      "text": "Once during your turn, you may look at the top 3 cards of your deck and put 1 of them into your hand. Discard the other cards.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Royal Blaze",
+      "cost": [
+       "Fire",
+       "Fire"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "100+",
+      "text": "This attack does 50 more damage for each Leon card in your discard pile."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "1",
+    "artist": "Ryuta Fuse",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2024sv/1/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2024sv/1/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesTo": [
+     "Raichu"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     25
+    ],
+    "id": "mcd24-2",
+    "name": "Pikachu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Charge",
+      "cost": [
+       "Lightning"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your deck for a Basic Lightning Energy card and attach it to this Pokémon. Then, shuffle your deck."
+     },
+     {
+      "name": "Pika Punch",
+      "cost": [
+       "Lightning",
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "2",
+    "artist": "Naoyo Kimura",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2024sv/2/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2024sv/2/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     1008
+    ],
+    "id": "mcd24-3",
+    "name": "Miraidon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "120",
+    "attacks": [
+     {
+      "name": "Sharp Fang",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Lightning Laser",
+      "cost": [
+       "Lightning",
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "90",
+      "text": "This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "3",
+    "artist": "Kouki Saitou",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2024sv/3/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2024sv/3/high.png"
+    }
+   },
+   {
+    "id": "mcd24-4",
+    "name": "Jigglypuff",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Psychic"
+    ],
+    "attacks": [
+     {
+      "name": "Pound",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Let's All Rollout",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20x",
+      "text": "This attack does 20 more damage for each of your Benched Pokémon that has the Let's Rollout Attack."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "4",
+    "artist": "Saya Tsuruta",
+    "nationalPokedexNumbers": [
+     39
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2024sv/4/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2024sv/4/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesTo": [
+     "Hattrem"
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     856
+    ],
+    "id": "mcd24-5",
+    "name": "Hatenna",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Stampede",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Magical Shot",
+      "cost": [
+       "Psychic",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "5",
+    "artist": "Akira Komayama",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2024sv/5/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2024sv/5/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesFrom": "Drakloak",
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     887
+    ],
+    "id": "mcd24-6",
+    "name": "Dragapult",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "150",
+    "attacks": [
+     {
+      "name": "Dragon Launcher",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Discard a number of your Benched Dreepy up to the number of your opponent's Pokémon in play. Then, for each Dreepy you discarded in this way, choose 1 of your opponent's Pokémon and do 100 damage to it. You can't choose the same Pokémon more than once. This damage isn't affected by Weakness or Resistance"
+     },
+     {
+      "name": "Spooky Shot",
+      "cost": [
+       "Psychic",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "120",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "6",
+    "artist": "Teeziro",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2024sv/6/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2024sv/6/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesFrom": "Wooper",
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     195
+    ],
+    "id": "mcd24-7",
+    "name": "Quagsire",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "120",
+    "attacks": [
+     {
+      "name": "Beat",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Fickle Impact",
+      "cost": [
+       "Fighting",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "180",
+      "text": "If you have exactly 2, 4, or 6 Prize cards remaining, this attack does nothing."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "7",
+    "artist": "otumami",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2024sv/7/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2024sv/7/high.png"
+    }
+   },
+   {
+    "id": "mcd24-8",
+    "name": "Koraidon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "130",
+    "types": [
+     "Fighting"
+    ],
+    "attacks": [
+     {
+      "name": "Claw Clash",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "70",
+      "text": ""
+     },
+     {
+      "name": "Wild Impact",
+      "cost": [
+       "Fighting",
+       "Fighting",
+       "Fighting",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "190",
+      "text": "Discard 3 Energy from this Pokémon."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "8",
+    "artist": "Kouki Saitou",
+    "nationalPokedexNumbers": [
+     1007
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2024sv/8/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2024sv/8/high.png"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "evolvesFrom": "Eevee",
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     197
+    ],
+    "id": "mcd24-9",
+    "name": "Umbreon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "110",
+    "attacks": [
+     {
+      "name": "Blindside",
+      "cost": [
+       "Darkness"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "This attack does 60 damage to 1 of your opponent's Pokémon that has any damage counters on it. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     },
+     {
+      "name": "Moon Mirage",
+      "cost": [
+       "Darkness",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "80",
+      "text": "Your opponent's Active Pokémon is now Confused."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "9",
+    "artist": "Souichirou Gunjima",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2024sv/9/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2024sv/9/high.png"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "evolvesFrom": "Zweilous",
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     635
+    ],
+    "id": "mcd24-10",
+    "name": "Hydreigon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "180",
+    "abilities": [
+     {
+      "name": "Tri Howl",
+      "text": "Once during your turn, you may look at the top 3 cards of your deck and attach any number of Energy cards you find there to your Pokémon in any way you like. Discard the other cards.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Dark Cutter",
+      "cost": [
+       "Darkness",
+       "Darkness",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "160",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "10",
+    "artist": "Teeziro",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2024sv/10/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2024sv/10/high.png"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     1005
+    ],
+    "id": "mcd24-11",
+    "name": "Roaring Moon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "Ancient"
+    ],
+    "hp": "140",
+    "attacks": [
+     {
+      "name": "Vengeance Fletching",
+      "cost": [
+       "Darkness"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "70+",
+      "text": "This attack does 10 more damage for each Ancient card in your discard pile."
+     },
+     {
+      "name": "Speed Wing",
+      "cost": [
+       "Darkness",
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "120",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "11",
+    "artist": "hncl",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2024sv/11/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2024sv/11/high.png"
+    }
+   },
+   {
+    "id": "mcd24-12",
+    "name": "Dragonite",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "160",
+    "types": [
+     "Dragon"
+    ],
+    "evolvesFrom": "Dragonair",
+    "abilities": [
+     {
+      "name": "Jet Cruise",
+      "text": "Your Pokémon in play have no Retreat Cost.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Dragon Pulse",
+      "cost": [
+       "Water",
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "180",
+      "text": "Discard the top 2 cards of your deck."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "12",
+    "artist": "Sanosuke Sakuma",
+    "nationalPokedexNumbers": [
+     149
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2024sv/12/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2024sv/12/high.png"
+    }
+   },
+   {
+    "id": "mcd24-13",
+    "name": "Eevee",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Colorless"
+    ],
+    "attacks": [
+     {
+      "name": "Continuous Steps",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30x",
+      "text": "Flip a coin until you get tails. This attack does 30 damage for each heads."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "13",
+    "artist": "0313",
+    "nationalPokedexNumbers": [
+     133
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2024sv/13/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2024sv/13/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     384
+    ],
+    "id": "mcd24-14",
+    "name": "Rayquaza",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "130",
+    "attacks": [
+     {
+      "name": "Jaw Lock",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+     },
+     {
+      "name": "Power Blast",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "120",
+      "text": "Discard an Energy from this Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "14",
+    "artist": "so-taro",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2024sv/14/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2024sv/14/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     780
+    ],
+    "id": "mcd24-15",
+    "name": "Drampa",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "120",
+    "attacks": [
+     {
+      "name": "Gentle Slap",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Raging Cannon",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "100+",
+      "text": "If all your Benched Pokémon have at least 1 damage counter on them, this attack does 120 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "15",
+    "artist": "Toshinao Aoki",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/mc/2024sv/15/low.png",
+     "large": "https://assets.tcgdex.net/en/mc/2024sv/15/high.png"
+    }
+   }
+  ]
+ }
+}
