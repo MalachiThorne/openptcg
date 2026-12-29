@@ -177,9 +177,16 @@ test('the request limit resets each minute and groups an IPv6 network', () => {
 
 test('answers are compressed, and HEAD has no body', async (t) => {
   const server = await start(t, { PRICES: 'off' })
-  const sets = await server.get('/v2/sets', { headers: { 'Accept-Encoding': 'gzip' } })
-  assert.equal(sets.headers.get('content-encoding'), 'gzip')
-  assert.equal(((await sets.json()) as any).totalCount, 177)
+  for (const encoding of ['gzip', 'gzip;q=0.5', 'gzip, deflate, br']) {
+    const sets = await server.get('/v2/sets', { headers: { 'Accept-Encoding': encoding } })
+    assert.equal(sets.headers.get('content-encoding'), 'gzip', encoding)
+    assert.equal(((await sets.json()) as any).totalCount, 177)
+  }
+  for (const encoding of ['gzip;q=0', 'gzip; q=0.0', 'br, gzip;q=0']) {
+    const sets = await server.get('/v2/sets', { headers: { 'Accept-Encoding': encoding } })
+    assert.equal(sets.headers.get('content-encoding'), null, encoding)
+    assert.equal(((await sets.json()) as any).totalCount, 177)
+  }
   const head = await server.get('/v2/cards/base1-4', { method: 'HEAD' })
   assert.equal(head.status, 200)
   assert.equal(await head.text(), '')

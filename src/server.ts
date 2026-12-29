@@ -74,6 +74,19 @@ async function takeTurn(socket: Socket, outgoing: ServerResponse): Promise<boole
   return !socket.destroyed
 }
 
+/** True when `Accept-Encoding` permits gzip (lists `gzip` without a zero quality value like `gzip;q=0`). */
+function acceptsGzip(header: string): boolean {
+  for (const part of header.split(',')) {
+    const [coding, ...params] = part.split(';')
+    if (coding?.trim().toLowerCase() !== 'gzip') continue
+    const q = params.map((param) => param.trim()).find((param) => /^q\s*=/i.test(param))
+    if (!q) return true
+    const value = Number(q.slice(q.indexOf('=') + 1).trim())
+    return Number.isFinite(value) && value > 0
+  }
+  return false
+}
+
 const compress = promisify(gzip)
 const server = createServer(async (incoming, outgoing) => {
   if (!(await takeTurn(incoming.socket, outgoing))) return
@@ -87,7 +100,7 @@ const server = createServer(async (incoming, outgoing) => {
     let body: Buffer = Buffer.from(await response.arrayBuffer())
     const headers = Object.fromEntries(response.headers)
     headers.vary = 'Accept-Encoding'
-    if (body.length > 1024 && /\bgzip\b/.test(String(incoming.headers['accept-encoding'] ?? ''))) {
+    if (body.length > 1024 && acceptsGzip(String(incoming.headers['accept-encoding'] ?? ''))) {
       body = await compress(body)
       headers['content-encoding'] = 'gzip'
     }
