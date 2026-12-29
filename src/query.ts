@@ -3,6 +3,16 @@
 export class QueryError extends Error {}
 
 const MAX_DEPTH = 50
+/** Searches run on the one thread that serves everybody, so a search that takes longer than this is refused. */
+const MAX_SEARCH_MS = Number(process.env.MAX_SEARCH_MS ?? 1000)
+
+export function filterWithinLimit<T>(items: readonly T[], keep: (item: T) => boolean): T[] {
+  const deadline = performance.now() + MAX_SEARCH_MS
+  return items.filter((item, i) => {
+    if (i % 32 === 0 && performance.now() > deadline) throw new QueryError('This search takes too long. Use fewer or simpler terms.')
+    return keep(item)
+  })
+}
 
 type Bound = { value: string | null; inclusive: boolean }
 type Match =

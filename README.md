@@ -25,8 +25,12 @@ Or with Docker: `docker build -t openptcg . && docker run -p 3000:3000 -v openpt
 | `PUBLIC_URL` | `http://localhost:PORT` | Your public address. Used in price links, so set it when you host this |
 | `PRICES` | on | `off` stops the daily price download |
 | `IMAGE_SOURCE` | `original` | `tcgdex` serves card image links from TCGdex, in case the original image host closes. TCGdex has no picture for some older and promo cards: 22 of 132 image links sampled were missing |
+| `RATE_LIMIT` | off | Requests allowed per minute from one address. Over that, the answer is a 429 with `Retry-After` |
+| `CLIENT_IP_HEADER` | none | The header your proxy puts the visitor's address in, such as `X-Forwarded-For` or `CF-Connecting-IP`. Set it when you use `RATE_LIMIT` behind a proxy, and only then, because visitors can fake it otherwise |
+| `MAX_SEARCH_MS` | `1000` | A search that runs longer gets a 400, so that one search cannot hold up everybody else |
+| `DATA_DIR` | `data` | Where the downloaded cards and the last prices are kept |
 
-`GET /health` reports how many cards are loaded and how old the prices are.
+`GET /health` reports how many cards are loaded and the date of each shop's prices. `stale` turns true when prices are more than 3 days old, so point your monitoring at that. A failed price update is tried again after an hour, and the last good prices stay until it works.
 
 ## What is the same
 
@@ -34,7 +38,7 @@ Or with Docker: `docker build -t openptcg . && docker run -p 3000:3000 -v openpt
 
 Search supports everything in the original docs: words, `"phrases"`, wildcards, `!exact`, ranges, nested fields, `OR`, `-`, parentheses, `orderBy`, `select`, `page` and `pageSize`.
 
-`npm test` replays requests recorded from the original API on 2026-12-29 and checks for the same answers.
+`npm test` replays requests recorded from the original API on 2026-12-29 and checks for the same answers. It also starts the real server and checks how it copes with bad price downloads, heavy searches, request limits and restarts.
 
 ## What is different
 
@@ -43,7 +47,8 @@ Search supports everything in the original docs: words, `"phrases"`, wildcards, 
 - `NOT` works like `-`. The original ignored it.
 - `legalities`, `printedTotal` and attack `damage` are always present. The original data leaves them out of a few recent cards.
 - Cardmarket's public price guide has no separate "EX or better" price, so `lowPriceExPlus` repeats `lowPrice`. `germanProLow` and `suggestedPrice` are always 0, as they were in the responses we recorded.
-- There is no rate limit built in. Put a proxy or CDN in front of a public server.
+- The request limit is off until you set `RATE_LIMIT`.
+- `orderBy` takes at most 10 fields.
 - `/v1` card and set details, searches and errors are tested against 9 recorded responses. The original v1 stopped getting new sets, returned searches in no fixed order and had older wording for some card fields; here it serves every set with the current data.
 
 ## Adding new sets

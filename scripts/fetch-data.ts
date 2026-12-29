@@ -1,9 +1,9 @@
 /** Downloads the open card data at a pinned commit, so every install gets the same cards. */
 import { mkdir, writeFile, rename } from 'node:fs/promises'
+import { dataDir } from '../src/load.ts'
 
 const COMMIT = process.env.DATA_COMMIT ?? '90f27d0e14cefe48ccb2b8922a7a356b2fcf0072'
 const BASE = `https://raw.githubusercontent.com/PokemonTCG/pokemon-tcg-data/${COMMIT}`
-const OUT = new URL('../data/', import.meta.url)
 
 async function get(path: string): Promise<unknown> {
   for (let attempt = 1; ; attempt++) {
@@ -25,9 +25,9 @@ await Promise.all(Array.from({ length: 8 }, async () => {
   for (let id = queue.shift(); id; id = queue.shift()) cards[id] = await get(`cards/en/${id}.json`)
 }))
 
-await mkdir(OUT, { recursive: true })
-const file = new URL('base.json', OUT)
-const temporary = new URL('base.json.tmp', OUT)
+await mkdir(dataDir, { recursive: true })
+const file = new URL('base.json', dataDir)
+const temporary = new URL('base.json.tmp', dataDir)
 await writeFile(temporary, JSON.stringify({ commit: COMMIT, sets, cards }))
 await rename(temporary, file)
 console.log(`Saved ${sets.length} sets and ${Object.values(cards).reduce<number>((n, c) => n + (c as unknown[]).length, 0)} cards`)

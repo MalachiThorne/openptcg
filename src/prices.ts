@@ -71,6 +71,16 @@ function cardmarketPrices(row: CmRow, reverse: boolean): Record<string, number> 
   }
 }
 
+/**
+ * Keeps the old prices when a download is empty or has lost most of its products.
+ * A shop's file can be cut short or change format, and that must not wipe every price.
+ */
+export function acceptPrices<T extends { products: object }>(fresh: T, old: T | undefined): T {
+  const now = Object.keys(fresh.products).length, before = Object.keys(old?.products ?? {}).length
+  if (now === 0 || now < before / 2) throw new Error(`Only ${now} products, ${before} before`)
+  return fresh
+}
+
 export function applyPrices(store: Store, prices: Prices, publicUrl: string): void {
   for (const card of store.cards) {
     const link = store.links[card.id]
