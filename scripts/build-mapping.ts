@@ -3,27 +3,33 @@
  * TCGdex (MIT) suggests products and pictures, and the shops' own product lists decide.
  * Usage: node scripts/build-mapping.ts <path to a clone of https://github.com/tcgdex/cards-database> [folder to keep the shops' lists in]
  */
-import { readFile, writeFile } from 'node:fs/promises'
+import { writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { link } from './links.ts'
 import { cardmarketMatcher, tcgplayerMatcher } from './match.ts'
 import { cardmarketProducts, nameKey, numberKey, tcgplayerProducts } from './shops.ts'
 import { loadTcgdex } from './tcgdex.ts'
+import { loadCards } from '../src/load.ts'
 import type { CardSet, PriceLink, RawCard } from '../src/types.ts'
+import { OUR_ID, ourId } from './sets.ts'
 
 const clone = process.argv[2]
 if (!clone) throw new Error('Usage: node scripts/build-mapping.ts <path to a tcgdex/cards-database clone> [cache folder]')
 const cache = process.argv[3] ?? fileURLToPath(new URL('../data/shops', import.meta.url))
 
 /** Sets whose names differ between the two projects. */
-const SAME_SET: Record<string, string> = { hgss1: 'hgss1', hgss2: 'hgss2', hgss3: 'hgss3', hgss4: 'hgss4', fut20: 'fut2020', svp: 'svp', sve: 'sve', me55c: '30th-c' }
+const SAME_SET = Object.fromEntries(Object.entries(OUR_ID).map(([theirs, ours]) => [ours, theirs]))
 
 const setKey = (name: string) => name.toLowerCase().replace(/&/g, 'and').replace(/pok[eé]mon|set$|[^a-z0-9]/g, '')
 
-const base = JSON.parse(await readFile(new URL('../data/base.json', import.meta.url), 'utf8')) as { sets: CardSet[]; cards: Record<string, RawCard[]> }
+const { datasets } = await loadCards()
+const base = { sets: [...new Map(datasets.flatMap((data) => data.sets).map((set) => [set.id, set])).values()] as CardSet[], cards: {} as Record<string, RawCard[]> }
+for (const data of datasets) for (const [id, cards] of Object.entries(data.cards)) (base.cards[id] ??= []).push(...cards)
 const dexSets = await loadTcgdex(clone)
 const byId = new Map(dexSets.map((set) => [set.id, set]))
 const byName = new Map(dexSets.map((set) => [setKey(set.name), set]))
+
+const imported = new Map(dexSets.map((set) => [ourId(set.id), set]))
 
 const matchTcgplayer = tcgplayerMatcher((await tcgplayerProducts(cache)).products)
 const matchCardmarket = cardmarketMatcher(await cardmarketProducts(cache))
@@ -32,7 +38,7 @@ const links: Record<string, PriceLink> = {}
 const report: string[] = []
 let total = 0
 for (const set of base.sets) {
-  const dex = byId.get(SAME_SET[set.id] ?? '') ?? byName.get(setKey(set.name))
+  const dex = byId.get(SAME_SET[set.id] ?? '') ?? imported.get(set.id) ?? byName.get(setKey(set.name))
   const cards = base.cards[set.id] ?? []
   total += cards.length
   if (!dex) report.push(`${set.id}: not in TCGdex`)

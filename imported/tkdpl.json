@@ -1,0 +1,515 @@
+{
+ "sets": [
+  {
+   "id": "tkdpl",
+   "name": "DP Trainer Kit Lucario",
+   "series": "Diamond & Pearl",
+   "printedTotal": 11,
+   "total": 11,
+   "legalities": {
+    "unlimited": "Legal"
+   },
+   "ptcgoCode": "TK3L",
+   "releaseDate": "2007/09/01",
+   "updatedAt": "2007/09/01 00:00:00",
+   "images": {
+    "symbol": "https://assets.tcgdex.net/en/tk/tk-dp-l/symbol.png",
+    "logo": "https://assets.tcgdex.net/en/tk/tk-dp-l/logo.png"
+   }
+  }
+ ],
+ "cards": {
+  "tkdpl": [
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesTo": [
+     "Graveler"
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "+10"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Lightning",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     74
+    ],
+    "id": "tkdpl-1",
+    "name": "Geodude",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Stone Throw",
+      "cost": [
+       "Fighting"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Choose 2 of your opponent's Benched Pokémon. This attack does 10 damage to each of them. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "1",
+    "artist": "Ken Sugimori",
+    "flavorText": "Many live on mountain trails and remain half buried while keeping an eye on climbers",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-l/1/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-l/1/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesFrom": "Geodude",
+    "evolvesTo": [
+     "Golem"
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "+20"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Lightning",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     75
+    ],
+    "id": "tkdpl-2",
+    "name": "Graveler",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Rock Cannon",
+      "cost": [
+       "Fighting",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30×",
+      "text": "Flip a coin until you get tails. This attack does 30 damage times the number of heads."
+     },
+     {
+      "name": "Rock Slide",
+      "cost": [
+       "Fighting",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "40",
+      "text": "Does 10 damage to 2 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "2",
+    "artist": "Mitsuhiro Arita",
+    "flavorText": "GRAVELER make their homes on sheer cliff faces by gouging out numerous horizontal holes.",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-l/2/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-l/2/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesFrom": "Riolu",
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "+20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     448
+    ],
+    "id": "tkdpl-3",
+    "name": "Lucario",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Feint",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30",
+      "text": "This attack’s damage isn’t affected by Resistance."
+     },
+     {
+      "name": "Aura Sphere",
+      "cost": [
+       "Fighting",
+       "Fighting"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "40",
+      "text": "Does 20 damage to 1 of your opponent’s Benched Pokémon. (Don’t apply Weakness and Resistance for Benched Pokémon.)"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "3",
+    "artist": "Kent Kanetsuna",
+    "flavorText": "It has the ability to sense the auras of all things. It understands human speech.",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-l/3/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-l/3/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesFrom": "Machop",
+    "evolvesTo": [
+     "Machamp"
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "+20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     67
+    ],
+    "id": "tkdpl-4",
+    "name": "Machoke",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Karate Chop",
+      "cost": [
+       "Fighting",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "40-",
+      "text": "Does 40 damage minus 10 damage for each damage counter on Machoke."
+     },
+     {
+      "name": "Seismic Toss",
+      "cost": [
+       "Fighting",
+       "Fighting",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "60",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "4",
+    "artist": "Kouki Saitou",
+    "flavorText": "MACHOKE's boundless power is very dangerous, so it wears a belt that suppresses its energy.",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-l/4/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-l/4/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesTo": [
+     "Machoke"
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "+10"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     66
+    ],
+    "id": "tkdpl-5",
+    "name": "Machop",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Low Kick",
+      "cost": [
+       "Fighting"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "5",
+    "artist": "Atsuko Nishida",
+    "flavorText": "It hefts a GRAVELER repeatedly to strengthen its entire body. It uses every type of martial arts.",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-l/5/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-l/5/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesTo": [
+     "Lucario"
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "+10"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     447
+    ],
+    "id": "tkdpl-6",
+    "name": "Riolu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Wild Kick",
+      "cost": [
+       "Fighting"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30",
+      "text": "Flip a coin. If tails, this attack does nothing."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "6",
+    "artist": "Ken Sugimori",
+    "flavorText": "The aura that emanates from its body intensifies to alert others if it is afraid or sad.",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-l/6/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-l/6/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Staravia"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "+10"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     396
+    ],
+    "id": "tkdpl-7",
+    "name": "Starly",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Gust",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Quick Attack",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "10+",
+      "text": "Flip a coin. If heads, this attack does 10 damage plus 20 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "7",
+    "artist": "Ken Sugimori",
+    "flavorText": "They flock in great numbers. Though small, they flap their wings with great power.",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-l/7/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-l/7/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Search your deck for a basic Energy card, show it to your opponent, and put it into your hand. Shuffle your deck afterward.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkdpl-8",
+    "name": "Energy Search",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "8",
+    "artist": "Kai Ishikawa",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-l/8/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-l/8/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Remove 2 damage counters from 1 of your Pokémon (remove 1 damage counter if that Pokémon has only 1).",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkdpl-9",
+    "name": "Potion",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "9",
+    "artist": "Shin-ichi Yoshikawa",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-l/9/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-l/9/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Reveal cards from your deck until you reveal a Pokémon. Show that Pokémon to your opponent and put it into your hand. Shuffle the other revealed cards back into your deck. (If you don't reveal a Pokémon, shuffle all the revealed cards back into your deck.)",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkdpl-10",
+    "name": "Quick Ball",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "10",
+    "artist": "Ryo Ueda",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-l/10/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-l/10/high.png"
+    }
+   },
+   {
+    "id": "tkdpl-11",
+    "name": "Fighting Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "11",
+    "artist": "",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-l/11/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-l/11/high.png"
+    }
+   }
+  ]
+ }
+}

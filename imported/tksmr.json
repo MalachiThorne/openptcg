@@ -1,0 +1,1069 @@
+{
+ "sets": [
+  {
+   "id": "tksmr",
+   "name": "SM Trainer Kit Alolan Raichu",
+   "series": "Sun & Moon",
+   "printedTotal": 30,
+   "total": 30,
+   "legalities": {
+    "unlimited": "Legal",
+    "expanded": "Legal"
+   },
+   "ptcgoCode": "TK10A",
+   "releaseDate": "2017/04/21",
+   "updatedAt": "2017/04/21 00:00:00",
+   "images": {
+    "symbol": "https://assets.tcgdex.net/en/tk/tk-sm-r/symbol.png",
+    "logo": "https://assets.tcgdex.net/en/tk/tk-sm-r/logo.png"
+   }
+  }
+ ],
+ "cards": {
+  "tksmr": [
+   {
+    "id": "tksmr-1",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "1",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/1/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/1/high.png"
+    }
+   },
+   {
+    "id": "tksmr-2",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "2",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/2/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/2/high.png"
+    }
+   },
+   {
+    "id": "tksmr-3",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "3",
+    "artist": "N/A",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/3/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/3/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Bewear"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     759
+    ],
+    "id": "tksmr-4",
+    "name": "Stufful",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Tackle",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "4",
+    "artist": "Sanosuke Sakuma",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/4/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/4/high.png"
+    }
+   },
+   {
+    "id": "tksmr-5",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "5",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/5/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/5/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesFrom": "Zubat",
+    "evolvesTo": [
+     "Crobat"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     42
+    ],
+    "id": "tksmr-6",
+    "name": "Golbat",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Super Poison Breath",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Your opponent's Active Pokémon is now Poisoned."
+     },
+     {
+      "name": "Acrobatics",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "10+",
+      "text": "Flip 2 coins. This attack does 20 more damage for each heads."
+     }
+    ],
+    "number": "6",
+    "artist": "Masakazu Fukuda",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/6/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/6/high.png"
+    }
+   },
+   {
+    "id": "tksmr-7",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "7",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/7/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/7/high.png"
+    }
+   },
+   {
+    "id": "tksmr-8",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "8",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/8/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/8/high.png"
+    }
+   },
+   {
+    "id": "tksmr-9",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "9",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/9/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/9/high.png"
+    }
+   },
+   {
+    "id": "tksmr-10",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "10",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/10/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/10/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesTo": [
+     "Golbat"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     41
+    ],
+    "id": "tksmr-11",
+    "name": "Zubat",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Astonish",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Choose a random card from your opponent's hand. Your opponent reveals that card and shuffles it into their deck."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "11",
+    "artist": "Satoshi Shirai",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/11/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/11/high.png"
+    }
+   },
+   {
+    "id": "tksmr-12",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "12",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/12/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/12/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Fearow"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     21
+    ],
+    "id": "tksmr-13",
+    "name": "Spearow",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Peck Bugs",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10+",
+      "text": "If your opponent's Active Pokémon is a Grass Pokémon, this attack does 30 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "13",
+    "artist": "Yukiko Baba",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/13/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/13/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesTo": [
+     "Raichu"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     25
+    ],
+    "id": "tksmr-14",
+    "name": "Pikachu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Tail Whap",
+      "cost": [],
+      "convertedEnergyCost": 0,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Spark",
+      "cost": [],
+      "convertedEnergyCost": 0,
+      "damage": "20",
+      "text": "This attack does 10 damage to 1 of your opponent’s Benched Pokémon. (Don’t apply Weakness and Resistance for Benched Pokémon.)"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "14",
+    "artist": "kodama",
+    "flavorText": "A plan was recently announced to gather many Pikachu and make an electric power plant.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/14/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/14/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Heal 30 damage from 1 of your Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tksmr-15",
+    "name": "Potion",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "15",
+    "artist": "Toyste Beach",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/15/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/15/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesTo": [
+     "Charjabug"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     736
+    ],
+    "id": "tksmr-16",
+    "name": "Grubbin",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Vice Grip",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "16",
+    "artist": "Akira Komayama",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/16/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/16/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Pikachu",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     26
+    ],
+    "id": "tksmr-17",
+    "name": "Alolan Raichu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "110",
+    "attacks": [
+     {
+      "name": "Quick Attack",
+      "cost": [],
+      "convertedEnergyCost": 0,
+      "damage": "10+",
+      "text": "Flip a coin. If heads, this attack does 30 more damage."
+     },
+     {
+      "name": "Electric Surfer",
+      "cost": [],
+      "convertedEnergyCost": 0,
+      "damage": "70",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "17",
+    "artist": "5ban Graphics",
+    "flavorText": "It only evolves to this form in the Alola region. According to researchers, its diet is one of the causes of this change.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/17/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/17/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesFrom": "Stufful",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     760
+    ],
+    "id": "tksmr-18",
+    "name": "Bewear",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "130",
+    "attacks": [
+     {
+      "name": "Bear Hug",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "40",
+      "text": "The Defending Pokémon can't retreat during your opponent's next turn."
+     },
+     {
+      "name": "Superpower",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "80+",
+      "text": "You may do 40 more damage. If you do, this Pokémon does 20 damage to itself."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "18",
+    "artist": "kirisAki",
+    "rarity": "Rare",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/18/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/18/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Draw 3 cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "tksmr-19",
+    "name": "Hau",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "number": "19",
+    "artist": "Ken Sugimori",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/19/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/19/high.png"
+    }
+   },
+   {
+    "id": "tksmr-20",
+    "name": "Psychic Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "20",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/20/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/20/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Look at the top 7 cards of your deck. You may reveal a Pokémon you find there and put it into your hand. Shuffle the other cards back into your deck.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tksmr-21",
+    "name": "Great Ball",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "21",
+    "artist": "Ryo Ueda",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/21/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/21/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesTo": [
+     "Hypno"
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     96
+    ],
+    "id": "tksmr-22",
+    "name": "Drowzee",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Psychic Boom",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10×",
+      "text": "This attack does 10 damage times the amount of Energy attached to your opponent's Active Pokémon."
+     },
+     {
+      "name": "Headbutt",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "22",
+    "artist": "Suwama Chiaki",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/22/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/22/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Draw 3 cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "tksmr-23",
+    "name": "Hau",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "number": "23",
+    "artist": "Ken Sugimori",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/23/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/23/high.png"
+    }
+   },
+   {
+    "id": "tksmr-24",
+    "name": "Psychic Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "24",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/24/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/24/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Look at the top 7 cards of your deck. You may reveal a Pokémon you find there and put it into your hand. Shuffle the other cards back into your deck.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tksmr-25",
+    "name": "Great Ball",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "25",
+    "artist": "Ryo Ueda",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/25/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/25/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     777
+    ],
+    "id": "tksmr-26",
+    "name": "Togedemaru",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Defense Curl",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Flip a coin. If heads, prevent all damage done to this Pokémon by attacks during your opponent's next turn."
+     },
+     {
+      "name": "Discharge",
+      "cost": [
+       "Lightning"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30×",
+      "text": "Discard all Lightning Energy from this Pokémon. This attack does 30 damage for each card you discarded in this way."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "26",
+    "artist": "Megumi Mizutani",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/26/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/26/high.png"
+    }
+   },
+   {
+    "id": "tksmr-27",
+    "name": "Psychic Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "27",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/27/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/27/high.png"
+    }
+   },
+   {
+    "id": "tksmr-28",
+    "name": "Psychic Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "28",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/28/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/28/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesTo": [
+     "Raichu"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     25
+    ],
+    "id": "tksmr-29",
+    "name": "Pikachu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Tail Whap",
+      "cost": [],
+      "convertedEnergyCost": 0,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Spark",
+      "cost": [],
+      "convertedEnergyCost": 0,
+      "damage": "20",
+      "text": "This attack does 10 damage to 1 of your opponent’s Benched Pokémon. (Don’t apply Weakness and Resistance for Benched Pokémon.)"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "29",
+    "artist": "kodama",
+    "flavorText": "A plan was recently announced to gather many Pikachu and make an electric power plant.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/29/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/29/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Pikachu",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     26
+    ],
+    "id": "tksmr-30",
+    "name": "Alolan Raichu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "110",
+    "attacks": [
+     {
+      "name": "Quick Attack",
+      "cost": [],
+      "convertedEnergyCost": 0,
+      "damage": "10+",
+      "text": "Flip a coin. If heads, this attack does 30 more damage."
+     },
+     {
+      "name": "Electric Surfer",
+      "cost": [],
+      "convertedEnergyCost": 0,
+      "damage": "70",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "30",
+    "artist": "5ban Graphics",
+    "flavorText": "It only evolves to this form in the Alola region. According to researchers, its diet is one of the causes of this change.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-r/30/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-r/30/high.png"
+    }
+   }
+  ]
+ }
+}

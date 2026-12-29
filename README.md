@@ -59,23 +59,29 @@ Search supports everything in the original docs: words, `"phrases"`, wildcards, 
 - Prices belong to the ordinary print of each card. The original sometimes used a rarer print, such as the shadowless Base Set. Every link agrees with the shop's own list on name and number, or name and attacks. A card that cannot be told apart from another print has no price: about 1 in 75 at TCGplayer and 1 in 60 at Cardmarket.
 - `/v1` card and set details, searches and errors are tested against 9 recorded responses. The original v1 stopped getting new sets, returned searches in no fixed order and had older wording for some card fields; here it serves every set with the current data.
 
-## Adding new sets
+## Keeping the cards up to date
 
-The original data stops at Delta Reign (November 2026). New sets can be converted from [TCGdex](https://github.com/tcgdex/cards-database):
+The original data stops at Delta Reign (November 2026). One command brings in what is new:
 
 ```bash
 npm install
-git clone --depth 1 https://github.com/tcgdex/cards-database ../tcgdex
-npm run import-set -- ../tcgdex me07 me7     # TCGdex set ID, then the ID to use here
+npm run update-cards
 ```
 
-This writes `extra/me7.json`. Check it before you commit it: set the Expanded legality by hand (Standard follows from the regulation mark), and look for missing flavor text or rules.
+1. **Find:** compares our cards with [TCGdex](https://github.com/tcgdex/cards-database) and converts the ones we lack into this API's format, in `imported/`.
+2. **Check:** leaves out cards without HP, attacks or text, and new sets with too many holes. A set shown as complete when it is not would mislead apps.
+3. **Link:** matches each card with the shops' own product lists, and fills in missing artists and Pokédex numbers.
+4. **Report:** lists what was left out, and what TCGplayer sells that we still lack.
+
+A GitHub workflow does this every Monday. When something changes, it puts the result on a branch and opens an issue, and a person checks it before it reaches `main`. Servers get new cards when they update to the new version.
+
+To set how a set is named or to leave one out, edit `scripts/sets.ts`. To fix a card, use `corrections/`. Files in `imported/` are written again each time.
 
 ## Where the data comes from
 
 - **Cards:** [PokemonTCG/pokemon-tcg-data](https://github.com/PokemonTCG/pokemon-tcg-data), downloaded at a fixed version. That repository has no license file, so this project does not include a copy.
 - **35 promo cards** missing from that repository (`extra/recovered.json`), saved from the original API.
-- **New sets, picture links, and artists, Pokédex numbers and flavor text the source leaves out:** TCGdex, MIT licensed. See `NOTICE`. `npm run fill-gaps -- <TCGdex clone>` fills the gaps again.
+- **New sets and promos (`imported/`), picture links, and artists, Pokédex numbers and flavor text the source leaves out:** TCGdex, MIT licensed. See `NOTICE`. `npm run fill-gaps -- <TCGdex clone>` fills the gaps again.
 - **Corrections:** made by hand, in `corrections/`. These win over everything else.
 - **Price links:** `npm run mapping -- <TCGdex clone>` takes TCGdex's suggestions and checks each one against the shops' product lists.
 - **Prices:** [tcgcsv.com](https://tcgcsv.com) for TCGplayer and Cardmarket's public price guide. Each server downloads its own copy. Check both sites' terms before you use prices commercially.

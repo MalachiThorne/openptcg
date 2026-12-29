@@ -1,0 +1,309 @@
+{
+ "sets": [
+  {
+   "id": "ex5pt5",
+   "name": "Poké Card Creator Pack",
+   "series": "EX",
+   "printedTotal": 5,
+   "total": 5,
+   "legalities": {
+    "unlimited": "Legal"
+   },
+   "releaseDate": "2004/07/01",
+   "updatedAt": "2004/07/01 00:00:00",
+   "images": {
+    "symbol": "https://assets.tcgdex.net/en/ex/ex5.5/symbol.png",
+    "logo": "https://assets.tcgdex.net/en/ex/ex5.5/logo.png"
+   }
+  }
+ ],
+ "cards": {
+  "ex5pt5": [
+   {
+    "id": "ex5pt5-1",
+    "name": "Treecko",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Tackle",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Poison Claws",
+      "cost": [
+       "Grass",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "30",
+      "text": "The Defending Pokémon is now Poisoned."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Water",
+      "value": "-30"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "1",
+    "artist": "Mark Kraus",
+    "nationalPokedexNumbers": [
+     252
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/ex/ex5.5/1/low.png",
+     "large": "https://assets.tcgdex.net/en/ex/ex5.5/1/high.png"
+    }
+   },
+   {
+    "id": "ex5pt5-2",
+    "name": "Wurmple",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Gooey Thread",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": "The Defending Pokémon can't retreat until the end of your opponent's next turn."
+     },
+     {
+      "name": "Poison Claws",
+      "cost": [
+       "Grass",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "40",
+      "text": "Flip a coin. If tails, this attack does nothing."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "2",
+    "artist": "Katie Gross",
+    "nationalPokedexNumbers": [
+     265
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/ex/ex5.5/2/low.png",
+     "large": "https://assets.tcgdex.net/en/ex/ex5.5/2/high.png"
+    }
+   },
+   {
+    "id": "ex5pt5-3",
+    "name": "Torchic",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Super Singe",
+      "cost": [
+       "Fire"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": "The Defending Pokémon is now Burned."
+     },
+     {
+      "name": "Flamethrower",
+      "cost": [
+       "Fire",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "40",
+      "text": "Discard a Fire Energy card attached to Torchic."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "3",
+    "artist": "May Do",
+    "nationalPokedexNumbers": [
+     255
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/ex/ex5.5/3/low.png",
+     "large": "https://assets.tcgdex.net/en/ex/ex5.5/3/high.png"
+    }
+   },
+   {
+    "id": "ex5pt5-4",
+    "name": "Mudkip",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Tail Rap",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10×",
+      "text": "Flip 2 coins. This attack does 10 damage times the number of heads."
+     },
+     {
+      "name": "Hypno Splash",
+      "cost": [
+       "Water",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "30",
+      "text": "The Defending Pokémon is now Asleep."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "4",
+    "artist": "Rowan Laidlaw",
+    "nationalPokedexNumbers": [
+     258
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/ex/ex5.5/4/low.png",
+     "large": "https://assets.tcgdex.net/en/ex/ex5.5/4/high.png"
+    }
+   },
+   {
+    "id": "ex5pt5-5",
+    "name": "Pikachu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Lightning"
+    ],
+    "attacks": [
+     {
+      "name": "Thundershock",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": "Flip a coin. If heads, the Defending Pokémon is now Paralyzed."
+     },
+     {
+      "name": "Hypno Splash",
+      "cost": [
+       "Lightning",
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "60",
+      "text": "Discard all Lightning Energy cards attached to Pikachu or this attack does nothing."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "5",
+    "artist": "Sylvia Forrest",
+    "nationalPokedexNumbers": [
+     25
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/ex/ex5.5/5/low.png",
+     "large": "https://assets.tcgdex.net/en/ex/ex5.5/5/high.png"
+    }
+   }
+  ]
+ }
+}

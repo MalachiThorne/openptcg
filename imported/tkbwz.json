@@ -1,0 +1,1148 @@
+{
+ "sets": [
+  {
+   "id": "tkbwz",
+   "name": "BW Trainer Kit Zoroark",
+   "series": "Black & White",
+   "printedTotal": 30,
+   "total": 30,
+   "legalities": {
+    "unlimited": "Legal",
+    "expanded": "Legal"
+   },
+   "ptcgoCode": "TK5Z",
+   "releaseDate": "2011/09/01",
+   "updatedAt": "2011/09/01 00:00:00",
+   "images": {
+    "symbol": "https://assets.tcgdex.net/en/tk/tk-bw-z/symbol.png",
+    "logo": "https://assets.tcgdex.net/en/tk/tk-bw-z/logo.png"
+   }
+  }
+ ],
+ "cards": {
+  "tkbwz": [
+   {
+    "types": [
+     "Darkness"
+    ],
+    "evolvesTo": [
+     "Liepard"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Psychic",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     509
+    ],
+    "id": "tkbwz-1",
+    "name": "Purrloin",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Scratch",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Slash",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "1",
+    "artist": "Kagemaru Himeno",
+    "flavorText": "Its cute act is a ruse. When victims let down their guard, they find their items taken. It attacks with sharp claws.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/1/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/1/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesFrom": "Patrat",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     505
+    ],
+    "id": "tkbwz-2",
+    "name": "Watchog",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Confuse Ray",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "",
+      "text": "The Defending Pokémon is now Confused."
+     },
+     {
+      "name": "Hyper Fang",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "60",
+      "text": "Flip a coin. If tails, this attack does nothing."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "2",
+    "artist": "match",
+    "flavorText": "They make the patterns on their bodies shine in order to threaten predators. Keen eyesight lets them see in the dark.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/2/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/2/high.png"
+    }
+   },
+   {
+    "id": "tkbwz-3",
+    "name": "Darkness Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "3",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/3/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/3/high.png"
+    }
+   },
+   {
+    "id": "tkbwz-4",
+    "name": "Minccino",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Colorless"
+    ],
+    "attacks": [
+     {
+      "name": "Tail Slap",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10x",
+      "text": "Flip 2 coins. This attack does 10 damage times the number of heads."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "4",
+    "artist": "sui",
+    "flavorText": "They greet one another by rubbing each other with their tails, which are always kept well groomed and clean.",
+    "nationalPokedexNumbers": [
+     572
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/4/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/4/high.png"
+    }
+   },
+   {
+    "id": "tkbwz-5",
+    "name": "Darkness Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "5",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/5/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/5/high.png"
+    }
+   },
+   {
+    "id": "tkbwz-6",
+    "name": "Darkness Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "6",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/6/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/6/high.png"
+    }
+   },
+   {
+    "id": "tkbwz-7",
+    "name": "Darkness Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "7",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/7/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/7/high.png"
+    }
+   },
+   {
+    "id": "tkbwz-8",
+    "name": "Darkness Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "8",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/8/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/8/high.png"
+    }
+   },
+   {
+    "id": "tkbwz-9",
+    "name": "Darkness Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "9",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/9/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/9/high.png"
+    }
+   },
+   {
+    "id": "tkbwz-10",
+    "name": "Darkness Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "10",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/10/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/10/high.png"
+    }
+   },
+   {
+    "rules": [
+     "During this turn, your Pokémon’s attacks do 10 more damage to the Active Pokémon (before applying Weakness and Resistance).",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkbwz-11",
+    "name": "PlusPower",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "11",
+    "artist": "5ban Graphics",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/11/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/11/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Watchog"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     504
+    ],
+    "id": "tkbwz-12",
+    "name": "Patrat",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Tackle",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Bite",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "12",
+    "artist": "Kagemaru Himeno",
+    "flavorText": "Using food stored in cheek pouches, they can keep watch for days. They use their tails to communicate with others.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/12/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/12/high.png"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "evolvesTo": [
+     "Zoroark"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Psychic",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     570
+    ],
+    "id": "tkbwz-13",
+    "name": "Zorua",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Lunge",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": "Flip a coin. If tails, this attack does nothing."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "13",
+    "artist": "Kouki Saitou",
+    "flavorText": "To protect themselves from danger, they hide their true identities by transforming into people and Pokémon.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/13/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/13/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Tranquill"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     519
+    ],
+    "id": "tkbwz-14",
+    "name": "Pidove",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Quick Attack",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10+",
+      "text": "Flip a coin. If heads, this attack does 10 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "14",
+    "artist": "Masakazu Fukuda",
+    "flavorText": "Each follows its Trainer's orders as best it can, but they sometimes fail to understand complicated commands.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/14/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/14/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesFrom": "Pidove",
+    "evolvesTo": [
+     "Unfezant"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     520
+    ],
+    "id": "tkbwz-15",
+    "name": "Tranquill",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Gust",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Quick Attack",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20+",
+      "text": "Flip a coin. If heads, this attack does 30 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "15",
+    "artist": "Kouki Saitou",
+    "flavorText": "It can return to its Trainer's location regardless of the distance separating them.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/15/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/15/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Put 2 basic Energy cards from your discard pile into your hand.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkbwz-16",
+    "name": "Energy Retrieval",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "16",
+    "artist": "Kent Kanetsuna",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/16/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/16/high.png"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "evolvesFrom": "Zorua",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Psychic",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     571
+    ],
+    "id": "tkbwz-17",
+    "name": "Zoroark",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "100",
+    "attacks": [
+     {
+      "name": "Fury Swipes",
+      "cost": [
+       "Darkness"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20×",
+      "text": "Flip 3 coins. This attack does 20 damage times the number of heads."
+     },
+     {
+      "name": "Night Daze",
+      "cost": [
+       "Darkness",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "80",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "17",
+    "artist": "Shin Nagasawa",
+    "flavorText": "Bonds between these Pokémon are very strong. It protects the safety of its pack by tricking its opponents.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/17/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/17/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Reveal a Pokémon in your hand and put it on top of your deck. If you do, search your deck for a Pokémon, reveal it, and put it into your hand. Shuffle your deck afterward.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkbwz-18",
+    "name": "Pokémon Communication",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "18",
+    "artist": "5ban Graphics",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/18/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/18/high.png"
+    }
+   },
+   {
+    "id": "tkbwz-19",
+    "name": "Minccino",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Colorless"
+    ],
+    "attacks": [
+     {
+      "name": "Tail Slap",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10x",
+      "text": "Flip 2 coins. This attack does 10 damage times the number of heads."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "19",
+    "artist": "sui",
+    "flavorText": "They greet one another by rubbing each other with their tails, which are always kept well groomed and clean.",
+    "nationalPokedexNumbers": [
+     572
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/19/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/19/high.png"
+    }
+   },
+   {
+    "id": "tkbwz-20",
+    "name": "Darkness Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "20",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/20/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/20/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Tranquill"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     519
+    ],
+    "id": "tkbwz-21",
+    "name": "Pidove",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Quick Attack",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10+",
+      "text": "Flip a coin. If heads, this attack does 10 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "21",
+    "artist": "Masakazu Fukuda",
+    "flavorText": "Each follows its Trainer's orders as best it can, but they sometimes fail to understand complicated commands.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/21/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/21/high.png"
+    }
+   },
+   {
+    "id": "tkbwz-22",
+    "name": "Darkness Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "22",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/22/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/22/high.png"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "evolvesTo": [
+     "Zoroark"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Psychic",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     570
+    ],
+    "id": "tkbwz-23",
+    "name": "Zorua",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Lunge",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": "Flip a coin. If tails, this attack does nothing."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "23",
+    "artist": "Kouki Saitou",
+    "flavorText": "To protect themselves from danger, they hide their true identities by transforming into people and Pokémon.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/23/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/23/high.png"
+    }
+   },
+   {
+    "id": "tkbwz-24",
+    "name": "Darkness Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "24",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/24/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/24/high.png"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "evolvesTo": [
+     "Liepard"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Psychic",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     509
+    ],
+    "id": "tkbwz-25",
+    "name": "Purrloin",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Scratch",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Slash",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "25",
+    "artist": "Kagemaru Himeno",
+    "flavorText": "Its cute act is a ruse. When victims let down their guard, they find their items taken. It attacks with sharp claws.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/25/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/25/high.png"
+    }
+   },
+   {
+    "id": "tkbwz-26",
+    "name": "Darkness Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "26",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/26/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/26/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Search your deck for a basic Energy card, reveal it, and put it into your hand. Shuffle your deck afterward.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkbwz-27",
+    "name": "Energy Search",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "27",
+    "artist": "Ryo Ueda",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/27/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/27/high.png"
+    }
+   },
+   {
+    "id": "tkbwz-28",
+    "name": "Darkness Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "28",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/28/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/28/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Watchog"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     504
+    ],
+    "id": "tkbwz-29",
+    "name": "Patrat",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Tackle",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Bite",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "29",
+    "artist": "Kagemaru Himeno",
+    "flavorText": "Using food stored in cheek pouches, they can keep watch for days. They use their tails to communicate with others.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/29/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/29/high.png"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "evolvesFrom": "Zorua",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Psychic",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     571
+    ],
+    "id": "tkbwz-30",
+    "name": "Zoroark",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "100",
+    "attacks": [
+     {
+      "name": "Fury Swipes",
+      "cost": [
+       "Darkness"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20×",
+      "text": "Flip 3 coins. This attack does 20 damage times the number of heads."
+     },
+     {
+      "name": "Night Daze",
+      "cost": [
+       "Darkness",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "80",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "30",
+    "artist": "Shin Nagasawa",
+    "flavorText": "Bonds between these Pokémon are very strong. It protects the safety of its pack by tricking its opponents.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-bw-z/30/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-bw-z/30/high.png"
+    }
+   }
+  ]
+ }
+}

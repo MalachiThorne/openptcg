@@ -9,7 +9,7 @@
     "data": "node scripts/fetch-data.ts",
     "mapping": "node scripts/build-mapping.ts",
     "fill-gaps": "node scripts/fill-gaps.ts",
-    "import-set": "node scripts/import-tcgdex.ts",
+    "update-cards": "node scripts/update.ts",
     "start": "node src/server.ts",
     "test": "node --test \"test/*.test.ts\"",
     "typecheck": "tsc"

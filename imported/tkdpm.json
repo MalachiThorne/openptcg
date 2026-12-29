@@ -1,0 +1,562 @@
+{
+ "sets": [
+  {
+   "id": "tkdpm",
+   "name": "DP Trainer Kit Manaphy",
+   "series": "Diamond & Pearl",
+   "printedTotal": 12,
+   "total": 12,
+   "legalities": {
+    "unlimited": "Legal"
+   },
+   "ptcgoCode": "TK3M",
+   "releaseDate": "2007/09/01",
+   "updatedAt": "2007/09/01 00:00:00",
+   "images": {
+    "symbol": "https://assets.tcgdex.net/en/tk/tk-dp-m/symbol.png",
+    "logo": "https://assets.tcgdex.net/en/tk/tk-dp-m/logo.png"
+   }
+  }
+ ],
+ "cards": {
+  "tkdpm": [
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesTo": [
+     "Floatzel"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "+10"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     418
+    ],
+    "id": "tkdpm-1",
+    "name": "Buizel",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Splash About",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10+",
+      "text": "If Buizel has less Energy attached to it than the Defending Pokémon, this attack does 10 damage plus 10 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "1",
+    "artist": "Ken Sugimori",
+    "flavorText": "It has a flotation that is like an inflatable collar. It floats on water with its head out.",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-m/1/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-m/1/high.png"
+    }
+   },
+   {
+    "id": "tkdpm-2",
+    "name": "Floatzel",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Buizel",
+    "attacks": [
+     {
+      "name": "Screw Tail",
+      "cost": [
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": "Flip a coin. If heads, discard an Energy attached to the Defending Pokémon."
+     },
+     {
+      "name": "Water Gun",
+      "cost": [
+       "Water",
+       "Water"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "40",
+      "text": "Does 40 damage plus 20 more damage for each Water Energy attached to Floatzel but not used to pay for this attack's Energy cost. You can't add more than 40 damage in this way."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "+20"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "2",
+    "artist": "Masahiko Ishii",
+    "flavorText": "It floats using its well-developed floation sac. It assists in the rescues of drowning people.",
+    "nationalPokedexNumbers": [
+     419
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-m/2/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-m/2/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesTo": [
+     "Seaking"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "+10"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     118
+    ],
+    "id": "tkdpm-3",
+    "name": "Goldeen",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Horn Attack",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Take Down",
+      "cost": [
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": "Goldeen does 10 damage to itself."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "3",
+    "artist": "Atsuko Nishida",
+    "flavorText": "It swims elegantly by flittering its tail fin as if it were a dress. It has the look of a queen.",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-m/3/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-m/3/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "+20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     490
+    ],
+    "id": "tkdpm-4",
+    "name": "Manaphy",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Call for Family",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your deck for a Basic Pokémon and put it onto your Bench. Shuffle your deck afterward."
+     },
+     {
+      "name": "Aqua Ring",
+      "cost": [
+       "Water",
+       "Water"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": "Switch Manaphy with 1 of your Benched Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "4",
+    "artist": "Daisuke Ito",
+    "flavorText": "Born on a cold seafloor, it will swim great distances to return to its birthplace.",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-m/4/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-m/4/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesTo": [
+     "Prinplup"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "+10"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     393
+    ],
+    "id": "tkdpm-5",
+    "name": "Piplup",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Peck",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Water Splash",
+      "cost": [
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20+",
+      "text": "Flip a coin. If heads, this attack does 20 more damage plus 10 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "5",
+    "artist": "Atsuko Nishida",
+    "flavorText": "Because it is very proud, it hates accepting food from people. Its thick down guards it from cold.",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-m/5/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-m/5/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Piplup",
+    "evolvesTo": [
+     "Empoleon"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "+20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     394
+    ],
+    "id": "tkdpm-6",
+    "name": "Prinplup",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Aqua Shower",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Does 10 damage to each of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     },
+     {
+      "name": "Brine",
+      "cost": [
+       "Water",
+       "Water"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "",
+      "text": "Choose 1 of your opponent's Pokémon that has any damage counters on it. This attack does 40 damage to that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "6",
+    "artist": "Ken Sugimori",
+    "flavorText": "It lives alone, away from others. Apparently, every one of them believes it is the most important.",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-m/6/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-m/6/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Goldeen",
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "+20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     119
+    ],
+    "id": "tkdpm-7",
+    "name": "Seaking",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Flail",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "10×",
+      "text": "Does 10 damage times the number of damage counters on Seaking."
+     },
+     {
+      "name": "Horn Drill",
+      "cost": [
+       "Water",
+       "Water"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "7",
+    "artist": "Atsuko Nishida",
+    "flavorText": "It makes its nest by hollowing out boulders in streams with its horn. It defends its eggs with its life.",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-m/7/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-m/7/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesTo": [
+     "Croconaw"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "+10"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     158
+    ],
+    "id": "tkdpm-8",
+    "name": "Totodile",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Bite",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Shining Fang",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10+",
+      "text": "If the Defending Pokémon already has any damage counters on it, this attack does 10 damage plus 10 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "8",
+    "artist": "Kouki Saitou",
+    "flavorText": "It has the habit of biting anything with its developed jaws. Even its Trainer needs to be careful.",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-m/8/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-m/8/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Look at the 7 cards from the bottom of your deck. Choose 1 Pokémon you find there, show it to your opponent, and put it into your hand. Put the remaining cards back on top of your deck. Shuffle your deck afterward.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkdpm-9",
+    "name": "Dusk Ball",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "9",
+    "artist": "Ryo Ueda",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-m/9/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-m/9/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Search your deck for a basic Energy card, show it to your opponent, and put it into your hand. Shuffle your deck afterward.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkdpm-10",
+    "name": "Energy Search",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "10",
+    "artist": "Kai Ishikawa",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-m/10/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-m/10/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Remove 2 damage counters from 1 of your Pokémon (remove 1 damage counter if that Pokémon has only 1).",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkdpm-11",
+    "name": "Potion",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "11",
+    "artist": "Shin-ichi Yoshikawa",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-m/11/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-m/11/high.png"
+    }
+   },
+   {
+    "id": "tkdpm-12",
+    "name": "Water Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "12",
+    "artist": "",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-dp-m/12/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-dp-m/12/high.png"
+    }
+   }
+  ]
+ }
+}

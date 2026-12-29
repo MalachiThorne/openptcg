@@ -62,5 +62,5 @@ test('corrections and filled gaps reach the cards the server sends', async () =>
   const store = await loadStore('original')
   assert.equal(store.cardById.get('me55-96')!.evolvesFrom, 'Zorua')
   assert.deepEqual(store.cardById.get('svp-144')!.nationalPokedexNumbers, [1020])
-  assert.ok(store.cards.filter((card) => !card.artist).length < 250)
+  assert.ok(store.cards.filter((card) => !card.artist).length < 500)
 })

@@ -1,0 +1,6663 @@
+{
+ "sets": [
+  {
+   "id": "mep",
+   "name": "Mega Evolution Black Star Promos",
+   "series": "Mega Evolution",
+   "printedTotal": 119,
+   "total": 119,
+   "legalities": {
+    "unlimited": "Legal",
+    "expanded": "Legal"
+   },
+   "ptcgoCode": "MEP",
+   "releaseDate": "2025/09/26",
+   "updatedAt": "2025/09/26 00:00:00",
+   "images": {
+    "symbol": "https://assets.tcgdex.net/en/me/mep/symbol.png",
+    "logo": "https://assets.tcgdex.net/en/me/mep/logo.png"
+   }
+  }
+ ],
+ "cards": {
+  "mep": [
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Bayleef",
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     154
+    ],
+    "id": "mep-1",
+    "name": "Meganium",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "160",
+    "abilities": [
+     {
+      "name": "Wild Growth",
+      "text": "Each Basic Grass Energy attached to all of your Pokémon provides GrassGrass Energy. The effect of Wild Growth doesn't stack.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Solar Beam",
+      "cost": [
+       "Grass",
+       "Grass",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "140",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "1",
+    "artist": "Uninori",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/001/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/001/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Drizzile",
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     818
+    ],
+    "id": "mep-2",
+    "name": "Inteleon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "150",
+    "attacks": [
+     {
+      "name": "Bring Down",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Choose a Pokémon in play (yours or your opponent's) that has the least HP remaining, except for this Pokémon, and it is Knocked Out."
+     },
+     {
+      "name": "Water Shot",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "110",
+      "text": "Discard an Energy from this Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "2",
+    "artist": "Kazumasa Yasukuni",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/002/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/002/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesFrom": "Kadabra",
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     65
+    ],
+    "id": "mep-3",
+    "name": "Alakazam",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "140",
+    "abilities": [
+     {
+      "name": "Psychic Draw",
+      "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Draw 3 cards.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Powerful Hand",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Place 2 damage counters on your opponent's Active Pokémon for each card in your hand."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "3",
+    "artist": "cochi8i",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/003/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/003/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     337
+    ],
+    "id": "mep-4",
+    "name": "Lunatone",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "110",
+    "abilities": [
+     {
+      "name": "Lunar Cycle",
+      "text": "Once during your turn, if you have Solrock in play, you may discard a Basic Fighting Energy card from your hand in order to use this Ability. Draw 3 cards. You can't use more than 1 Lunar Cycle Ability each turn.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Power Gem",
+      "cost": [
+       "Fighting",
+       "Fighting"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "4",
+    "artist": "Ounishi",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/004/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/004/high.png"
+    }
+   },
+   {
+    "id": "mep-5",
+    "name": "Drifloon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Psychic"
+    ],
+    "attacks": [
+     {
+      "name": "Pull",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Flip a coin. If heads, switch 1 of your opponent's Benched Pokémon with their Active Pokémon."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "5",
+    "artist": "Shimaris Yukichi",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     425
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/005/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/005/high.png"
+    }
+   },
+   {
+    "id": "mep-6",
+    "name": "Drifblim",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "110",
+    "types": [
+     "Psychic"
+    ],
+    "evolvesFrom": "Drifloon",
+    "attacks": [
+     {
+      "name": "Disruptive Wind",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Your opponent's Active Pokémon is now Confused."
+     },
+     {
+      "name": "Balloon Return",
+      "cost": [
+       "Psychic",
+       "Psychic"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "110",
+      "text": "Put this Pokémon and all attached cards into your hand."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "6",
+    "artist": "Shimaris Yukichi",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     426
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/006/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/006/high.png"
+    }
+   },
+   {
+    "id": "mep-7",
+    "name": "Psyduck",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Water"
+    ],
+    "abilities": [
+     {
+      "name": "Damp",
+      "text": "Pokémon in play (both yours and your opponent's) lose all Abilities that require those Pokémon to be Knocked Out.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Collision",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "7",
+    "artist": "Jiro Sasumo",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     54
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/007/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/007/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Psyduck",
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     55
+    ],
+    "id": "mep-8",
+    "name": "Golduck",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "120",
+    "abilities": [
+     {
+      "name": "Damp",
+      "text": "Pokémon in play (both yours and your opponent's) lose all Abilities that require those Pokémon to be Knocked Out.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Hydro Pump",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "60+",
+      "text": "This attack does 20 more damage for each Water Energy attached to this Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "8",
+    "artist": "Jiro Sasumo",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/008/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/008/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesFrom": "Kadabra",
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     65
+    ],
+    "id": "mep-9",
+    "name": "Alakazam",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "140",
+    "abilities": [
+     {
+      "name": "Psychic Draw",
+      "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Draw 3 cards.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Powerful Hand",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Place 2 damage counters on your opponent's Active Pokémon for each card in your hand."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "9",
+    "artist": "Aya Kusube",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/009/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/009/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     447
+    ],
+    "id": "mep-10",
+    "name": "Riolu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Accelerating Stab",
+      "cost": [
+       "Fighting"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30",
+      "text": "During your next turn, this Pokémon can't use Accelerating Stab."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "10",
+    "artist": "GOSSAN",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/010/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/010/high.png"
+    }
+   },
+   {
+    "types": [
+     "Dragon"
+    ],
+    "rules": [
+     "Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards."
+    ],
+    "nationalPokedexNumbers": [
+     380
+    ],
+    "id": "mep-11",
+    "name": "Mega Latias ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "MEGA",
+     "ex"
+    ],
+    "hp": "280",
+    "attacks": [
+     {
+      "name": "Strafe",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "40",
+      "text": "You may switch this Pokémon with 1 of your Benched Pokémon."
+     },
+     {
+      "name": "Illusory Impulse",
+      "cost": [
+       "Fire",
+       "Psychic",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "300",
+      "text": "Discard all Energy from this Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "11",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/011/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/011/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesFrom": "Riolu",
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards.",
+     "Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     448
+    ],
+    "id": "mep-12",
+    "name": "Mega Lucario ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1",
+     "MEGA",
+     "ex"
+    ],
+    "hp": "340",
+    "attacks": [
+     {
+      "name": "Aura Jab",
+      "cost": [
+       "Fighting"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "130",
+      "text": "Attach up to 3 Basic Fighting Energy cards from your discard pile to your Benched Pokémon in any way you like."
+     },
+     {
+      "name": "Mega Brave",
+      "cost": [
+       "Fighting",
+       "Fighting"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "270",
+      "text": "During your next turn, this Pokémon can't use Mega Brave."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "12",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/012/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/012/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Ivysaur",
+    "rules": [
+     "Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     3
+    ],
+    "id": "mep-13",
+    "name": "Mega Venusaur ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2",
+     "MEGA",
+     "ex"
+    ],
+    "hp": "380",
+    "abilities": [
+     {
+      "name": "Solar Transfer",
+      "text": "As often as you like during your turn, you may use this Ability. Move a Basic Grass Energy from 1 of your Pokémon to another of your Pokémon.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Jungle Dump",
+      "cost": [
+       "Grass",
+       "Grass",
+       "Grass",
+       "Grass"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "240",
+      "text": "Heal 30 damage from this Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 4,
+    "number": "13",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/013/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/013/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "evolvesFrom": "Charcadet",
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     937
+    ],
+    "id": "mep-14",
+    "name": "Ceruledge",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "140",
+    "attacks": [
+     {
+      "name": "Infernal Slash",
+      "cost": [
+       "Fire"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "220",
+      "text": "Discard 4 Basic Fire Energy cards from your hand. If you can't discard 4 cards in this way, this attack does nothing."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "14",
+    "artist": "Anesaki Dynamic",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/014/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/014/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     888
+    ],
+    "id": "mep-15",
+    "name": "Zacian",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "130",
+    "attacks": [
+     {
+      "name": "Limit Break",
+      "cost": [
+       "Psychic",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "50+",
+      "text": "If your opponent has 3 or fewer Prize cards remaining, this attack does 90 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "15",
+    "artist": "Shiburingaru",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/015/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/015/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesFrom": "Vibrava",
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     330
+    ],
+    "id": "mep-16",
+    "name": "Flygon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "150",
+    "abilities": [
+     {
+      "name": "Sandy Flapping",
+      "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. You may also use this Ability if this Pokémon is in the Active Spot and is Knocked Out by damage from an attack from your opponent's Pokémon. Discard the top 2 cards of your opponent's deck.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Cutting Wind",
+      "cost": [
+       "Fighting",
+       "Fighting"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "130",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "16",
+    "artist": "Oswaldo KATO",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/016/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/016/high.png"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "evolvesFrom": "Toxel",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     849
+    ],
+    "id": "mep-17",
+    "name": "Toxtricity",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "140",
+    "abilities": [
+     {
+      "name": "Sinister Surge",
+      "text": "Once during your turn, you may use this Ability. Search your deck for a Basic Darkness Energy card and attach it to 1 of your Benched Darkness Pokémon. Then, shuffle your deck. If you attached Energy to a Pokémon in this way, place 2 damage counters on that Pokémon.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Gentle Slap",
+      "cost": [
+       "Darkness",
+       "Darkness",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "100",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "17",
+    "artist": "Krgc",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/017/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/017/high.png"
+    }
+   },
+   {
+    "id": "mep-18",
+    "name": "Cottonee",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Psychic"
+    ],
+    "attacks": [
+     {
+      "name": "Collect",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Draw a card."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "18",
+    "artist": "Kariya",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     546
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/018/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/018/high.png"
+    }
+   },
+   {
+    "id": "mep-19",
+    "name": "Whimsicott",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "types": [
+     "Psychic"
+    ],
+    "evolvesFrom": "Cottonee",
+    "attacks": [
+     {
+      "name": "Healing Fluff",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Heal all damage from 1 of your Benched Pokémon."
+     },
+     {
+      "name": "U-turn",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "50",
+      "text": "Switch this Pokémon with 1 of your Benched Pokémon."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "19",
+    "artist": "Yuka Tanaka",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     547
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/019/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/019/high.png"
+    }
+   },
+   {
+    "id": "mep-20",
+    "name": "Sneasel",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Darkness"
+    ],
+    "attacks": [
+     {
+      "name": "Dig Claws",
+      "cost": [
+       "Darkness"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Scratch",
+      "cost": [
+       "Darkness",
+       "Darkness"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "20",
+    "artist": "Souichirou Gunjima",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     215
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/020/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/020/high.png"
+    }
+   },
+   {
+    "id": "mep-21",
+    "name": "Weavile",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "types": [
+     "Darkness"
+    ],
+    "evolvesFrom": "Sneasel",
+    "attacks": [
+     {
+      "name": "Retaliatory Claw",
+      "cost": [
+       "Darkness",
+       "Darkness"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20+",
+      "text": "If this Pokémon's remaining HP is 50 or less, this attack does 170 more damage."
+     },
+     {
+      "name": "Cut",
+      "cost": [
+       "Darkness",
+       "Darkness"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "60",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "21",
+    "artist": "matazo",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     461
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/021/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/021/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     935
+    ],
+    "id": "mep-22",
+    "name": "Charcadet",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Gather Strength",
+      "cost": [
+       "Fire"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+     },
+     {
+      "name": "Chop",
+      "cost": [
+       "Fire"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "22",
+    "artist": "Teeziro",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/022/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/022/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "evolvesFrom": "Charmeleon",
+    "rules": [
+     "Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     6
+    ],
+    "id": "mep-23",
+    "name": "Mega Charizard X ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2",
+     "MEGA",
+     "ex"
+    ],
+    "hp": "360",
+    "attacks": [
+     {
+      "name": "Inferno X",
+      "cost": [
+       "Fire",
+       "Fire"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "90×",
+      "text": "Discard any amount of [R] Energy from among your Pokémon, and this attack does 90 damage for each card you discarded in this way."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "23",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/023/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/023/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     741
+    ],
+    "id": "mep-24",
+    "name": "Oricorio ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "ex"
+    ],
+    "hp": "190",
+    "abilities": [
+     {
+      "name": "Excited Turbo",
+      "text": "As often as you like during your turn, if you have any Fire Mega Evolution Pokémon ex in play, you may use this Ability. Attach a Basic Fire Energy card from your hand to 1 of your Benched Fire Pokémon.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Fire Wing",
+      "cost": [
+       "Fire",
+       "Fire",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "110",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "24",
+    "artist": "Shinji Kanda",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/024/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/024/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "rules": [
+     "Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     115
+    ],
+    "id": "mep-25",
+    "name": "Mega Kangaskhan ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "MEGA",
+     "ex"
+    ],
+    "hp": "300",
+    "abilities": [
+     {
+      "name": "Run Errand",
+      "text": "Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. Draw 2 cards. You can't use more than 1 Run Errand Ability each turn.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Rapid-Fire Combo",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "200+",
+      "text": "Flip a coin until you get tails. This attack does 50 more damage for each heads."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "25",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/025/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/025/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     648
+    ],
+    "id": "mep-26",
+    "name": "Meloetta",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Soothing Melody",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Heal 120 damage from 1 of your Benched Psychic Pokémon."
+     },
+     {
+      "name": "Magical Shot",
+      "cost": [
+       "Psychic",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "26",
+    "artist": "Keisin",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/026/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/026/high.png"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "evolvesFrom": "Gastly",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     93
+    ],
+    "id": "mep-27",
+    "name": "Haunter",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "100",
+    "attacks": [
+     {
+      "name": "Spooky Shot",
+      "cost": [
+       "Darkness"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "40",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "27",
+    "artist": "Arai Kiriko",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/027/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/027/high.png"
+    }
+   },
+   {
+    "id": "mep-28",
+    "name": "Celebratory Fanfare",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Stadium"
+    ],
+    "rules": [
+     "Once during each player's turn, that player may heal 10 damage from each of their Pokémon. If a player healed any damage in this way, their turn ends.",
+     "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+    ],
+    "number": "28",
+    "artist": "Yuu Nishida",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/028/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/028/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "evolvesFrom": "Charmeleon",
+    "rules": [
+     "Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     6
+    ],
+    "id": "mep-29",
+    "name": "Mega Charizard X ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2",
+     "MEGA",
+     "ex"
+    ],
+    "hp": "360",
+    "attacks": [
+     {
+      "name": "Inferno X",
+      "cost": [
+       "Fire",
+       "Fire"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "90×",
+      "text": "Discard any amount of [R] Energy from among your Pokémon, and this attack does 90 damage for each card you discarded in this way."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "29",
+    "artist": "takuyoa",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/029/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/029/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "evolvesFrom": "Charmeleon",
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards.",
+     "Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     6
+    ],
+    "id": "mep-30",
+    "name": "Mega Charizard Y ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2",
+     "MEGA",
+     "ex"
+    ],
+    "hp": "360",
+    "attacks": [
+     {
+      "name": "Explosion Y",
+      "cost": [
+       "Fire",
+       "Fire",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "",
+      "text": "Discard 3 Energy from this Pokémon, and this attack does 280 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "30",
+    "artist": "Ultimateinudog",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/030/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/030/high.png"
+    }
+   },
+   {
+    "types": [
+     "Dragon"
+    ],
+    "nationalPokedexNumbers": [
+     644
+    ],
+    "id": "mep-31",
+    "name": "N's Zekrom",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "130",
+    "attacks": [
+     {
+      "name": "Shred",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "70",
+      "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+     },
+     {
+      "name": "Rampaging Thunder",
+      "cost": [
+       "Fire",
+       "Lightning",
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "250",
+      "text": "During your next turn, this Pokémon can't use attacks."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "31",
+    "artist": "Bun Toujo",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/031/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/031/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesFrom": "Kirlia",
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards.",
+     "Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     282
+    ],
+    "id": "mep-32",
+    "name": "Mega Gardevoir ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2",
+     "MEGA",
+     "ex"
+    ],
+    "hp": "360",
+    "attacks": [
+     {
+      "name": "Overflowing Wishes",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "For each of your Benched Pokémon, search your deck for a Basic Psychic Energy card and attach it to that Pokémon. Then, shuffle your deck."
+     },
+     {
+      "name": "Mega Symphonia",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "50×",
+      "text": "This attack does 50 damage for each Psychic Energy attached to all of your Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "32",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/032/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/032/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesFrom": "Riolu",
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards.",
+     "Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     448
+    ],
+    "id": "mep-33",
+    "name": "Mega Lucario ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1",
+     "MEGA",
+     "ex"
+    ],
+    "hp": "340",
+    "attacks": [
+     {
+      "name": "Aura Jab",
+      "cost": [
+       "Fighting"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "130",
+      "text": "Attach up to 3 Basic Fighting Energy cards from your discard pile to your Benched Pokémon in any way you like."
+     },
+     {
+      "name": "Mega Brave",
+      "cost": [
+       "Fighting",
+       "Fighting"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "270",
+      "text": "During your next turn, this Pokémon can't use Mega Brave."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "33",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/033/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/033/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Bayleef",
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards.",
+     "Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     154
+    ],
+    "id": "mep-34",
+    "name": "Mega Meganium ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2",
+     "MEGA",
+     "ex"
+    ],
+    "hp": "360",
+    "attacks": [
+     {
+      "name": "Giant Bouquet",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "70+",
+      "text": "This attack does 50 more damage for each Grass Energy attached to this Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "34",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/034/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/034/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "evolvesFrom": "Pignite",
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards.",
+     "Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     500
+    ],
+    "id": "mep-35",
+    "name": "Mega Emboar ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2",
+     "MEGA",
+     "ex"
+    ],
+    "hp": "380",
+    "attacks": [
+     {
+      "name": "Crimson Blast",
+      "cost": [
+       "Fire",
+       "Fire",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "320",
+      "text": "This Pokémon also does 60 damage to itself."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 4,
+    "number": "35",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/035/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/035/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Croconaw",
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards.",
+     "Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     160
+    ],
+    "id": "mep-36",
+    "name": "Mega Feraligatr ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2",
+     "MEGA",
+     "ex"
+    ],
+    "hp": "370",
+    "attacks": [
+     {
+      "name": "Mortal Crunch",
+      "cost": [
+       "Water",
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "200+",
+      "text": "If your opponent's Active Pokémon already has any damage counters on it, this attack does 200 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "36",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/036/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/036/high.png"
+    }
+   },
+   {
+    "id": "mep-37",
+    "name": "Bulbasaur",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Leech Seed",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": "Heal 10 damage from this Pokémon."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "37",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     1
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/037/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/037/high.png"
+    }
+   },
+   {
+    "id": "mep-38",
+    "name": "Charmander",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Ember",
+      "cost": [
+       "Fire"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30",
+      "text": "Discard an Energy from this Pokémon."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "38",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     4
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/038/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/038/high.png"
+    }
+   },
+   {
+    "id": "mep-39",
+    "name": "Squirtle",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Bubble",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "39",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     7
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/039/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/039/high.png"
+    }
+   },
+   {
+    "id": "mep-40",
+    "name": "Turtwig",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "90",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Razor Leaf",
+      "cost": [
+       "Grass",
+       "Grass",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "60",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "40",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     387
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/040/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/040/high.png"
+    }
+   },
+   {
+    "id": "mep-41",
+    "name": "Chimchar",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Fury Swipes",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20×",
+      "text": "Flip 3 coins. This attack does 20 damage for each heads."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "41",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     390
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/041/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/041/high.png"
+    }
+   },
+   {
+    "id": "mep-42",
+    "name": "Piplup",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Peck",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "42",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     393
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/042/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/042/high.png"
+    }
+   },
+   {
+    "id": "mep-43",
+    "name": "Rowlet",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Tackle",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "43",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     722
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/043/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/043/high.png"
+    }
+   },
+   {
+    "id": "mep-44",
+    "name": "Litten",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Fire Fang",
+      "cost": [
+       "Fire",
+       "Fire"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": "Your opponent's Active Pokémon is now Burned."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "44",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     725
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/044/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/044/high.png"
+    }
+   },
+   {
+    "id": "mep-45",
+    "name": "Popplio",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Disarming Voice",
+      "cost": [
+       "Water",
+       "Water"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": "Your opponent's Active Pokémon is now Confused."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "45",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     728
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/045/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/045/high.png"
+    }
+   },
+   {
+    "id": "mep-46",
+    "name": "Chikorita",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Razor Leaf",
+      "cost": [
+       "Grass",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "46",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     152
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/046/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/046/high.png"
+    }
+   },
+   {
+    "id": "mep-47",
+    "name": "Cyndaquil",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Tackle",
+      "cost": [
+       "Fire",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "40",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "47",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     155
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/047/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/047/high.png"
+    }
+   },
+   {
+    "id": "mep-48",
+    "name": "Totodile",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Bite",
+      "cost": [
+       "Water",
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "48",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     158
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/048/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/048/high.png"
+    }
+   },
+   {
+    "id": "mep-49",
+    "name": "Snivy",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Vine Whip",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "49",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     495
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/049/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/049/high.png"
+    }
+   },
+   {
+    "id": "mep-50",
+    "name": "Tepig",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Ember",
+      "cost": [
+       "Fire",
+       "Fire"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "40",
+      "text": "Discard an Energy from this Pokémon."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "50",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     498
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/050/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/050/high.png"
+    }
+   },
+   {
+    "id": "mep-51",
+    "name": "Oshawott",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Razor Shell",
+      "cost": [
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "10+",
+      "text": "Flip a coin. If heads, this attack does 30 more damage."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "51",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     501
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "j",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/051/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/051/high.png"
+    }
+   },
+   {
+    "id": "mep-52",
+    "name": "Grookey",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Branch Poke",
+      "cost": [
+       "Grass",
+       "Grass"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "40",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "52",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     810
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/052/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/052/high.png"
+    }
+   },
+   {
+    "id": "mep-53",
+    "name": "Scorbunny",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Double Kick",
+      "cost": [
+       "Fire",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20×",
+      "text": "Flip 2 coins. This attack does 20 damage for each heads."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "53",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     813
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/053/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/053/high.png"
+    }
+   },
+   {
+    "id": "mep-54",
+    "name": "Sobble",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Water Gun",
+      "cost": [
+       "Water",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "40",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "54",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     816
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/054/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/054/high.png"
+    }
+   },
+   {
+    "id": "mep-55",
+    "name": "Treecko",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Pound",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "55",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     252
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/055/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/055/high.png"
+    }
+   },
+   {
+    "id": "mep-56",
+    "name": "Torchic",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Peck",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "56",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     255
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/056/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/056/high.png"
+    }
+   },
+   {
+    "id": "mep-57",
+    "name": "Mudkip",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Mud-Slap",
+      "cost": [
+       "Water",
+       "Water"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "40",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "57",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     258
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/057/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/057/high.png"
+    }
+   },
+   {
+    "id": "mep-58",
+    "name": "Chespin",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Pin Missile",
+      "cost": [
+       "Grass",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "10×",
+      "text": "Flip 4 coins. This attack does 10 damage for each heads."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "58",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     650
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/058/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/058/high.png"
+    }
+   },
+   {
+    "id": "mep-59",
+    "name": "Fennekin",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Scratch",
+      "cost": [
+       "Fire",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "59",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     653
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/059/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/059/high.png"
+    }
+   },
+   {
+    "id": "mep-60",
+    "name": "Froakie",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Pound",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "60",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     656
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/060/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/060/high.png"
+    }
+   },
+   {
+    "id": "mep-61",
+    "name": "Sprigatito",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Leafage",
+      "cost": [
+       "Grass",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "40",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "61",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     906
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/061/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/061/high.png"
+    }
+   },
+   {
+    "id": "mep-62",
+    "name": "Fuecoco",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "90",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Flamethrower",
+      "cost": [
+       "Fire",
+       "Fire",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "70",
+      "text": "Discard an Energy from this Pokémon."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "62",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     909
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/062/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/062/high.png"
+    }
+   },
+   {
+    "id": "mep-63",
+    "name": "Quaxly",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Wing Attack",
+      "cost": [
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "63",
+    "artist": "Saboteri",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     912
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/063/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/063/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Servine",
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     497
+    ],
+    "id": "mep-64",
+    "name": "Serperior",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "160",
+    "attacks": [
+     {
+      "name": "Regal Command",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20×",
+      "text": "This attack does 20 damage for each of your Pokémon in play."
+     },
+     {
+      "name": "Solar Coiling",
+      "cost": [
+       "Grass",
+       "Grass",
+       "Grass"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "100+",
+      "text": "If Rosa's Encouragement is in your discard pile, this attack does 150 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "64",
+    "artist": "LINNE",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/064/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/064/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesFrom": "Binacle",
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     689
+    ],
+    "id": "mep-65",
+    "name": "Barbaracle",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "130",
+    "abilities": [
+     {
+      "name": "Stone Arms",
+      "text": "Once during your turn, you may use this Ability. Attach a Basic Fighting Energy card from your hand to 1 of your Fighting Pokémon.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Hammer In",
+      "cost": [
+       "Fighting",
+       "Fighting",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "80",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "65",
+    "artist": "Hasuno",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/065/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/065/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesFrom": "Tyrunt",
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     697
+    ],
+    "id": "mep-66",
+    "name": "Tyrantrum",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "180",
+    "abilities": [
+     {
+      "name": "Tyrannically Gutsy",
+      "text": "If this Pokémon has any Special Energy attached, it gets +150 HP.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Wreak Havoc",
+      "cost": [
+       "Fighting",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "160",
+      "text": "Flip a coin until you get tails. For each heads, discard the top card of your opponent's deck."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "66",
+    "artist": "Nisota Niso",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/066/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/066/high.png"
+    }
+   },
+   {
+    "types": [
+     "Metal"
+    ],
+    "evolvesFrom": "Honedge",
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Grass",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     680
+    ],
+    "id": "mep-67",
+    "name": "Doublade",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "100",
+    "attacks": [
+     {
+      "name": "Weaponized Swords",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "60×",
+      "text": "Reveal any number of Honedge, Doublade, and Aegislash from your hand, and this attack does 60 damage for each card you revealed in this way."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "67",
+    "artist": "Yukihiro Tada",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/067/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/067/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesTo": [
+     "Hariyama"
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     296
+    ],
+    "id": "mep-68",
+    "name": "Makuhita",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Corkscrew Punch",
+      "cost": [
+       "Fighting"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Confront",
+      "cost": [
+       "Fighting",
+       "Fighting"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "68",
+    "artist": "Takeshi Nakamura",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/068/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/068/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesTo": [
+     "Bayleef"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     152
+    ],
+    "id": "mep-69",
+    "name": "Chikorita",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Razor Leaf",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "69",
+    "artist": "Makura Tami",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/069/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/069/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesFrom": "Antique Jaw Fossil",
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     696
+    ],
+    "id": "mep-70",
+    "name": "Tyrunt",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "100",
+    "attacks": [
+     {
+      "name": "Get Angry",
+      "cost": [
+       "Fighting",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20×",
+      "text": "This attack does 20 damage for each damage counter on this Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "70",
+    "artist": "Shimaris Yukichi",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/070/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/070/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards.",
+     "Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     718
+    ],
+    "id": "mep-71",
+    "name": "Mega Zygarde ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "MEGA",
+     "ex"
+    ],
+    "hp": "310",
+    "attacks": [
+     {
+      "name": "Gaia Wave",
+      "cost": [
+       "Fighting",
+       "Fighting",
+       "Fighting"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "200",
+      "text": "During your opponent's next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+     },
+     {
+      "name": "Nullifying Zero",
+      "cost": [
+       "Fighting",
+       "Fighting",
+       "Fighting",
+       "Fighting",
+       "Fighting"
+      ],
+      "convertedEnergyCost": 5,
+      "damage": "",
+      "text": "For each of your opponent's Pokémon, flip a coin. If heads, this attack does 150 damage to that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "71",
+    "artist": "takuyoa",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/071/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/071/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesFrom": "Clefairy",
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards.",
+     "Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     36
+    ],
+    "id": "mep-72",
+    "name": "Mega Clefable ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1",
+     "MEGA",
+     "ex"
+    ],
+    "hp": "320",
+    "abilities": [
+     {
+      "name": "Luminous Wing",
+      "text": "Prevent all effects of your opponent's Pokémon's Abilities done to this Pokémon.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Shooting Moons",
+      "cost": [
+       "Psychic",
+       "Psychic"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "120+",
+      "text": "You may discard up to 4 Energy cards from your hand, and this attack does 40 more damage for each card you discarded in this way."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "72",
+    "artist": "aky CG Works",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/072/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/072/high.png"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "evolvesFrom": "Haunter",
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards.",
+     "Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     94
+    ],
+    "id": "mep-73",
+    "name": "Mega Gengar ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2",
+     "MEGA",
+     "ex"
+    ],
+    "hp": "350",
+    "abilities": [
+     {
+      "name": "Shadowy Concealment",
+      "text": "If 1 of your Darkness Pokémon is Knocked Out by damage from an attack from your opponent's Pokémon ex, that player takes 1 fewer Prize card. The effect of Shadowy Concealment doesn't stack.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Void Gale",
+      "cost": [
+       "Darkness",
+       "Darkness"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "230",
+      "text": "Move an Energy from this Pokémon to 1 of your Benched Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "73",
+    "artist": "Ultimateinudog",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/073/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/073/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "evolvesFrom": "Braixen",
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     655
+    ],
+    "id": "mep-74",
+    "name": "Delphox",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "160",
+    "abilities": [
+     {
+      "name": "Flaring Magic",
+      "text": "Once during your turn, you may discard a Basic Fire Energy card from your hand in order to use this Ability. Draw cards until you have 7 cards in your hand.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Energized Storm",
+      "cost": [
+       "Fire",
+       "Fire"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30×",
+      "text": "This attack does 30 damage for each Energy attached to all Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "74",
+    "artist": "Souichirou Gunjima",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/074/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/074/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Flaaffy",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     181
+    ],
+    "id": "mep-75",
+    "name": "Ampharos",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "160",
+    "abilities": [
+     {
+      "name": "Synchro Pulse",
+      "text": "If you have the same number of cards in your hand as your opponent, attacks used by this Pokémon do 80 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Flashing Bolt",
+      "cost": [
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "140",
+      "text": "During your next turn, this Pokémon can't use Flashing Bolt."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "75",
+    "artist": "Taiga Kasai",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/075/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/075/high.png"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "evolvesFrom": "Golbat",
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     169
+    ],
+    "id": "mep-76",
+    "name": "Crobat",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "130",
+    "abilities": [
+     {
+      "name": "Nighttime Maneuvers",
+      "text": "Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. Search your deck for a card. Shuffle your deck, then put that card on top of it.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Poison Sound Wave",
+      "cost": [
+       "Darkness"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "80",
+      "text": "Your opponent's Active Pokémon is now Confused and Poisoned."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "76",
+    "artist": "Apios",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/076/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/076/high.png"
+    }
+   },
+   {
+    "types": [
+     "Dragon"
+    ],
+    "evolvesFrom": "Sliggoo",
+    "nationalPokedexNumbers": [
+     706
+    ],
+    "id": "mep-77",
+    "name": "Goodra",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "160",
+    "abilities": [
+     {
+      "name": "Slimy Sliding",
+      "text": "When your opponent's Active Pokémon retreats, your opponent flips a coin. If tails, Energy for its Retreat Cost is not discarded, and they don't switch Pokémon. The effect of Slimy Sliding doesn't stack.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Dragon Pulse",
+      "cost": [
+       "Water",
+       "Psychic"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "160",
+      "text": "Discard the top card of your deck."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "77",
+    "artist": "okayamatakatoshi",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/077/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/077/high.png"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "evolvesTo": [
+     "Toxtricity"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     848
+    ],
+    "id": "mep-78",
+    "name": "Toxel",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Call for Family",
+      "cost": [
+       "Darkness"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+     },
+     {
+      "name": "Playful Kick",
+      "cost": [
+       "Darkness",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "78",
+    "artist": "Mina Nakai",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/078/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/078/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "evolvesFrom": "Charmander",
+    "evolvesTo": [
+     "Charizard"
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     5
+    ],
+    "id": "mep-79",
+    "name": "Charmeleon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "110",
+    "attacks": [
+     {
+      "name": "Steady Firebreathing",
+      "cost": [
+       "Fire"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "40",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "79",
+    "artist": "Teeziro",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/079/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/079/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     653
+    ],
+    "id": "mep-80",
+    "name": "Fennekin",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Call for Family",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+     },
+     {
+      "name": "Steady Firebreathing",
+      "cost": [
+       "Fire"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "80",
+    "artist": "satoma",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/080/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/080/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Frogadier",
+    "rules": [
+     "Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     658
+    ],
+    "id": "mep-81",
+    "name": "Mega Greninja ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2",
+     "MEGA",
+     "ex"
+    ],
+    "hp": "350",
+    "abilities": [
+     {
+      "name": "Mortal Shuriken",
+      "text": "Once during your turn, if this Pokémon is in the Active Spot, you may discard a Basic Water Energy card from your hand in order to use this Ability. Place 6 damage counters on 1 of your opponent's Pokémon.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Ninja Spinner",
+      "cost": [
+       "Water",
+       "Water"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "120+",
+      "text": "You may put a Water Energy attached to this Pokémon into your hand and have this attack do 80 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "81",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/081/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/081/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     1008
+    ],
+    "id": "mep-82",
+    "name": "Miraidon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "120",
+    "abilities": [
+     {
+      "name": "Photon Cord",
+      "text": "If this Pokémon is in the Active Spot and is Knocked Out by damage from an attack from your opponent's Pokémon, move up to 2 Basic Lightning Energy cards from this Pokémon to 1 of your Benched Pokémon.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Thunder",
+      "cost": [
+       "Lightning",
+       "Lightning"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "90",
+      "text": "This Pokémon does 30 damage to itself."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "82",
+    "artist": "Taira Akitsu",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/082/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/082/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesFrom": "Slowpoke",
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     80
+    ],
+    "id": "mep-83",
+    "name": "Slowbro",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "130",
+    "attacks": [
+     {
+      "name": "All Out",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "50+",
+      "text": "If you have no cards in your hand, this attack does 160 more damage."
+     },
+     {
+      "name": "Zen Headbutt",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "110",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "83",
+    "artist": "Yuriko Akase",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/083/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/083/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     781
+    ],
+    "id": "mep-84",
+    "name": "Dhelmise",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "140",
+    "attacks": [
+     {
+      "name": "Vengeful Anchor",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30+",
+      "text": "If you have 4 or more Pokémon that have the Hide 'n' Sneak Ability in your discard pile, this attack does 140 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "84",
+    "artist": "Dsuke",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/084/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/084/high.png"
+    }
+   },
+   {
+    "types": [
+     "Metal"
+    ],
+    "evolvesFrom": "Shieldon",
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Grass",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     411
+    ],
+    "id": "mep-85",
+    "name": "Bastiodon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "160",
+    "abilities": [
+     {
+      "name": "Ancient Bulwark",
+      "text": "As long as this Pokémon is on your Bench, prevent all damage done to each of your Pokémon by attacks from your opponent's Pokémon that have 2 or less Energy attached.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Hammer In",
+      "cost": [
+       "Metal",
+       "Metal",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "160",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 4,
+    "number": "85",
+    "artist": "Minahamu",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/085/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/085/high.png"
+    }
+   },
+   {
+    "id": "mep-86",
+    "name": "Slowpoke",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "types": [
+     "Psychic"
+    ],
+    "abilities": [
+     {
+      "name": "Dopey Face",
+      "text": "This Pokémon can't be Confused.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Super Psy Bolt",
+      "cost": [
+       "Psychic",
+       "Psychic",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "86",
+    "artist": "miki kudo",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     79
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/086/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/086/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     688
+    ],
+    "id": "mep-87",
+    "name": "Binacle",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Double Draw",
+      "cost": [
+       "Fighting"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Draw 2 cards."
+     },
+     {
+      "name": "Scratch",
+      "cost": [
+       "Fighting",
+       "Fighting"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "87",
+    "artist": "Shimaris Yukichi",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/087/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/087/high.png"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     893
+    ],
+    "id": "mep-88",
+    "name": "Zarude",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "130",
+    "attacks": [
+     {
+      "name": "Overhead Throw",
+      "cost": [
+       "Darkness"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30",
+      "text": "This attack also does 30 damage to 1 of your Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     },
+     {
+      "name": "Shadowy Whip",
+      "cost": [
+       "Darkness",
+       "Darkness",
+       "Darkness"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "100+",
+      "text": "If your Benched Pokémon have any Shadowy Darkness Energy attached, this attack does 70 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "88",
+    "artist": "IKEDA Saki",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/088/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/088/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "rules": [
+     "Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     807
+    ],
+    "id": "mep-89",
+    "name": "Mega Zeraora ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "MEGA",
+     "ex"
+    ],
+    "hp": "270",
+    "attacks": [
+     {
+      "name": "Thunderous Fist",
+      "cost": [
+       "Lightning"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "60×",
+      "text": "This attack does 60 damage for each Lightning Energy attached to this Pokémon."
+     },
+     {
+      "name": "Zepto Turn",
+      "cost": [
+       "Lightning",
+       "Lightning",
+       "Lightning"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "150",
+      "text": "Switch this Pokémon with 1 of your Benched Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "89",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/089/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/089/high.png"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "rules": [
+     "Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     491
+    ],
+    "id": "mep-90",
+    "name": "Mega Darkrai ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "MEGA",
+     "ex"
+    ],
+    "hp": "280",
+    "attacks": [
+     {
+      "name": "Dusk Raid",
+      "cost": [
+       "Darkness",
+       "Darkness"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "110+",
+      "text": "If your Benched Pokémon have any damage counters on them, this attack does 110 more damage."
+     },
+     {
+      "name": "Abyss Eye",
+      "cost": [
+       "Darkness",
+       "Darkness",
+       "Darkness"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "",
+      "text": "If your opponent's Active Pokémon is affected by a Special Condition, it is Knocked Out."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "90",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/090/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/090/high.png"
+    }
+   },
+   {
+    "types": [
+     "Dragon"
+    ],
+    "evolvesFrom": "Dragonair",
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards.",
+     "Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards."
+    ],
+    "nationalPokedexNumbers": [
+     149
+    ],
+    "id": "mep-91",
+    "name": "Mega Dragonite ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2",
+     "MEGA",
+     "ex"
+    ],
+    "hp": "370",
+    "abilities": [
+     {
+      "name": "Sky Transport",
+      "text": "Once during your turn, you may use this Ability. Switch your Active Pokémon with 1 of your Benched Pokémon.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Ryuno Glide",
+      "cost": [
+       "Water",
+       "Lightning",
+       "Lightning"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "330",
+      "text": "Discard 2 Energy from this Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "91",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "I",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/091/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/091/high.png"
+    }
+   },
+   {
+    "rules": [
+     "The Retreat Cost of each Psyduck in play (both yours and your opponent's) is Colorless less.",
+     "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+    ],
+    "id": "mep-92",
+    "name": "Paradise Resort",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Stadium"
+    ],
+    "number": "92",
+    "artist": "Naoki Saito",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/092/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/092/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     25
+    ],
+    "id": "mep-93",
+    "name": "Pikachu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Scrappy Spark",
+      "cost": [
+       "Lightning",
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "30+",
+      "text": "Flip a coin until you get tails. This attack does 30 more damage for each heads."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "93",
+    "artist": "DOM",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/093/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/093/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Exeggcute",
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     103
+    ],
+    "id": "mep-94",
+    "name": "Alolan Exeggutor",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "150",
+    "abilities": [
+     {
+      "name": "Scale Up",
+      "text": "If this Pokémon has 6 or more Grass Energy attached, it gets +250 HP.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Mega Drain",
+      "cost": [
+       "Grass",
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "150",
+      "text": "Heal 50 damage from this Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 4,
+    "number": "94",
+    "artist": "yuu",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/094/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/094/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesFrom": "Riolu",
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     448
+    ],
+    "id": "mep-95",
+    "name": "Lucario",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "120",
+    "attacks": [
+     {
+      "name": "Aura Sphere",
+      "cost": [
+       "Fighting",
+       "Fighting",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "100",
+      "text": "This attack also does 60 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "95",
+    "artist": "Taiga Kasai",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/095/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/095/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     146
+    ],
+    "id": "mep-96",
+    "name": "Moltres",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "120",
+    "abilities": [
+     {
+      "name": "Fiery Flapping",
+      "text": "Once during your turn, if you have Articuno and Zapdos in play, you may use this Ability. Attach a Basic Fire Energy card from your hand to this Pokémon.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Fire Spin",
+      "cost": [
+       "Fire",
+       "Fire",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "130",
+      "text": "Discard 2 Energy from this Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "96",
+    "artist": "Krgc",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/096/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/096/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     144
+    ],
+    "id": "mep-97",
+    "name": "Articuno",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "120",
+    "abilities": [
+     {
+      "name": "Frosty Flapping",
+      "text": "Once during your turn, if you have Moltres and Zapdos in play, you may use this Ability. Attach a Basic Water Energy card from your hand to this Pokémon.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Hail",
+      "cost": [
+       "Water",
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "",
+      "text": "This attack does 30 damage to each of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "97",
+    "artist": "Taira Akitsu",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/097/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/097/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     145
+    ],
+    "id": "mep-98",
+    "name": "Zapdos",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "120",
+    "abilities": [
+     {
+      "name": "Flash-Pop Flapping",
+      "text": "Once during your turn, if you have Moltres and Articuno in play, you may use this Ability. Attach a Basic Lightning Energy card from your hand to this Pokémon.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Thundering Lightning",
+      "cost": [
+       "Lightning",
+       "Lightning",
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "210",
+      "text": "This Pokémon also does 60 damage to itself."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "98",
+    "artist": "SIE NANAHARA",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/098/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/098/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Frogadier",
+    "rules": [
+     "When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     658
+    ],
+    "id": "mep-99",
+    "name": "Greninja ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2",
+     "ex"
+    ],
+    "hp": "300",
+    "attacks": [
+     {
+      "name": "Stealthy Slash",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "This attack does 30 damage to 1 of your opponent's Pokémon for each damage counter on that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     },
+     {
+      "name": "Aqua Edge",
+      "cost": [
+       "Water",
+       "Water"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "160",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "99",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/099/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/099/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesFrom": "Eevee",
+    "rules": [
+     "When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     700
+    ],
+    "id": "mep-100",
+    "name": "Sylveon ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1",
+     "ex"
+    ],
+    "hp": "270",
+    "attacks": [
+     {
+      "name": "Colorful Harmony",
+      "cost": [
+       "Psychic",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "50×",
+      "text": "This attack does 50 damage for each type of Basic Energy attached to all of your Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "100",
+    "artist": "5ban Graphics",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/100/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/100/high.png"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "evolvesFrom": "Nidoran♀",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     30
+    ],
+    "id": "mep-101",
+    "name": "Nidorina",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "abilities": [
+     {
+      "name": "Share Happiness",
+      "text": "Once during your turn, you may use this Ability. Heal 30 damage from 1 of your Pokémon.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Bite",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "101",
+    "artist": "Taiga Kasai",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/101/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/101/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     494
+    ],
+    "id": "mep-102",
+    "name": "Victini",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Call for Family",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+     },
+     {
+      "name": "V-Flame",
+      "cost": [
+       "Fire",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "102",
+    "artist": "satoma",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/102/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/102/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     807
+    ],
+    "id": "mep-103",
+    "name": "Zeraora",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "110",
+    "attacks": [
+     {
+      "name": "Rapid Draw",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "Draw a card."
+     },
+     {
+      "name": "Electrobullet",
+      "cost": [
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "50",
+      "text": "This attack also does 20 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "103",
+    "artist": "HACCAN",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/103/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/103/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     150
+    ],
+    "id": "mep-104",
+    "name": "Mewtwo",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "130",
+    "attacks": [
+     {
+      "name": "Empower",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Attach up to 2 Basic Energy cards from your discard pile to 1 of your Pokémon."
+     },
+     {
+      "name": "Psydrive",
+      "cost": [
+       "Psychic",
+       "Psychic",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "120",
+      "text": "Discard an Energy from this Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "104",
+    "artist": "Nisota Niso",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/104/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/104/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     151
+    ],
+    "id": "mep-105",
+    "name": "Mew",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Psychic",
+      "cost": [
+       "Psychic",
+       "Psychic"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "10+",
+      "text": "This attack does 40 more damage for each Energy attached to your opponent's Active Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "105",
+    "artist": "Cona Nitanda",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/105/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/105/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     132
+    ],
+    "id": "mep-106",
+    "name": "Ditto",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Surprisingly Transform",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "",
+      "text": "Flip a coin. If heads, search your deck for a Pokémon and switch it with this Pokémon. Any attached cards, damage counters, Special Conditions, turns in play, and any other effects remain on the new Pokémon. If you switched a Pokémon in this way, put this card into your deck. Then, shuffle your deck."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "106",
+    "artist": "Ounishi",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/106/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/106/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "rules": [
+     "When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     25
+    ],
+    "id": "mep-107",
+    "name": "Pikachu ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "ex"
+    ],
+    "hp": "190",
+    "attacks": [
+     {
+      "name": "Pika-Pika Parade",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your deck for any number of Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+     },
+     {
+      "name": "Thunderbolt",
+      "cost": [
+       "Lightning",
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "200",
+      "text": "Discard all Energy from this Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "107",
+    "artist": "YOSHIROTTEN",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/107/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/107/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesFrom": "Eevee",
+    "rules": [
+     "When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     196
+    ],
+    "id": "mep-108",
+    "name": "Espeon ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1",
+     "ex"
+    ],
+    "hp": "260",
+    "attacks": [
+     {
+      "name": "Solar Beatdown",
+      "cost": [
+       "Psychic",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30×",
+      "text": "This attack does 30 damage for each of your Pokémon in play."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "108",
+    "artist": "REND",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/108/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/108/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "rules": [
+     "When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     25
+    ],
+    "id": "mep-109",
+    "name": "Pikachu ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "ex"
+    ],
+    "hp": "190",
+    "attacks": [
+     {
+      "name": "Zip-Zap Frenzy",
+      "cost": [
+       "Lightning"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "You may attach any number of Basic Energy cards from your hand to your Pokémon in any way you like."
+     },
+     {
+      "name": "Thunder",
+      "cost": [
+       "Lightning",
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "200",
+      "text": "This Pokémon also does 30 damage to itself."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "109",
+    "artist": "YOSHIROTTEN",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/109/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/109/high.png"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "evolvesFrom": "Eevee",
+    "rules": [
+     "When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     197
+    ],
+    "id": "mep-110",
+    "name": "Umbreon ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1",
+     "ex"
+    ],
+    "hp": "270",
+    "attacks": [
+     {
+      "name": "Lunatic Claw",
+      "cost": [
+       "Darkness",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "100+",
+      "text": "If your opponent's Active Pokémon already has any damage counters on it, this attack does 140 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "110",
+    "artist": "REND",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/110/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/110/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Surskit",
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     284
+    ],
+    "id": "mep-111",
+    "name": "Masquerain",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "110",
+    "attacks": [
+     {
+      "name": "Frightening Pattern",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30",
+      "text": "During your opponent's next turn, the Defending Pokémon can't use attacks."
+     },
+     {
+      "name": "Bug Out",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "50×",
+      "text": "Reveal the bottom 7 cards of your deck, and this attack does 50 damage for each Pokémon you find there that has the Bug Out attack. Then, shuffle any revealed Pokémon back into your deck. Discard the other cards."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "111",
+    "artist": "Anderson J",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/111/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/111/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "evolvesFrom": "Magmar",
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     467
+    ],
+    "id": "mep-112",
+    "name": "Magmortar",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "140",
+    "abilities": [
+     {
+      "name": "Buddy Boost",
+      "text": "Once during your turn, you may use this Ability. Attach a Basic Fire Energy card, a Basic Lightning Energy card, or 1 of each from your hand to your Electivire and Magmortar in any way you like.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Heat Crash",
+      "cost": [
+       "Fire",
+       "Fire",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "80",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "112",
+    "artist": "Kazumasa Yasukuni",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/112/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/112/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     905
+    ],
+    "id": "mep-113",
+    "name": "Enamorus",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "120",
+    "abilities": [
+     {
+      "name": "Incarnate Solidarity",
+      "text": "If you have Tornadus, Thundurus, Landorus, and Enamorus in play, ignore all Colorless Energy in the costs of attacks used by this Pokémon.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Rising Heart",
+      "cost": [
+       "Psychic",
+       "Psychic",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "100+",
+      "text": "If your opponent's Active Pokémon is a Pokémon ex, this attack does 100 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "113",
+    "artist": "CHORISO",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/113/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/113/high.png"
+    }
+   },
+   {
+    "types": [
+     "Dragon"
+    ],
+    "evolvesFrom": "Hakamo-o",
+    "nationalPokedexNumbers": [
+     784
+    ],
+    "id": "mep-114",
+    "name": "Kommo-o",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "160",
+    "abilities": [
+     {
+      "name": "Beat Scales",
+      "text": "Once during your turn, you may use this Ability. Look at the top 6 cards of your deck and attach any number of Basic Energy cards you find there to your Dragon Pokémon in any way you like. Shuffle the other cards back into your deck.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Hammer In",
+      "cost": [
+       "Lightning",
+       "Fighting",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "170",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "114",
+    "artist": "Kazuki Minami",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/114/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/114/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     682
+    ],
+    "id": "mep-115",
+    "name": "Spritzee",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Sweet Scent",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Heal 30 damage from 1 of your Pokémon."
+     },
+     {
+      "name": "Ram",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "115",
+    "artist": "Terada Tera",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/115/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/115/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     86
+    ],
+    "id": "mep-116",
+    "name": "Seel",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Rain Splash",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Wave Splash",
+      "cost": [
+       "Water",
+       "Water"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "116",
+    "artist": "cochi8i",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/116/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/116/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     382
+    ],
+    "id": "mep-117",
+    "name": "Kyogre",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "150",
+    "attacks": [
+     {
+      "name": "Waterfall",
+      "cost": [
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "40",
+      "text": ""
+     },
+     {
+      "name": "Brutal Whirlpool",
+      "cost": [
+       "Water",
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "100",
+      "text": "If a Stadium that has \"Legendary\" in its name is in play, this attack also does 50 damage to each of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "117",
+    "artist": "Nurikabe",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/117/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/117/high.png"
+    }
+   },
+   {
+    "id": "mep-120",
+    "name": "Celebratory Fanfare",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Stadium"
+    ],
+    "rules": [
+     "Once during each player's turn, that player may heal 10 damage from each of their Pokémon. If a player healed any damage in this way, their turn ends.",
+     "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+    ],
+    "number": "120",
+    "artist": "Yuu Nishida",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "regulationMark": "J",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/120/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/120/high.png"
+    }
+   },
+   {
+    "id": "mep-Museum",
+    "name": "Pikachu at the Museum",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Lightning"
+    ],
+    "attacks": [
+     {
+      "name": "Thunderbolt",
+      "cost": [
+       "Lightning",
+       "Lightning",
+       "Lightning"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "100",
+      "text": "Discard all Energy from this Pokémon."
+     },
+     {
+      "name": "The Best Collection!",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your Pokémon TCG Collection for a Pokémon, reveal it, and put it into your hand."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "Museum",
+    "artist": "Naoyo Kimura",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     25
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/me/mep/Museum/low.png",
+     "large": "https://assets.tcgdex.net/en/me/mep/Museum/high.png"
+    }
+   }
+  ]
+ }
+}
