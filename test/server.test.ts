@@ -110,6 +110,7 @@ test('the request limit is per visitor and never blocks health checks', async (t
   assert.equal((await from('198.51.100.7, 203.0.113.1')).status, 429, 'an address the visitor made up is ignored')
   assert.equal((await from('203.0.113.2')).status, 200)
   assert.equal((await from('203.0.113.1', '/health')).status, 200)
+  for (const path of ['/v2/types?x=/health', '/v2/cards/health', '/v2/cards/x/health']) assert.equal((await from('203.0.113.1', path)).status, 429, path)
 })
 
 test('the request limit resets each minute and groups an IPv6 network', () => {

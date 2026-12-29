@@ -57,7 +57,7 @@ const compress = promisify(gzip)
 const server = createServer(async (incoming, outgoing) => {
   try {
     const request = new Request(new URL(incoming.url ?? '/', 'http://localhost'), { method: incoming.method, headers: incoming.headers as Record<string, string> })
-    const wait = request.url.endsWith('/health') ? 0 : limit(clientOf(incoming))
+    const wait = new URL(request.url).pathname === '/health' ? 0 : limit(clientOf(incoming))
     const response = wait > 0 ? tooMany(wait) : app(request)
     let body: Buffer = Buffer.from(await response.arrayBuffer())
     const headers = Object.fromEntries(response.headers)
