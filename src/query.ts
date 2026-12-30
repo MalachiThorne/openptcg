@@ -161,7 +161,9 @@ export function valuesAt(source: unknown, path: string[], depth = 0): unknown[] 
   if (source === undefined || source === null) return []
   if (Array.isArray(source)) return source.flatMap((item) => valuesAt(item, path, depth))
   if (depth === path.length) return typeof source === 'object' ? Object.values(source).flatMap((v) => valuesAt(v, [], 0)) : [source]
-  return typeof source === 'object' ? valuesAt((source as Record<string, unknown>)[path[depth]!], path, depth + 1) : []
+  const name = path[depth]!
+  // Only the card's own fields: every JavaScript object also has some of its own, such as "toString".
+  return typeof source === 'object' && Object.hasOwn(source, name) ? valuesAt((source as Record<string, unknown>)[name], path, depth + 1) : []
 }
 
 /** Matches * and ? in linear-ish time. A regular expression here would let one crafted search stall the server. */

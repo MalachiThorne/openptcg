@@ -34,6 +34,10 @@ test('groups, negation and ranges combine', async () => {
   assert.deepEqual(await ids('supertype:pokemon NOT set.id:a'), await ids('supertype:pokemon -set.id:a'))
   assert.deepEqual(await ids('set.id:(a OR b) name:"mr. mime"'), ['b-TG1'])
 })
+test("a field that cards do not have matches nothing, not even JavaScript's own names", async () => {
+  for (const field of ['nothing', 'toString', 'constructor.name', 'attacks.constructor.name', 'set.valueOf']) assert.deepEqual(await ids(`${field}:*`), [], field)
+  for (const field of ['nothing', 'toString', 'constructor']) assert.deepEqual((await get(`/v1/cards?${field}=native`)).body.cards, [], field)
+})
 test('malformed input is a 400, never a crash', async () => {
   for (const q of ['name:', 'name:"x', '(name:x', 'name:x)', 'hp:[1 TO', 'hp:[1]', 'pikachu', '-', ':', '!', 'a:(', 'name:x OR']) assert.equal((await get(`/v2/cards?q=${encodeURIComponent(q)}`)).status, 400, q)
   for (const p of ['page=0', 'page=-1', 'pageSize=0']) assert.equal((await get(`/v2/cards?${p}`)).status, 400, p)
