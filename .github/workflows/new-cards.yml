@@ -4,26 +4,47 @@ name: New cards
 on:
   schedule: [{ cron: '17 6 * * 1' }]
   workflow_dispatch:
-permissions: { contents: write, issues: write }
+permissions: {}
 concurrency: new-cards
+# Stops when any part of a pipe fails.
+defaults: { run: { shell: bash } }
 jobs:
-  look:
+  # Works with data from other projects, so it can only read this repository.
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # Stops when any part of a pipe fails.
-    defaults: { run: { shell: bash } }
+    permissions: { contents: read }
     steps:
       - uses: actions/checkout@v4
+        with: { persist-credentials: false }
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm run data
       - run: npm run --silent update-cards | tee report.md
       - run: npm test
+      - uses: actions/upload-artifact@v4
+        with: { name: cards, path: "imported/*.json\nmapping/*.json\nreport.md", retention-days: 7 }
+  # Can write, so it runs no project code: it only copies JSON files into a fresh checkout.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: write, issues: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: cards, path: "${{ runner.temp }}/cards" }
       - env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          CARDS: ${{ runner.temp }}/cards
         run: |
+          rm -f imported/*.json
+          for folder in imported mapping; do
+            find "$CARDS/$folder" -maxdepth 1 -type f -name '*.json' -exec cp -t "$folder" {} +
+          done
+          jq empty imported/*.json mapping/*.json
           git add imported mapping
           if git diff --cached --quiet; then echo 'No new cards.'; exit 0; fi
           # The same changes may already be waiting for review.
@@ -37,7 +58,8 @@ jobs:
             echo
             echo "[Look at the changes and open a pull request](https://github.com/$REPO/compare/main...new-cards?expand=1)"
             echo
-            cat report.md
+            # Names come from other projects, so they must not notify anybody.
+            sed 's/@/@\xE2\x80\x8B/g' "$CARDS/report.md"
           } > body.md
           open=$(gh issue list --label new-cards --state open --json number --jq '.[0].number // empty')
           if [ -n "$open" ]; then gh issue edit "$open" --body-file body.md
