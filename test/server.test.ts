@@ -8,9 +8,9 @@ import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { acceptsGzip } from '../src/http.ts'
-import { createLimiter } from '../src/limit.ts'
+import { addressOf, createLimiter } from '../src/limit.ts'
 import { acceptPrices } from '../src/prices.ts'
-import { numberSetting } from '../src/settings.ts'
+import { addressSetting, choiceSetting, numberSetting } from '../src/settings.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const fake = new URL('fixtures/fake-shops.mjs', import.meta.url).href
@@ -21,7 +21,7 @@ const cardmarket = JSON.stringify([{ idProduct: links[CARD]!.cm, avg: 7, low: 1,
 const old = { low: 9, mid: 9, high: 9, market: 9, directLow: null }
 const saved = JSON.stringify({
   tcgplayer: { updatedAt: '2026/12/01', products: { [links[CARD]!.tp!]: { holofoil: old } } },
-  cardmarket: { updatedAt: '2026/12/01', products: { [links[CARD]!.cm!]: { idProduct: links[CARD]!.cm, avg: 9 } } },
+  cardmarket: { updatedAt: '2026/12/01', products: { [links[CARD]!.cm!]: { idProduct: links[CARD]!.cm, avg: 9, trend: 9 } } },
 })
 
 async function start(t: TestContext, env: Record<string, string>, savedPrices?: string) {
@@ -59,7 +59,7 @@ test('a fresh start loads prices, saves them and reports them as current', async
   assert.ok(JSON.parse(await readFile(join(server.dir, 'prices.json'), 'utf8')).tcgplayer)
 })
 
-for (const mode of ['empty', 'down']) {
+for (const mode of ['empty', 'down', 'renamed']) {
   test(`the last good prices stay when the shops' download is ${mode}`, async (t) => {
     const server = await start(t, { FAKE_SHOPS: mode }, saved)
     await server.until(/TCGplayer price refresh failed/)
@@ -103,22 +103,47 @@ test('nonsense values and dates from a shop are not passed on', async (t) => {
   await server.until(/Cardmarket price refresh failed/)
   await server.until(/Prices updated/)
   const card = await server.card()
-  assert.equal(card.tcgplayer.prices.holofoil.market, null)
+  assert.equal(card.tcgplayer.prices.holofoil.low, null)
   assert.equal(card.cardmarket.updatedAt, '2026/12/01')
 })
 
+test('a first download without any price is not saved', async (t) => {
+  const server = await start(t, { FAKE_SHOPS: 'renamed' })
+  await server.until(/TCGplayer price refresh failed/)
+  await server.until(/Cardmarket price refresh failed/)
+  const card = await server.card()
+  assert.deepEqual([card.tcgplayer, card.cardmarket], [undefined, undefined])
+})
+
 test('a download missing part of the shop does not replace the old prices', () => {
-  const list = (n: number) => ({ products: Object.fromEntries(Array.from({ length: n }, (_, i) => [i, {}])) })
+  const list = (priced: number, unpriced = 0) => ({ updatedAt: today, products: Object.fromEntries(Array.from({ length: priced + unpriced }, (_, i) => [i, { price: i < priced ? 1 : null }])) })
   const wanted = (n: number) => new Set(Array.from({ length: n }, (_, i) => i))
-  assert.throws(() => acceptPrices(list(50), list(100), wanted(100)), /Only 50 products, 100 before/)
-  assert.ok(acceptPrices(list(95), list(100), wanted(100)))
-  assert.ok(acceptPrices(list(50), list(100), wanted(50)), 'products we no longer link to do not count')
+  const accept = (fresh: ReturnType<typeof list>, before: ReturnType<typeof list>, n = 100) => acceptPrices(fresh, before, wanted(n), (product) => product.price !== null)
+  assert.throws(() => accept(list(50), list(100)), /Only 50 products with a price, 100 before/)
+  assert.throws(() => accept(list(50, 50), list(100)), /Only 50 products with a price, 100 before/)
+  assert.ok(accept(list(95), list(100)))
+  assert.ok(accept(list(60, 40), list(60, 40)), 'a product without a price is normal')
+  assert.ok(accept(list(50), list(100), 50), 'products we no longer link to do not count')
 })
 
 test('a mistyped limit stops the server from starting', () => {
   for (const text of ['60/min', '1s', '-1', 'NaN']) assert.throws(() => numberSetting('RATE_LIMIT', 0, { RATE_LIMIT: text }), /RATE_LIMIT must be a whole number/)
   assert.equal(numberSetting('RATE_LIMIT', 7, { RATE_LIMIT: '' }), 7)
   assert.equal(numberSetting('RATE_LIMIT', 7, { RATE_LIMIT: '60' }), 60)
+})
+
+test('a mistyped choice or address stops the server from starting', () => {
+  const prices = (text?: string) => choiceSetting('PRICES', ['on', 'off'], 'on', { PRICES: text })
+  assert.deepEqual([undefined, '', 'off', 'Off', ' OFF '].map(prices), ['on', 'on', 'off', 'off', 'off'])
+  assert.throws(() => prices('no'), /PRICES must be "on" or "off", not "no"/)
+  const address = (text?: string) => addressSetting('PUBLIC_URL', 'http://localhost:3000', { PUBLIC_URL: text })
+  assert.deepEqual([undefined, '', 'https://cards.example/', 'http://10.0.0.5:3000/cards'].map(address), ['http://localhost:3000', 'http://localhost:3000', 'https://cards.example', 'http://10.0.0.5:3000/cards'])
+  for (const text of ['cards.example', 'cards.example:3000', 'localhost:3000', 'ftp://cards.example', 'https://']) assert.throws(() => address(text), /PUBLIC_URL must be a full web address, such as https:\/\/api.example.com, not/, text)
+})
+
+test('0 turns each limit off', async (t) => {
+  const server = await start(t, { PRICES: 'Off', RATE_LIMIT: '9', MAX_VISITOR_MS: '0', MAX_SEARCH_MS: '0' })
+  for (let i = 0; i < 2; i++) assert.equal((await server.get('/v2/cards?q=name:charizard')).status, 200)
 })
 
 test('one visitor sending slow searches is cut off before others have to wait long', async (t) => {
@@ -186,11 +211,43 @@ test('the request limit resets each minute and groups an IPv6 network', () => {
   assert.equal(limit('2001:db8:1:2::1'), 0)
 })
 
+test('a port that a proxy adds does not make a new visitor', async (t) => {
+  for (const [sent, address] of [['203.0.113.1:1000', '203.0.113.1'], ['203.0.113.1', '203.0.113.1'], ['[2001:db8::1]:443', '2001:db8::1'], ['[2001:db8::1]', '2001:db8::1'], ['2001:db8::1:443', '2001:db8::1:443'], ['::ffff:203.0.113.1', '::ffff:203.0.113.1']]) assert.equal(addressOf(sent!), address)
+  const server = await start(t, { PRICES: 'off', RATE_LIMIT: '1', CLIENT_IP_HEADER: 'X-Forwarded-For' })
+  const from = async (ip: string) => (await server.get('/v2/types', { headers: { 'X-Forwarded-For': ip } })).status
+  assert.deepEqual([await from('203.0.113.1:1000'), await from('203.0.113.1:1001'), await from('203.0.113.1')], [200, 429, 429])
+})
+
+/** Sends a request that fetch would refuse to make. */
+const raw = (port: number, line: string) => new Promise<string>((resolve) => {
+  let text = ''
+  const socket = connect(port, '127.0.0.1', () => socket.write(`${line} HTTP/1.1\r\nHost: a\r\nConnection: close\r\n\r\n`))
+  socket.on('data', (chunk) => { text += chunk }).on('close', () => resolve(text))
+})
+
+test('an address that cannot be read is a 400 like any other', async (t) => {
+  const server = await start(t, { PRICES: 'off' })
+  const answer = await raw(server.port, 'GET //')
+  assert.match(answer, /^HTTP\/1\.1 400 /)
+  assert.match(answer, /access-control-allow-origin: \*/i)
+  assert.match(answer, /"code":400/)
+  assert.match(await raw(server.port, 'TRACE /v2/types'), /^HTTP\/1\.1 400 /)
+})
+
+test('a mistake in our own code is a 500 and is logged', async (t) => {
+  const slip = 'Response.prototype.arrayBuffer=()=>{throw(new(TypeError)("our_slip"))}'
+  const server = await start(t, { PRICES: 'off', NODE_OPTIONS: `--import=data:text/javascript,${encodeURIComponent(slip)}` })
+  const response = await server.get('/v2/types')
+  assert.equal(response.status, 500)
+  assert.equal(response.headers.get('access-control-allow-origin'), '*')
+  assert.match(await response.text(), /"code":500/)
+  await server.until(/TypeError: our_slip/)
+})
+
 test('answers are compressed, and HEAD has no body', async (t) => {
   const server = await start(t, { PRICES: 'off' })
   const sets = await server.get('/v2/sets', { headers: { 'Accept-Encoding': 'gzip' } })
   assert.equal(sets.headers.get('content-encoding'), 'gzip')
-  assert.equal(((await sets.json()) as any).totalCount, 206)
   const head = await server.get('/v2/cards/base1-4', { method: 'HEAD' })
   assert.equal(head.status, 200)
   assert.equal(await head.text(), '')

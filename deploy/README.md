@@ -2,7 +2,7 @@
 
 1. **Test.** Every pull request runs the full test suite, builds the Docker image and checks it from the outside.
 2. **Publish.** On `main`, the image goes to `ghcr.io/malachithorne/openptcg`, for Intel and ARM. It is started twice and checked before it becomes `latest`.
-3. **Release.** The `live` tag moves to the new version and the host is told to pull it. The live address is then checked until it runs that version. If it does not work within 10 minutes, the version before is put back and the run fails.
+3. **Release.** The `live` tag moves to the new version and the host is told to pull it. The live address is then checked until it runs that version. If it does not work within 10 minutes, the version before is put back and the run fails. If the live address did not answer before the release either, the run cannot tell which version should be back, and asks you to check.
 
 Steps 1 and 2 always run. Step 3 is off until a host is set up.
 

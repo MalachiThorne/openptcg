@@ -2,7 +2,8 @@
 import type { DexCard, DexSet } from './tcgdex.ts'
 import type { RawCard } from '../src/types.ts'
 
-const SYMBOLS: Record<string, string> = { G: 'Grass', R: 'Fire', W: 'Water', L: 'Lightning', P: 'Psychic', F: 'Fighting', D: 'Darkness', M: 'Metal', Y: 'Fairy', N: 'Dragon', C: 'Colorless' }
+/** The letters that stand for the energy types in card texts. */
+export const SYMBOLS: Record<string, string> = { G: 'Grass', R: 'Fire', W: 'Water', L: 'Lightning', P: 'Psychic', F: 'Fighting', D: 'Darkness', M: 'Metal', Y: 'Fairy', N: 'Dragon', C: 'Colorless' }
 const STAGES: Record<string, string> = { Basic: 'Basic', Stage1: 'Stage 1', Stage2: 'Stage 2', BREAK: 'BREAK', VMAX: 'VMAX', VSTAR: 'VSTAR', MEGA: 'MEGA' }
 const RULES: [RegExp, string][] = [
   [/^Mega .* ex$/, 'Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards.'],

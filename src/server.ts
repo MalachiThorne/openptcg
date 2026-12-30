@@ -3,16 +3,17 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import type { Socket } from 'node:net'
 import { promisify } from 'node:util'
 import { gzip } from 'node:zlib'
-import { createApp } from './app.ts'
+import { createApp, failure } from './app.ts'
 import { acceptsGzip, alreadyHas, etagOf } from './http.ts'
-import { createLimiter, tooMany } from './limit.ts'
+import { addressOf, createLimiter, tooMany } from './limit.ts'
 import { loadStore } from './load.ts'
-import { acceptPrices, applyPrices, fetchCardmarket, fetchTcgplayer, readSaved, type Prices } from './prices.ts'
-import { numberSetting, pricesDir } from './settings.ts'
+import { acceptPrices, applyPrices, cardmarketPriced, fetchCardmarket, fetchTcgplayer, readSaved, tcgplayerPriced, type Prices } from './prices.ts'
+import { addressSetting, choiceSetting, numberSetting, pricesDir } from './settings.ts'
 
 const port = numberSetting('PORT', 3000)
-const publicUrl = (process.env.PUBLIC_URL ?? `http://localhost:${port}`).replace(/\/$/, '')
-const images = process.env.IMAGE_SOURCE === 'tcgdex' ? 'tcgdex' : 'original'
+const publicUrl = addressSetting('PUBLIC_URL', `http://localhost:${port}`)
+const images = choiceSetting('IMAGE_SOURCE', ['original', 'tcgdex'], 'original')
+const downloadPrices = choiceSetting('PRICES', ['on', 'off'], 'on') === 'on'
 const priceFile = new URL('prices.json', pricesDir)
 const HOUR = 60 * 60 * 1000
 
@@ -28,8 +29,8 @@ async function refreshPrices(): Promise<boolean> {
   const wanted = (key: 'tp' | 'cm') => new Set(Object.values(store.links).flatMap((link) => link[key] ?? []))
   const tp = wanted('tp'), cm = wanted('cm')
   const [tcgplayer, cardmarket] = await Promise.allSettled([
-    fetchTcgplayer(tp, prices.tcgplayer).then((fresh) => acceptPrices(fresh, prices.tcgplayer, tp)),
-    fetchCardmarket(cm).then((fresh) => acceptPrices(fresh, prices.cardmarket, cm)),
+    fetchTcgplayer(tp, prices.tcgplayer).then((fresh) => acceptPrices(fresh, prices.tcgplayer, tp, tcgplayerPriced)),
+    fetchCardmarket(cm).then((fresh) => acceptPrices(fresh, prices.cardmarket, cm, cardmarketPriced)),
   ])
   if (tcgplayer.status === 'rejected') console.error('TCGplayer price refresh failed:', tcgplayer.reason)
   if (cardmarket.status === 'rejected') console.error('Cardmarket price refresh failed:', cardmarket.reason)
@@ -54,7 +55,7 @@ const ipHeader = process.env.CLIENT_IP_HEADER?.toLowerCase()
 /** Behind a proxy every connection comes from the proxy, so the visitor's address is read from the header it sets. */
 function clientOf(incoming: IncomingMessage): string {
   const header = ipHeader && incoming.headers[ipHeader]
-  return (header && String(header).split(',').at(-1)!.trim()) || (incoming.socket.remoteAddress ?? '')
+  return (header && addressOf(String(header).split(',').at(-1)!.trim())) || (incoming.socket.remoteAddress ?? '')
 }
 
 /**
@@ -75,15 +76,24 @@ async function takeTurn(socket: Socket, outgoing: ServerResponse): Promise<boole
   return !socket.destroyed
 }
 
+/** Undefined when the visitor sent something that is not a proper request, such as the address "//". */
+function read(incoming: IncomingMessage): Request | undefined {
+  try {
+    return new Request(new URL(incoming.url ?? '/', 'http://localhost'), { method: incoming.method, headers: incoming.headers as Record<string, string> })
+  } catch {
+    return undefined
+  }
+}
+
 const compress = promisify(gzip)
 const server = createServer(async (incoming, outgoing) => {
   if (!(await takeTurn(incoming.socket, outgoing))) return
   try {
-    const request = new Request(new URL(incoming.url ?? '/', 'http://localhost'), { method: incoming.method, headers: incoming.headers as Record<string, string> })
+    const request = read(incoming)
     const client = clientOf(incoming)
-    const wait = new URL(request.url).pathname === '/health' ? 0 : limiter.wait(client)
+    const wait = request && new URL(request.url).pathname === '/health' ? 0 : limiter.wait(client)
     let started = performance.now()
-    const response = wait > 0 ? tooMany(wait) : app(request)
+    const response = wait > 0 ? tooMany(wait) : request ? app(request) : failure(400)
     limiter.spend(client, performance.now() - started)
     let body: Buffer = Buffer.from(await response.arrayBuffer())
     // Other visitors may have been served during that wait, so it is not counted.
@@ -109,9 +119,11 @@ const server = createServer(async (incoming, outgoing) => {
     outgoing.writeHead(response.status, headers)
     outgoing.end(incoming.method === 'HEAD' ? undefined : body)
   } catch (error) {
-    const bad = error instanceof TypeError
-    if (!bad) console.error(error)
-    outgoing.writeHead(bad ? 400 : 500).end()
+    console.error(error)
+    // Too late for another answer, so the visitor sees the connection close.
+    if (outgoing.headersSent) { outgoing.destroy(); return }
+    const response = failure(500)
+    outgoing.writeHead(500, Object.fromEntries(response.headers)).end(await response.text())
   }
 })
 server.listen(port, () => {
@@ -119,7 +131,7 @@ server.listen(port, () => {
   console.log(`Serving ${store.cards.length} cards on port ${typeof address === 'object' ? address?.port : port}, public address ${publicUrl}`)
 })
 
-if (process.env.PRICES !== 'off') {
+if (downloadPrices) {
   const refresh = async (): Promise<void> => {
     const complete = await refreshPrices().catch((error) => { console.error('Price refresh failed:', error); return false })
     setTimeout(refresh, complete ? 24 * HOUR : HOUR).unref()

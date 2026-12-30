@@ -23,6 +23,11 @@ fi
 if [ -z "$before" ]; then echo 'There is no earlier version to go back to.'; exit 1; fi
 echo "$VERSION does not work. Going back to ${version_before:-the version before}."
 go_live "$IMAGE@$before"
+# Without its version there is nothing to look for: the check below would also accept the new version, which may still be running.
+if [ -z "$version_before" ]; then
+  echo "The version before was put back, but could not be confirmed, because $API_URL did not say what it ran before this release. Check it yourself. $VERSION was not released."
+  exit 1
+fi
 node scripts/smoke.ts "$API_URL" "$version_before" "$wait"
-echo "${version_before:-The version before} is live again. $VERSION was not released."
+echo "$version_before is live again. $VERSION was not released."
 exit 1

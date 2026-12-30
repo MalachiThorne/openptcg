@@ -30,7 +30,13 @@ test('accents and case do not matter in searches', async () => {
 test('groups, negation and ranges combine', async () => {
   assert.deepEqual(await ids('(set.id:a OR set.id:b) -hp:[100 TO *]'), ['b-TG1', 'a-10'])
   assert.deepEqual(await ids('hp:{30 TO 120}'), ['b-TG1'])
+  assert.deepEqual(await ids('NOT set.id:a'), ['b-TG1'])
+  assert.deepEqual(await ids('supertype:pokemon NOT set.id:a'), await ids('supertype:pokemon -set.id:a'))
   assert.deepEqual(await ids('set.id:(a OR b) name:"mr. mime"'), ['b-TG1'])
+})
+test("a field that cards do not have matches nothing, not even JavaScript's own names", async () => {
+  for (const field of ['nothing', 'toString', 'constructor.name', 'attacks.constructor.name', 'set.valueOf']) assert.deepEqual(await ids(`${field}:*`), [], field)
+  for (const field of ['nothing', 'toString', 'constructor']) assert.deepEqual((await get(`/v1/cards?${field}=native`)).body.cards, [], field)
 })
 test('malformed input is a 400, never a crash', async () => {
   for (const q of ['name:', 'name:"x', '(name:x', 'name:x)', 'hp:[1 TO', 'hp:[1]', 'pikachu', '-', ':', '!', 'a:(', 'name:x OR']) assert.equal((await get(`/v2/cards?q=${encodeURIComponent(q)}`)).status, 400, q)

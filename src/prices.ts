@@ -76,13 +76,18 @@ function cardmarketPrices(row: CmRow, reverse: boolean): Record<string, number> 
   }
 }
 
+/** Whether a product has the shop's main prices. Some never do, but when most lose them the shop has renamed the field. */
+export const tcgplayerPriced = (product: Record<string, TcgPrice> | null) => Object.values(product ?? {}).some((price) => number(price?.market) !== null)
+export const cardmarketPriced = (product: CmRow | null) => number(product?.avg) !== null && number(product?.trend) !== null
+
 /**
- * Keeps the old prices when a download is empty or has lost more than a tenth of the products we want.
+ * Keeps the old prices when a download has no prices, or has lost more than a tenth of the products we want that had one.
  * A shop's file can be cut short or change format, and that must not wipe good prices.
  */
-export function acceptPrices<T extends { products: object }>(fresh: T, old: T | undefined, wanted: Set<number>): T {
-  const now = Object.keys(fresh.products).length, before = Object.keys(old?.products ?? {}).filter((id) => wanted.has(Number(id))).length
-  if (now === 0 || now < before * 0.9) throw new Error(`Only ${now} products, ${before} before. If the shop really dropped them, delete prices.json and restart`)
+export function acceptPrices<P>(fresh: { updatedAt: string; products: Record<string, P> }, old: { products: Record<string, P> } | undefined, wanted: Set<number>, priced: (product: P) => boolean): { updatedAt: string; products: Record<string, P> } {
+  const now = Object.values(fresh.products).filter(priced).length
+  const before = Object.entries(old?.products ?? {}).filter(([id, product]) => wanted.has(Number(id)) && priced(product)).length
+  if (now === 0 || now < before * 0.9) throw new Error(`Only ${now} products with a price, ${before} before. If the shop really dropped them, delete prices.json and restart`)
   return fresh
 }
 

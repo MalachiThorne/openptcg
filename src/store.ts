@@ -36,6 +36,8 @@ export function buildStore(datasets: Dataset[], priceLinks: Record<string, Price
       raw.set(setId, merged)
     }
   }
+  /** Cards with a picture chosen for them, usually because TCGdex has none. */
+  const pictured = new Set<string>()
   for (const members of raw.values()) {
     for (const id of members.keys()) {
       for (const file of corrections) {
@@ -44,6 +46,7 @@ export function buildStore(datasets: Dataset[], priceLinks: Record<string, Price
         const fixed = correct(members.get(id)!, links[id] ?? {}, correction)
         members.set(id, fixed.card)
         links[id] = fixed.link
+        if (correction.images) pictured.add(id)
       }
     }
   }
@@ -57,7 +60,7 @@ export function buildStore(datasets: Dataset[], priceLinks: Record<string, Price
   const cards: Card[] = []
   for (const set of sets) {
     const members = [...(raw.get(set.id)?.values() ?? [])].sort((a, b) => compare(a.number, b.number))
-    for (const card of members) cards.push(embed({ ...card, legalities: HOME_PLAY.has(set.id) ? {} : withStandard(card.legalities ?? set.legalities, standard.card(card)) }, set, images === 'tcgdex' ? links[card.id]?.img : undefined))
+    for (const card of members) cards.push(embed({ ...card, legalities: HOME_PLAY.has(set.id) ? {} : withStandard(card.legalities ?? set.legalities, standard.card(card)) }, set, images === 'tcgdex' && !pictured.has(card.id) ? links[card.id]?.img : undefined))
   }
   const distinct = (pick: (card: Card) => string | string[] | undefined) =>
     [...new Set(cards.flatMap((card) => pick(card) ?? []))].sort()
@@ -69,7 +72,11 @@ export function buildStore(datasets: Dataset[], priceLinks: Record<string, Price
   }
 }
 
-const ORDER = ['id', 'name', 'supertype', 'subtypes', 'level', 'hp', 'types', 'evolvesFrom', 'evolvesTo', 'rules', 'ancientTrait', 'abilities', 'attacks', 'weaknesses', 'resistances', 'retreatCost', 'convertedRetreatCost', 'set', 'number', 'artist', 'rarity', 'flavorText', 'nationalPokedexNumbers', 'legalities', 'regulationMark', 'images'] as const
+/** Every field of a card, in the order the original API sends them. A field that is missing here never reaches an app. */
+export const ORDER = ['id', 'name', 'supertype', 'subtypes', 'level', 'hp', 'types', 'evolvesFrom', 'evolvesTo', 'rules', 'ancientTrait', 'abilities', 'attacks', 'weaknesses', 'resistances', 'retreatCost', 'convertedRetreatCost', 'set', 'number', 'artist', 'rarity', 'flavorText', 'nationalPokedexNumbers', 'legalities', 'regulationMark', 'images'] as const satisfies readonly (keyof RawCard | 'set')[]
+/** The type check fails here, and names the field, when one was added to RawCard but not to ORDER. */
+type Forgotten = Exclude<keyof RawCard, (typeof ORDER)[number]>
+const nothingForgotten: [Forgotten] extends [never] ? true : Forgotten = true
 
 function embed(raw: RawCard, set: CardSet, image: string | undefined): Card {
   // A few recent source cards leave these out, and the official SDKs fail without them.
