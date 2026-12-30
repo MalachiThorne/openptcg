@@ -1,6 +1,6 @@
 /** The two shops' own product lists. A link is only kept when the shop's list agrees that it is the same card. */
 import { existsSync } from 'node:fs'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { TCGCSV_PAUSE } from '../src/prices.ts'
 
@@ -51,8 +51,12 @@ async function cached<T>(folder: string, name: string, url: string): Promise<T> 
   if (!existsSync(file)) {
     const response = await fetch(url, { headers: { 'User-Agent': 'openptcg/0.1' }, signal: AbortSignal.timeout(60_000) })
     if (!response.ok) throw new Error(`${response.status} from ${url}`)
+    const text = await response.text()
+    try { JSON.parse(text) } catch (error) { throw new Error(`${url} did not send a complete list: ${(error as Error).message}`) }
+    // Renamed only when it is complete, so a run that is stopped halfway never leaves half a list behind.
     await mkdir(folder, { recursive: true })
-    await writeFile(file, await response.text())
+    await writeFile(`${file}.tmp`, text)
+    await rename(`${file}.tmp`, file)
     await new Promise((resolve) => setTimeout(resolve, TCGCSV_PAUSE))
   }
   return JSON.parse(await readFile(file, 'utf8')) as T
