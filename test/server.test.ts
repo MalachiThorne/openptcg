@@ -218,6 +218,32 @@ test('a port that a proxy adds does not make a new visitor', async (t) => {
   assert.deepEqual([await from('203.0.113.1:1000'), await from('203.0.113.1:1001'), await from('203.0.113.1')], [200, 429, 429])
 })
 
+/** Sends a request that fetch would refuse to make. */
+const raw = (port: number, line: string) => new Promise<string>((resolve) => {
+  let text = ''
+  const socket = connect(port, '127.0.0.1', () => socket.write(`${line} HTTP/1.1\r\nHost: a\r\nConnection: close\r\n\r\n`))
+  socket.on('data', (chunk) => { text += chunk }).on('close', () => resolve(text))
+})
+
+test('an address that cannot be read is a 400 like any other', async (t) => {
+  const server = await start(t, { PRICES: 'off' })
+  const answer = await raw(server.port, 'GET //')
+  assert.match(answer, /^HTTP\/1\.1 400 /)
+  assert.match(answer, /access-control-allow-origin: \*/i)
+  assert.match(answer, /"code":400/)
+  assert.match(await raw(server.port, 'TRACE /v2/types'), /^HTTP\/1\.1 400 /)
+})
+
+test('a mistake in our own code is a 500 and is logged', async (t) => {
+  const slip = 'Response.prototype.arrayBuffer=()=>{throw(new(TypeError)("our_slip"))}'
+  const server = await start(t, { PRICES: 'off', NODE_OPTIONS: `--import=data:text/javascript,${encodeURIComponent(slip)}` })
+  const response = await server.get('/v2/types')
+  assert.equal(response.status, 500)
+  assert.equal(response.headers.get('access-control-allow-origin'), '*')
+  assert.match(await response.text(), /"code":500/)
+  await server.until(/TypeError: our_slip/)
+})
+
 test('answers are compressed, and HEAD has no body', async (t) => {
   const server = await start(t, { PRICES: 'off' })
   const sets = await server.get('/v2/sets', { headers: { 'Accept-Encoding': 'gzip' } })
