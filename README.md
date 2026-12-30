@@ -12,10 +12,9 @@ Found a wrong card, or want to help? See [CONTRIBUTING.md](CONTRIBUTING.md). Man
 
 ## Run it
 
-Needs Node 24 or newer. There are no runtime dependencies.
+Needs Node 24 or newer. There are no runtime dependencies. The first start downloads the card data. After an update that uses newer data, the next start downloads it again.
 
 ```bash
-npm run data     # downloads the card data once
 npm start        # http://localhost:3000/v2/cards
 ```
 

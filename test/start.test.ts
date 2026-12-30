@@ -1,6 +1,6 @@
 /** Starts a copy of the project the way `npm start` does, with a tiny card download served from here. */
 import assert from 'node:assert/strict'
-import { execFile } from 'node:child_process'
+import { execFile, spawn } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
@@ -28,4 +28,34 @@ test('an answer that is not a list of cards is asked for again, not saved', asyn
   const run = await promisify(execFile)(process.execPath, ['scripts/fetch-data.ts'], { cwd: project, env: { ...process.env, DATA_SOURCE: source } })
   assert.match(run.stdout, /Saved 1 sets and 1 cards/)
   assert.deepEqual((await savedCards(project)).cards, { a: [CARD] })
+})
+
+/** What `npm start` prints until the server listens. The right version of the cards is called "new". */
+async function npmStart(project: string, source: string): Promise<string> {
+  const { scripts } = JSON.parse(await readFile(join(project, 'package.json'), 'utf8')) as { scripts: { start: string } }
+  const child = spawn(process.execPath, scripts.start.split(' ').slice(1), { cwd: project, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, PORT: '0', PRICES: 'off', DATA_COMMIT: 'new', DATA_SOURCE: source } })
+  const exited = new Promise((resolve) => child.once('exit', resolve))
+  let log = ''
+  const listening = new Promise<void>((resolve) => {
+    const more = (chunk: Buffer) => { log += chunk; if (log.includes('on port')) resolve() }
+    child.stdout.on('data', more)
+    child.stderr.on('data', more)
+  })
+  await Promise.race([listening, exited])
+  child.kill('SIGKILL')
+  await exited
+  return log
+}
+
+test('npm start replaces cards that belong to another version', async (t) => {
+  const project = await copyProject(t, { commit: 'old', sets: [], cards: {} })
+  assert.match(await npmStart(project, await cardSource(t)), /Serving 1 cards/)
+  assert.equal((await savedCards(project)).commit, 'new')
+})
+
+test('npm start needs no network when the right cards are there', async (t) => {
+  const project = await copyProject(t, { commit: 'new', sets: [SET], cards: { a: [CARD] } })
+  const log = await npmStart(project, 'http://localhost:9')
+  assert.match(log, /Serving 1 cards/)
+  assert.doesNotMatch(log, /could not be downloaded/)
 })
