@@ -33,6 +33,7 @@ match. Use parentheses to group alternatives before applying another filter.
 | AND | `name:pikachu types:lightning` | A Pikachu name and Lightning type on the same card. |
 | OR | `name:pikachu OR name:raichu` | Either name. |
 | Exclusion | `name:pikachu -set.id:base1` | Pikachu cards outside the Base Set. |
+| Exclusion with a word | `name:pikachu NOT set.id:base1` | The same as `-set.id:base1`. |
 | Parentheses | `(name:pikachu OR name:raichu) set.id:base1` | Either name, limited to the Base Set. |
 
 ## Sort and select fields

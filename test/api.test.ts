@@ -30,6 +30,8 @@ test('accents and case do not matter in searches', async () => {
 test('groups, negation and ranges combine', async () => {
   assert.deepEqual(await ids('(set.id:a OR set.id:b) -hp:[100 TO *]'), ['b-TG1', 'a-10'])
   assert.deepEqual(await ids('hp:{30 TO 120}'), ['b-TG1'])
+  assert.deepEqual(await ids('NOT set.id:a'), ['b-TG1'])
+  assert.deepEqual(await ids('supertype:pokemon NOT set.id:a'), await ids('supertype:pokemon -set.id:a'))
   assert.deepEqual(await ids('set.id:(a OR b) name:"mr. mime"'), ['b-TG1'])
 })
 test('malformed input is a 400, never a crash', async () => {
