@@ -27,6 +27,7 @@ await Promise.all(Array.from({ length: 8 }, async () => {
 
 await mkdir(new URL('.', cardFile), { recursive: true })
 const temporary = new URL('base.json.tmp', cardFile)
-await writeFile(temporary, JSON.stringify({ commit: COMMIT, sets, cards }))
+// In the order of the sets, not of the downloads, so that scripts always write the same files.
+await writeFile(temporary, JSON.stringify({ commit: COMMIT, sets, cards: Object.fromEntries(sets.map(({ id }) => [id, cards[id]])) }))
 await rename(temporary, cardFile)
 console.log(`Saved ${sets.length} sets and ${Object.values(cards).reduce<number>((n, c) => n + (c as unknown[]).length, 0)} cards`)
