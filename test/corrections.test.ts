@@ -23,7 +23,8 @@ function problems(setId: string, id: string, correction: Correction): string[] {
     const link = LINKS[field]
     const expected = link ? 'number' : kinds.get(field)
     const now = link ? links[id]?.[link] : card[field as 'name']
-    if (!expected) found.push(`${id}: "${field}" is not a field that can be corrected`)
+    if (field === 'legalities' && value !== null && 'standard' in Object(value)) found.push(`${id}: "standard" is worked out from the regulation mark, so correct "regulationMark" instead and leave "standard" out`)
+    else if (!expected) found.push(`${id}: "${field}" is not a field that can be corrected`)
     else if (value !== null && kind(value) !== expected) found.push(`${id}: "${field}" should be a ${expected}, like ${JSON.stringify(plain.cards.find((c) => c[field as 'name'] !== undefined)?.[field as 'name'] ?? 84198)}`)
     else if (JSON.stringify(value ?? undefined) === JSON.stringify(now)) found.push(`${id}: "${field}" already has this value, so the correction can go`)
   }
@@ -45,6 +46,7 @@ test('mistakes in a correction are explained', () => {
   assert.match(bad('base1', 'base1-4', { types: 'Fire' }), /"types" should be a list/)
   assert.match(bad('base1', 'base1-4', { hitpoints: '10' }), /not a field/)
   assert.match(bad('base1', 'base1-4', { hp: '120' }), /already has this value/)
+  assert.match(bad('sv3', 'sv3-125', { legalities: { unlimited: 'Legal', standard: 'Legal' } }), /"standard" is worked out from the regulation mark, so correct "regulationMark" instead/)
   assert.equal(bad('base1', 'base1-4', { hp: '10', tcgplayerProduct: 1, artist: null }), '')
 })
 
