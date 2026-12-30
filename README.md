@@ -32,7 +32,7 @@ docker run -p 3000:3000 -v openptcg-data:/app/data -v openptcg-prices:/app/price
 | `PORT` | `3000` | Port to listen on |
 | `PUBLIC_URL` | `http://localhost:PORT` | Your public address, with `https://` or `http://`. Used in price links, so set it when you host this |
 | `PRICES` | `on` | `off` stops the daily price download |
-| `IMAGE_SOURCE` | `original` | `tcgdex` serves card image links from TCGdex, in case the original image host closes. TCGdex has no picture for some older and promo cards: 22 of 132 image links sampled were missing |
+| `IMAGE_SOURCE` | `original` | `tcgdex` serves card image links from TCGdex, in case the original image host closes. TCGdex has no picture for some older and promo cards. Those keep the picture from another host, where we know one |
 | `RATE_LIMIT` | `0` | Requests allowed per minute from one address. `0` means no limit. Over that, the answer is a 429 with `Retry-After` |
 | `CLIENT_IP_HEADER` | none | The header your proxy puts the visitor's address in, such as `X-Forwarded-For` or `CF-Connecting-IP`. Set it when you use `RATE_LIMIT` behind a proxy, and only then, because visitors can fake it otherwise |
 | `MAX_VISITOR_MS` | `5000` | With `RATE_LIMIT` on, how much of the server's time one address may use per minute, so that a few slow searches cannot hold up everybody else. An ordinary name search takes about 10, and downloading every card about 1000. `0` turns this limit off |

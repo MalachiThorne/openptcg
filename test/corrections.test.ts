@@ -58,6 +58,13 @@ test('a correction changes only what it names, and later files win', () => {
   assert.equal(plain.links['base1-4']!.tp, links['base1-4']!.tp)
 })
 
+test("a corrected picture is kept when the other pictures come from TCGdex", () => {
+  const picture = { small: 'https://example.com/s.png', large: 'https://example.com/l.png' }
+  const store = buildStore(datasets, links, 'tcgdex', [{ 'base1-4': { images: picture } }])
+  assert.deepEqual(store.cardById.get('base1-4')!.images, picture)
+  assert.match(store.cardById.get('base1-5')!.images.small, /assets\.tcgdex\.net/)
+})
+
 test('corrections and filled gaps reach the cards the server sends', async () => {
   const store = await loadStore('original')
   assert.equal(store.cardById.get('me55-96')!.evolvesFrom, 'Zorua')
