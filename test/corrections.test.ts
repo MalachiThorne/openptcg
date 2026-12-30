@@ -3,16 +3,16 @@ import assert from 'node:assert/strict'
 import { readdir, readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { loadCards, loadStore } from '../src/load.ts'
-import { buildStore } from '../src/store.ts'
+import { buildStore, ORDER } from '../src/store.ts'
 import type { Correction } from '../src/types.ts'
 
 const folder = new URL('../corrections/', import.meta.url)
 const { datasets, links } = await loadCards()
 const plain = buildStore(datasets, links)
 const LINKS: Record<string, 'tp' | 'cm'> = { tcgplayerProduct: 'tp', cardmarketProduct: 'cm' }
-const CORRECTABLE = ['name', 'supertype', 'subtypes', 'level', 'hp', 'types', 'evolvesFrom', 'evolvesTo', 'rules', 'ancientTrait', 'abilities', 'attacks', 'weaknesses', 'resistances', 'retreatCost', 'convertedRetreatCost', 'number', 'artist', 'rarity', 'flavorText', 'nationalPokedexNumbers', 'legalities', 'regulationMark', 'images']
+const CORRECTABLE = ORDER.filter((field) => field !== 'id' && field !== 'set')
 const kind = (value: unknown) => (Array.isArray(value) ? 'list' : typeof value)
-const kinds = new Map(CORRECTABLE.map((field) => [field, kind(plain.cards.find((card) => card[field as 'name'] !== undefined)?.[field as 'name'])]))
+const kinds = new Map<string, string>(CORRECTABLE.map((field) => [field, kind(plain.cards.find((card) => card[field as 'name'] !== undefined)?.[field as 'name'])]))
 
 /** What is wrong with one correction, in plain words. */
 function problems(setId: string, id: string, correction: Correction): string[] {

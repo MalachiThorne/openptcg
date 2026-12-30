@@ -72,7 +72,11 @@ export function buildStore(datasets: Dataset[], priceLinks: Record<string, Price
   }
 }
 
-const ORDER = ['id', 'name', 'supertype', 'subtypes', 'level', 'hp', 'types', 'evolvesFrom', 'evolvesTo', 'rules', 'ancientTrait', 'abilities', 'attacks', 'weaknesses', 'resistances', 'retreatCost', 'convertedRetreatCost', 'set', 'number', 'artist', 'rarity', 'flavorText', 'nationalPokedexNumbers', 'legalities', 'regulationMark', 'images'] as const
+/** Every field of a card, in the order the original API sends them. A field that is missing here never reaches an app. */
+export const ORDER = ['id', 'name', 'supertype', 'subtypes', 'level', 'hp', 'types', 'evolvesFrom', 'evolvesTo', 'rules', 'ancientTrait', 'abilities', 'attacks', 'weaknesses', 'resistances', 'retreatCost', 'convertedRetreatCost', 'set', 'number', 'artist', 'rarity', 'flavorText', 'nationalPokedexNumbers', 'legalities', 'regulationMark', 'images'] as const satisfies readonly (keyof RawCard | 'set')[]
+/** The type check fails here, and names the field, when one was added to RawCard but not to ORDER. */
+type Forgotten = Exclude<keyof RawCard, (typeof ORDER)[number]>
+const nothingForgotten: [Forgotten] extends [never] ? true : Forgotten = true
 
 function embed(raw: RawCard, set: CardSet, image: string | undefined): Card {
   // A few recent source cards leave these out, and the official SDKs fail without them.
