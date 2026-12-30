@@ -2,6 +2,7 @@
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { TCGCSV_PAUSE } from '../src/prices.ts'
 
 const TCGCSV = 'https://tcgcsv.com/tcgplayer/3'
 const CARDMARKET = 'https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_6.json'
@@ -23,19 +24,16 @@ export const tcgplayerGroup = async (cache: string, group: number) => (await cac
 export async function tcgplayerProducts(cache: string): Promise<{ products: TcgProduct[]; groups: Map<number, string>; released: Map<number, string> }> {
   const list = (await cached<{ results: { groupId: number; name: string; publishedOn: string }[] }>(cache, 'groups.json', `${TCGCSV}/groups`)).results
   const products: TcgProduct[] = []
-  const queue = [...list]
-  await Promise.all(Array.from({ length: 5 }, async () => {
-    for (let group = queue.shift(); group; group = queue.shift()) {
-      const rows = await tcgplayerGroup(cache, group.groupId)
-      for (const row of rows) {
-        const number = row.extendedData.find((data) => data.name === 'Number')?.value
-        if (!number) continue
-        // "Pikachu - 026/083 (Cosmos Holo)": the name, then the number again, then notes in brackets.
-        const name = row.name.replace(/\(delta species\)/i, ' delta species').replace(/\s*[([][^)\]]*[)\]]/g, '').replace(/\s+-\s+[A-Z]*\d+[a-z]?(\/\S+)?\s*$/i, '')
-        products.push({ id: row.productId, group: group.groupId, name: nameKey(name), number: numberKey(number), plain: !SPECIAL.test(row.name.slice(name.length)) })
-      }
+  for (const group of list) {
+    const rows = await tcgplayerGroup(cache, group.groupId)
+    for (const row of rows) {
+      const number = row.extendedData.find((data) => data.name === 'Number')?.value
+      if (!number) continue
+      // "Pikachu - 026/083 (Cosmos Holo)": the name, then the number again, then notes in brackets.
+      const name = row.name.replace(/\(delta species\)/i, ' delta species').replace(/\s*[([][^)\]]*[)\]]/g, '').replace(/\s+-\s+[A-Z]*\d+[a-z]?(\/\S+)?\s*$/i, '')
+      products.push({ id: row.productId, group: group.groupId, name: nameKey(name), number: numberKey(number), plain: !SPECIAL.test(row.name.slice(name.length)) })
     }
-  }))
+  }
   return { products, groups: new Map(list.map((group) => [group.groupId, group.name])), released: new Map(list.map((group) => [group.groupId, group.publishedOn.slice(0, 10)])) }
 }
 
@@ -55,6 +53,7 @@ async function cached<T>(folder: string, name: string, url: string): Promise<T> 
     if (!response.ok) throw new Error(`${response.status} from ${url}`)
     await mkdir(folder, { recursive: true })
     await writeFile(file, await response.text())
+    await new Promise((resolve) => setTimeout(resolve, TCGCSV_PAUSE))
   }
   return JSON.parse(await readFile(file, 'utf8')) as T
 }
