@@ -41,7 +41,7 @@ Using an SDK? See [`docs/sdks`](docs/sdks) for how to point it at your server.
 
 `/v2/cards`, `/v2/sets`, `/v2/types`, `/v2/subtypes`, `/v2/supertypes`, `/v2/rarities`, single cards and sets, and the older `/v1` endpoints.
 
-Search supports everything in the original docs: words, `"phrases"`, wildcards, `!exact`, ranges, nested fields, `OR`, `-`, parentheses, `orderBy`, `select`, `page` and `pageSize`.
+See the [search guide](docs/search.md) for examples of words, phrases, wildcards, exact values, ranges, nested fields, combined filters, sorting, and field selection. The list endpoints also accept `page` and `pageSize`.
 
 `npm test` replays requests recorded from the original API on 2026-12-29 and checks for the same answers. It also starts the real server and checks how it copes with bad price downloads, heavy searches, request limits and restarts.
 
