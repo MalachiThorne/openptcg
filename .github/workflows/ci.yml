@@ -66,4 +66,3 @@ jobs:
     uses: ./.github/workflows/release.yml
     permissions: { contents: read, packages: write }
     with: { version: "${{ needs.publish.outputs.version }}" }
-    secrets: inherit
