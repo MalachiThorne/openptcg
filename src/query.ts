@@ -55,7 +55,7 @@ export function parseQuery(input: string): Query {
   let at = 0
   let depth = 0
   const space = () => { while (/\s/.test(input[at] ?? '')) at++ }
-  const fail = (): never => { throw new QueryError(`Malformed query at position ${at}`) }
+  const fail: () => never = () => { throw new QueryError(`Malformed query at position ${at}`) }
   const keyword = (word: string) => {
     space()
     if (input.slice(at, at + word.length).toUpperCase() !== word || !/[\s(]/.test(input[at + word.length] ?? '')) return false
@@ -92,7 +92,7 @@ export function parseQuery(input: string): Query {
     at += end
     const to = input[at++] === ']'
     const value = (text: string) => (text === '*' ? null : foldInput(text.replace(/^"|"$/g, '')))
-    return { kind: 'range', from: { value: value(parts![1]!), inclusive: from }, to: { value: value(parts![2]!), inclusive: to } }
+    return { kind: 'range', from: { value: value(parts[1]!), inclusive: from }, to: { value: value(parts[2]!), inclusive: to } }
   }
   function value(field: string, exact: boolean): Query {
     const c = input[at]
@@ -131,7 +131,7 @@ export function parseQuery(input: string): Query {
       return value(named[1]!, exact)
     }
     if (field === null) fail()
-    return value(field!, exact)
+    return value(field, exact)
   }
   function every(field: string | null): Query {
     const parts = [unary(field)]
