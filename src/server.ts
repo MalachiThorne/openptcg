@@ -28,7 +28,7 @@ async function refreshPrices(): Promise<boolean> {
   const wanted = (key: 'tp' | 'cm') => new Set(Object.values(store.links).flatMap((link) => link[key] ?? []))
   const tp = wanted('tp'), cm = wanted('cm')
   const [tcgplayer, cardmarket] = await Promise.allSettled([
-    fetchTcgplayer(tp).then((fresh) => acceptPrices(fresh, prices.tcgplayer, tp)),
+    fetchTcgplayer(tp, prices.tcgplayer).then((fresh) => acceptPrices(fresh, prices.tcgplayer, tp)),
     fetchCardmarket(cm).then((fresh) => acceptPrices(fresh, prices.cardmarket, cm)),
   ])
   if (tcgplayer.status === 'rejected') console.error('TCGplayer price refresh failed:', tcgplayer.reason)

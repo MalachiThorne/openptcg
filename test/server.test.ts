@@ -72,6 +72,16 @@ for (const mode of ['empty', 'down']) {
   })
 }
 
+test('a restart does not download again what is already saved', async (t) => {
+  const prices = JSON.parse(saved)
+  prices.tcgplayer.updatedAt = today
+  const server = await start(t, { FAKE_SHOPS: 'good' }, JSON.stringify(prices))
+  await server.until(/Prices updated/)
+  const card = await server.card()
+  assert.deepEqual(card.tcgplayer.prices.holofoil, old)
+  assert.equal(card.cardmarket.prices.averageSellPrice, 7)
+})
+
 test('one shop changing its format does not stop the other', async (t) => {
   const server = await start(t, { FAKE_SHOPS: 'changed' }, saved)
   await server.until(/Prices updated/)

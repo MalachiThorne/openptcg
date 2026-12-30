@@ -7,6 +7,8 @@ import type { TcgPrice } from './types.ts'
 
 const TCGCSV = 'https://tcgcsv.com'
 const POKEMON = 3
+/** tcgcsv.com asks for one request at a time with 100 ms in between, and no download when nothing is new: https://tcgcsv.com/docs#usage-guidelines */
+export const TCGCSV_PAUSE = 100
 const CARDMARKET = 'https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_6.json'
 
 type TcgRow = { productId: number; subTypeName: string; lowPrice: number | null; midPrice: number | null; highPrice: number | null; marketPrice: number | null; directLowPrice: number | null }
@@ -35,21 +37,21 @@ const number = (value: unknown) => (typeof value === 'number' && Number.isFinite
 /** "Reverse Holofoil" becomes "reverseHolofoil", "1st Edition Holofoil" becomes "1stEditionHolofoil". */
 export const priceType = (name: string) => name.replaceAll(' ', '').replace(/^[A-Z]/, (c) => c.toLowerCase())
 
-export async function fetchTcgplayer(wanted: Set<number>): Promise<NonNullable<Prices['tcgplayer']>> {
-  const updated = await get<string>(`${TCGCSV}/last-updated.txt`)
+export async function fetchTcgplayer(wanted: Set<number>, saved?: Prices['tcgplayer']): Promise<NonNullable<Prices['tcgplayer']>> {
+  const updatedAt = slashDate((await get<string>(`${TCGCSV}/last-updated.txt`)).trim())
+  if (saved?.updatedAt === updatedAt) return saved
   const groups = (await get<{ results: { groupId: number }[] }>(`${TCGCSV}/tcgplayer/${POKEMON}/groups`)).results.map((g) => g.groupId)
   const products: Record<string, Record<string, TcgPrice>> = {}
-  await Promise.all(Array.from({ length: 6 }, async () => {
-    for (let group = groups.pop(); group !== undefined; group = groups.pop()) {
-      const rows = (await get<{ results: TcgRow[] }>(`${TCGCSV}/tcgplayer/${POKEMON}/${group}/prices`)).results
-      for (const row of rows) {
-        if (!wanted.has(row.productId)) continue
-        const entry = (products[row.productId] ??= {})
-        entry[priceType(row.subTypeName)] = { low: number(row.lowPrice), mid: number(row.midPrice), high: number(row.highPrice), market: number(row.marketPrice), directLow: number(row.directLowPrice) }
-      }
+  for (const group of groups) {
+    await new Promise((resolve) => setTimeout(resolve, TCGCSV_PAUSE))
+    const rows = (await get<{ results: TcgRow[] }>(`${TCGCSV}/tcgplayer/${POKEMON}/${group}/prices`)).results
+    for (const row of rows) {
+      if (!wanted.has(row.productId)) continue
+      const entry = (products[row.productId] ??= {})
+      entry[priceType(row.subTypeName)] = { low: number(row.lowPrice), mid: number(row.midPrice), high: number(row.highPrice), market: number(row.marketPrice), directLow: number(row.directLowPrice) }
     }
-  }))
-  return { updatedAt: slashDate(updated.trim()), products }
+  }
+  return { updatedAt, products }
 }
 
 export async function fetchCardmarket(wanted: Set<number>): Promise<NonNullable<Prices['cardmarket']>> {
