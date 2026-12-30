@@ -3,7 +3,7 @@
  * Cardmarket has no such archive, so its history starts on the day a server first runs with HISTORY=on.
  * Usage: node scripts/backfill-prices.ts [first day] [last day]     such as 2024-02-08 2026-12-29
  *
- * All days are about 3 GB and take most of a night, because the site limits how often we may ask.
+ * All days are about 3 GB and take about 9 hours, because the site limits how often we may ask.
  * It also asks that nobody downloads a day twice, so the archives are kept in data/archive. Don't delete them, and don't run this every day.
  * Writes history.db in PRICES_DIR. Can be stopped and started again. Needs 7-Zip.
  */
@@ -22,8 +22,8 @@ import { pricesDir, root } from '../src/settings.ts'
 
 const POKEMON = '3', DAY = 24 * 60 * 60 * 1000
 const MINUTE = 60 * 1000
-/** The site allows one archive every 5 seconds, but has stopped us at that pace. */
-let pause = 15_000
+/** The site allows one archive every 5 seconds, but has stopped us at that pace, and at one every 15. */
+let pause = 30_000
 const run = promisify(execFile)
 const sevenZip = process.env.SEVEN_ZIP ?? ['C:/Program Files/7-Zip/7z.exe', '/usr/bin/7zz', '/usr/bin/7z', '/opt/homebrew/bin/7zz'].find(existsSync) ?? '7z'
 const archives = process.env.ARCHIVE_DIR ?? fileURLToPath(new URL('data/archive/', root))

@@ -92,7 +92,7 @@ To set how a set is named or to leave one out, edit `scripts/sets.ts`. To fix a 
 
 With `HISTORY=on`, the server keeps one price per card and day: TCGplayer's market price and Cardmarket's trend. `/v2/cards/sv3-125/prices?days=90` returns them for a chart. The original API had nothing like this.
 
-The history starts on the day you turn it on. `npm run backfill-prices` adds TCGplayer's prices since February 8, 2024, from [tcgcsv.com's archive](https://tcgcsv.com/docs#usage-guidelines). That is about 3 GB from a site one person pays for, so run it once, keep the files, and only if you need the past. It needs 7-Zip and most of a night.
+The history starts on the day you turn it on. `npm run backfill-prices` adds TCGplayer's prices since February 8, 2024, from [tcgcsv.com's archive](https://tcgcsv.com/docs#usage-guidelines). That is about 3 GB from a site one person pays for, so run it once, keep the files, and only if you need the past. It needs 7-Zip and about 9 hours.
 
 Past prices belong to TCGplayer and Cardmarket. Check their terms before you publish a history or build something paid on it.
 
