@@ -36,7 +36,9 @@ jobs:
     timeout-minutes: 5
     permissions: { contents: write, issues: write }
     steps:
+      # The whole history, to tell which commits on the new-cards branch are not on main.
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/download-artifact@v4
         with: { name: cards, path: "${{ runner.temp }}/cards" }
       - env:
@@ -51,16 +53,32 @@ jobs:
           jq empty imported/*.json mapping/*.json
           git add imported mapping
           if git diff --cached --quiet; then echo 'No new cards.'; exit 0; fi
-          # The same changes may already be waiting for review.
-          if git fetch -q origin new-cards && git diff --cached --quiet FETCH_HEAD -- imported mapping; then echo 'Already waiting for review.'; exit 0; fi
+          bot='41898282+github-actions[bot]@users.noreply.github.com'
+          waiting=''
+          if git fetch -q origin new-cards; then
+            waiting="$(git rev-parse FETCH_HEAD)"
+            # The same changes may already be waiting for review, perhaps with a reviewer's commits after them.
+            last="$(git log -1 --format=%H --fixed-strings --committer="$bot" "HEAD..$waiting")"
+            if [ -n "$last" ] && git diff --cached --quiet "$last" -- imported mapping; then echo 'Already waiting for review.'; exit 0; fi
+            # The push below replaces the branch, so it stops when somebody else has worked on it.
+            all="$(git rev-list --count "HEAD..$waiting")"
+            own="$(git rev-list --count --fixed-strings --committer="$bot" "HEAD..$waiting")"
+            if [ "$all" != "$own" ]; then
+              echo '::error::There are newer cards, but the new-cards branch has commits made by a person, which would be lost. Merge or delete that branch, then run this workflow again.'
+              exit 1
+            fi
+          fi
           git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.email "$bot"
           git commit -qm 'feat: new cards and price links'
-          git push -qf origin HEAD:new-cards
+          # Refused when the branch has changed since it was looked at above.
+          git push -q --force-with-lease="new-cards:$waiting" origin HEAD:refs/heads/new-cards
           {
             echo "New card data is on the \`new-cards\` branch and passed the tests."
             echo
             echo "[Look at the changes and open a pull request](https://github.com/$REPO/compare/main...new-cards?expand=1)"
+            echo
+            echo "You can add fixes to that branch. Newer cards then wait until it is merged or deleted."
             echo
             # Names come from other projects, so they must not notify anybody.
             sed 's/@/@\xE2\x80\x8B/g' "$CARDS/report.md"
