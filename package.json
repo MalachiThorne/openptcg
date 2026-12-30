@@ -8,6 +8,7 @@
   "scripts": {
     "data": "node scripts/fetch-data.ts",
     "mapping": "node scripts/build-mapping.ts",
+    "check-pictures": "node scripts/pictures.ts",
     "fill-gaps": "node scripts/fill-gaps.ts",
     "update-cards": "node scripts/update.ts",
     "start": "node src/server.ts",

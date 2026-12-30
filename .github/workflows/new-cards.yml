@@ -4,6 +4,8 @@ name: New cards
 on:
   schedule: [{ cron: '17 6 * * 1' }]
   workflow_dispatch:
+    inputs:
+      pictures: { description: Also check the picture of every card, type: boolean, default: false }
 permissions: {}
 concurrency: new-cards
 # Stops when any part of a pipe fails.
@@ -22,6 +24,8 @@ jobs:
       - run: npm ci
       - run: npm run data
       - run: npm run --silent update-cards | tee report.md
+      - if: inputs.pictures
+        run: npm run --silent check-pictures -- --all | tee -a report.md
       - run: npm test
       - uses: actions/upload-artifact@v4
         with: { name: cards, path: "imported/*.json\nmapping/*.json\nreport.md", retention-days: 7 }

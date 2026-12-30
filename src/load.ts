@@ -22,7 +22,7 @@ export async function loadCards(folders = ['imported/', 'extra/']): Promise<{ da
 }
 
 /** Facts filled in by script come first, so a correction made by hand wins. */
-export const loadCorrections = async (): Promise<Corrections[]> => [await read<Corrections>(new URL('mapping/facts.json', root)), ...(await readFolder<Corrections>('corrections/'))]
+export const loadCorrections = async (): Promise<Corrections[]> => [await read<Corrections>(new URL('mapping/facts.json', root)), await read<Corrections>(new URL('mapping/pictures.json', root)), ...(await readFolder<Corrections>('corrections/'))]
 
 export async function loadStore(images: Images, folders?: string[]): Promise<Store> {
   const { datasets, links } = await loadCards(folders)
