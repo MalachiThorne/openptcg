@@ -84,19 +84,21 @@ const server = createServer(async (incoming, outgoing) => {
     const wait = new URL(request.url).pathname === '/health' ? 0 : limiter.wait(client)
     const started = performance.now()
     const response = wait > 0 ? tooMany(wait) : app(request)
-    limiter.spend(client, performance.now() - started)
     let body: Buffer = Buffer.from(await response.arrayBuffer())
     const headers = Object.fromEntries(response.headers)
     headers.vary = 'Accept-Encoding'
+    const gzipped = body.length > 1024 && acceptsGzip(String(incoming.headers['accept-encoding'] ?? ''))
     if (response.status === 200 && headers['cache-control'] !== 'no-store') {
       headers.etag = etagOf(body)
-      if (alreadyHas(incoming.headers['if-none-match'], headers.etag)) {
-        delete headers['content-type']
-        outgoing.writeHead(304, headers).end()
-        return
-      }
     }
-    if (body.length > 1024 && acceptsGzip(String(incoming.headers['accept-encoding'] ?? ''))) {
+    const unchanged = headers.etag !== undefined && alreadyHas(incoming.headers['if-none-match'], headers.etag)
+    limiter.spend(client, performance.now() - started)
+    if (unchanged) {
+      delete headers['content-type']
+      outgoing.writeHead(304, headers).end()
+      return
+    }
+    if (gzipped) {
       body = await compress(body)
       headers['content-encoding'] = 'gzip'
     }
