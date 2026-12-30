@@ -89,6 +89,7 @@ To set how a set is named or to leave one out, edit `scripts/sets.ts`. To fix a 
 - **Cards:** [PokemonTCG/pokemon-tcg-data](https://github.com/PokemonTCG/pokemon-tcg-data), downloaded at a fixed version. That repository has no license file, so this project does not include a copy.
 - **35 promo cards** missing from that repository (`extra/recovered.json`), saved from the original API.
 - **New sets and promos (`imported/`), picture links, and artists, Pokédex numbers and flavor text the source leaves out:** TCGdex, MIT licensed. See `NOTICE`. `npm run fill-gaps -- <TCGdex clone>` fills the gaps again.
+- **Pictures:** links to the hosts the source data uses, which are the Pokémon TCG API's own and Scrydex, or to TCGdex. This project stores no pictures. `npm run check-pictures -- --all` finds broken links and other hosts. On 2026-12-30, 180 of 21,192 cards had no picture anywhere, nearly all from trainer kits.
 - **Corrections:** made by hand, in `corrections/`. These win over everything else.
 - **Price links:** `npm run mapping -- <TCGdex clone>` takes TCGdex's suggestions and checks each one against the shops' product lists.
 - **Prices:** [tcgcsv.com](https://tcgcsv.com) for TCGplayer and Cardmarket's public price guide. Each server downloads its own copy. Check both sites' terms before you use prices commercially.
