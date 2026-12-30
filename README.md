@@ -44,6 +44,8 @@ docker run -p 3000:3000 -v openptcg-data:/app/data -v openptcg-prices:/app/price
 
 Using an SDK? See [`docs/sdks`](docs/sdks) for how to point it at your server.
 
+Use the [OpenAPI specification](docs/openapi.yaml) to explore the v2 endpoints or generate a client for your server.
+
 ## What is the same
 
 `/v2/cards`, `/v2/sets`, `/v2/types`, `/v2/subtypes`, `/v2/supertypes`, `/v2/rarities`, single cards and sets, and the older `/v1` endpoints.
