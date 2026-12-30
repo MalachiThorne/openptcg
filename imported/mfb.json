@@ -1,0 +1,1314 @@
+{
+ "source": "TCGdex",
+ "sets": [
+  {
+   "id": "mfb",
+   "name": "My First Battle",
+   "series": "Other",
+   "printedTotal": 34,
+   "total": 34,
+   "legalities": {
+    "unlimited": "Legal"
+   },
+   "ptcgoCode": "MFB",
+   "releaseDate": "2023/09/29",
+   "updatedAt": "2023/09/29 00:00:00",
+   "images": {
+    "symbol": "https://assets.tcgdex.net/en/sv/mfb/symbol.png",
+    "logo": "https://assets.tcgdex.net/en/sv/mfb/logo.png"
+   }
+  }
+ ],
+ "cards": {
+  "mfb": [
+   {
+    "id": "mfb-1",
+    "name": "Bulbasaur",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Tackle",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Vine Whip",
+      "cost": [
+       "Grass",
+       "Grass"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "number": "1",
+    "artist": "Saya Tsuruta",
+    "nationalPokedexNumbers": [
+     1
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/1/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/1/high.png"
+    }
+   },
+   {
+    "id": "mfb-2",
+    "name": "Ivysaur",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "100",
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Bulbasaur",
+    "attacks": [
+     {
+      "name": "Vine Whip",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Razor Leaf",
+      "cost": [
+       "Grass",
+       "Grass",
+       "Grass"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "60",
+      "text": ""
+     }
+    ],
+    "number": "2",
+    "artist": "Narumi Sato",
+    "nationalPokedexNumbers": [
+     2
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/2/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/2/high.png"
+    }
+   },
+   {
+    "id": "mfb-3",
+    "name": "Oddish",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Absorb",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": "Heal 10 damage from this Pokémon."
+     }
+    ],
+    "number": "3",
+    "artist": "Gemi",
+    "nationalPokedexNumbers": [
+     43
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/3/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/3/high.png"
+    }
+   },
+   {
+    "id": "mfb-4",
+    "name": "Gloom",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Oddish",
+    "attacks": [
+     {
+      "name": "Mega Drain",
+      "cost": [
+       "Grass",
+       "Grass"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "60",
+      "text": "Heal 20 damage from this Pokémon."
+     }
+    ],
+    "number": "4",
+    "artist": "Natsumi Yashida",
+    "nationalPokedexNumbers": [
+     44
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/4/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/4/high.png"
+    }
+   },
+   {
+    "id": "mfb-5",
+    "name": "Exeggcute",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Rollout",
+      "cost": [
+       "Grass",
+       "Grass"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "40",
+      "text": ""
+     }
+    ],
+    "number": "5",
+    "artist": "Jerky",
+    "nationalPokedexNumbers": [
+     102
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/5/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/5/high.png"
+    }
+   },
+   {
+    "id": "mfb-6",
+    "name": "Exeggutor",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "120",
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Exeggcute",
+    "attacks": [
+     {
+      "name": "Seed Bomb",
+      "cost": [
+       "Grass",
+       "Grass"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "40",
+      "text": ""
+     },
+     {
+      "name": "Barrage Impact",
+      "cost": [
+       "Grass",
+       "Grass",
+       "Grass"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "80",
+      "text": ""
+     }
+    ],
+    "number": "6",
+    "artist": "nagimiso",
+    "nationalPokedexNumbers": [
+     103
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/6/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/6/high.png"
+    }
+   },
+   {
+    "id": "mfb-7",
+    "name": "Scyther",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "X-Scissor",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20+",
+      "text": "Flip a coin. If heads, this attack does 40 more damage."
+     }
+    ],
+    "number": "7",
+    "artist": "Kouki Saitou",
+    "nationalPokedexNumbers": [
+     123
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/7/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/7/high.png"
+    }
+   },
+   {
+    "id": "mfb-8",
+    "name": "Basic Grass Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "8",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/8/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/8/high.png"
+    }
+   },
+   {
+    "id": "mfb-9",
+    "name": "Charmander",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Scratch",
+      "cost": [
+       "Fire"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Ember",
+      "cost": [
+       "Fire",
+       "Fire"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "number": "9",
+    "artist": "Kurata So",
+    "nationalPokedexNumbers": [
+     4
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/9/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/9/high.png"
+    }
+   },
+   {
+    "id": "mfb-10",
+    "name": "Charmeleon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "100",
+    "types": [
+     "Fire"
+    ],
+    "evolvesFrom": "Charmander",
+    "attacks": [
+     {
+      "name": "Ember",
+      "cost": [
+       "Fire"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Flamethrower",
+      "cost": [
+       "Fire",
+       "Fire",
+       "Fire"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "60",
+      "text": ""
+     }
+    ],
+    "number": "10",
+    "artist": "kirisAki",
+    "nationalPokedexNumbers": [
+     5
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/10/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/10/high.png"
+    }
+   },
+   {
+    "id": "mfb-11",
+    "name": "Vulpix",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Will-O-Wisp",
+      "cost": [
+       "Fire"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "number": "11",
+    "artist": "Mina Nakai",
+    "nationalPokedexNumbers": [
+     37
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/11/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/11/high.png"
+    }
+   },
+   {
+    "id": "mfb-12",
+    "name": "Ninetales",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "100",
+    "types": [
+     "Fire"
+    ],
+    "evolvesFrom": "Vulpix",
+    "attacks": [
+     {
+      "name": "Flame Tail",
+      "cost": [
+       "Fire",
+       "Fire"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "70",
+      "text": ""
+     }
+    ],
+    "number": "12",
+    "artist": "Kagemaru Himeno",
+    "nationalPokedexNumbers": [
+     38
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/12/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/12/high.png"
+    }
+   },
+   {
+    "id": "mfb-13",
+    "name": "Growlithe",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Gnaw",
+      "cost": [
+       "Fire",
+       "Fire"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Take Down",
+      "cost": [
+       "Fire",
+       "Fire",
+       "Fire"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "number": "13",
+    "artist": "Mina Nakai",
+    "nationalPokedexNumbers": [
+     58
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/13/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/13/high.png"
+    }
+   },
+   {
+    "id": "mfb-14",
+    "name": "Arcanine",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "140",
+    "types": [
+     "Fire"
+    ],
+    "evolvesFrom": "Growlithe",
+    "attacks": [
+     {
+      "name": "Flare Blitz",
+      "cost": [
+       "Fire",
+       "Fire",
+       "Fire"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "90+",
+      "text": "Flip a coin. If heads, this attack does 30 more damage"
+     }
+    ],
+    "number": "14",
+    "artist": "nisimana",
+    "nationalPokedexNumbers": [
+     59
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/14/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/14/high.png"
+    }
+   },
+   {
+    "id": "mfb-15",
+    "name": "Magmar",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "90",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Flare",
+      "cost": [
+       "Fire"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Magma Punch",
+      "cost": [
+       "Fire",
+       "Fire"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "number": "15",
+    "artist": "Ryuta Fuse",
+    "nationalPokedexNumbers": [
+     126
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/15/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/15/high.png"
+    }
+   },
+   {
+    "id": "mfb-16",
+    "name": "Basic Fire Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "16",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/16/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/16/high.png"
+    }
+   },
+   {
+    "id": "mfb-17",
+    "name": "Pikachu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Lightning"
+    ],
+    "attacks": [
+     {
+      "name": "Quick Attack",
+      "cost": [
+       "Lightning"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Electro Ball",
+      "cost": [
+       "Lightning",
+       "Lightning"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "number": "17",
+    "artist": "Saino Misaki",
+    "nationalPokedexNumbers": [
+     25
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/17/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/17/high.png"
+    }
+   },
+   {
+    "id": "mfb-18",
+    "name": "Raichu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "100",
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Pikachu",
+    "attacks": [
+     {
+      "name": "Electro Ball",
+      "cost": [
+       "Lightning"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Thunder",
+      "cost": [
+       "Lightning",
+       "Lightning",
+       "Lightning"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "60",
+      "text": ""
+     }
+    ],
+    "number": "18",
+    "artist": "Kariya",
+    "nationalPokedexNumbers": [
+     26
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/18/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/18/high.png"
+    }
+   },
+   {
+    "id": "mfb-19",
+    "name": "Magnemite",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Lightning"
+    ],
+    "attacks": [
+     {
+      "name": "Thunder Shock",
+      "cost": [
+       "Lightning"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "number": "19",
+    "artist": "Shibuzoh.",
+    "nationalPokedexNumbers": [
+     81
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/19/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/19/high.png"
+    }
+   },
+   {
+    "id": "mfb-20",
+    "name": "Magneton",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "110",
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Magnemite",
+    "attacks": [
+     {
+      "name": "Thunder Shock",
+      "cost": [
+       "Lightning"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Magnetic Circle",
+      "cost": [
+       "Lightning",
+       "Lightning"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20+",
+      "text": "This attack does 20 more damage for each of your Benched lightning Pokémon"
+     }
+    ],
+    "number": "20",
+    "artist": "GOSSAN",
+    "nationalPokedexNumbers": [
+     82
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/20/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/20/high.png"
+    }
+   },
+   {
+    "id": "mfb-21",
+    "name": "Voltorb",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "types": [
+     "Lightning"
+    ],
+    "attacks": [
+     {
+      "name": "Rollout",
+      "cost": [
+       "Lightning"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Spark",
+      "cost": [
+       "Lightning",
+       "Lightning"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "number": "21",
+    "artist": "OKACHEKE",
+    "nationalPokedexNumbers": [
+     100
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/21/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/21/high.png"
+    }
+   },
+   {
+    "id": "mfb-22",
+    "name": "Electrode",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Voltorb",
+    "attacks": [
+     {
+      "name": "Speed Attack",
+      "cost": [
+       "Lightning"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "40",
+      "text": ""
+     },
+     {
+      "name": "Single Shot Blast",
+      "cost": [
+       "Lightning",
+       "Lightning",
+       "Lightning"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "120",
+      "text": "Flip a coin. If tails, this attack does nothing."
+     }
+    ],
+    "number": "22",
+    "artist": "miki kudo",
+    "nationalPokedexNumbers": [
+     130
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/22/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/22/high.png"
+    }
+   },
+   {
+    "id": "mfb-23",
+    "name": "Electabuzz",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "90",
+    "types": [
+     "Lightning"
+    ],
+    "attacks": [
+     {
+      "name": "Low Kick",
+      "cost": [
+       "Lightning"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Electro Punch",
+      "cost": [
+       "Lightning",
+       "Lightning"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "number": "23",
+    "artist": "hncl",
+    "nationalPokedexNumbers": [
+     125
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/23/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/23/high.png"
+    }
+   },
+   {
+    "id": "mfb-24",
+    "name": "Basic Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "24",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/24/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/24/high.png"
+    }
+   },
+   {
+    "id": "mfb-25",
+    "name": "Squirtle",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Tackle",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Water Gun",
+      "cost": [
+       "Water",
+       "Water"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "number": "25",
+    "artist": "ryoma uratsuka",
+    "nationalPokedexNumbers": [
+     7
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/25/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/25/high.png"
+    }
+   },
+   {
+    "id": "mfb-26",
+    "name": "Wartortle",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "100",
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Squirtle",
+    "attacks": [
+     {
+      "name": "Water Gun",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Skull Bash",
+      "cost": [
+       "Water",
+       "Water",
+       "Water"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "60",
+      "text": ""
+     }
+    ],
+    "number": "26",
+    "artist": "Hitoshi Ariga",
+    "nationalPokedexNumbers": [
+     8
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/26/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/26/high.png"
+    }
+   },
+   {
+    "id": "mfb-27",
+    "name": "Poliwag",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Pound",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "number": "27",
+    "artist": "0313",
+    "nationalPokedexNumbers": [
+     60
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/27/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/27/high.png"
+    }
+   },
+   {
+    "id": "mfb-28",
+    "name": "Poliwhirl",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Poliwag",
+    "attacks": [
+     {
+      "name": "Wave Splash",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "number": "28",
+    "artist": "Mizue",
+    "nationalPokedexNumbers": [
+     61
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/28/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/28/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesTo": [
+     "Gyarados"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     129
+    ],
+    "id": "mfb-29",
+    "name": "Magikarp",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "30",
+    "attacks": [
+     {
+      "name": "Splash",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     }
+    ],
+    "number": "29",
+    "artist": "Amelicart",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/29/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/29/high.png"
+    }
+   },
+   {
+    "id": "mfb-30",
+    "name": "Gyarados",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "160",
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Magikarp",
+    "attacks": [
+     {
+      "name": "Tail Smash",
+      "cost": [
+       "Water",
+       "Water",
+       "Water"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "90",
+      "text": "Flip a coin. If tails, this attack does nothing."
+     },
+     {
+      "name": "Hyper Beam",
+      "cost": [
+       "Water",
+       "Water",
+       "Water",
+       "Water"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "120",
+      "text": ""
+     }
+    ],
+    "number": "30",
+    "artist": "NC Empire",
+    "nationalPokedexNumbers": [
+     130
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/30/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/30/high.png"
+    }
+   },
+   {
+    "id": "mfb-31",
+    "name": "Lapras",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "110",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Surf",
+      "cost": [
+       "Water",
+       "Water"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "number": "31",
+    "artist": "Akira Komayama",
+    "nationalPokedexNumbers": [
+     129
+    ],
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/31/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/31/high.png"
+    }
+   },
+   {
+    "id": "mfb-32",
+    "name": "Basic Water Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "32",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/32/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/32/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Heal 30 damage from 1 of your Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "mfb-33",
+    "name": "Potion",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "33",
+    "artist": "Ayaka Yoshida",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "regulationMark": "None",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/33/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/33/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Switch your Active Pokémon with 1 of your Benched Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "mfb-34",
+    "name": "Switch",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "34",
+    "artist": "Studio Bora Inc.",
+    "legalities": {
+     "unlimited": "Legal"
+    },
+    "regulationMark": "None",
+    "images": {
+     "small": "https://assets.tcgdex.net/en/sv/mfb/34/low.png",
+     "large": "https://assets.tcgdex.net/en/sv/mfb/34/high.png"
+    }
+   }
+  ]
+ }
+}

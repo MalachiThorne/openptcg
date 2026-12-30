@@ -1,0 +1,1234 @@
+{
+ "source": "TCGdex, with attacks and text from TCGplayer",
+ "sets": [
+  {
+   "id": "tkxyw",
+   "name": "XY Trainer Kit Wigglytuff",
+   "series": "XY",
+   "printedTotal": 30,
+   "total": 30,
+   "legalities": {
+    "unlimited": "Legal",
+    "expanded": "Legal"
+   },
+   "ptcgoCode": "TK7B",
+   "releaseDate": "2014/11/01",
+   "updatedAt": "2014/11/01 00:00:00",
+   "images": {
+    "symbol": "https://assets.tcgdex.net/en/tk/tk-xy-w/symbol.png",
+    "logo": "https://assets.tcgdex.net/en/tk/tk-xy-w/logo.png"
+   }
+  }
+ ],
+ "cards": {
+  "tkxyw": [
+   {
+    "types": [
+     "Fairy"
+    ],
+    "evolvesTo": [
+     "Slurpuff"
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Darkness",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     684
+    ],
+    "id": "tkxyw-1",
+    "name": "Swirlix",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Draining Kiss",
+      "cost": [
+       "Fairy"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": "Heal 10 damage from this Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "1",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/1/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/1/high.png"
+    }
+   },
+   {
+    "id": "tkxyw-2",
+    "name": "Pidgeotto",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "types": [
+     "Colorless"
+    ],
+    "evolvesFrom": "Pidgey",
+    "attacks": [
+     {
+      "name": "Sand Attack",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "If the Defending Pokémon tries to attack during your opponent's next turn, your opponent flips a coin. If tails, that attack does nothing."
+     },
+     {
+      "name": "Ambush",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20+",
+      "text": "Flip a coin. If heads, this attack does 20 more damage."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "2",
+    "rarity": "Uncommon",
+    "nationalPokedexNumbers": [
+     17
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/2/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/2/high.png"
+    }
+   },
+   {
+    "id": "tkxyw-3",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "3",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/3/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/3/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Furret"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     161
+    ],
+    "id": "tkxyw-4",
+    "name": "Sentret",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Scratch",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Tail Smack",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "4",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/4/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/4/high.png"
+    }
+   },
+   {
+    "id": "tkxyw-5",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "5",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/5/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/5/high.png"
+    }
+   },
+   {
+    "id": "tkxyw-6",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "6",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/6/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/6/high.png"
+    }
+   },
+   {
+    "id": "tkxyw-7",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "7",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/7/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/7/high.png"
+    }
+   },
+   {
+    "id": "tkxyw-8",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "8",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/8/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/8/high.png"
+    }
+   },
+   {
+    "id": "tkxyw-9",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "9",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/9/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/9/high.png"
+    }
+   },
+   {
+    "id": "tkxyw-10",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "10",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/10/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/10/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Pidgeotto"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     16
+    ],
+    "id": "tkxyw-11",
+    "name": "Pidgey",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Peck Off",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": "Before doing damage, discard all Pokémon Tool cards attached to your opponent's Active Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "11",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/11/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/11/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fairy"
+    ],
+    "evolvesTo": [
+     "Wigglytuff"
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Darkness",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     39
+    ],
+    "id": "tkxyw-12",
+    "name": "Jigglypuff",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Rollout",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Heartfelt Song",
+      "cost": [
+       "Fairy"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Discard a Darkness Energy attached to your opponent's Active Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "12",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/12/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/12/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fairy"
+    ],
+    "evolvesTo": [
+     "Clefable"
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Darkness",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     35
+    ],
+    "id": "tkxyw-13",
+    "name": "Clefairy",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Moonlight",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Heal 30 damage from this Pokémon."
+     },
+     {
+      "name": "Pound",
+      "cost": [
+       "Fairy",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "13",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/13/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/13/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fairy"
+    ],
+    "evolvesFrom": "Jigglypuff",
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Darkness",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     40
+    ],
+    "id": "tkxyw-14",
+    "name": "Wigglytuff",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "100",
+    "attacks": [
+     {
+      "name": "Balloon Barrage",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20×",
+      "text": "This attack does 20 damage times the amount of Energy attached to this Pokémon."
+     },
+     {
+      "name": "Double-Edge",
+      "cost": [
+       "Fairy",
+       "Fairy",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "90",
+      "text": "This Pokémon does 10 damage to itself."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "14",
+    "rarity": "Rare",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/14/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/14/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Heal 30 damage from 1 of your Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkxyw-15",
+    "name": "Potion",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "15",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/15/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/15/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fairy"
+    ],
+    "evolvesFrom": "Clefairy",
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Darkness",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     36
+    ],
+    "id": "tkxyw-16",
+    "name": "Clefable",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Follow Me",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Switch 1 of your opponent's Benched Pokémon with your opponent's Active Pokémon."
+     },
+     {
+      "name": "Moonblast",
+      "cost": [
+       "Fairy",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": "During your opponent's next turn, any damage done by attacks from the Defending Pokémon is reduced by 30 (before applying Weakness and Resistance)."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "16",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/16/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/16/high.png"
+    }
+   },
+   {
+    "id": "tkxyw-17",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "17",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/17/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/17/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fairy"
+    ],
+    "evolvesTo": [
+     "Slurpuff"
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Darkness",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     684
+    ],
+    "id": "tkxyw-18",
+    "name": "Swirlix",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Draining Kiss",
+      "cost": [
+       "Fairy"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": "Heal 10 damage from this Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "18",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/18/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/18/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fairy"
+    ],
+    "evolvesTo": [
+     "Clefable"
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Darkness",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     35
+    ],
+    "id": "tkxyw-19",
+    "name": "Clefairy",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Moonlight",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Heal 30 damage from this Pokémon."
+     },
+     {
+      "name": "Pound",
+      "cost": [
+       "Fairy",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "19",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/19/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/19/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Heal 30 damage from 1 of your Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkxyw-20",
+    "name": "Potion",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "20",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/20/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/20/high.png"
+    }
+   },
+   {
+    "id": "tkxyw-21",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "21",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/21/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/21/high.png"
+    }
+   },
+   {
+    "id": "tkxyw-22",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "22",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/22/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/22/high.png"
+    }
+   },
+   {
+    "id": "tkxyw-23",
+    "name": "Pidgeotto",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "types": [
+     "Colorless"
+    ],
+    "evolvesFrom": "Pidgey",
+    "attacks": [
+     {
+      "name": "Sand Attack",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "If the Defending Pokémon tries to attack during your opponent's next turn, your opponent flips a coin. If tails, that attack does nothing."
+     },
+     {
+      "name": "Ambush",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20+",
+      "text": "Flip a coin. If heads, this attack does 20 more damage."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "23",
+    "rarity": "Uncommon",
+    "nationalPokedexNumbers": [
+     17
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/23/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/23/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Search your deck for a Pokémon, reveal it, and put it into your hand. Shuffle your deck afterward.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "tkxyw-24",
+    "name": "Trevor",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "number": "24",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/24/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/24/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fairy"
+    ],
+    "evolvesTo": [
+     "Wigglytuff"
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Darkness",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     39
+    ],
+    "id": "tkxyw-25",
+    "name": "Jigglypuff",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Rollout",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Heartfelt Song",
+      "cost": [
+       "Fairy"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Discard a Darkness Energy attached to your opponent's Active Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "25",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/25/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/25/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Draw 3 cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "tkxyw-26",
+    "name": "Tierno",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "number": "26",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/26/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/26/high.png"
+    }
+   },
+   {
+    "id": "tkxyw-27",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "27",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/27/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/27/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fairy"
+    ],
+    "evolvesFrom": "Clefairy",
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Darkness",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     36
+    ],
+    "id": "tkxyw-28",
+    "name": "Clefable",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Follow Me",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Switch 1 of your opponent's Benched Pokémon with your opponent's Active Pokémon."
+     },
+     {
+      "name": "Moonblast",
+      "cost": [
+       "Fairy",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": "During your opponent's next turn, any damage done by attacks from the Defending Pokémon is reduced by 30 (before applying Weakness and Resistance)."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "28",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/28/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/28/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Pidgeotto"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     16
+    ],
+    "id": "tkxyw-29",
+    "name": "Pidgey",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Peck Off",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": "Before doing damage, discard all Pokémon Tool cards attached to your opponent's Active Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "29",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/29/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/29/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fairy"
+    ],
+    "evolvesFrom": "Jigglypuff",
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Darkness",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     40
+    ],
+    "id": "tkxyw-30",
+    "name": "Wigglytuff",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "100",
+    "attacks": [
+     {
+      "name": "Balloon Barrage",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20×",
+      "text": "This attack does 20 damage times the amount of Energy attached to this Pokémon."
+     },
+     {
+      "name": "Double-Edge",
+      "cost": [
+       "Fairy",
+       "Fairy",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "90",
+      "text": "This Pokémon does 10 damage to itself."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "30",
+    "rarity": "Rare",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-w/30/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-w/30/high.png"
+    }
+   }
+  ]
+ }
+}

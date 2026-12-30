@@ -1,6 +1,6 @@
 /**
  * Checks that cards have a picture, and finds another one for those that don't: first at TCGdex, then at Scrydex,
- * which hosts the pictures of the newest sets in the source data. Only links are stored, never the pictures.
+ * which hosts the pictures of the newest sets in the source data, then at TCGplayer, whose older ones are small. Only links are stored, never the pictures.
  * Usage: node scripts/pictures.ts          the cards from imported/, about 1,000 small requests
  *        node scripts/pictures.ts me5 svp  only these sets
  *        node scripts/pictures.ts --all    every card, about 42,000 requests: a few minutes, so not more often than needed
@@ -9,6 +9,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { loadCards } from '../src/load.ts'
 import type { RawCard } from '../src/types.ts'
+import { productPicture } from './tcgplayer.ts'
 
 type Images = RawCard['images']
 const AT_ONCE = 12
@@ -21,7 +22,7 @@ async function head(url: string): Promise<Response> {
       if (response.status < 500 && response.status !== 429) return response
       throw new Error(`${response.status} from ${url}`)
     } catch (error) {
-      if (attempt === 4) throw error
+      if (attempt === 7) throw error
       await new Promise((resolve) => setTimeout(resolve, attempt * 2000))
     }
   }
@@ -52,10 +53,10 @@ const found = JSON.parse(await readFile(file, 'utf8').catch(() => '{}')) as Reco
 const none = new Map<string, string[]>()
 await Promise.all(Array.from({ length: AT_ONCE }, async () => {
   for (let next = queue.pop(); next; next = queue.pop()) {
-    const { setId, card } = next, image = links[card.id]?.img
+    const { setId, card } = next, { img: image, tp: product } = links[card.id] ?? {}
     delete found[card.id]
     if (await complete(card.images)) continue
-    const other = [...(image ? [tcgdex(image)] : []), scrydex(card.id)]
+    const other = [...(image ? [tcgdex(image)] : []), scrydex(card.id), ...(product ? [productPicture(product)] : [])]
     let picture: Images | undefined
     for (const images of other) if (images.small !== card.images.small && (await complete(images))) { picture = images; break }
     if (picture) found[card.id] = { images: picture }

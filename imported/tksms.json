@@ -1,0 +1,1217 @@
+{
+ "source": "TCGplayer",
+ "sets": [
+  {
+   "id": "tksms",
+   "name": "SM Trainer Kit Alolan Sandslash",
+   "series": "Sun & Moon",
+   "printedTotal": 30,
+   "total": 30,
+   "legalities": {
+    "unlimited": "Legal",
+    "expanded": "Legal"
+   },
+   "releaseDate": "2018/04/06",
+   "updatedAt": "2018/04/06 00:00:00",
+   "images": {
+    "symbol": "https://images.scrydex.com/pokemon/tksms-symbol/symbol",
+    "logo": "https://images.scrydex.com/pokemon/tksms-logo/logo"
+   }
+  }
+ ],
+ "cards": {
+  "tksms": [
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Noctowl"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     163
+    ],
+    "id": "tksms-1",
+    "name": "Hoothoot",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "See Through",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Your opponent reveals their hand."
+     },
+     {
+      "name": "Peck",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "1",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168146_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168146_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksms-2",
+    "name": "Water Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "2",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168174_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168174_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksms-3",
+    "name": "Water Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "3",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168175_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168175_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesFrom": "Starly",
+    "evolvesTo": [
+     "Staraptor"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     397
+    ],
+    "id": "tksms-4",
+    "name": "Staravia",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Flap",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Wing Attack",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "60",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "4",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168198_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168198_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksms-5",
+    "name": "Water Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "5",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168176_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168176_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksms-6",
+    "name": "Water Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "6",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168177_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168177_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksms-7",
+    "name": "Water Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "7",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168178_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168178_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksms-8",
+    "name": "Metal Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "8",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168187_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168187_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksms-9",
+    "name": "Metal Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "9",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168189_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168189_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksms-10",
+    "name": "Metal Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "10",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168190_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168190_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesTo": [
+     "Prinplup"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     393
+    ],
+    "id": "tksms-11",
+    "name": "Piplup",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Peck",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Wave Splash",
+      "cost": [
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "11",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168201_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168201_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Bewear"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     759
+    ],
+    "id": "tksms-12",
+    "name": "Stufful",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Baby-Doll Eyes",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "The Defending Pokémon can't retreat during your opponent's next turn."
+     },
+     {
+      "name": "Tackle",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "12",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168205_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168205_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Piplup",
+    "evolvesTo": [
+     "Empoleon"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     394
+    ],
+    "id": "tksms-13",
+    "name": "Prinplup",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Bubble Beam",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+     },
+     {
+      "name": "Wave Splash",
+      "cost": [
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "40",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "13",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168206_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168206_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesTo": [
+     "Sandslash"
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     27
+    ],
+    "id": "tksms-14",
+    "name": "Alolan Sandshrew",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Defense Curl",
+      "cost": [],
+      "convertedEnergyCost": 0,
+      "damage": "",
+      "text": "Flip a coin. If heads, prevent all damage done to this Pokémon by attacks during your opponent's next turn."
+     },
+     {
+      "name": "Ice Ball",
+      "cost": [
+       "Water",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "14",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168208_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168208_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Staravia"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     396
+    ],
+    "id": "tksms-15",
+    "name": "Starly",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Bug Search",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Your opponent reveals their hand."
+     },
+     {
+      "name": "Flap",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "15",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168210_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168210_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Metal"
+    ],
+    "evolvesFrom": "Alolan Sandshrew",
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Psychic",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     28
+    ],
+    "id": "tksms-16",
+    "name": "Alolan Sandslash",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "120",
+    "attacks": [
+     {
+      "name": "Metal Claw",
+      "cost": [
+       "Metal"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Tumbling Attack",
+      "cost": [
+       "Metal",
+       "Metal",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "80+",
+      "text": "Flip a coin. If heads, this attack does 40 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "16",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168212_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168212_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksms-17",
+    "name": "Metal Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "17",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168191_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168191_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Metal"
+    ],
+    "evolvesTo": [
+     "Lairon"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Psychic",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     304
+    ],
+    "id": "tksms-18",
+    "name": "Aron",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Tackle",
+      "cost": [
+       "Metal"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Metal Claw",
+      "cost": [
+       "Metal",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "18",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168214_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168214_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksms-19",
+    "name": "Hau",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "rules": [
+     "Draw 3 cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "number": "19",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168215_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168215_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksms-20",
+    "name": "Metal Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "20",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168192_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168192_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksms-21",
+    "name": "Great Ball",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "Look at the top 7 cards of your deck. You may reveal a Pokémon you find there and put it into your hand. Shuffle the other cards back into your deck.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "21",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168219_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168219_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesFrom": "Staravia",
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     398
+    ],
+    "id": "tksms-22",
+    "name": "Staraptor",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "140",
+    "attacks": [
+     {
+      "name": "Clutch",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "50",
+      "text": "The Defending Pokémon can't retreat during your opponent's next turn."
+     },
+     {
+      "name": "Sky Hunting",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "120",
+      "text": "If your opponent's Pokémon is Knocked Out by the damage from this attack, switch this Pokémon with 1 of your Benched Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "22",
+    "rarity": "Rare",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168223_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168223_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksms-23",
+    "name": "Hau",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "rules": [
+     "Draw 3 cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "number": "23",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168216_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168216_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksms-24",
+    "name": "Metal Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "24",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168194_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168194_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksms-25",
+    "name": "Great Ball",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "Look at the top 7 cards of your deck. You may reveal a Pokémon you find there and put it into your hand. Shuffle the other cards back into your deck.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "25",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168220_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168220_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksms-26",
+    "name": "Water Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "26",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168179_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168179_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksms-27",
+    "name": "Big Malasada",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "Heal 20 damage and 1 Special Condition from your Active Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "27",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168224_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168224_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksms-28",
+    "name": "Metal Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "28",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168196_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168196_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesTo": [
+     "Sandslash"
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     27
+    ],
+    "id": "tksms-29",
+    "name": "Alolan Sandshrew",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Defense Curl",
+      "cost": [],
+      "convertedEnergyCost": 0,
+      "damage": "",
+      "text": "Flip a coin. If heads, prevent all damage done to this Pokémon by attacks during your opponent's next turn."
+     },
+     {
+      "name": "Ice Ball",
+      "cost": [
+       "Water",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "29",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168209_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168209_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Metal"
+    ],
+    "evolvesFrom": "Alolan Sandshrew",
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Psychic",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     28
+    ],
+    "id": "tksms-30",
+    "name": "Alolan Sandslash",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "120",
+    "attacks": [
+     {
+      "name": "Metal Claw",
+      "cost": [
+       "Metal"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Tumbling Attack",
+      "cost": [
+       "Metal",
+       "Metal",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "80+",
+      "text": "Flip a coin. If heads, this attack does 40 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "30",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168213_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168213_in_1000x1000.jpg"
+    }
+   }
+  ]
+ },
+ "links": {
+  "tksms-1": {
+   "tp": 168146
+  },
+  "tksms-2": {
+   "tp": 168174
+  },
+  "tksms-3": {
+   "tp": 168175
+  },
+  "tksms-4": {
+   "tp": 168198
+  },
+  "tksms-5": {
+   "tp": 168176
+  },
+  "tksms-6": {
+   "tp": 168177
+  },
+  "tksms-7": {
+   "tp": 168178
+  },
+  "tksms-8": {
+   "tp": 168187
+  },
+  "tksms-9": {
+   "tp": 168189
+  },
+  "tksms-10": {
+   "tp": 168190
+  },
+  "tksms-11": {
+   "tp": 168201
+  },
+  "tksms-12": {
+   "tp": 168205
+  },
+  "tksms-13": {
+   "tp": 168206
+  },
+  "tksms-14": {
+   "tp": 168208
+  },
+  "tksms-15": {
+   "tp": 168210
+  },
+  "tksms-16": {
+   "tp": 168212
+  },
+  "tksms-17": {
+   "tp": 168191
+  },
+  "tksms-18": {
+   "tp": 168214
+  },
+  "tksms-19": {
+   "tp": 168215
+  },
+  "tksms-20": {
+   "tp": 168192
+  },
+  "tksms-21": {
+   "tp": 168219
+  },
+  "tksms-22": {
+   "tp": 168223
+  },
+  "tksms-23": {
+   "tp": 168216
+  },
+  "tksms-24": {
+   "tp": 168194
+  },
+  "tksms-25": {
+   "tp": 168220
+  },
+  "tksms-26": {
+   "tp": 168179
+  },
+  "tksms-27": {
+   "tp": 168224
+  },
+  "tksms-28": {
+   "tp": 168196
+  },
+  "tksms-29": {
+   "tp": 168209
+  },
+  "tksms-30": {
+   "tp": 168213
+  }
+ }
+}

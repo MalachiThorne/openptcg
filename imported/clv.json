@@ -1,0 +1,1508 @@
+{
+ "source": "TCGplayer",
+ "sets": [
+  {
+   "id": "clv",
+   "name": "Trading Card Game Classic: Venusaur",
+   "series": "Other",
+   "printedTotal": 34,
+   "total": 34,
+   "legalities": {
+    "unlimited": "Legal",
+    "expanded": "Legal"
+   },
+   "ptcgoCode": "CLV",
+   "releaseDate": "2023/11/17",
+   "updatedAt": "2023/11/17 00:00:00",
+   "images": {
+    "symbol": "https://images.scrydex.com/pokemon/clv-symbol/symbol",
+    "logo": "https://images.scrydex.com/pokemon/clv-logo/logo"
+   }
+  }
+ ],
+ "cards": {
+  "clv": [
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesTo": [
+     "Ivysaur"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     1
+    ],
+    "id": "clv-1",
+    "name": "Bulbasaur",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "40",
+    "attacks": [
+     {
+      "name": "Leech Seed",
+      "cost": [
+       "Grass",
+       "Grass"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": "Heal 10 damage from this Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "1",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527883_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527883_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-2",
+    "name": "Ivysaur",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "60",
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Bulbasaur",
+    "attacks": [
+     {
+      "name": "Vine Whip",
+      "cost": [
+       "Grass",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Poison Powder",
+      "cost": [
+       "Grass",
+       "Grass",
+       "Grass"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "20",
+      "text": "Your opponent's Active Pokémon is now Poisoned."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "2",
+    "rarity": "Classic Collection",
+    "nationalPokedexNumbers": [
+     2
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527884_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527884_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-3",
+    "name": "Venusaur",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "100",
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Ivysaur",
+    "abilities": [
+     {
+      "name": "Energy Trans",
+      "text": "As often as you like during your turn, you may move 1 Grass Energy card from 1 of your Pokémon to another of your Pokémon. This Pokémon Power can't be used if this Pokémon is Asleep, Confused or Paralyzed.",
+      "type": "Pokémon Power"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Solar Beam",
+      "cost": [
+       "Grass",
+       "Grass",
+       "Grass",
+       "Grass"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "60",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "3",
+    "rarity": "Classic Collection",
+    "nationalPokedexNumbers": [
+     3
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527885_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527885_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-4",
+    "name": "Paras",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Call for Family",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+     },
+     {
+      "name": "Toxic Sport",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": "Flip a coin. If heads, the Defending Pokémon is now Poisoned."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "4",
+    "rarity": "Classic Collection",
+    "nationalPokedexNumbers": [
+     46
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527886_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527886_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Paras",
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "+20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     47
+    ],
+    "id": "clv-5",
+    "name": "Parasect",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Nutritional Support",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your deck for up to 2 Grass Energy cards and attach them to your Pokémon in any way you like. Then, shuffle your deck."
+     },
+     {
+      "name": "Hibernation Spore",
+      "cost": [
+       "Grass",
+       "Grass",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "40",
+      "text": "Your opponent's Active Pokémon is now Asleep. During Pokémon Checkup, your opponent flips 2 coins instead of 1. If either of them is tails, that Pokémon is still Asleep."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "5",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527887_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527887_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesTo": [
+     "Scizor"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     123
+    ],
+    "id": "clv-6",
+    "name": "Scyther",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Swords Dance",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "During your next turn, this Pokémon's Slash attack does 30 more damage (before applying Weakness and Resistance)."
+     },
+     {
+      "name": "Slash",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "number": "6",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527888_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527888_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     127
+    ],
+    "id": "clv-7",
+    "name": "Pinsir",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "110",
+    "attacks": [
+     {
+      "name": "Roof Fling",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "",
+      "text": "Flip a coin. If heads, return your opponent's Active Pokémon and attached all cards into your opponent's hand."
+     },
+     {
+      "name": "Guillotine",
+      "cost": [
+       "Grass",
+       "Grass"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "7",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527891_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527891_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesTo": [
+     "Sandslash"
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     27
+    ],
+    "id": "clv-8",
+    "name": "Sandshrew",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Collect",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Draw a card."
+     },
+     {
+      "name": "Rolling Tackle",
+      "cost": [
+       "Fighting",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "8",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527893_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527893_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesFrom": "Sandshrew",
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     28
+    ],
+    "id": "clv-9",
+    "name": "Sandslash",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "110",
+    "attacks": [
+     {
+      "name": "Continuous Scratch",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30×",
+      "text": "Flip 4 coins. This attack does 30 damage for each heads."
+     },
+     {
+      "name": "Sand Tomb",
+      "cost": [
+       "Fighting",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "90",
+      "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "9",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527894_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527894_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesTo": [
+     "Steelix"
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     95
+    ],
+    "id": "clv-10",
+    "name": "Onix",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "120",
+    "attacks": [
+     {
+      "name": "Land Crush",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "120",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 4,
+    "number": "10",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527895_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527895_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-11",
+    "name": "Hitmonlee",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "120",
+    "types": [
+     "Fighting"
+    ],
+    "attacks": [
+     {
+      "name": "Low Sweep",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "40",
+      "text": ""
+     },
+     {
+      "name": "Link Attack",
+      "cost": [
+       "Fighting",
+       "Fighting",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "80+",
+      "text": "If Hitmonchan is on your Bench, this attack does 80 more damage."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "11",
+    "rarity": "Classic Collection",
+    "nationalPokedexNumbers": [
+     106
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527898_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527898_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     107
+    ],
+    "id": "clv-12",
+    "name": "Hitmonchan",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "120",
+    "attacks": [
+     {
+      "name": "Coordinated Beatdown",
+      "cost": [
+       "Fighting"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20+",
+      "text": "If Hitmonlee is on your Bench, this attack does 20 more damage."
+     },
+     {
+      "name": "Mach Cross",
+      "cost": [
+       "Fighting",
+       "Fighting"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "60",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "12",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527899_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527899_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Dodrio"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     84
+    ],
+    "id": "clv-13",
+    "name": "Doduo",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Double Stab",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10×",
+      "text": "Flip 2 coins. This attack does 10 damage times the number of heads."
+     },
+     {
+      "name": "Doduo Delivery",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "",
+      "text": "Draw 2 cards."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "13",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527900_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527900_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesFrom": "Doduo",
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     85
+    ],
+    "id": "clv-14",
+    "name": "Dodrio",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "abilities": [
+     {
+      "name": "Retreat Aid",
+      "text": "As long as this Pokémon is on your Bench, your Active Pokémon's Retreat Cost is Colorless Colorless less.",
+      "type": "Poké-Body"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Incessant Peck",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20+",
+      "text": "Flip a coin until you get tails. This attack does 20 damage plus 20 more damage for each heads."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "14",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527901_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527901_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Blissey"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Psychic",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     113
+    ],
+    "id": "clv-15",
+    "name": "Chansey",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "120",
+    "attacks": [
+     {
+      "name": "Scrunch",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "",
+      "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage done to this Pokémon by attacks."
+     },
+     {
+      "name": "Double-Edge",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "80",
+      "text": "This Pokémon also does 80 damage to itself."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "15",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527902_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527902_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     143
+    ],
+    "id": "clv-16",
+    "name": "Snorlax",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "150",
+    "attacks": [
+     {
+      "name": "Collect",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Draw 2 cards."
+     },
+     {
+      "name": "Collapse",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "120",
+      "text": "This Pokémon is now Asleep."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 4,
+    "number": "16",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527903_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527903_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-17",
+    "name": "Lugia ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "ex"
+    ],
+    "hp": "230",
+    "types": [
+     "Colorless"
+    ],
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "attacks": [
+     {
+      "name": "Rising Wind",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": "Search your deck for a Basic Energy card and attach it to this Pokémon. Then, shuffle your deck."
+     },
+     {
+      "name": "Aero Break",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "200",
+      "text": "This Pokémon also does 30 damage to itself."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "17",
+    "rarity": "Classic Collection",
+    "nationalPokedexNumbers": [
+     249
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527905_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527905_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-18",
+    "name": "Bill",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "rules": [
+     "Draw 2 cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "number": "18",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527907_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527907_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-19",
+    "name": "Boss's Orders (Giovanni)",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "rules": [
+     "Switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "number": "19",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527908_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527908_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-20",
+    "name": "Computer Search",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "You can use this card only if you discard 2 other cards from your hand. Search your deck for a card and put it into your hand. Then, shuffle your deck.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "20",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527909_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527909_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-21",
+    "name": "Poké Ball",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "Flip a coin. If heads, search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "21",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527910_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527910_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-22",
+    "name": "Pokémon Fan Club",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "rules": [
+     "Search your deck for up to 2 Basic Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "number": "22",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527911_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527911_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-23",
+    "name": "Pokémon Nurse",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "rules": [
+     "Heal all damage from 1 of your Pokémon. If you healed any damage in this way, discard all Energy from that Pokémon.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "number": "23",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527912_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527912_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-24",
+    "name": "Professor Oak",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "rules": [
+     "Discard your hand, then draw 7 cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "number": "24",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527913_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527913_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-25",
+    "name": "Rare Candy",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "Choose 1 of your Basic Pokémon in play. If you have a Stage 2 card in your hand that evolves from that Pokémon, put that card on the Basic Pokémon to evolve it, skipping the stage 1. You can't use this card during your first turn or on a Basic Pokémon that was put into play this turn.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "25",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527916_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527916_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-26",
+    "name": "Rocket's Admin.",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "rules": [
+     "Each player shuffles his or her hand into their deck. Then, each player draws a card for each of their remaining Prize cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "number": "26",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527917_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527917_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-27",
+    "name": "Sun Seed",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Pokémon Tool"
+    ],
+    "rules": [
+     "The attacks by the Venusaur this card is attached to do 100 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+     "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+    ],
+    "number": "27",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527918_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527918_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-28",
+    "name": "Super Rod",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "Shuffle up to 3 in any combination of Pokémon and Basic Energy cards from your discard pile into your deck.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "28",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527919_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527919_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-29",
+    "name": "Switch",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "Switch your Active Pokémon with 1 of your Benched Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "29",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527920_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527920_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-30",
+    "name": "Ultra Ball",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "You can use this card only if you discard 2 other cards from your hand. Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "30",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527921_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527921_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-31",
+    "name": "VS Seeker",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "Put a Supporter card from your discard pile into your hand.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "31",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/528225_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/528225_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-32",
+    "name": "Double Colorless Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Special"
+    ],
+    "rules": [
+     "As long as this card is attached to a Pokémon, it provides Colorless Colorless Energy."
+    ],
+    "number": "32",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527926_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527926_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-33",
+    "name": "Basic Grass Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "33",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527924_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527924_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clv-34",
+    "name": "Basic Fighting Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "34",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527925_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527925_in_1000x1000.jpg"
+    }
+   }
+  ]
+ },
+ "links": {
+  "clv-1": {
+   "tp": 527883
+  },
+  "clv-2": {
+   "tp": 527884
+  },
+  "clv-3": {
+   "tp": 527885
+  },
+  "clv-4": {
+   "tp": 527886
+  },
+  "clv-5": {
+   "tp": 527887
+  },
+  "clv-6": {
+   "tp": 527888
+  },
+  "clv-7": {
+   "tp": 527891
+  },
+  "clv-8": {
+   "tp": 527893
+  },
+  "clv-9": {
+   "tp": 527894
+  },
+  "clv-10": {
+   "tp": 527895
+  },
+  "clv-11": {
+   "tp": 527898
+  },
+  "clv-12": {
+   "tp": 527899
+  },
+  "clv-13": {
+   "tp": 527900
+  },
+  "clv-14": {
+   "tp": 527901
+  },
+  "clv-15": {
+   "tp": 527902
+  },
+  "clv-16": {
+   "tp": 527903
+  },
+  "clv-17": {
+   "tp": 527905
+  },
+  "clv-18": {
+   "tp": 527907
+  },
+  "clv-19": {
+   "tp": 527908
+  },
+  "clv-20": {
+   "tp": 527909
+  },
+  "clv-21": {
+   "tp": 527910
+  },
+  "clv-22": {
+   "tp": 527911
+  },
+  "clv-23": {
+   "tp": 527912
+  },
+  "clv-24": {
+   "tp": 527913
+  },
+  "clv-25": {
+   "tp": 527916
+  },
+  "clv-26": {
+   "tp": 527917
+  },
+  "clv-27": {
+   "tp": 527918
+  },
+  "clv-28": {
+   "tp": 527919
+  },
+  "clv-29": {
+   "tp": 527920
+  },
+  "clv-30": {
+   "tp": 527921
+  },
+  "clv-31": {
+   "tp": 528225
+  },
+  "clv-32": {
+   "tp": 527926
+  },
+  "clv-33": {
+   "tp": 527924
+  },
+  "clv-34": {
+   "tp": 527925
+  }
+ }
+}

@@ -7,6 +7,8 @@ const TCGCSV = 'https://tcgcsv.com/tcgplayer/3'
 const CARDMARKET = 'https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_6.json'
 
 export type TcgProduct = { id: number; group: number; name: string; number: string; plain: boolean }
+/** A product as TCGplayer lists it. */
+export type ShopRow = { productId: number; name: string; imageCount: number; extendedData: { name: string; value: string }[] }
 export type CmProduct = { id: number; expansion: number; name: string; moves: string[] }
 
 export const nameKey = (name: string) => name.toLowerCase().replace(/[★☆]|\bstar\b/g, ' star ').replace(/δ|\(?delta species\)?/g, ' delta ').replace(/♀/g, ' f ').replace(/♂/g, ' m ').normalize('NFD').replace(/[^a-z0-9]/g, '')
@@ -16,13 +18,15 @@ export const numberKey = (number: string) => number.split('/')[0]!.trim().toLowe
 /** Prints sold as separate products beside the ordinary card. */
 const SPECIAL = /prerelease|staff|stamp|cosmos|pattern|ball\b|jumbo|league|winner|exclusive|cracked|reverse|promo|championship|error|sheen|mirror|play!|energy symbol|holiday|binder|deck|tournament|judge|worlds|\bgym\b|championships/i
 
+export const tcgplayerGroup = async (cache: string, group: number) => (await cached<{ results: ShopRow[] }>(cache, `tp_${group}.json`, `${TCGCSV}/${group}/products`)).results
+
 export async function tcgplayerProducts(cache: string): Promise<{ products: TcgProduct[]; groups: Map<number, string>; released: Map<number, string> }> {
   const list = (await cached<{ results: { groupId: number; name: string; publishedOn: string }[] }>(cache, 'groups.json', `${TCGCSV}/groups`)).results
   const products: TcgProduct[] = []
   const queue = [...list]
   await Promise.all(Array.from({ length: 5 }, async () => {
     for (let group = queue.shift(); group; group = queue.shift()) {
-      const rows = (await cached<{ results: { productId: number; name: string; extendedData: { name: string; value: string }[] }[] }>(cache, `tp_${group.groupId}.json`, `${TCGCSV}/${group.groupId}/products`)).results
+      const rows = await tcgplayerGroup(cache, group.groupId)
       for (const row of rows) {
         const number = row.extendedData.find((data) => data.name === 'Number')?.value
         if (!number) continue

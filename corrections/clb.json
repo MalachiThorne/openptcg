@@ -1,0 +1,23 @@
+{
+  "clb-1": {"artist":"Mitsuhiro Arita"},
+  "clb-2": {"artist":"Ken Sugimori"},
+  "clb-3": {"abilities":[{"name":"Rain Dance","text":"As often as you like during your turn, you may attach a Basic Water Energy card from your hand to 1 of your Water Pokémon. This Pokémon Power can't be used if this Pokémon is Asleep, Confused, or Paralyzed.","type":"Pokémon Power"}],"attacks":[{"name":"Hydro Pump","cost":["Water","Water","Water"],"convertedEnergyCost":3,"damage":"40+","text":"This attack does 10 more damage for each extra Water Energy attached to this Pokémon (in addition to this attack's cost). You can't add more than 20 damage in this way."}],"artist":"Ken Sugimori"},
+  "clb-4": {"artist":"Naoyo Kimura"},
+  "clb-5": {"artist":"Shin Nagasawa"},
+  "clb-6": {"artist":"Mitsuhiro Arita"},
+  "clb-7": {"attacks":[{"name":"Hydro Splash","cost":["Water","Colorless","Colorless"],"convertedEnergyCost":3,"damage":"50","text":""},{"name":"Hyper Beam","cost":["Water","Water","Colorless","Colorless"],"convertedEnergyCost":4,"damage":"80","text":"Discard an Energy from your opponent's Active Pokémon."}],"artist":"Mitsuhiro Arita"},
+  "clb-8": {"artist":"Suwama Chiaki"},
+  "clb-9": {"attacks":[{"name":"Freeze-Dry","cost":["Water","Water","Water"],"convertedEnergyCost":3,"damage":"30","text":"Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."},{"name":"Blizzard","cost":["Water","Water","Water","Water"],"convertedEnergyCost":4,"damage":"50","text":"Flip a coin. If heads, this attack also does 10 damage to each of your opponent's Benched Pokémon. If tails, this attack also does 10 damage to each of your Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"}],"artist":"Mitsuhiro Arita"},
+  "clb-10": {"artist":"PLANETA Hiiragi"},
+  "clb-11": {"attacks":[{"name":"Psychic Boom","cost":["Psychic"],"convertedEnergyCost":1,"damage":"10×","text":"This attack does 10 damage for each Energy attached to your opponent's Active Pokémon."},{"name":"Headbutt","cost":["Colorless","Colorless"],"convertedEnergyCost":2,"damage":"20","text":""}],"artist":"Suwama Chiaki"},
+  "clb-12": {"artist":"OOYAMA"},
+  "clb-14": {"attacks":[{"name":"Psychic","cost":["Colorless","Colorless"],"convertedEnergyCost":2,"damage":"20+","text":"This attack does 20 more damage for each Energy attached to your opponent's Active Pokémon."},{"name":"Barrier","cost":["Psychic","Psychic"],"convertedEnergyCost":2,"damage":"","text":"During your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon. If 1 of your Pokémon used Barrier during your last turn, this attack can't be used."}],"artist":"Ken Sugimori"},
+  "clb-15": {"artist":"Ken Sugimori"},
+  "clb-16": {"artist":"Ken Sugimori"},
+  "clb-17": {"attacks":[{"name":"Call for Family","cost":["Colorless"],"convertedEnergyCost":1,"damage":"","text":"Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck."},{"name":"Comet Punch","cost":["Colorless","Colorless"],"convertedEnergyCost":2,"damage":"20×","text":"Flip 4 coins. This attack does 20 damage for each heads."}],"artist":"Kouki Saitou"},
+  "clb-21": {"artist":"Toyste Beach"},
+  "clb-22": {"rules":["Put up to 4 Basic Energy cards from your discard pile into your hand.","You may play only 1 Supporter card during your turn."],"artist":"Hitoshi Ariga"},
+  "clb-25": {"rules":["Discard your hand and draw 7 cards.","You may play only 1 Supporter card during your turn."]},
+  "clb-26": {"rules":["Choose 1 of your Basic Pokémon in play. If you have a Stage 2 card in your hand that evolves from that Pokémon, put that card onto the Basic Pokémon to evolve it, skipping the Stage 1. You can't use this card during your first turn or on a Basic Pokémon that was put into play this turn.","You may play any number of Item cards during your turn."]},
+  "clb-27": {"rules":["Each player shuffles their hand into their deck. Then, each player draws a card for each of their remaining Prize cards.","You may play only 1 Supporter card during your turn."]}
+}

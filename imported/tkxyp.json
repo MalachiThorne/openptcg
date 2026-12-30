@@ -1,0 +1,1299 @@
+{
+ "source": "TCGdex, with attacks and text from TCGplayer",
+ "sets": [
+  {
+   "id": "tkxyp",
+   "name": "XY Trainer Kit Pikachu Libre",
+   "series": "XY",
+   "printedTotal": 30,
+   "total": 30,
+   "legalities": {
+    "unlimited": "Legal",
+    "expanded": "Legal"
+   },
+   "ptcgoCode": "TK9P",
+   "releaseDate": "2016/04/27",
+   "updatedAt": "2016/04/27 00:00:00",
+   "images": {
+    "symbol": "https://assets.tcgdex.net/en/tk/tk-xy-p/symbol.png",
+    "logo": "https://assets.tcgdex.net/en/tk/tk-xy-p/logo.png"
+   }
+  }
+ ],
+ "cards": {
+  "tkxyp": [
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Purugly"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     431
+    ],
+    "id": "tkxyp-1",
+    "name": "Glameow",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Act Cute",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Your opponent puts a card from his or her hand on the bottom of his or her deck."
+     },
+     {
+      "name": "Scratch",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "1",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/1/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/1/high.png"
+    }
+   },
+   {
+    "id": "tkxyp-2",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "2",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/2/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/2/high.png"
+    }
+   },
+   {
+    "id": "tkxyp-3",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "3",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/3/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/3/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Electabuzz",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     466
+    ],
+    "id": "tkxyp-4",
+    "name": "Electivire",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "110",
+    "attacks": [
+     {
+      "name": "Knuckle Punch",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Electroslug",
+      "cost": [
+       "Lightning",
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "90",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "4",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/4/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/4/high.png"
+    }
+   },
+   {
+    "id": "tkxyp-5",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "5",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/5/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/5/high.png"
+    }
+   },
+   {
+    "id": "tkxyp-6",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "6",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/6/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/6/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Swellow"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     276
+    ],
+    "id": "tkxyp-7",
+    "name": "Taillow",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Double Peck",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10×",
+      "text": "Flip 2 coins. This attack does 10 damage times the number of heads."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "7",
+    "artist": "Atsuko Nishida",
+    "flavorText": "It dislikes cold seasons. They migrate to other lands in search of warmth, flying over 180 miles a day.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/7/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/7/high.png"
+    }
+   },
+   {
+    "id": "tkxyp-8",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "8",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/8/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/8/high.png"
+    }
+   },
+   {
+    "id": "tkxyp-9",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "9",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/9/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/9/high.png"
+    }
+   },
+   {
+    "id": "tkxyp-10",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "10",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/10/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/10/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesTo": [
+     "Manectric"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     309
+    ],
+    "id": "tkxyp-11",
+    "name": "Electrike",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Bite",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "11",
+    "artist": "Akira Komayama",
+    "flavorText": "It stores static electricity in its fur for discharging. It gives off sparks if a storm approaches.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/11/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/11/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesTo": [
+     "Zebstrika"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     522
+    ],
+    "id": "tkxyp-12",
+    "name": "Blitzle",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Reckless Charge",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "This Pokémon does 10 damage to itself."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "12",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/12/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/12/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Electrike",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     310
+    ],
+    "id": "tkxyp-13",
+    "name": "Manectric",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Random Spark",
+      "cost": [
+       "Lightning"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "This attack does 30 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     },
+     {
+      "name": "Bite",
+      "cost": [],
+      "convertedEnergyCost": 0,
+      "damage": "40",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "13",
+    "artist": "match",
+    "flavorText": "It discharges electricity from its mane. It creates a thundercloud overhead to drop lightning bolts.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/13/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/13/high.png"
+    }
+   },
+   {
+    "id": "tkxyp-14",
+    "name": "Pikachu Libre",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "types": [
+     "Lightning"
+    ],
+    "attacks": [
+     {
+      "name": "Quick Attack",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "10+",
+      "text": "Flip a coin. If heads, this attack does 30 more damage."
+     },
+     {
+      "name": "Flying Elekick",
+      "cost": [
+       "Lightning",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "14",
+    "artist": "Yoshinobu Saito",
+    "flavorText": "It has small electric sacs on both its cheeks. If threatened, it looses electric charges from the sacs.",
+    "nationalPokedexNumbers": [
+     25
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/14/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/14/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesTo": [
+     "Electivire"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     125
+    ],
+    "id": "tkxyp-15",
+    "name": "Electabuzz",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Knuckle Punch",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "15",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/15/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/15/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Fletchinder"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     661
+    ],
+    "id": "tkxyp-16",
+    "name": "Fletchling",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "40",
+    "attacks": [
+     {
+      "name": "Acrobatics",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10+",
+      "text": "Flip 2 coins. This attack does 10 more damage for each heads."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "16",
+    "artist": "Kanako Eo",
+    "flavorText": "Despite the beauty of its lilting voice, it’s merciless to intruders that enter its territory.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/16/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/16/high.png"
+    }
+   },
+   {
+    "id": "tkxyp-17",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "17",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/17/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/17/high.png"
+    }
+   },
+   {
+    "id": "tkxyp-18",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "18",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/18/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/18/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesFrom": "Glameow",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     432
+    ],
+    "id": "tkxyp-19",
+    "name": "Purugly",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "100",
+    "attacks": [
+     {
+      "name": "Slash",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Nyan Press",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "40+",
+      "text": "Flip a coin. If heads, this attack does 40 more damage. If tails, your opponent's Active Pokémon is now Paralyzed."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "19",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/19/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/19/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Draw 3 cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "tkxyp-20",
+    "name": "Tierno",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "number": "20",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/20/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/20/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Heal 30 damage from 1 of your Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkxyp-21",
+    "name": "Potion",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "21",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/21/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/21/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Electrike",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     310
+    ],
+    "id": "tkxyp-22",
+    "name": "Manectric",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Random Spark",
+      "cost": [
+       "Lightning"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "This attack does 30 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     },
+     {
+      "name": "Bite",
+      "cost": [],
+      "convertedEnergyCost": 0,
+      "damage": "40",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "22",
+    "artist": "match",
+    "flavorText": "It discharges electricity from its mane. It creates a thundercloud overhead to drop lightning bolts.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/22/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/22/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesTo": [
+     "Electivire"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     125
+    ],
+    "id": "tkxyp-23",
+    "name": "Electabuzz",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Knuckle Punch",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "23",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/23/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/23/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesFrom": "Glameow",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     432
+    ],
+    "id": "tkxyp-24",
+    "name": "Purugly",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "100",
+    "attacks": [
+     {
+      "name": "Slash",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Nyan Press",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "40+",
+      "text": "Flip a coin. If heads, this attack does 40 more damage. If tails, your opponent's Active Pokémon is now Paralyzed."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "24",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/24/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/24/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Electabuzz",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     466
+    ],
+    "id": "tkxyp-25",
+    "name": "Electivire",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "110",
+    "attacks": [
+     {
+      "name": "Knuckle Punch",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Electroslug",
+      "cost": [
+       "Lightning",
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "90",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "25",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/25/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/25/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesTo": [
+     "Zebstrika"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     522
+    ],
+    "id": "tkxyp-26",
+    "name": "Blitzle",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Reckless Charge",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "This Pokémon does 10 damage to itself."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "26",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/26/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/26/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Purugly"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     431
+    ],
+    "id": "tkxyp-27",
+    "name": "Glameow",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Act Cute",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Your opponent puts a card from his or her hand on the bottom of his or her deck."
+     },
+     {
+      "name": "Scratch",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "27",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/27/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/27/high.png"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesTo": [
+     "Manectric"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     309
+    ],
+    "id": "tkxyp-28",
+    "name": "Electrike",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Bite",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "28",
+    "artist": "Akira Komayama",
+    "flavorText": "It stores static electricity in its fur for discharging. It gives off sparks if a storm approaches.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/28/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/28/high.png"
+    }
+   },
+   {
+    "id": "tkxyp-29",
+    "name": "Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "29",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/29/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/29/high.png"
+    }
+   },
+   {
+    "id": "tkxyp-30",
+    "name": "Pikachu Libre",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "types": [
+     "Lightning"
+    ],
+    "attacks": [
+     {
+      "name": "Quick Attack",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "10+",
+      "text": "Flip a coin. If heads, this attack does 30 more damage."
+     },
+     {
+      "name": "Flying Elekick",
+      "cost": [
+       "Lightning",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Metal",
+      "value": "-20"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "30",
+    "artist": "Yoshinobu Saito",
+    "flavorText": "It has small electric sacs on both its cheeks. If threatened, it looses electric charges from the sacs.",
+    "nationalPokedexNumbers": [
+     25
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-p/30/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-p/30/high.png"
+    }
+   }
+  ]
+ }
+}

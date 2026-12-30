@@ -1,0 +1,936 @@
+{
+ "source": "TCGplayer",
+ "sets": [
+  {
+   "id": "mcd26",
+   "name": "McDonald's Collection 2026",
+   "series": "Other",
+   "printedTotal": 15,
+   "total": 15,
+   "legalities": {
+    "unlimited": "Legal",
+    "expanded": "Legal"
+   },
+   "ptcgoCode": "M26",
+   "releaseDate": "2026/11/06",
+   "updatedAt": "2026/11/06 00:00:00",
+   "images": {
+    "symbol": "https://images.scrydex.com/pokemon/mcd26-symbol/symbol",
+    "logo": "https://images.scrydex.com/pokemon/mcd26-logo/logo"
+   }
+  }
+ ],
+ "cards": {
+  "mcd26": [
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Dartrix",
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     724
+    ],
+    "id": "mcd26-1",
+    "name": "Decidueye",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "150",
+    "attacks": [
+     {
+      "name": "Stock Up on Feathers",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Draw cards until you have 7 cards in your hand."
+     },
+     {
+      "name": "Power Shot",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "170",
+      "text": "Discard a Basic Grass Energy card from your hand. If you can't, this attack does nothing."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "1",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/730416_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/730416_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "mcd26-2",
+    "name": "Chandelure",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "150",
+    "types": [
+     "Fire"
+    ],
+    "evolvesFrom": "Lampent",
+    "attacks": [
+     {
+      "name": "Combustion Burning",
+      "cost": [
+       "Fire"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10+",
+      "text": "This attack does 50 more damage for each Energy attached to your opponent's Active Pokémon."
+     },
+     {
+      "name": "Heat Blast",
+      "cost": [
+       "Fire",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "150",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "2",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     609
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/730417_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/730417_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Finizen",
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     964
+    ],
+    "id": "mcd26-3",
+    "name": "Palafin",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "150",
+    "attacks": [
+     {
+      "name": "Jet Punch",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30",
+      "text": "This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness or Resistance for Benched Pokémon.)"
+     },
+     {
+      "name": "Justice Kick",
+      "cost": [
+       "Water",
+       "Water"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "210",
+      "text": "If this Pokémon didn't move from the Bench to the Active Spot during this turn, this attack does nothing."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "3",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/730418_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/730418_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesTo": [
+     "Raichu"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     25
+    ],
+    "id": "mcd26-4",
+    "name": "Pikachu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Random Spark",
+      "cost": [
+       "Lightning"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "This attack does 10 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "4",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/730419_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/730419_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     778
+    ],
+    "id": "mcd26-5",
+    "name": "Mimikyu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Call for Family",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your deck for a Basic Pokémon and put it onto your Bench. Then, shuffle your deck."
+     },
+     {
+      "name": "Scratch",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "5",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/730420_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/730420_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "mcd26-6",
+    "name": "Lucario",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "130",
+    "types": [
+     "Fighting"
+    ],
+    "evolvesFrom": "Riolu",
+    "attacks": [
+     {
+      "name": "Vengeful Knuckles",
+      "cost": [
+       "Fighting"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30+",
+      "text": "If any of your Fighting Pokémon were Knocked Out by damage from an attack from your opponent's Pokémon during their last turn, this attack does 120 more damage."
+     },
+     {
+      "name": "Accelerating Stab",
+      "cost": [
+       "Fighting",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "120",
+      "text": "This Pokémon can't use Accelerating Stab during your next turn."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "6",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     448
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/730421_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/730421_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     701
+    ],
+    "id": "mcd26-7",
+    "name": "Hawlucha",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "abilities": [
+     {
+      "name": "Flying Entry",
+      "text": "When you play this Pokémon from your hand onto your Bench during your turn, you may choose 2 of your opponent's Benched Pokémon and put 1 damage counter on each of them.",
+      "type": "Ability"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Wing Attack",
+      "cost": [
+       "Fighting",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "70",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "7",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/730422_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/730422_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "evolvesFrom": "Pupitar",
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     248
+    ],
+    "id": "mcd26-8",
+    "name": "Tyranitar",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "180",
+    "attacks": [
+     {
+      "name": "Rout",
+      "cost": [
+       "Darkness"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30+",
+      "text": "This attack does 30 more damage for each of your opponent's Benched Pokémon."
+     },
+     {
+      "name": "Dread Mountain",
+      "cost": [
+       "Darkness",
+       "Darkness"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "230",
+      "text": "Discard the top 4 cards of your deck."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "8",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/730423_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/730423_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     359
+    ],
+    "id": "mcd26-9",
+    "name": "Absol",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "110",
+    "attacks": [
+     {
+      "name": "Darkfall",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20+",
+      "text": "If you have at least 3 Darkness Energy in play, this attack does 50 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "9",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/730424_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/730424_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Darkness"
+    ],
+    "evolvesFrom": "Zorua",
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     571
+    ],
+    "id": "mcd26-10",
+    "name": "Zoroark",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "120",
+    "attacks": [
+     {
+      "name": "Mind Jack",
+      "cost": [
+       "Darkness"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30×",
+      "text": "This attack does 30 damage for each of your opponent's Benched Pokémon."
+     },
+     {
+      "name": "Foul Play",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "",
+      "text": "Choose 1 of your opponent's Active Pokémon's attacks and use it as this attack."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "10",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/730426_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/730426_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "mcd26-11",
+    "name": "Metagross",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "180",
+    "types": [
+     "Metal"
+    ],
+    "evolvesFrom": "Metang",
+    "attacks": [
+     {
+      "name": "Meteor Mash",
+      "cost": [
+       "Metal"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "60",
+      "text": "During your next turn, this Pokémon's Meteor Mash attack does 60 more damage (before applying Weakness and Resistance)."
+     },
+     {
+      "name": "Lustrous Blast",
+      "cost": [
+       "Metal",
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "200",
+      "text": "Discard 2 Energy from this Pokémon."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Grass",
+      "value": "-30"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "11",
+    "rarity": "Promo",
+    "nationalPokedexNumbers": [
+     376
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/730427_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/730427_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Metal"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Grass",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     385
+    ],
+    "id": "mcd26-12",
+    "name": "Jirachi",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Swelling Wish",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Attach a Basic Energy card from your discard pile to 1 of your Benched Pokémon."
+     },
+     {
+      "name": "Slap",
+      "cost": [
+       "Metal",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "12",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/730429_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/730429_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Vaporeon",
+     "Jolteon",
+     "Flareon",
+     "Sylveon",
+     "Espeon",
+     "Umbreon",
+     "Leafeon",
+     "Glaceon"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     133
+    ],
+    "id": "mcd26-13",
+    "name": "Eevee",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Colorful Catch",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your deck for up to 3 Basic Energy cards of different types, reveal them, and put them into your hand. Then, shuffle your deck."
+     },
+     {
+      "name": "Headbutt",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "13",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/730430_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/730430_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     143
+    ],
+    "id": "mcd26-14",
+    "name": "Snorlax",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "160",
+    "attacks": [
+     {
+      "name": "But First, Food",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Attach an Energy card from your hand to this Pokémon. If you do, heal 60 damage from this Pokémon."
+     },
+     {
+      "name": "Heavy Impact",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 5,
+      "damage": "160",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 4,
+    "number": "14",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/730431_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/730431_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Dubwool"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     831
+    ],
+    "id": "mcd26-15",
+    "name": "Wooloo",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Knock Over",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": "You may discard a Stadium in play."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "15",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/730432_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/730432_in_1000x1000.jpg"
+    }
+   }
+  ]
+ },
+ "links": {
+  "mcd26-1": {
+   "tp": 730416
+  },
+  "mcd26-2": {
+   "tp": 730417
+  },
+  "mcd26-3": {
+   "tp": 730418
+  },
+  "mcd26-4": {
+   "tp": 730419
+  },
+  "mcd26-5": {
+   "tp": 730420
+  },
+  "mcd26-6": {
+   "tp": 730421
+  },
+  "mcd26-7": {
+   "tp": 730422
+  },
+  "mcd26-8": {
+   "tp": 730423
+  },
+  "mcd26-9": {
+   "tp": 730424
+  },
+  "mcd26-10": {
+   "tp": 730426
+  },
+  "mcd26-11": {
+   "tp": 730427
+  },
+  "mcd26-12": {
+   "tp": 730429
+  },
+  "mcd26-13": {
+   "tp": 730430
+  },
+  "mcd26-14": {
+   "tp": 730431
+  },
+  "mcd26-15": {
+   "tp": 730432
+  }
+ }
+}

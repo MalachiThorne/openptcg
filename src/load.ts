@@ -17,7 +17,8 @@ export async function loadCards(folders = ['imported/', 'extra/']): Promise<{ da
     throw error.code === 'ENOENT' ? new Error('No card data yet. Run "npm run data" first.') : error
   })
   const extras = (await Promise.all(folders.map((folder) => readFolder<Dataset & { links?: Record<string, PriceLink> }>(folder)))).flat()
-  const links = Object.assign(await read<Record<string, PriceLink>>(new URL('mapping/links.json', root)), ...extras.map((extra) => extra.links ?? {})) as Record<string, PriceLink>
+  const links = await read<Record<string, PriceLink>>(new URL('mapping/links.json', root))
+  for (const extra of extras) for (const [id, link] of Object.entries(extra.links ?? {})) links[id] = { ...links[id], ...link }
   return { datasets: [base, ...extras], links }
 }
 

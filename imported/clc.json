@@ -1,0 +1,1488 @@
+{
+ "source": "TCGplayer",
+ "sets": [
+  {
+   "id": "clc",
+   "name": "Trading Card Game Classic: Charizard",
+   "series": "Other",
+   "printedTotal": 34,
+   "total": 34,
+   "legalities": {
+    "unlimited": "Legal",
+    "expanded": "Legal"
+   },
+   "ptcgoCode": "CLC",
+   "releaseDate": "2023/11/17",
+   "updatedAt": "2023/11/17 00:00:00",
+   "images": {
+    "symbol": "https://images.scrydex.com/pokemon/clc-symbol/symbol",
+    "logo": "https://images.scrydex.com/pokemon/clc-logo/logo"
+   }
+  }
+ ],
+ "cards": {
+  "clc": [
+   {
+    "types": [
+     "Fire"
+    ],
+    "evolvesTo": [
+     "Charmeleon"
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     4
+    ],
+    "id": "clc-1",
+    "name": "Charmander",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Scratch",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Ember",
+      "cost": [
+       "Fire",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": "Discard 1 Fire Energy card attached to Charmander in order to use this attack."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "1",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527936_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527936_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "evolvesFrom": "Charmander",
+    "evolvesTo": [
+     "Charizard"
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     5
+    ],
+    "id": "clc-2",
+    "name": "Charmeleon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Slash",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Flamethrower",
+      "cost": [
+       "Fire",
+       "Fire",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "50",
+      "text": "Discard 1 Fire Energy card attached to Charmeleon in order to use this attack."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "2",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527937_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527937_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "evolvesFrom": "Charmeleon",
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     6
+    ],
+    "id": "clc-3",
+    "name": "Charizard",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "120",
+    "abilities": [
+     {
+      "name": "Energy Burn",
+      "text": "All Energy attached to this Pokémon are Fire Energy instead of their usual type. This Pokémon Power stops working if this Pokémon is Asleep, Confused, or Paralyzed.",
+      "type": "Pokémon Power"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Fire Spin",
+      "cost": [
+       "Fire",
+       "Fire",
+       "Fire",
+       "Fire"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "100",
+      "text": "Discard 2 Energy from this Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "3",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527938_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527938_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "evolvesTo": [
+     "Rapidash"
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     77
+    ],
+    "id": "clc-4",
+    "name": "Ponyta",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Flame Tail",
+      "cost": [
+       "Fire"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "4",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527939_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527939_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "evolvesFrom": "Ponyta",
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     78
+    ],
+    "id": "clc-5",
+    "name": "Rapidash",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "100",
+    "attacks": [
+     {
+      "name": "Combustion",
+      "cost": [
+       "Fire"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Ring of Fire",
+      "cost": [
+       "Fire",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "50",
+      "text": "Your opponent's Active Pokémon is now Burned. It can't retreat during your opponent's next turn."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "5",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527940_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527940_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Fire"
+    ],
+    "evolvesTo": [
+     "Magmortar"
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     126
+    ],
+    "id": "clc-6",
+    "name": "Magmar",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Smokescreen",
+      "cost": [
+       "Fire"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": "If the Defending Pokémon tries to attack during your opponent's next turn, your opponent flips a coin. If tails, that attack does nothing."
+     },
+     {
+      "name": "Smog",
+      "cost": [
+       "Fire",
+       "Fire"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": "Flip a coin. If heads, the Defending Pokémon is now Poisoned."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "6",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527941_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527941_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clc-7",
+    "name": "Ho-Oh ex",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic",
+     "ex"
+    ],
+    "hp": "220",
+    "types": [
+     "Fire"
+    ],
+    "rules": [
+     "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "attacks": [
+     {
+      "name": "Phoenix Breath",
+      "cost": [
+       "Fire"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Attach up to 2 Basic Energy cards from your discard pile to your Pokémon in any way you like."
+     },
+     {
+      "name": "Eternal Blaze",
+      "cost": [
+       "Fire",
+       "Fire",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "180",
+      "text": "During your next turn, this Pokémon can't attack."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "7",
+    "rarity": "Classic Collection",
+    "nationalPokedexNumbers": [
+     250
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527942_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527942_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     25
+    ],
+    "id": "clc-8",
+    "name": "Pikachu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "40",
+    "attacks": [
+     {
+      "name": "Gnaw",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Thunder Jolt",
+      "cost": [
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": "Flip a coin. If tails, this Pokémon does 10 damage to itself."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "8",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527943_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527943_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Pikachu",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     26
+    ],
+    "id": "clc-9",
+    "name": "Raichu",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "130",
+    "attacks": [
+     {
+      "name": "Pain-Full Punch",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "40",
+      "text": ""
+     },
+     {
+      "name": "Mach Bolt",
+      "cost": [
+       "Lightning",
+       "Lightning",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "120",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "9",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527944_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527944_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesTo": [
+     "Electrode"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     100
+    ],
+    "id": "clc-10",
+    "name": "Voltorb",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "40",
+    "attacks": [
+     {
+      "name": "Tackle",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "10",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527945_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527945_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "evolvesFrom": "Voltorb",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     101
+    ],
+    "id": "clc-11",
+    "name": "Electrode",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "abilities": [
+     {
+      "name": "Buzzap",
+      "text": "Once during your turn, you may Knock Out this Pokémon and attach it to 1 of your other Pokémon as a Special Energy card. While this card is attached to a Pokémon, it provides every type of Energy but provides only 2 Energy at a time. This Pokémon Power can't be used if this Pokémon is Asleep, Confused or Paralyzed.",
+      "type": "Pokémon Power"
+     }
+    ],
+    "attacks": [
+     {
+      "name": "Electric Shock",
+      "cost": [
+       "Lightning",
+       "Lightning",
+       "Lightning"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "50",
+      "text": "Flip a coin. If tails, this Pokémon does 10 damage to itself."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "11",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527946_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527946_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Lightning"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     145
+    ],
+    "id": "clc-12",
+    "name": "Zapdos",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "120",
+    "attacks": [
+     {
+      "name": "Thunder Shock",
+      "cost": [
+       "Lightning"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+     },
+     {
+      "name": "Drill Peck",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "120",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "12",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527947_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527947_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Clefable"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Psychic",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     35
+    ],
+    "id": "clc-13",
+    "name": "Clefairy",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "40",
+    "attacks": [
+     {
+      "name": "Sing",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Asleep."
+     },
+     {
+      "name": "Metronome",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "",
+      "text": "Choose 1 of your opponent's Active Pokémon's attacks and use it as this attack."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "13",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527948_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527948_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesFrom": "Clefairy",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Psychic",
+      "value": "-30"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     36
+    ],
+    "id": "clc-14",
+    "name": "Clefable",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Metronome",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Choose 1 of your opponent's Active Pokémon's attacks and use it as this attack."
+     },
+     {
+      "name": "Minimize",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "",
+      "text": "During your opponent's next turn, this Pokémon takes 20 less damage from attacks (after applying Weakness and Resistance)."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "14",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527949_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527949_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     206
+    ],
+    "id": "clc-15",
+    "name": "Dunsparce",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Strike and Run",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Search your deck for up to 3 Basic Pokémon and put them onto your Bench. Then, shuffle your deck. If you put any Pokémon onto your Bench in this way, you may switch this Pokémon with 1 of your Benched Pokémon."
+     },
+     {
+      "name": "Sudden Flash",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "15",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527952_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527952_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "+20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     234
+    ],
+    "id": "clc-16",
+    "name": "Stantler",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Lead",
+      "cost": [],
+      "convertedEnergyCost": 0,
+      "damage": "",
+      "text": "Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck."
+     },
+     {
+      "name": "Frighten Horn",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": "If your opponent's Active Pokémon is a Basic Pokémon, it is now Confused."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "16",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527950_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527950_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "+20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     241
+    ],
+    "id": "clc-17",
+    "name": "Miltank",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Healing Milk",
+      "cost": [],
+      "convertedEnergyCost": 0,
+      "damage": "",
+      "text": "Choose 1 of your Pokémon, and then flip 2 coins. For each heads, heal 30 damage from that Pokémon."
+     },
+     {
+      "name": "Continuous Tumble",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20×",
+      "text": "Flip a coin until you get tails. This attack does 20 damage for each heads."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "17",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527951_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527951_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clc-18",
+    "name": "Bill",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "rules": [
+     "Draw 2 cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "number": "18",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527954_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527954_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clc-19",
+    "name": "Boss's Orders (Giovanni)",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "rules": [
+     "Switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "number": "19",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527955_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527955_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clc-20",
+    "name": "Computer Search",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "You can use this card only if you discard 2 other cards from your hand. Search your deck for a card and put it into your hand. Then, shuffle your deck.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "20",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527957_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527957_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clc-21",
+    "name": "Poké Ball",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "Flip a coin. If heads, search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "21",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527958_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527958_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clc-22",
+    "name": "Pokémon Fan Club",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "rules": [
+     "Search your deck for up to 2 Basic Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "number": "22",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527959_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527959_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clc-23",
+    "name": "Professor Oak",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "rules": [
+     "Discard your hand, then draw 7 cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "number": "23",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527960_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527960_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clc-24",
+    "name": "Rare Candy",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "Choose 1 of your Basic Pokémon in play. If you have a Stage 2 card in your hand that evolves from that Pokémon, put that card on the Basic Pokémon to evolve it, skipping the stage 1. You can't use this card during your first turn or on a Basic Pokémon that was put into play this turn.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "24",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527961_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527961_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clc-25",
+    "name": "Rocket's Admin.",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "rules": [
+     "Each player shuffles his or her hand into their deck. Then, each player draws a card for each of their remaining Prize cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "number": "25",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527962_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527962_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clc-26",
+    "name": "Scorching Charcoal",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Pokémon Tool"
+    ],
+    "rules": [
+     "The attacks used by the Charizard this card is attached to do 100 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+     "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+    ],
+    "number": "26",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527972_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527972_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clc-27",
+    "name": "Super Rod",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "Shuffle up to 3 in any combination of Pokémon and Basic Energy cards from your discard pile into your deck.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "27",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527967_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527967_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clc-28",
+    "name": "Super Scoop Up",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "Flip a coin. If heads, put 1 of your Pokémon and all cards attached to it into your hand.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "28",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/528028_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/528028_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clc-29",
+    "name": "Switch",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "Switch your Active Pokémon with 1 of your Benched Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "29",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527968_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527968_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clc-30",
+    "name": "Ultra Ball",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "You can use this card only if you discard 2 other cards from your hand. Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "30",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527970_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527970_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clc-31",
+    "name": "VS Seeker",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "Put a Supporter card from your discard pile into your hand.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "31",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/528207_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/528207_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clc-32",
+    "name": "Double Colorless Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Special"
+    ],
+    "rules": [
+     "As long as this card is attached to a Pokémon, it provides Colorless Colorless Energy."
+    ],
+    "number": "32",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527974_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527974_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clc-33",
+    "name": "Basic Fire Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "33",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527983_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527983_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "clc-34",
+    "name": "Basic Lightning Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "34",
+    "rarity": "Classic Collection",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/527984_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/527984_in_1000x1000.jpg"
+    }
+   }
+  ]
+ },
+ "links": {
+  "clc-1": {
+   "tp": 527936
+  },
+  "clc-2": {
+   "tp": 527937
+  },
+  "clc-3": {
+   "tp": 527938
+  },
+  "clc-4": {
+   "tp": 527939
+  },
+  "clc-5": {
+   "tp": 527940
+  },
+  "clc-6": {
+   "tp": 527941
+  },
+  "clc-7": {
+   "tp": 527942
+  },
+  "clc-8": {
+   "tp": 527943
+  },
+  "clc-9": {
+   "tp": 527944
+  },
+  "clc-10": {
+   "tp": 527945
+  },
+  "clc-11": {
+   "tp": 527946
+  },
+  "clc-12": {
+   "tp": 527947
+  },
+  "clc-13": {
+   "tp": 527948
+  },
+  "clc-14": {
+   "tp": 527949
+  },
+  "clc-15": {
+   "tp": 527952
+  },
+  "clc-16": {
+   "tp": 527950
+  },
+  "clc-17": {
+   "tp": 527951
+  },
+  "clc-18": {
+   "tp": 527954
+  },
+  "clc-19": {
+   "tp": 527955
+  },
+  "clc-20": {
+   "tp": 527957
+  },
+  "clc-21": {
+   "tp": 527958
+  },
+  "clc-22": {
+   "tp": 527959
+  },
+  "clc-23": {
+   "tp": 527960
+  },
+  "clc-24": {
+   "tp": 527961
+  },
+  "clc-25": {
+   "tp": 527962
+  },
+  "clc-26": {
+   "tp": 527972
+  },
+  "clc-27": {
+   "tp": 527967
+  },
+  "clc-28": {
+   "tp": 528028
+  },
+  "clc-29": {
+   "tp": 527968
+  },
+  "clc-30": {
+   "tp": 527970
+  },
+  "clc-31": {
+   "tp": 528207
+  },
+  "clc-32": {
+   "tp": 527974
+  },
+  "clc-33": {
+   "tp": 527983
+  },
+  "clc-34": {
+   "tp": 527984
+  }
+ }
+}

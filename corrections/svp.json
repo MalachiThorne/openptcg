@@ -1,3 +1,10 @@
 {
-  "svp-6": {"nationalPokedexNumbers": [923]}
+  "svp-6": {
+    "nationalPokedexNumbers": [
+      923
+    ]
+  },
+  "svp-173": {
+    "tcgplayerProduct": 610758
+  }
 }

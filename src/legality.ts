@@ -6,6 +6,9 @@ import type { CardSet, RawCard } from './types.ts'
  */
 const STANDARD_MARKS = ['H', 'I', 'J']
 
+/** Sets with their own card backs, sold for play at home. Their cards may not be used in tournaments, even when the same card is legal from another set. */
+export const HOME_PLAY = new Set(['clv', 'clc', 'clb', 'mfb'])
+
 const marked = (card: RawCard) => STANDARD_MARKS.includes(card.regulationMark ?? '')
 const basicEnergy = (card: RawCard) => card.supertype === 'Energy' && (card.subtypes ?? []).includes('Basic') && !card.name.includes('Fairy')
 /** An older print may be played when the same card has been printed again: by name for Trainers and Energy, by full text for Pokémon. */
