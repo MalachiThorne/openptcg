@@ -8,7 +8,7 @@ import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { acceptsGzip } from '../src/http.ts'
-import { createLimiter } from '../src/limit.ts'
+import { addressOf, createLimiter } from '../src/limit.ts'
 import { acceptPrices } from '../src/prices.ts'
 import { addressSetting, choiceSetting, numberSetting } from '../src/settings.ts'
 
@@ -209,6 +209,13 @@ test('the request limit resets each minute and groups an IPv6 network', () => {
   assert.equal(limit('2001:db8:1:3::1'), 0)
   time = 60_000
   assert.equal(limit('2001:db8:1:2::1'), 0)
+})
+
+test('a port that a proxy adds does not make a new visitor', async (t) => {
+  for (const [sent, address] of [['203.0.113.1:1000', '203.0.113.1'], ['203.0.113.1', '203.0.113.1'], ['[2001:db8::1]:443', '2001:db8::1'], ['[2001:db8::1]', '2001:db8::1'], ['2001:db8::1:443', '2001:db8::1:443'], ['::ffff:203.0.113.1', '::ffff:203.0.113.1']]) assert.equal(addressOf(sent!), address)
+  const server = await start(t, { PRICES: 'off', RATE_LIMIT: '1', CLIENT_IP_HEADER: 'X-Forwarded-For' })
+  const from = async (ip: string) => (await server.get('/v2/types', { headers: { 'X-Forwarded-For': ip } })).status
+  assert.deepEqual([await from('203.0.113.1:1000'), await from('203.0.113.1:1001'), await from('203.0.113.1')], [200, 429, 429])
 })
 
 test('answers are compressed, and HEAD has no body', async (t) => {

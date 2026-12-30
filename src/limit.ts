@@ -2,6 +2,9 @@ import { failure } from './app.ts'
 
 const MINUTE = 60_000
 
+/** The address without the port that some proxies add: "203.0.113.1:1000" or "[2001:db8::1]:443". */
+export const addressOf = (text: string) => /^\[([^\]]+)\](?::\d+)?$/.exec(text)?.[1] ?? /^(\d+(?:\.\d+){3}):\d+$/.exec(text)?.[1] ?? text
+
 /** One home or phone usually owns a whole IPv6 /64, so those addresses share a count. */
 const groupOf = (address: string) => {
   const ip = address.replace(/^::ffff:(?=\d+\.)/, '')

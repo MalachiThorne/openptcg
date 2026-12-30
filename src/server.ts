@@ -5,7 +5,7 @@ import { promisify } from 'node:util'
 import { gzip } from 'node:zlib'
 import { createApp } from './app.ts'
 import { acceptsGzip, alreadyHas, etagOf } from './http.ts'
-import { createLimiter, tooMany } from './limit.ts'
+import { addressOf, createLimiter, tooMany } from './limit.ts'
 import { loadStore } from './load.ts'
 import { acceptPrices, applyPrices, cardmarketPriced, fetchCardmarket, fetchTcgplayer, readSaved, tcgplayerPriced, type Prices } from './prices.ts'
 import { addressSetting, choiceSetting, numberSetting, pricesDir } from './settings.ts'
@@ -55,7 +55,7 @@ const ipHeader = process.env.CLIENT_IP_HEADER?.toLowerCase()
 /** Behind a proxy every connection comes from the proxy, so the visitor's address is read from the header it sets. */
 function clientOf(incoming: IncomingMessage): string {
   const header = ipHeader && incoming.headers[ipHeader]
-  return (header && String(header).split(',').at(-1)!.trim()) || (incoming.socket.remoteAddress ?? '')
+  return (header && addressOf(String(header).split(',').at(-1)!.trim())) || (incoming.socket.remoteAddress ?? '')
 }
 
 /**
