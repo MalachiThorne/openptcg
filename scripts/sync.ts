@@ -55,12 +55,11 @@ if (import.meta.main) {
   const byImage = new Map([...cards].flatMap(([id, { setId }]) => (links[id]?.img ? [[links[id].img, setId] as const] : [])))
   const linked = new Set([...cards.keys()].filter((id) => links[id]?.img))
 
-  const folder = new URL('../imported/', import.meta.url)
-  await mkdir(folder, { recursive: true })
-  for (const name of await readdir(folder)) if (name.endsWith('.json')) await rm(new URL(name, folder))
+  /** Nothing is written until every set is ready, so a run that fails halfway leaves imported/ as it was. */
+  const files = new Map<string, string>()
   let added = 0
-  const save = async (setId: string, file: { source: string; sets: CardSet[]; cards: Record<string, RawCard[]>; links?: Record<string, PriceLink> }) => {
-    await writeFile(new URL(`${setId}.json`, folder), `${JSON.stringify(file, null, 1)}\n`)
+  const save = (setId: string, file: { source: string; sets: CardSet[]; cards: Record<string, RawCard[]>; links?: Record<string, PriceLink> }) => {
+    files.set(`${setId}.json`, `${JSON.stringify(file, null, 1)}\n`)
     added += file.cards[setId]!.length
   }
   for (const dex of await loadTcgdex(clone)) {
@@ -97,7 +96,7 @@ if (import.meta.main) {
       id: setId, name: kit ? `${kit[1]} Trainer Kit ${kit[2]}` : named.name ?? dex.name, series: (kit && KIT_SERIES[kit[1]!]) ?? named.series ?? dex.serieName, printedTotal: official || good.length, total: good.length, legalities, ptcgoCode: dex.code,
       releaseDate: dex.releaseDate, updatedAt: `${dex.releaseDate} 00:00:00`, images: { symbol: `${image}/symbol.png`, logo: `${image}/logo.png` },
     }
-    await save(setId, { source, sets: known ? [] : [set], cards: { [setId]: good } })
+    save(setId, { source, sets: known ? [] : [set], cards: { [setId]: good } })
     console.log(`- **${known?.name ?? set.name}** (\`${setId}\`): ${good.length} cards${known ? ' added' : ', a new set'}.${bad.length ? ` Left out ${bad.map((card) => card.number).join(', ')} (${reasons}).` : ''}`)
   }
 
@@ -112,8 +111,13 @@ if (import.meta.main) {
     for (const card of cards) { card.legalities = legalities; if (wanted.rarity) card.rarity = wanted.rarity }
     const image = (kind: string) => `https://images.scrydex.com/pokemon/${wanted.id}-${kind}/${kind}`
     const set: CardSet = { id: wanted.id, name: wanted.name, series: wanted.series, printedTotal: wanted.cards, total: cards.length, legalities, ptcgoCode: wanted.code, releaseDate: wanted.releaseDate, updatedAt: `${wanted.releaseDate} 00:00:00`, images: { symbol: image('symbol'), logo: image('logo') } }
-    await save(wanted.id, { source: 'TCGplayer', sets: [set], cards: { [wanted.id]: cards }, links: Object.fromEntries(cards.map((card) => [card.id, { tp: products.get(card.number)! }])) })
+    save(wanted.id, { source: 'TCGplayer', sets: [set], cards: { [wanted.id]: cards }, links: Object.fromEntries(cards.map((card) => [card.id, { tp: products.get(card.number)! }])) })
     console.log(`- **${set.name}** (\`${set.id}\`): ${cards.length} cards, a new set from TCGplayer.`)
   }
+
+  const folder = new URL('../imported/', import.meta.url)
+  await mkdir(folder, { recursive: true })
+  for (const [name, text] of files) await writeFile(new URL(name, folder), text)
+  for (const name of await readdir(folder)) if (name.endsWith('.json') && !files.has(name)) await rm(new URL(name, folder))
   console.log(`\n${added} cards come from TCGdex and TCGplayer.`)
 }

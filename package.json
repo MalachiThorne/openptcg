@@ -13,7 +13,7 @@
     "check-pictures": "node scripts/pictures.ts",
     "fill-gaps": "node scripts/fill-gaps.ts",
     "update-cards": "node scripts/update.ts",
-    "start": "node src/server.ts",
+    "start": "node scripts/start.ts",
     "test": "node --test \"test/*.test.ts\"",
     "backfill-prices": "node scripts/backfill-prices.ts",
     "e2e": "node scripts/e2e.ts",

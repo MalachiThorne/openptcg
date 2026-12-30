@@ -5,8 +5,8 @@ import { numberSetting } from './settings.ts'
 export class QueryError extends Error {}
 
 const MAX_DEPTH = 50
-/** Searches run on the one thread that serves everybody, so a search that takes longer than this is refused. */
-const MAX_SEARCH_MS = numberSetting('MAX_SEARCH_MS', 1000)
+/** Searches run on the one thread that serves everybody, so a search that takes longer than this is refused. 0 turns that off. */
+const MAX_SEARCH_MS = numberSetting('MAX_SEARCH_MS', 1000) || Infinity
 
 export function filterWithinLimit<T>(items: readonly T[], keep: (item: T) => boolean): T[] {
   const deadline = performance.now() + MAX_SEARCH_MS
@@ -55,7 +55,7 @@ export function parseQuery(input: string): Query {
   let at = 0
   let depth = 0
   const space = () => { while (/\s/.test(input[at] ?? '')) at++ }
-  const fail = (): never => { throw new QueryError(`Malformed query at position ${at}`) }
+  const fail: () => never = () => { throw new QueryError(`Malformed query at position ${at}`) }
   const keyword = (word: string) => {
     space()
     if (input.slice(at, at + word.length).toUpperCase() !== word || !/[\s(]/.test(input[at + word.length] ?? '')) return false
@@ -92,7 +92,7 @@ export function parseQuery(input: string): Query {
     at += end
     const to = input[at++] === ']'
     const value = (text: string) => (text === '*' ? null : foldInput(text.replace(/^"|"$/g, '')))
-    return { kind: 'range', from: { value: value(parts![1]!), inclusive: from }, to: { value: value(parts![2]!), inclusive: to } }
+    return { kind: 'range', from: { value: value(parts[1]!), inclusive: from }, to: { value: value(parts[2]!), inclusive: to } }
   }
   function value(field: string, exact: boolean): Query {
     const c = input[at]
@@ -131,7 +131,7 @@ export function parseQuery(input: string): Query {
       return value(named[1]!, exact)
     }
     if (field === null) fail()
-    return value(field!, exact)
+    return value(field, exact)
   }
   function every(field: string | null): Query {
     const parts = [unary(field)]
@@ -161,7 +161,9 @@ export function valuesAt(source: unknown, path: string[], depth = 0): unknown[] 
   if (source === undefined || source === null) return []
   if (Array.isArray(source)) return source.flatMap((item) => valuesAt(item, path, depth))
   if (depth === path.length) return typeof source === 'object' ? Object.values(source).flatMap((v) => valuesAt(v, [], 0)) : [source]
-  return typeof source === 'object' ? valuesAt((source as Record<string, unknown>)[path[depth]!], path, depth + 1) : []
+  const name = path[depth]!
+  // Only the card's own fields: every JavaScript object also has some of its own, such as "toString".
+  return typeof source === 'object' && Object.hasOwn(source, name) ? valuesAt((source as Record<string, unknown>)[name], path, depth + 1) : []
 }
 
 /** Matches * and ? in linear-ish time. A regular expression here would let one crafted search stall the server. */

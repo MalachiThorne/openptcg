@@ -64,7 +64,8 @@ function list(key: string, items: V1Card[], params: URLSearchParams, defaultSize
   const page = Math.max(1, Number(params.get('page')) || 1)
   const pageSize = Math.min(MAX_PAGE_SIZE, Math.max(1, Number(params.get('pageSize')) || defaultSize))
   const filters = [...params].filter(([name, value]) => name !== 'page' && name !== 'pageSize' && value !== '')
-  const found = filterWithinLimit(items, (item) => filters.every(([name, wanted]) => (WHOLE_VALUE.has(name) ? equals(item[name], wanted) : matches(Object.hasOwn(SPECIAL, name) ? SPECIAL[name]!(item) : item[name], wanted))))
+  const read = (item: V1Card, name: string) => (Object.hasOwn(SPECIAL, name) ? SPECIAL[name]!(item) : Object.hasOwn(item, name) ? item[name] : undefined)
+  const found = filterWithinLimit(items, (item) => filters.every(([name, wanted]) => (WHOLE_VALUE.has(name) ? equals(item[name], wanted) : matches(read(item, name), wanted))))
   const data = found.slice((page - 1) * pageSize, page * pageSize)
   return json({ [key]: data }, 200, { 'Page-Size': String(pageSize), Count: String(data.length), 'Total-Count': String(found.length), 'Access-Control-Expose-Headers': 'Page-Size, Count, Total-Count' })
 }

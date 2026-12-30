@@ -9,6 +9,23 @@ export function numberSetting(name: string, fallback: number, env: NodeJS.Proces
   return Number(text)
 }
 
+/** One of a few words, such as "on" or "off", in upper or lower case. */
+export function choiceSetting<T extends string>(name: string, allowed: readonly T[], fallback: NoInfer<T>, env: NodeJS.ProcessEnv = process.env): T {
+  const text = env[name]?.trim()
+  if (!text) return fallback
+  const choice = allowed.find((word) => word === text.toLowerCase())
+  if (choice === undefined) throw new Error(`${name} must be ${allowed.map((word) => `"${word}"`).join(' or ')}, not "${text}"`)
+  return choice
+}
+
+/** A web address without the slash at the end. */
+export function addressSetting(name: string, fallback: string, env: NodeJS.ProcessEnv = process.env): string {
+  const text = env[name]?.trim()
+  if (!text) return fallback
+  if (!/^https?:\/\//i.test(text) || !URL.canParse(text)) throw new Error(`${name} must be a full web address, such as https://api.example.com, not "${text}"`)
+  return text.replace(/\/+$/, '')
+}
+
 export const root = new URL('../', import.meta.url)
 /** The downloaded cards belong to this version of the code, so they are kept apart from the prices, which outlive an upgrade. */
 export const cardFile = new URL('data/base.json', root)

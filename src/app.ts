@@ -1,4 +1,4 @@
-/** The HTTP API as a plain Request -> Response function, so it runs on Node, Bun, Deno or a worker. */
+/** The HTTP API as a plain Request -> Response function. The network work is in server.ts. */
 import { compile, filterWithinLimit, parseQuery, QueryError, valuesAt } from './query.ts'
 import type { History } from './history.ts'
 import { shopUrl } from './prices.ts'
@@ -72,6 +72,9 @@ function project(item: object, fields: string[]): object {
   return out
 }
 
+/** The fields in `select`, or none when the whole item is wanted. */
+const selected = (params: URLSearchParams) => params.get('select')?.split(',').map((field) => field.trim()).filter(Boolean) ?? []
+
 function search(items: readonly object[], params: URLSearchParams): Response {
   const asked = params.get('q')?.trim()
   const q = asked === '*' || asked === '*:*' ? undefined : asked
@@ -81,15 +84,15 @@ function search(items: readonly object[], params: URLSearchParams): Response {
   let found = q ? filterWithinLimit(items, compile(parseQuery(q))) : items
   if (orderBy) found = [...found].sort(sorter(orderBy))
   let data = found.slice((page - 1) * pageSize, page * pageSize)
-  const fields = params.get('select')?.split(',').map((f) => f.trim()).filter(Boolean)
-  if (fields?.length) data = data.map((item) => project(item, fields))
+  const fields = selected(params)
+  if (fields.length) data = data.map((item) => project(item, fields))
   return json({ data, page, pageSize, count: data.length, totalCount: found.length })
 }
 
 function one(item: object | undefined, params: URLSearchParams): Response {
   if (!item) return failure(404)
-  const fields = params.get('select')?.split(',').map((f) => f.trim()).filter(Boolean)
-  return json({ data: fields?.length ? project(item, fields) : item })
+  const fields = selected(params)
+  return json({ data: fields.length ? project(item, fields) : item })
 }
 
 /** The prices of one card over the last days, for a chart. */

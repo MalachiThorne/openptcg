@@ -12,10 +12,9 @@ Found a wrong card, or want to help? See [CONTRIBUTING.md](CONTRIBUTING.md). Man
 
 ## Run it
 
-Needs Node 24 or newer. There are no runtime dependencies.
+Needs Node 24 or newer. There are no runtime dependencies. The first start downloads the card data. After an update that uses newer data, the next start downloads it again.
 
 ```bash
-npm run data     # downloads the card data once
 npm start        # http://localhost:3000/v2/cards
 ```
 
@@ -30,18 +29,20 @@ docker run -p 3000:3000 -v openptcg-data:/app/data -v openptcg-prices:/app/price
 | Setting | Default | What it does |
 |---|---|---|
 | `PORT` | `3000` | Port to listen on |
-| `PUBLIC_URL` | `http://localhost:PORT` | Your public address. Used in price links, so set it when you host this |
-| `PRICES` | on | `off` stops the daily price download |
-| `IMAGE_SOURCE` | `original` | `tcgdex` serves card image links from TCGdex, in case the original image host closes. TCGdex has no picture for some older and promo cards: 22 of 132 image links sampled were missing |
-| `RATE_LIMIT` | off | Requests allowed per minute from one address. Over that, the answer is a 429 with `Retry-After` |
+| `PUBLIC_URL` | `http://localhost:PORT` | Your public address, with `https://` or `http://`. Used in price links, so set it when you host this |
+| `PRICES` | `on` | `off` stops the daily price download |
+| `IMAGE_SOURCE` | `original` | `tcgdex` serves card image links from TCGdex, in case the original image host closes. TCGdex has no picture for some older and promo cards. Those keep the picture from another host, where we know one |
+| `RATE_LIMIT` | `0` | Requests allowed per minute from one address. `0` means no limit. Over that, the answer is a 429 with `Retry-After` |
 | `CLIENT_IP_HEADER` | none | The header your proxy puts the visitor's address in, such as `X-Forwarded-For` or `CF-Connecting-IP`. Set it when you use `RATE_LIMIT` behind a proxy, and only then, because visitors can fake it otherwise |
-| `MAX_VISITOR_MS` | `5000` | With `RATE_LIMIT` on, how much of the server's time one address may use per minute, so that a few slow searches cannot hold up everybody else. An ordinary name search takes about 10, and downloading every card about 1000 |
-| `MAX_SEARCH_MS` | `1000` | A search that runs longer gets a 400, so that one search cannot hold up everybody else |
+| `MAX_VISITOR_MS` | `5000` | With `RATE_LIMIT` on, how much of the server's time one address may use per minute, so that a few slow searches cannot hold up everybody else. An ordinary name search takes about 10, and downloading every card about 1000. `0` turns this limit off |
+| `MAX_SEARCH_MS` | `1000` | A search that runs longer gets a 400, so that one search cannot hold up everybody else. `0` turns this limit off |
 | `DATA_SOURCE` | GitHub | Another address to download the card data from, such as your own copy of the source repository |
 | `PRICES_DIR` | `data` | Where the last prices are kept, so a restart has prices straight away |
-| `HISTORY` | off | `on` saves each day's prices in `history.db` in `PRICES_DIR`, about 6 MB a month, and serves them at `/v2/cards/<id>/prices` |
+| `HISTORY` | `off` | `on` saves each day's prices in `history.db` in `PRICES_DIR`, about 6 MB a month, and serves them at `/v2/cards/<id>/prices` |
 
-`GET /health` reports the version, how many cards are loaded and the date of each shop's prices. `stale` turns true when prices are more than 3 days old, so point your monitoring at that. A failed price update is tried again after an hour, and the last good prices stay until it works. A download that has lost more than a tenth of the products counts as failed.
+The server does not start when it cannot understand a setting, and says which one. Upper and lower case do not matter in `on`, `off`, `original` and `tcgdex`.
+
+`GET /health` reports the version, how many cards are loaded and the date of each shop's prices. `stale` turns true when prices are more than 3 days old, so point your monitoring at that. A failed price update is tried again after an hour, and the last good prices stay until it works. A download without prices, or that has lost more than a tenth of them, counts as failed.
 
 Using an SDK? See [`docs/sdks`](docs/sdks) for how to point it at your server.
 
@@ -66,7 +67,7 @@ See the [search guide](docs/search.md) for examples of words, phrases, wildcards
 - `orderBy` takes at most 10 fields.
 - `legalities.standard` follows the current rotation (marks H, I and J). The original stopped at 2024 and never marked its newest cards. The list is one line in `src/legality.ts`. The Expanded ban list is still the original's.
 - A set's `total` counts every card in it. The original was a few cards short for six sets.
-- Prices belong to the ordinary print of each card. The original sometimes used a rarer print, such as the shadowless Base Set. Every link agrees with the shop's own list on name and number, or name and attacks. A card that cannot be told apart from another print has no price: about 1 in 75 at TCGplayer and 1 in 60 at Cardmarket.
+- Prices belong to the ordinary print of each card. The original sometimes used a rarer print, such as the shadowless Base Set. Every link agrees with the shop's own list on name and number, or name and attacks. A card that cannot be told apart from another print has no price: about 1 in 68 at TCGplayer. At Cardmarket it is about 1 in 29, half of them in 14 small sets, nearly all trainer kits, that have no price link there at all.
 - `/v1` card and set details, searches and errors are tested against 9 recorded responses. The original v1 stopped getting new sets, returned searches in no fixed order and had older wording for some card fields; here it serves every set with the current data.
 
 ## Keeping the cards up to date

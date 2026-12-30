@@ -3,12 +3,11 @@
  * The list is written by hand for shoppers, so an attack or text that we know from another print of the card is taken from there instead.
  */
 import type { RawCard } from '../src/types.ts'
-import { speciesName } from './convert.ts'
+import { speciesName, SYMBOLS } from './convert.ts'
 import type { ShopSet } from './sets.ts'
 import { nameKey, numberKey, type ShopRow } from './shops.ts'
 import type { DexCard, DexSet } from './tcgdex.ts'
 
-const TYPES: Record<string, string> = { G: 'Grass', R: 'Fire', W: 'Water', L: 'Lightning', P: 'Psychic', F: 'Fighting', D: 'Darkness', M: 'Metal', Y: 'Fairy', N: 'Dragon', C: 'Colorless' }
 /** What the cards we already have teach us: how names are spelled, which attacks exist, and Pokédex numbers. */
 export type Known = { names: Map<string, string>; attacks: Map<string, string>; dex: Map<string, number[]> }
 
@@ -30,8 +29,8 @@ export const field = (row: ShopRow, name: string) => row.extendedData.find((data
 /** Plain text in the original's spelling. "[W] Energy" and "W Energy" become "Water Energy". */
 function clean(html: string): string {
   return html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\bPoke(?=mon\b|dex\b|\s?Ball)/g, 'Poké')
-    .replace(/\[([A-Z])\]/g, (all, letter: string) => TYPES[letter] ?? all)
-    .replace(/\b([GRWLPFDMYN])(?= (?:Energy|Pokémon)\b)/g, (letter) => TYPES[letter]!)
+    .replace(/\[([A-Z])\]/g, (all, letter: string) => SYMBOLS[letter] ?? all)
+    .replace(/\b([GRWLPFDMYN])(?= (?:Energy|Pokémon)\b)/g, (letter) => SYMBOLS[letter]!)
     .replace(/\[(\d)\]/g, (_, count: string) => Array<string>(Number(count)).fill('Colorless').join(' ')).replace(/(?<=\w )This (?=Pokémon)/g, 'this ').replace(/\bsupporter card/g, 'Supporter card')
     .replace(/\s+/g, ' ').replace(/ ([.,)])/g, '$1').replace(/\( /g, '(')
     // The full stop goes inside the brackets of a whole sentence, and after those of a remark.
@@ -41,7 +40,7 @@ function clean(html: string): string {
 /** "[2G]", "[GG]" and "[C][C]" are costs. A digit counts Colorless, which the original lists last. */
 function costOf(symbols: string): string[] {
   const letters = symbols.replace(/[[\]\s]/g, '')
-  const typed = [...letters].flatMap((letter) => (TYPES[letter] && letter !== 'C' ? [TYPES[letter]] : []))
+  const typed = [...letters].flatMap((letter) => (SYMBOLS[letter] && letter !== 'C' ? [SYMBOLS[letter]] : []))
   const colorless = [...letters].reduce((n, c) => n + (c === 'C' ? 1 : /\d/.test(c) ? Number(c) : 0), 0)
   return [...typed, ...Array<string>(colorless).fill('Colorless')]
 }
@@ -90,7 +89,7 @@ export function nameOf(row: ShopRow, known: Known): string {
 /** Weakness and resistance: "Fx2", "F-20", or a letter alone. */
 function against(value: string | undefined, usual: string) {
   const [, letter, amount] = /^([A-Z])\s*(.*)$/.exec(value && value !== 'None' ? value.trim() : '') ?? []
-  return letter && TYPES[letter] ? [{ type: TYPES[letter], value: (amount || usual).replace('x', '×') }] : undefined
+  return letter && SYMBOLS[letter] ? [{ type: SYMBOLS[letter], value: (amount || usual).replace('x', '×') }] : undefined
 }
 
 export function readRow(row: ShopRow, number: string, known: Known): DexCard {

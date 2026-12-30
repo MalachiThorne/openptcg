@@ -1,15 +1,27 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { spawnSync } from 'node:child_process'
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { test } from 'node:test'
 import { convertCard, learnPrints, learnSpecies } from '../scripts/convert.ts'
 import { flaw, missingCards } from '../scripts/sync.ts'
 import type { DexCard, DexSet } from '../scripts/tcgdex.ts'
 import { loadCards, loadStore } from '../src/load.ts'
 import type { RawCard } from '../src/types.ts'
+import { copyProject } from './project.ts'
 
 const dexCard = (number: string, name: string, more: Partial<DexCard> = {}): DexCard => ({ number, name, category: 'Pokemon', stage: 'Basic', hp: 60, types: ['Fire'], attacks: [{ name: { en: 'Hit' }, cost: ['Fire'], damage: 10 }], ...more })
 const dexSet = (cards: DexCard[], more: Partial<DexSet> = {}): DexSet => ({ id: 'new', serie: 'sv', serieName: 'Scarlet & Violet', name: 'New', releaseDate: '2026/01/01', official: cards.length, cards, ...more })
 const card = (id: string, name: string) => ({ id, name, number: id.split('-')[1], supertype: 'Pokémon', images: { small: '' } }) as RawCard
+
+test('a run that fails leaves the imported cards alone', async (t) => {
+  const project = await copyProject(t, { sets: [], cards: {} })
+  await mkdir(join(project, 'imported'))
+  await writeFile(join(project, 'imported/new.json'), '{}')
+  const run = spawnSync(process.execPath, ['scripts/sync.ts', './no-such-folder'], { cwd: project, encoding: 'utf8' })
+  assert.match(run.stderr, /ENOENT/)
+  assert.deepEqual(await readdir(join(project, 'imported')), ['new.json'])
+})
 
 test('incomplete cards are refused', () => {
   const set = dexSet([]), convert = (more: Partial<DexCard>) => flaw(convertCard(dexCard('1', 'A', more), set, 'new', new Map()))

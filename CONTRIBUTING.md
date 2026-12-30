@@ -53,7 +53,7 @@ npm start           # http://localhost:3000/v2/cards
 | `src/history.ts` | Past prices, in SQLite |
 | `src/legality.ts` | The Standard rotation |
 | `src/server.ts`, `src/http.ts`, `src/limit.ts` | The Node server, caching and request limits |
-| `scripts/` | Tools that prepare data. The server never runs them |
+| `scripts/` | Tools that prepare data. `npm start` and the Docker image run only `start.ts` and `fetch-data.ts`, which download the cards |
 | `e2e/` | End-to-end tests, for a server started here or, with `npm run e2e -- <address>`, any other. They check every answer against `docs/openapi.yaml`, so describe a new field there |
 | `deploy/` | How a version goes live |
 | `corrections/` | Card fixes made by hand |
