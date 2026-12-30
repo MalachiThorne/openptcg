@@ -21,7 +21,7 @@ const cardmarket = JSON.stringify([{ idProduct: links[CARD]!.cm, avg: 7, low: 1,
 const old = { low: 9, mid: 9, high: 9, market: 9, directLow: null }
 const saved = JSON.stringify({
   tcgplayer: { updatedAt: '2026/12/01', products: { [links[CARD]!.tp!]: { holofoil: old } } },
-  cardmarket: { updatedAt: '2026/12/01', products: { [links[CARD]!.cm!]: { idProduct: links[CARD]!.cm, avg: 9 } } },
+  cardmarket: { updatedAt: '2026/12/01', products: { [links[CARD]!.cm!]: { idProduct: links[CARD]!.cm, avg: 9, trend: 9 } } },
 })
 
 async function start(t: TestContext, env: Record<string, string>, savedPrices?: string) {
@@ -59,7 +59,7 @@ test('a fresh start loads prices, saves them and reports them as current', async
   assert.ok(JSON.parse(await readFile(join(server.dir, 'prices.json'), 'utf8')).tcgplayer)
 })
 
-for (const mode of ['empty', 'down']) {
+for (const mode of ['empty', 'down', 'renamed']) {
   test(`the last good prices stay when the shops' download is ${mode}`, async (t) => {
     const server = await start(t, { FAKE_SHOPS: mode }, saved)
     await server.until(/TCGplayer price refresh failed/)
@@ -103,16 +103,27 @@ test('nonsense values and dates from a shop are not passed on', async (t) => {
   await server.until(/Cardmarket price refresh failed/)
   await server.until(/Prices updated/)
   const card = await server.card()
-  assert.equal(card.tcgplayer.prices.holofoil.market, null)
+  assert.equal(card.tcgplayer.prices.holofoil.low, null)
   assert.equal(card.cardmarket.updatedAt, '2026/12/01')
 })
 
+test('a first download without any price is not saved', async (t) => {
+  const server = await start(t, { FAKE_SHOPS: 'renamed' })
+  await server.until(/TCGplayer price refresh failed/)
+  await server.until(/Cardmarket price refresh failed/)
+  const card = await server.card()
+  assert.deepEqual([card.tcgplayer, card.cardmarket], [undefined, undefined])
+})
+
 test('a download missing part of the shop does not replace the old prices', () => {
-  const list = (n: number) => ({ products: Object.fromEntries(Array.from({ length: n }, (_, i) => [i, {}])) })
+  const list = (priced: number, unpriced = 0) => ({ updatedAt: today, products: Object.fromEntries(Array.from({ length: priced + unpriced }, (_, i) => [i, { price: i < priced ? 1 : null }])) })
   const wanted = (n: number) => new Set(Array.from({ length: n }, (_, i) => i))
-  assert.throws(() => acceptPrices(list(50), list(100), wanted(100)), /Only 50 products, 100 before/)
-  assert.ok(acceptPrices(list(95), list(100), wanted(100)))
-  assert.ok(acceptPrices(list(50), list(100), wanted(50)), 'products we no longer link to do not count')
+  const accept = (fresh: ReturnType<typeof list>, before: ReturnType<typeof list>, n = 100) => acceptPrices(fresh, before, wanted(n), (product) => product.price !== null)
+  assert.throws(() => accept(list(50), list(100)), /Only 50 products with a price, 100 before/)
+  assert.throws(() => accept(list(50, 50), list(100)), /Only 50 products with a price, 100 before/)
+  assert.ok(accept(list(95), list(100)))
+  assert.ok(accept(list(60, 40), list(60, 40)), 'a product without a price is normal')
+  assert.ok(accept(list(50), list(100), 50), 'products we no longer link to do not count')
 })
 
 test('a mistyped limit stops the server from starting', () => {

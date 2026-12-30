@@ -40,7 +40,7 @@ docker run -p 3000:3000 -v openptcg-data:/app/data -v openptcg-prices:/app/price
 | `DATA_SOURCE` | GitHub | Another address to download the card data from, such as your own copy of the source repository |
 | `PRICES_DIR` | `data` | Where the last prices are kept, so a restart has prices straight away |
 
-`GET /health` reports the version, how many cards are loaded and the date of each shop's prices. `stale` turns true when prices are more than 3 days old, so point your monitoring at that. A failed price update is tried again after an hour, and the last good prices stay until it works. A download that has lost more than a tenth of the products counts as failed.
+`GET /health` reports the version, how many cards are loaded and the date of each shop's prices. `stale` turns true when prices are more than 3 days old, so point your monitoring at that. A failed price update is tried again after an hour, and the last good prices stay until it works. A download without prices, or that has lost more than a tenth of them, counts as failed.
 
 Using an SDK? See [`docs/sdks`](docs/sdks) for how to point it at your server.
 

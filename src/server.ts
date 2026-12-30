@@ -7,7 +7,7 @@ import { createApp } from './app.ts'
 import { acceptsGzip, alreadyHas, etagOf } from './http.ts'
 import { createLimiter, tooMany } from './limit.ts'
 import { loadStore } from './load.ts'
-import { acceptPrices, applyPrices, fetchCardmarket, fetchTcgplayer, readSaved, type Prices } from './prices.ts'
+import { acceptPrices, applyPrices, cardmarketPriced, fetchCardmarket, fetchTcgplayer, readSaved, tcgplayerPriced, type Prices } from './prices.ts'
 import { numberSetting, pricesDir } from './settings.ts'
 
 const port = numberSetting('PORT', 3000)
@@ -28,8 +28,8 @@ async function refreshPrices(): Promise<boolean> {
   const wanted = (key: 'tp' | 'cm') => new Set(Object.values(store.links).flatMap((link) => link[key] ?? []))
   const tp = wanted('tp'), cm = wanted('cm')
   const [tcgplayer, cardmarket] = await Promise.allSettled([
-    fetchTcgplayer(tp, prices.tcgplayer).then((fresh) => acceptPrices(fresh, prices.tcgplayer, tp)),
-    fetchCardmarket(cm).then((fresh) => acceptPrices(fresh, prices.cardmarket, cm)),
+    fetchTcgplayer(tp, prices.tcgplayer).then((fresh) => acceptPrices(fresh, prices.tcgplayer, tp, tcgplayerPriced)),
+    fetchCardmarket(cm).then((fresh) => acceptPrices(fresh, prices.cardmarket, cm, cardmarketPriced)),
   ])
   if (tcgplayer.status === 'rejected') console.error('TCGplayer price refresh failed:', tcgplayer.reason)
   if (cardmarket.status === 'rejected') console.error('Cardmarket price refresh failed:', cardmarket.reason)
