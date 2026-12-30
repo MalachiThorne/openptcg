@@ -22,6 +22,7 @@ export type Limiter = {
 
 /**
  * Limits each address to a number of requests, and an amount of the server's time, in one-minute windows.
+ * 0 turns either limit off, but the time is only limited when the requests are.
  * Counting requests alone is not enough: a few slow searches can cost as much as thousands of ordinary requests.
  */
 export function createLimiter(perMinute: number, busyMs: number, now: () => number = Date.now): Limiter {
@@ -40,7 +41,7 @@ export function createLimiter(perMinute: number, busyMs: number, now: () => numb
       if (time >= windowEnds) { windowEnds = time + MINUTE; used = new Map() }
       const entry = usage(address)
       entry.requests++
-      return entry.requests <= perMinute && entry.ms < busyMs ? 0 : Math.ceil((windowEnds - time) / 1000)
+      return entry.requests <= perMinute && (busyMs === 0 || entry.ms < busyMs) ? 0 : Math.ceil((windowEnds - time) / 1000)
     },
     spend(address, ms) { usage(address).ms += ms },
   }

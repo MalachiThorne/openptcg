@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { acceptsGzip } from '../src/http.ts'
 import { createLimiter } from '../src/limit.ts'
 import { acceptPrices } from '../src/prices.ts'
-import { numberSetting } from '../src/settings.ts'
+import { addressSetting, choiceSetting, numberSetting } from '../src/settings.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const fake = new URL('fixtures/fake-shops.mjs', import.meta.url).href
@@ -130,6 +130,20 @@ test('a mistyped limit stops the server from starting', () => {
   for (const text of ['60/min', '1s', '-1', 'NaN']) assert.throws(() => numberSetting('RATE_LIMIT', 0, { RATE_LIMIT: text }), /RATE_LIMIT must be a whole number/)
   assert.equal(numberSetting('RATE_LIMIT', 7, { RATE_LIMIT: '' }), 7)
   assert.equal(numberSetting('RATE_LIMIT', 7, { RATE_LIMIT: '60' }), 60)
+})
+
+test('a mistyped choice or address stops the server from starting', () => {
+  const prices = (text?: string) => choiceSetting('PRICES', ['on', 'off'], 'on', { PRICES: text })
+  assert.deepEqual([undefined, '', 'off', 'Off', ' OFF '].map(prices), ['on', 'on', 'off', 'off', 'off'])
+  assert.throws(() => prices('no'), /PRICES must be "on" or "off", not "no"/)
+  const address = (text?: string) => addressSetting('PUBLIC_URL', 'http://localhost:3000', { PUBLIC_URL: text })
+  assert.deepEqual([undefined, '', 'https://cards.example/', 'http://10.0.0.5:3000/cards'].map(address), ['http://localhost:3000', 'http://localhost:3000', 'https://cards.example', 'http://10.0.0.5:3000/cards'])
+  for (const text of ['cards.example', 'cards.example:3000', 'localhost:3000', 'ftp://cards.example', 'https://']) assert.throws(() => address(text), /PUBLIC_URL must be a full web address, such as https:\/\/api.example.com, not/, text)
+})
+
+test('0 turns each limit off', async (t) => {
+  const server = await start(t, { PRICES: 'Off', RATE_LIMIT: '9', MAX_VISITOR_MS: '0', MAX_SEARCH_MS: '0' })
+  for (let i = 0; i < 2; i++) assert.equal((await server.get('/v2/cards?q=name:charizard')).status, 200)
 })
 
 test('one visitor sending slow searches is cut off before others have to wait long', async (t) => {

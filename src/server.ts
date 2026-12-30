@@ -8,11 +8,12 @@ import { acceptsGzip, alreadyHas, etagOf } from './http.ts'
 import { createLimiter, tooMany } from './limit.ts'
 import { loadStore } from './load.ts'
 import { acceptPrices, applyPrices, cardmarketPriced, fetchCardmarket, fetchTcgplayer, readSaved, tcgplayerPriced, type Prices } from './prices.ts'
-import { numberSetting, pricesDir } from './settings.ts'
+import { addressSetting, choiceSetting, numberSetting, pricesDir } from './settings.ts'
 
 const port = numberSetting('PORT', 3000)
-const publicUrl = (process.env.PUBLIC_URL ?? `http://localhost:${port}`).replace(/\/$/, '')
-const images = process.env.IMAGE_SOURCE === 'tcgdex' ? 'tcgdex' : 'original'
+const publicUrl = addressSetting('PUBLIC_URL', `http://localhost:${port}`)
+const images = choiceSetting('IMAGE_SOURCE', ['original', 'tcgdex'], 'original')
+const downloadPrices = choiceSetting('PRICES', ['on', 'off'], 'on') === 'on'
 const priceFile = new URL('prices.json', pricesDir)
 const HOUR = 60 * 60 * 1000
 
@@ -119,7 +120,7 @@ server.listen(port, () => {
   console.log(`Serving ${store.cards.length} cards on port ${typeof address === 'object' ? address?.port : port}, public address ${publicUrl}`)
 })
 
-if (process.env.PRICES !== 'off') {
+if (downloadPrices) {
   const refresh = async (): Promise<void> => {
     const complete = await refreshPrices().catch((error) => { console.error('Price refresh failed:', error); return false })
     setTimeout(refresh, complete ? 24 * HOUR : HOUR).unref()
