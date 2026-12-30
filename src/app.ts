@@ -1,4 +1,4 @@
-/** The HTTP API as a plain Request -> Response function, so it runs on Node, Bun, Deno or a worker. */
+/** The HTTP API as a plain Request -> Response function. The network work is in server.ts. */
 import { compile, filterWithinLimit, parseQuery, QueryError, valuesAt } from './query.ts'
 import { shopUrl } from './prices.ts'
 import { compare, digits, type Store } from './store.ts'
