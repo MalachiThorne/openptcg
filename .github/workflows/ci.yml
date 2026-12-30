@@ -1,3 +1,4 @@
+# Every change is tested. On main, a change that passes is also published as a Docker image and, once a host is set up, released.
 name: CI
 on:
   push: { branches: [main] }
@@ -6,6 +7,7 @@ permissions: { contents: read }
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,12 +18,52 @@ jobs:
       - run: npm test
   docker:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t openptcg .
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: docker build -t openptcg --build-arg VERSION=ci .
+      - run: docker run -d -p 3000:3000 -e PRICES=off -v prices:/app/prices --name api openptcg
+      - run: node scripts/smoke.ts http://localhost:3000 ci
       - run: |
-          docker run -d -p 3000:3000 -e PRICES=off -v prices:/app/prices --name api openptcg
-          for i in $(seq 20); do curl -sf localhost:3000/v2/cards/base1-4 && break; [ $i = 20 ] && exit 1; sleep 1; done
           docker exec api sh -c 'touch /app/prices/test && rm /app/prices/test'
           time docker stop api
           test "$(docker inspect -f '{{.State.ExitCode}}' api)" = 0
+
+  publish:
+    if: github.event_name == 'push' && github.repository == 'MalachiThorne/openptcg'
+    needs: [test, docker]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: { contents: read, packages: write }
+    env: { IMAGE: ghcr.io/malachithorne/openptcg }
+    outputs: { version: "${{ steps.version.outputs.version }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - id: version
+        run: echo "version=${GITHUB_SHA::12}" | tee -a "$GITHUB_OUTPUT" "$GITHUB_ENV" | sed 's/^/Publishing /'
+      - run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+        env: { TOKEN: "${{ github.token }}" }
+      - run: docker buildx create --use
+      - run: docker buildx build --platform linux/amd64,linux/arm64 --build-arg CARD_DATA=later --build-arg "VERSION=$version" -t "$IMAGE:$version" --push .
+      # The published image itself is tried before anybody is given it as "latest": a first start, and a restart with the same volume.
+      - run: |
+          docker run -d -p 3000:3000 -e PRICES=off -v data:/app/data --name api "$IMAGE:$version"
+          node scripts/smoke.ts http://localhost:3000 "$version" 120
+          docker rm -f api
+          docker run -d -p 3000:3000 -e PRICES=off -v data:/app/data --name api "$IMAGE:$version"
+          node scripts/smoke.ts http://localhost:3000 "$version" 30
+          test -z "$(docker logs api 2>&1 | grep 'Saved ')"
+      - run: docker buildx imagetools create --tag "$IMAGE:latest" "$IMAGE:$version"
+
+  release:
+    # Off until the repository variable API_URL is set. See deploy/README.md.
+    if: vars.API_URL != ''
+    needs: publish
+    uses: ./.github/workflows/release.yml
+    permissions: { contents: read, packages: write }
+    with: { version: "${{ needs.publish.outputs.version }}" }
+    secrets: inherit

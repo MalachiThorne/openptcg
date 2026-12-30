@@ -96,7 +96,7 @@ function health(store: Store): Response {
     const updatedAt = store.cards.find((card) => card[key])?.[key]?.updatedAt ?? null
     return { updatedAt, stale: updatedAt === null || Date.now() - Date.parse(`${updatedAt.replaceAll('/', '-')}T00:00:00Z`) > STALE_AFTER }
   }
-  return json({ ok: true, sets: store.sets.length, cards: store.cards.length, prices: { tcgplayer: shop('tcgplayer'), cardmarket: shop('cardmarket') } }, 200, { 'Cache-Control': 'no-store' })
+  return json({ ok: true, version: process.env.VERSION || 'dev', sets: store.sets.length, cards: store.cards.length, prices: { tcgplayer: shop('tcgplayer'), cardmarket: shop('cardmarket') } }, 200, { 'Cache-Control': 'no-store' })
 }
 
 export function createApp(getStore: () => Store): (request: Request) => Response {

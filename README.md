@@ -19,7 +19,13 @@ npm run data     # downloads the card data once
 npm start        # http://localhost:3000/v2/cards
 ```
 
-Or with Docker: `docker build -t openptcg . && docker run -p 3000:3000 -v openptcg:/app/prices openptcg`
+Or with Docker, without downloading this repository. The first start takes a little longer, because it downloads the card data:
+
+```bash
+docker run -p 3000:3000 -v openptcg-data:/app/data -v openptcg-prices:/app/prices ghcr.io/malachithorne/openptcg
+```
+
+[`deploy/README.md`](deploy/README.md) explains how changes are tested, published and released.
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -31,9 +37,10 @@ Or with Docker: `docker build -t openptcg . && docker run -p 3000:3000 -v openpt
 | `CLIENT_IP_HEADER` | none | The header your proxy puts the visitor's address in, such as `X-Forwarded-For` or `CF-Connecting-IP`. Set it when you use `RATE_LIMIT` behind a proxy, and only then, because visitors can fake it otherwise |
 | `MAX_VISITOR_MS` | `5000` | With `RATE_LIMIT` on, how much of the server's time one address may use per minute, so that a few slow searches cannot hold up everybody else. An ordinary name search takes about 10, and downloading every card about 1000 |
 | `MAX_SEARCH_MS` | `1000` | A search that runs longer gets a 400, so that one search cannot hold up everybody else |
+| `DATA_SOURCE` | GitHub | Another address to download the card data from, such as your own copy of the source repository |
 | `PRICES_DIR` | `data` | Where the last prices are kept, so a restart has prices straight away |
 
-`GET /health` reports how many cards are loaded and the date of each shop's prices. `stale` turns true when prices are more than 3 days old, so point your monitoring at that. A failed price update is tried again after an hour, and the last good prices stay until it works. A download that has lost more than a tenth of the products counts as failed.
+`GET /health` reports the version, how many cards are loaded and the date of each shop's prices. `stale` turns true when prices are more than 3 days old, so point your monitoring at that. A failed price update is tried again after an hour, and the last good prices stay until it works. A download that has lost more than a tenth of the products counts as failed.
 
 Using an SDK? See [`docs/sdks`](docs/sdks) for how to point it at your server.
 
