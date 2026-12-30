@@ -1,0 +1,1110 @@
+{
+ "source": "TCGdex, with attacks and text from TCGplayer",
+ "sets": [
+  {
+   "id": "tksml",
+   "name": "SM Trainer Kit Lycanroc",
+   "series": "Sun & Moon",
+   "printedTotal": 30,
+   "total": 30,
+   "legalities": {
+    "unlimited": "Legal",
+    "expanded": "Legal"
+   },
+   "ptcgoCode": "TK10L",
+   "releaseDate": "2017/04/21",
+   "updatedAt": "2017/04/21 00:00:00",
+   "images": {
+    "symbol": "https://assets.tcgdex.net/en/tk/tk-sm-l/symbol.png",
+    "logo": "https://assets.tcgdex.net/en/tk/tk-sm-l/logo.png"
+   }
+  }
+ ],
+ "cards": {
+  "tksml": [
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesTo": [
+     "Metapod"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     10
+    ],
+    "id": "tksml-1",
+    "name": "Caterpie",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Nap",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Heal 20 damage from this Pokémon."
+     },
+     {
+      "name": "Gnaw",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "1",
+    "artist": "Kanako Eo",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/1/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/1/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesFrom": "Pikipek",
+    "evolvesTo": [
+     "Toucannon"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     732
+    ],
+    "id": "tksml-4",
+    "name": "Trumbeak",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Bullet Seed",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20×",
+      "text": "Flip 4 coins. This attack does 20 damage for each heads."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "4",
+    "artist": "Kouki Saitou",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/4/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/4/high.png"
+    }
+   },
+   {
+    "id": "tksml-5",
+    "name": "Fighting Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "5",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/5/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/5/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Fletchinder"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     661
+    ],
+    "id": "tksml-11",
+    "name": "Fletchling",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Growl",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "During your opponent's next turn, the Defending Pokémon's attacks do 20 less damage (before applying Weakness and Resistance)."
+     },
+     {
+      "name": "Flap",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "11",
+    "artist": "You Iribi",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/11/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/11/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Gumshoos"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     734
+    ],
+    "id": "tksml-12",
+    "name": "Yungoos",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Tackle",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Bite",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "12",
+    "artist": "match",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/12/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/12/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesFrom": "Fletchling",
+    "evolvesTo": [
+     "Talonflame"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     662
+    ],
+    "id": "tksml-13",
+    "name": "Fletchinder",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Flap",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Razor Wind",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "40",
+      "text": "Flip a coin. If tails, this attack does nothing."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "13",
+    "artist": "kawayoo",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/13/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/13/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesTo": [
+     "Lycanroc"
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     744
+    ],
+    "id": "tksml-14",
+    "name": "Rockruff",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Tackle",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Rock Throw",
+      "cost": [
+       "Fighting",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "14",
+    "artist": "match",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/14/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/14/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Trumbeak"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     731
+    ],
+    "id": "tksml-15",
+    "name": "Pikipek",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Rock Smash",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10+",
+      "text": "Flip a coin. If heads, this attack does 10 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "15",
+    "artist": "Shin Nagasawa",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/15/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/15/high.png"
+    }
+   },
+   {
+    "id": "tksml-16",
+    "name": "Lycanroc",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "110",
+    "types": [
+     "Fighting"
+    ],
+    "evolvesFrom": "Rockruff",
+    "attacks": [
+     {
+      "name": "Bite",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Claw Slash",
+      "cost": [
+       "Fighting",
+       "Fighting",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "80",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "16",
+    "artist": "5ban Graphics",
+    "flavorText": "The more intimidating the opponent it faces, the more this Pokémon’s blood boils. It will attack with no regard for its own safety.",
+    "nationalPokedexNumbers": [
+     745
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/16/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/16/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesTo": [
+     "Hariyama"
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     296
+    ],
+    "id": "tksml-18",
+    "name": "Makuhita",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Surprise Attack",
+      "cost": [
+       "Fighting"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "Flip a coin. If tails, this attack does nothing."
+     },
+     {
+      "name": "Strength",
+      "cost": [
+       "Fighting",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "40",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "18",
+    "artist": "Mina Nakai",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/18/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/18/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Draw 3 cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "tksml-19",
+    "name": "Hau",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "number": "19",
+    "artist": "Ken Sugimori",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/19/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/19/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Look at the top 7 cards of your deck. You may reveal a Pokémon you find there and put it into your hand. Shuffle the other cards back into your deck.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tksml-21",
+    "name": "Great Ball",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "21",
+    "artist": "Ryo Ueda",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/21/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/21/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesFrom": "Trumbeak",
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     733
+    ],
+    "id": "tksml-22",
+    "name": "Toucannon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 2"
+    ],
+    "hp": "140",
+    "attacks": [
+     {
+      "name": "Echoed Voice",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "60",
+      "text": "During your next turn, this Pokémon's Echoed Voice attack does 60 more damage (before applying Weakness and Resistance)."
+     },
+     {
+      "name": "Beak Blast",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "100",
+      "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Burned."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "22",
+    "artist": "Megumi Mizutani",
+    "rarity": "Rare",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/22/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/22/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Draw 3 cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "tksml-23",
+    "name": "Hau",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "number": "23",
+    "artist": "Ken Sugimori",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/23/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/23/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Look at the top 7 cards of your deck. You may reveal a Pokémon you find there and put it into your hand. Shuffle the other cards back into your deck.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tksml-25",
+    "name": "Great Ball",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "25",
+    "artist": "Ryo Ueda",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/25/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/25/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Heal 20 damage and remove a Special Condition from your Active Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tksml-27",
+    "name": "Big Malasada",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "27",
+    "artist": "5ban Graphics",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/27/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/27/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fighting"
+    ],
+    "evolvesTo": [
+     "Lycanroc"
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     744
+    ],
+    "id": "tksml-29",
+    "name": "Rockruff",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Tackle",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Rock Throw",
+      "cost": [
+       "Fighting",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "29",
+    "artist": "match",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/29/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/29/high.png"
+    }
+   },
+   {
+    "id": "tksml-30",
+    "name": "Lycanroc",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "110",
+    "types": [
+     "Fighting"
+    ],
+    "evolvesFrom": "Rockruff",
+    "attacks": [
+     {
+      "name": "Bite",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Claw Slash",
+      "cost": [
+       "Fighting",
+       "Fighting",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "80",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "30",
+    "artist": "5ban Graphics",
+    "flavorText": "The more intimidating the opponent it faces, the more this Pokémon’s blood boils. It will attack with no regard for its own safety.",
+    "nationalPokedexNumbers": [
+     745
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/30/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/30/high.png"
+    }
+   },
+   {
+    "id": "tksml-2",
+    "name": "Fighting Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "2",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/2/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/2/high.png"
+    }
+   },
+   {
+    "id": "tksml-3",
+    "name": "Fighting Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "3",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/3/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/3/high.png"
+    }
+   },
+   {
+    "id": "tksml-6",
+    "name": "Fighting Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "6",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/6/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/6/high.png"
+    }
+   },
+   {
+    "id": "tksml-7",
+    "name": "Fighting Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "7",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/7/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/7/high.png"
+    }
+   },
+   {
+    "id": "tksml-8",
+    "name": "Fighting Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "8",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/8/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/8/high.png"
+    }
+   },
+   {
+    "id": "tksml-9",
+    "name": "Fighting Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "9",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/9/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/9/high.png"
+    }
+   },
+   {
+    "id": "tksml-10",
+    "name": "Fighting Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "10",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/10/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/10/high.png"
+    }
+   },
+   {
+    "id": "tksml-17",
+    "name": "Fighting Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "17",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/17/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/17/high.png"
+    }
+   },
+   {
+    "id": "tksml-20",
+    "name": "Fighting Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "20",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/20/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/20/high.png"
+    }
+   },
+   {
+    "id": "tksml-24",
+    "name": "Fighting Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "24",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/24/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/24/high.png"
+    }
+   },
+   {
+    "id": "tksml-26",
+    "name": "Fighting Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "26",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/26/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/26/high.png"
+    }
+   },
+   {
+    "id": "tksml-28",
+    "name": "Fighting Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "28",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-sm-l/28/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-sm-l/28/high.png"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,1216 @@
+{
+ "source": "TCGdex, with attacks and text from TCGplayer",
+ "sets": [
+  {
+   "id": "tkxylatia",
+   "name": "XY Trainer Kit Latias",
+   "series": "XY",
+   "printedTotal": 30,
+   "total": 30,
+   "legalities": {
+    "unlimited": "Legal",
+    "expanded": "Legal"
+   },
+   "ptcgoCode": "TK8A",
+   "releaseDate": "2015/04/29",
+   "updatedAt": "2015/04/29 00:00:00",
+   "images": {
+    "symbol": "https://assets.tcgdex.net/en/tk/tk-xy-latia/symbol.png",
+    "logo": "https://assets.tcgdex.net/en/tk/tk-xy-latia/logo.png"
+   }
+  }
+ ],
+ "cards": {
+  "tkxylatia": [
+   {
+    "id": "tkxylatia-1",
+    "name": "Grass Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "1",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/1/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/1/high.png"
+    }
+   },
+   {
+    "id": "tkxylatia-2",
+    "name": "Grass Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "2",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/2/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/2/high.png"
+    }
+   },
+   {
+    "id": "tkxylatia-3",
+    "name": "Grass Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "3",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/3/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/3/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Fletchinder"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     661
+    ],
+    "id": "tkxylatia-4",
+    "name": "Fletchling",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Peck",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Quick Attack",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "10+",
+      "text": "Flip a coin. If heads, this attack does 20 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "4",
+    "artist": "Kyoko Umemoto",
+    "flavorText": "These friendly Pokémon send signals to one another with beautiful chirps and tail-feather movements.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/4/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/4/high.png"
+    }
+   },
+   {
+    "id": "tkxylatia-5",
+    "name": "Grass Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "5",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/5/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/5/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Lotad",
+    "evolvesTo": [
+     "Ludicolo"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     271
+    ],
+    "id": "tkxylatia-6",
+    "name": "Lombre",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Hook",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Beat",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "6",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/6/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/6/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesTo": [
+     "Grovyle"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     252
+    ],
+    "id": "tkxylatia-7",
+    "name": "Treecko",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Quick Attack",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10+",
+      "text": "Flip a coin. If heads, this attack does 10 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "7",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/7/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/7/high.png"
+    }
+   },
+   {
+    "id": "tkxylatia-8",
+    "name": "Psychic Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "8",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/8/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/8/high.png"
+    }
+   },
+   {
+    "id": "tkxylatia-9",
+    "name": "Psychic Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "9",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/9/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/9/high.png"
+    }
+   },
+   {
+    "id": "tkxylatia-10",
+    "name": "Psychic Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "10",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/10/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/10/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesTo": [
+     "Lombre"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     270
+    ],
+    "id": "tkxylatia-11",
+    "name": "Lotad",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Beat",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "11",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/11/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/11/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Tangela",
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     465
+    ],
+    "id": "tkxylatia-12",
+    "name": "Tangrowth",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "130",
+    "attacks": [
+     {
+      "name": "Mega Drain",
+      "cost": [
+       "Grass",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "50",
+      "text": "Heal 20 damage from this Pokémon."
+     },
+     {
+      "name": "Grass Knot",
+      "cost": [
+       "Grass",
+       "Grass",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "80+",
+      "text": "This attack does 10 more damage for each Colorless in your opponent's Active Pokémon's Retreat Cost."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 4,
+    "number": "12",
+    "rarity": "Rare",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/12/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/12/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesTo": [
+     "Tangrowth"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     114
+    ],
+    "id": "tkxylatia-13",
+    "name": "Tangela",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Absorb",
+      "cost": [
+       "Grass",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": "Heal 20 damage from this Pokémon."
+     },
+     {
+      "name": "Vine Whip",
+      "cost": [
+       "Grass",
+       "Grass",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "13",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/13/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/13/high.png"
+    }
+   },
+   {
+    "id": "tkxylatia-14",
+    "name": "Latias",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "100",
+    "types": [
+     "Psychic"
+    ],
+    "attacks": [
+     {
+      "name": "Psychic Sphere",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Psychic Prism",
+      "cost": [
+       "Psychic",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "60+",
+      "text": "Flip a coin. If heads, this attack does 20 more damage."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "14",
+    "artist": "Masakazu Fukuda",
+    "flavorText": "It can telepathically communicate with people. It changes its appearance using its down that refracts light.",
+    "nationalPokedexNumbers": [
+     380
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/14/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/14/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Heal 30 damage from 1 of your Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkxylatia-15",
+    "name": "Potion",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "15",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/15/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/15/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesTo": [
+     "Masquerain"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     283
+    ],
+    "id": "tkxylatia-16",
+    "name": "Surskit",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Stampede",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "16",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/16/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/16/high.png"
+    }
+   },
+   {
+    "id": "tkxylatia-17",
+    "name": "Psychic Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "17",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/17/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/17/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Treecko",
+    "evolvesTo": [
+     "Sceptile"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     253
+    ],
+    "id": "tkxylatia-18",
+    "name": "Grovyle",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Pound",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Agility",
+      "cost": [
+       "Grass",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "40",
+      "text": "Flip a coin. If heads, prevent all effects of attacks, including damage, done to this Pokémon during your opponent's next turn."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "18",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/18/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/18/high.png"
+    }
+   },
+   {
+    "id": "tkxylatia-19",
+    "name": "Grass Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "19",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/19/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/19/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Look at the top 2 cards of your deck and put 1 of them into your hand. Discard the other card.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkxylatia-20",
+    "name": "Acro Bike",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "20",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/20/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/20/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Lotad",
+    "evolvesTo": [
+     "Ludicolo"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     271
+    ],
+    "id": "tkxylatia-21",
+    "name": "Lombre",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Hook",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Beat",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "21",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/21/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/21/high.png"
+    }
+   },
+   {
+    "id": "tkxylatia-22",
+    "name": "Psychic Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "22",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/22/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/22/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesTo": [
+     "Lombre"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     270
+    ],
+    "id": "tkxylatia-23",
+    "name": "Lotad",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Beat",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "23",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/23/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/23/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesTo": [
+     "Grovyle"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     252
+    ],
+    "id": "tkxylatia-24",
+    "name": "Treecko",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Quick Attack",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10+",
+      "text": "Flip a coin. If heads, this attack does 10 more damage."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "24",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/24/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/24/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Tangela",
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     465
+    ],
+    "id": "tkxylatia-25",
+    "name": "Tangrowth",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "130",
+    "attacks": [
+     {
+      "name": "Mega Drain",
+      "cost": [
+       "Grass",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "50",
+      "text": "Heal 20 damage from this Pokémon."
+     },
+     {
+      "name": "Grass Knot",
+      "cost": [
+       "Grass",
+       "Grass",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "80+",
+      "text": "This attack does 10 more damage for each Colorless in your opponent's Active Pokémon's Retreat Cost."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 4,
+    "number": "25",
+    "rarity": "Rare",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/25/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/25/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesTo": [
+     "Tangrowth"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     114
+    ],
+    "id": "tkxylatia-26",
+    "name": "Tangela",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Absorb",
+      "cost": [
+       "Grass",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": "Heal 20 damage from this Pokémon."
+     },
+     {
+      "name": "Vine Whip",
+      "cost": [
+       "Grass",
+       "Grass",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "26",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/26/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/26/high.png"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Treecko",
+    "evolvesTo": [
+     "Sceptile"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     253
+    ],
+    "id": "tkxylatia-27",
+    "name": "Grovyle",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Pound",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Agility",
+      "cost": [
+       "Grass",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "40",
+      "text": "Flip a coin. If heads, prevent all effects of attacks, including damage, done to this Pokémon during your opponent's next turn."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "27",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/27/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/27/high.png"
+    }
+   },
+   {
+    "id": "tkxylatia-28",
+    "name": "Psychic Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "28",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/28/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/28/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Look at the top 2 cards of your deck and put 1 of them into your hand. Discard the other card.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkxylatia-29",
+    "name": "Acro Bike",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "29",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/29/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/29/high.png"
+    }
+   },
+   {
+    "id": "tkxylatia-30",
+    "name": "Latias",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "100",
+    "types": [
+     "Psychic"
+    ],
+    "attacks": [
+     {
+      "name": "Psychic Sphere",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Psychic Prism",
+      "cost": [
+       "Psychic",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "60+",
+      "text": "Flip a coin. If heads, this attack does 20 more damage."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "30",
+    "artist": "Masakazu Fukuda",
+    "flavorText": "It can telepathically communicate with people. It changes its appearance using its down that refracts light.",
+    "nationalPokedexNumbers": [
+     380
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-latia/30/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-latia/30/high.png"
+    }
+   }
+  ]
+ }
+}

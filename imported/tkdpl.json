@@ -1,4 +1,5 @@
 {
+ "source": "TCGdex",
  "sets": [
   {
    "id": "tkdpl",
@@ -175,7 +176,7 @@
       ],
       "convertedEnergyCost": 1,
       "damage": "30",
-      "text": "This attack’s damage isn’t affected by Resistance."
+      "text": "This attack's damage isn't affected by Resistance."
      },
      {
       "name": "Aura Sphere",
@@ -185,7 +186,7 @@
       ],
       "convertedEnergyCost": 2,
       "damage": "40",
-      "text": "Does 20 damage to 1 of your opponent’s Benched Pokémon. (Don’t apply Weakness and Resistance for Benched Pokémon.)"
+      "text": "Does 20 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
      }
     ],
     "retreatCost": [

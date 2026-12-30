@@ -1,0 +1,4 @@
+{
+  "tkxyp-13": {"attacks":[{"name":"Random Spark","cost":["Lightning"],"convertedEnergyCost":1,"damage":"","text":"This attack does 30 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"},{"name":"Bite","cost":["Colorless","Colorless"],"convertedEnergyCost":2,"damage":"40","text":""}]},
+  "tkxyp-22": {"attacks":[{"name":"Random Spark","cost":["Lightning"],"convertedEnergyCost":1,"damage":"","text":"This attack does 30 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"},{"name":"Bite","cost":["Colorless","Colorless"],"convertedEnergyCost":2,"damage":"40","text":""}]}
+}

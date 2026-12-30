@@ -1,4 +1,5 @@
 {
+ "source": "TCGdex, with attacks and text from TCGplayer",
  "sets": [
   {
    "id": "tkhsr",
@@ -22,6 +23,7 @@
   "tkhsr": [
    {
     "rules": [
+     "Choose 1 of your Pokémon. Flip 2 coins. For each heads, remove 3 damage counters from that Pokémon.",
      "You may play any number of Item cards during your turn."
     ],
     "id": "tkhsr-1",
@@ -764,6 +766,7 @@
    },
    {
     "rules": [
+     "Shuffle your hand into your deck. Then, draw a number of cards equal to the number of cards in your opponent's hand.",
      "You may play only 1 Supporter card during your turn."
     ],
     "id": "tkhsr-21",
@@ -784,6 +787,7 @@
    },
    {
     "rules": [
+     "When you play this card, put it next to your Active Pokémon. When your turn ends, discard this card. Search your deck for up to 3 Basic Pokémon, show them to your opponent, and put them into your hand. Shuffle your deck afterward.",
      "You may play only 1 Supporter card during your turn."
     ],
     "id": "tkhsr-22",
@@ -820,6 +824,7 @@
    },
    {
     "rules": [
+     "Switch 1 of your active Pokémon with 1 of your Benched Pokémon.",
      "You may play any number of Item cards during your turn."
     ],
     "id": "tkhsr-24",
@@ -840,6 +845,7 @@
    },
    {
     "rules": [
+     "Flip a coin. If heads, search your deck for a Pokémon, show it to your opponent, and put it into your hand. Shuffle your deck afterward.",
      "You may play any number of Item cards during your turn."
     ],
     "id": "tkhsr-25",
@@ -860,6 +866,7 @@
    },
    {
     "rules": [
+     "Choose 1 of your Pokémon. Flip 2 coins. For each heads, remove 3 damage counters from that Pokémon.",
      "You may play any number of Item cards during your turn."
     ],
     "id": "tkhsr-26",
@@ -880,6 +887,7 @@
    },
    {
     "rules": [
+     "When you play this card, put it next to your Active Pokémon. When your turn ends, discard this card. Search your deck for up to 3 Basic Pokémon, show them to your opponent, and put them into your hand. Shuffle your deck afterward.",
      "You may play only 1 Supporter card during your turn."
     ],
     "id": "tkhsr-27",
@@ -916,7 +924,7 @@
    },
    {
     "rules": [
-     "Move a Basic Energy from 1 of your Pokémon to another of your Pokémon."
+     "Move a basic Energy card attached to 1 of your Pokémon to another of your Pokémon."
     ],
     "id": "tkhsr-29",
     "name": "Energy Switch",

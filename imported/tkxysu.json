@@ -1,0 +1,1168 @@
+{
+ "source": "TCGdex, with attacks and text from TCGplayer",
+ "sets": [
+  {
+   "id": "tkxysu",
+   "name": "XY Trainer Kit Suicune",
+   "series": "XY",
+   "printedTotal": 30,
+   "total": 30,
+   "legalities": {
+    "unlimited": "Legal",
+    "expanded": "Legal"
+   },
+   "ptcgoCode": "TK9S",
+   "releaseDate": "2016/04/27",
+   "updatedAt": "2016/04/27 00:00:00",
+   "images": {
+    "symbol": "https://assets.tcgdex.net/en/tk/tk-xy-su/symbol.png",
+    "logo": "https://assets.tcgdex.net/en/tk/tk-xy-su/logo.png"
+   }
+  }
+ ],
+ "cards": {
+  "tkxysu": [
+   {
+    "id": "tkxysu-1",
+    "name": "Water Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "1",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/1/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/1/high.png"
+    }
+   },
+   {
+    "id": "tkxysu-2",
+    "name": "Water Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "2",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/2/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/2/high.png"
+    }
+   },
+   {
+    "id": "tkxysu-3",
+    "name": "Water Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "3",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/3/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/3/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Vaporeon",
+     "Jolteon",
+     "Flareon",
+     "Sylveon",
+     "Espeon",
+     "Umbreon",
+     "Leafeon",
+     "Glaceon"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     133
+    ],
+    "id": "tkxysu-4",
+    "name": "Eevee",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Tackle",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Lunge",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": "Flip a coin. If tails, this attack does nothing."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "4",
+    "artist": "Kouki Saitou",
+    "flavorText": "Thanks to its unstable genetic makeup, this special Pokémon conceals many different possible evolutions.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/4/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/4/high.png"
+    }
+   },
+   {
+    "id": "tkxysu-5",
+    "name": "Water Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "5",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/5/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/5/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Froakie",
+    "evolvesTo": [
+     "Greninja"
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     657
+    ],
+    "id": "tkxysu-6",
+    "name": "Frogadier",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Cut",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "6",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/6/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/6/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesTo": [
+     "Swanna"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     580
+    ],
+    "id": "tkxysu-7",
+    "name": "Ducklett",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Lunge",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "Flip a coin. If tails, this attack does nothing."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "7",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/7/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/7/high.png"
+    }
+   },
+   {
+    "id": "tkxysu-8",
+    "name": "Water Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "8",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/8/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/8/high.png"
+    }
+   },
+   {
+    "id": "tkxysu-9",
+    "name": "Water Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "9",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/9/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/9/high.png"
+    }
+   },
+   {
+    "id": "tkxysu-10",
+    "name": "Water Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "10",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/10/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/10/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesTo": [
+     "Frogadier"
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     656
+    ],
+    "id": "tkxysu-11",
+    "name": "Froakie",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Pound",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "11",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/11/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/11/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Goldeen",
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     119
+    ],
+    "id": "tkxysu-12",
+    "name": "Seaking",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Soaking Horn",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10+",
+      "text": "If this Pokémon was healed during this turn, this attack does 80 more damage."
+     },
+     {
+      "name": "Reckless Charge",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "40",
+      "text": "This Pokémon does 10 damage to itself."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "12",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/12/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/12/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesTo": [
+     "Seaking"
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     118
+    ],
+    "id": "tkxysu-13",
+    "name": "Goldeen",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Reckless Charge",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "This Pokémon does 10 damage to itself."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "13",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/13/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/13/high.png"
+    }
+   },
+   {
+    "id": "tkxysu-14",
+    "name": "Suicune",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "100",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Spiral Drain",
+      "cost": [
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": "Heal 20 damage from this Pokémon."
+     },
+     {
+      "name": "Aurora Beam",
+      "cost": [
+       "Water",
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "80",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "14",
+    "artist": "Yoshinobu Saito",
+    "flavorText": "Said to be the embodiment of north winds, it can instantly purify filthy, murky water.",
+    "nationalPokedexNumbers": [
+     245
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/14/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/14/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Heal 30 damage from 1 of your Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkxysu-15",
+    "name": "Potion",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "15",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/15/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/15/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesTo": [
+     "Prinplup"
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     393
+    ],
+    "id": "tkxysu-16",
+    "name": "Piplup",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Wave Splash",
+      "cost": [
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "16",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/16/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/16/high.png"
+    }
+   },
+   {
+    "id": "tkxysu-17",
+    "name": "Water Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "17",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/17/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/17/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Ducklett",
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     581
+    ],
+    "id": "tkxysu-18",
+    "name": "Swanna",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Wing Attack",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Brave Bird",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "80",
+      "text": "This Pokémon does 20 damage to itself."
+     }
+    ],
+    "number": "18",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/18/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/18/high.png"
+    }
+   },
+   {
+    "id": "tkxysu-19",
+    "name": "Water Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "19",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/19/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/19/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Draw 3 cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "tkxysu-20",
+    "name": "Tierno",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "number": "20",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/20/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/20/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Froakie",
+    "evolvesTo": [
+     "Greninja"
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     657
+    ],
+    "id": "tkxysu-21",
+    "name": "Frogadier",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Cut",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "21",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/21/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/21/high.png"
+    }
+   },
+   {
+    "id": "tkxysu-22",
+    "name": "Water Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "22",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/22/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/22/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesTo": [
+     "Frogadier"
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     656
+    ],
+    "id": "tkxysu-23",
+    "name": "Froakie",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Pound",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "23",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/23/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/23/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesTo": [
+     "Swanna"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     580
+    ],
+    "id": "tkxysu-24",
+    "name": "Ducklett",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Lunge",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "Flip a coin. If tails, this attack does nothing."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "24",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/24/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/24/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Goldeen",
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     119
+    ],
+    "id": "tkxysu-25",
+    "name": "Seaking",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Soaking Horn",
+      "cost": [
+       "Water"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10+",
+      "text": "If this Pokémon was healed during this turn, this attack does 80 more damage."
+     },
+     {
+      "name": "Reckless Charge",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "40",
+      "text": "This Pokémon does 10 damage to itself."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "25",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/25/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/25/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesTo": [
+     "Seaking"
+    ],
+    "weaknesses": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     118
+    ],
+    "id": "tkxysu-26",
+    "name": "Goldeen",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Reckless Charge",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "This Pokémon does 10 damage to itself."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "26",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/26/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/26/high.png"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesFrom": "Ducklett",
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     581
+    ],
+    "id": "tkxysu-27",
+    "name": "Swanna",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Wing Attack",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     },
+     {
+      "name": "Brave Bird",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "80",
+      "text": "This Pokémon does 20 damage to itself."
+     }
+    ],
+    "number": "27",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/27/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/27/high.png"
+    }
+   },
+   {
+    "id": "tkxysu-28",
+    "name": "Water Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "28",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/28/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/28/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Draw 3 cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "tkxysu-29",
+    "name": "Tierno",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "number": "29",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/29/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/29/high.png"
+    }
+   },
+   {
+    "id": "tkxysu-30",
+    "name": "Suicune",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "100",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Spiral Drain",
+      "cost": [
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": "Heal 20 damage from this Pokémon."
+     },
+     {
+      "name": "Aurora Beam",
+      "cost": [
+       "Water",
+       "Water",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "80",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "30",
+    "artist": "Yoshinobu Saito",
+    "flavorText": "Said to be the embodiment of north winds, it can instantly purify filthy, murky water.",
+    "nationalPokedexNumbers": [
+     245
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-su/30/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-su/30/high.png"
+    }
+   }
+  ]
+ }
+}

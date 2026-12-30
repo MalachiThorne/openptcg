@@ -16,7 +16,7 @@ const TRAINER_RULES: Record<string, string> = {
   Tool: 'You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.',
 }
 
-const spell = (text: string) => text.replace(/<[^>]+>/g, '').replace(/\{([A-Z])\}/g, (all, letter: string) => SYMBOLS[letter] ?? all).replace(/\s+/g, ' ').trim()
+const spell = (text: string) => text.replace(/<[^>]+>/g, '').replace(/[’‘]/g, "'").replace(/\{([A-Z])\}/g, (all, letter: string) => SYMBOLS[letter] ?? all).replace(/\s+/g, ' ').trim()
 
 const titleCase = (text: string) => text.replace(/\b[a-z]/g, (c) => c.toUpperCase())
 
@@ -44,7 +44,7 @@ function subtypes(card: DexCard, stage: string | undefined): string[] {
 }
 
 /** The original lists the plain energies of the Scarlet & Violet and Mega Evolution series as "Basic Fire Energy". */
-const cardName = (card: DexCard, set: DexSet) => (card.category === 'Energy' && card.energyType !== 'Special' && /^(sv|me)$/.test(set.serie) && !card.name.startsWith('Basic ') ? `Basic ${card.name}` : card.name)
+const cardName = (card: DexCard, set: DexSet) => (card.category === 'Energy' && card.energyType !== 'Special' && /^(sv|me)$/.test(set.serie) && !card.name.startsWith('Basic ') ? `Basic ${card.name}` : card.name).replace(/[’‘]/g, "'")
 const times = (value: string) => value.replace(/^x/i, '×')
 
 export function convertCard(card: DexCard, set: DexSet, setId: string, species: Species, prints: Prints = new Map()): RawCard {

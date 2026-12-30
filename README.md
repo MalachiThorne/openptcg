@@ -77,7 +77,7 @@ npm install
 npm run update-cards
 ```
 
-1. **Find:** compares our cards with [TCGdex](https://github.com/tcgdex/cards-database) and converts the ones we lack into this API's format, in `imported/`.
+1. **Find:** compares our cards with [TCGdex](https://github.com/tcgdex/cards-database) and converts the ones we lack into this API's format, in `imported/`. A few sets that TCGdex lacks, listed in `SHOP_SETS` in `scripts/sets.ts`, are read from TCGplayer's product list.
 2. **Check:** leaves out cards without HP, attacks or text, and new sets with too many holes. A set shown as complete when it is not would mislead apps.
 3. **Link:** matches each card with the shops' own product lists, and fills in missing artists and Pokédex numbers.
 4. **Report:** lists what was left out, and what TCGplayer sells that we still lack.
@@ -91,7 +91,8 @@ To set how a set is named or to leave one out, edit `scripts/sets.ts`. To fix a 
 - **Cards:** [PokemonTCG/pokemon-tcg-data](https://github.com/PokemonTCG/pokemon-tcg-data), downloaded at a fixed version. That repository has no license file, so this project does not include a copy.
 - **35 promo cards** missing from that repository (`extra/recovered.json`), saved from the original API.
 - **New sets and promos (`imported/`), picture links, and artists, Pokédex numbers and flavor text the source leaves out:** TCGdex, MIT licensed. See `NOTICE`. `npm run fill-gaps -- <TCGdex clone>` fills the gaps again.
-- **Pictures:** links to the hosts the source data uses, which are the Pokémon TCG API's own and Scrydex, or to TCGdex. This project stores no pictures. `npm run check-pictures -- --all` finds broken links and other hosts. On 2026-12-30, 180 of 21,192 cards had no picture anywhere, nearly all from trainer kits.
+- **Six sets TCGdex lacks, and the attacks and text missing from its trainer kits:** TCGplayer's product list, through [tcgcsv.com](https://tcgcsv.com). Each file in `imported/` names its sources under `source`. The shop's text was checked against the pictures of the cards, and differences are fixed in `corrections/`. This data belongs to TCGplayer, so check its terms before you use it commercially. To leave it out, delete the files whose `source` mentions TCGplayer.
+- **Pictures:** links to the hosts the source data uses, which are the Pokémon TCG API's own and Scrydex, or to TCGdex or TCGplayer. This project stores no pictures. `npm run check-pictures -- --all` finds broken links and other hosts. On 2026-12-30, 173 of 21,673 cards had no picture anywhere, nearly all from trainer kits.
 - **Corrections:** made by hand, in `corrections/`. These win over everything else.
 - **Price links:** `npm run mapping -- <TCGdex clone>` takes TCGdex's suggestions and checks each one against the shops' product lists.
 - **Prices:** [tcgcsv.com](https://tcgcsv.com) for TCGplayer and Cardmarket's public price guide. Each server downloads its own copy. Check both sites' terms before you use prices commercially.

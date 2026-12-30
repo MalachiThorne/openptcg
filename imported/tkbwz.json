@@ -1,4 +1,5 @@
 {
+ "source": "TCGdex, with attacks and text from TCGplayer",
  "sets": [
   {
    "id": "tkbwz",
@@ -314,7 +315,7 @@
    },
    {
     "rules": [
-     "During this turn, your Pokémon’s attacks do 10 more damage to the Active Pokémon (before applying Weakness and Resistance).",
+     "During this turn, your Pokémon's attacks do 10 more damage to the Active Pokémon (before applying Weakness and Resistance).",
      "You may play any number of Item cards during your turn."
     ],
     "id": "tkbwz-11",

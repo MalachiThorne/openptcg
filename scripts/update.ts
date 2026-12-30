@@ -18,8 +18,8 @@ if (existsSync(clone)) {
 } else run('git', 'clone', '-q', '--depth', '1', 'https://github.com/tcgdex/cards-database', clone)
 await rm(shops, { recursive: true, force: true })
 
-console.log('## Cards from TCGdex\n')
-run(process.execPath, path('sync.ts'), clone)
+console.log('## New cards\n')
+run(process.execPath, path('sync.ts'), clone, shops)
 console.log('\n## Price links\n')
 run(process.execPath, path('build-mapping.ts'), clone, shops)
 run(process.execPath, path('fill-gaps.ts'), clone)

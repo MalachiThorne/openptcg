@@ -36,7 +36,7 @@ export type DexSource = {
   abbreviations?: { official?: string }
 }
 export type DexCard = Omit<DexSource, 'name'> & { number: string; name: string }
-export type DexSet = { id: string; serie: string; serieName: string; name: string; releaseDate: string; official: number; code?: string; cards: DexCard[] }
+export type DexSet = { id: string; serie: string; serieName: string; name: string; releaseDate: string; official: number; code?: string; group?: number; cards: DexCard[] }
 
 /** Turns a literal into data. Anything that would have to be run, such as a function call, is refused. */
 function literal(node: ts.Expression, file: string): unknown {
@@ -98,6 +98,7 @@ export async function loadTcgdex(clone: string, only?: string): Promise<DexSet[]
       sets.push({
         id: info.id!, serie: serieInfo.id!, serieName: serieInfo.name.en!, name: info.name.en, releaseDate: date.replaceAll('-', '/'),
         official: info.cardCount?.official ?? cards.length, code: info.abbreviations?.official ?? info.tcgOnline,
+        group: typeof info.thirdParty?.tcgplayer === 'number' ? info.thirdParty.tcgplayer : undefined,
         cards: cards.filter((c) => c.name).sort((a, b) => a.number.localeCompare(b.number, 'en', { numeric: true })),
       })
     }

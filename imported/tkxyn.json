@@ -1,0 +1,1063 @@
+{
+ "source": "TCGdex, with attacks and text from TCGplayer",
+ "sets": [
+  {
+   "id": "tkxyn",
+   "name": "XY Trainer Kit Noivern",
+   "series": "XY",
+   "printedTotal": 30,
+   "total": 30,
+   "legalities": {
+    "unlimited": "Legal",
+    "expanded": "Legal"
+   },
+   "ptcgoCode": "TK6N",
+   "releaseDate": "2014/03/12",
+   "updatedAt": "2014/03/12 00:00:00",
+   "images": {
+    "symbol": "https://assets.tcgdex.net/en/tk/tk-xy-n/symbol.png",
+    "logo": "https://assets.tcgdex.net/en/tk/tk-xy-n/logo.png"
+   }
+  }
+ ],
+ "cards": {
+  "tkxyn": [
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesTo": [
+     "Grumpig"
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     325
+    ],
+    "id": "tkxyn-1",
+    "name": "Spoink",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Splash",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "1",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/1/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/1/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesFrom": "Pumpkaboo",
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     711
+    ],
+    "id": "tkxyn-2",
+    "name": "Gourgeist",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "100",
+    "attacks": [
+     {
+      "name": "Eerie Voice",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Put 2 damage counters on each of your opponent's Pokémon."
+     },
+     {
+      "name": "Spirit Scream",
+      "cost": [
+       "Psychic",
+       "Psychic"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "",
+      "text": "Put damage counters on both Active Pokémon until the remaining HP of each Pokémon is 10."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "2",
+    "rarity": "Rare",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/2/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/2/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesFrom": "Ekans",
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     24
+    ],
+    "id": "tkxyn-3",
+    "name": "Arbok",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Gastro Acid",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "The Defending Pokémon has no Abilities until the end of your next turn."
+     },
+     {
+      "name": "Poison Jab",
+      "cost": [
+       "Psychic",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "50",
+      "text": "Your opponent's Active Pokémon is now Poisoned."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "3",
+    "rarity": "Rare",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/3/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/3/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Diggersby"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     659
+    ],
+    "id": "tkxyn-4",
+    "name": "Bunnelby",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Tackle",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "4",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/4/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/4/high.png"
+    }
+   },
+   {
+    "id": "tkxyn-5",
+    "name": "Psychic Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "5",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/5/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/5/high.png"
+    }
+   },
+   {
+    "id": "tkxyn-6",
+    "name": "Psychic Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "6",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/6/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/6/high.png"
+    }
+   },
+   {
+    "id": "tkxyn-7",
+    "name": "Psychic Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "7",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/7/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/7/high.png"
+    }
+   },
+   {
+    "id": "tkxyn-8",
+    "name": "Psychic Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "8",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/8/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/8/high.png"
+    }
+   },
+   {
+    "id": "tkxyn-9",
+    "name": "Psychic Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "9",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/9/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/9/high.png"
+    }
+   },
+   {
+    "id": "tkxyn-10",
+    "name": "Psychic Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "10",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/10/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/10/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesTo": [
+     "Gourgeist"
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     710
+    ],
+    "id": "tkxyn-11",
+    "name": "Pumpkaboo",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Confuse Ray",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Your opponent's Active Pokémon is now Confused."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "11",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/11/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/11/high.png"
+    }
+   },
+   {
+    "id": "tkxyn-12",
+    "name": "Noibat",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Colorless"
+    ],
+    "attacks": [
+     {
+      "name": "Supersonic",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Confused."
+     },
+     {
+      "name": "Wing Attack",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "12",
+    "rarity": "Common",
+    "nationalPokedexNumbers": [
+     714
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/12/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/12/high.png"
+    }
+   },
+   {
+    "id": "tkxyn-13",
+    "name": "Noivern",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "110",
+    "types": [
+     "Dragon"
+    ],
+    "evolvesFrom": "Noibat",
+    "attacks": [
+     {
+      "name": "Second Bite",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20+",
+      "text": "This attack does 10 more damage for each damage counter on your opponent's Active Pokémon."
+     },
+     {
+      "name": "Sonic Bazooka",
+      "cost": [
+       "Psychic",
+       "Darkness",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "60+",
+      "text": "Flip a coin. If heads, this attack does 30 more damage and your opponent's Active Pokémon is now Confused."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fairy",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "13",
+    "artist": "5ban Graphics",
+    "flavorText": "They fly around on moonless nights and attack careless prey. Nothing can beat them in a battle in the dark.",
+    "nationalPokedexNumbers": [
+     715
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/13/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/13/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Flip a coin. If heads, switch 1 of your opponent's Benched Pokémon with his or her Active Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkxyn-14",
+    "name": "Pokémon Catcher",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "14",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/14/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/14/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Heal 30 damage from 1 of your Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkxyn-15",
+    "name": "Potion",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "15",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/15/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/15/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesTo": [
+     "Arbok"
+    ],
+    "weaknesses": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     23
+    ],
+    "id": "tkxyn-16",
+    "name": "Ekans",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Bite",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "16",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/16/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/16/high.png"
+    }
+   },
+   {
+    "id": "tkxyn-17",
+    "name": "Psychic Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "17",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/17/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/17/high.png"
+    }
+   },
+   {
+    "types": [
+     "Psychic"
+    ],
+    "evolvesTo": [
+     "Gourgeist"
+    ],
+    "weaknesses": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     710
+    ],
+    "id": "tkxyn-18",
+    "name": "Pumpkaboo",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Confuse Ray",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Your opponent's Active Pokémon is now Confused."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "18",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/18/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/18/high.png"
+    }
+   },
+   {
+    "id": "tkxyn-19",
+    "name": "Darkness Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "19",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/19/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/19/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     676
+    ],
+    "id": "tkxyn-20",
+    "name": "Furfrou",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Tight Jaw",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+     },
+     {
+      "name": "Sharp Fang",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "20",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/20/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/20/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Flip a coin. If heads, search your deck for a Pokémon, reveal it, and put it into your hand. Shuffle your deck afterward.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkxyn-21",
+    "name": "Poké Ball",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "21",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/21/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/21/high.png"
+    }
+   },
+   {
+    "id": "tkxyn-22",
+    "name": "Darkness Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "22",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/22/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/22/high.png"
+    }
+   },
+   {
+    "id": "tkxyn-23",
+    "name": "Noibat",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "types": [
+     "Colorless"
+    ],
+    "attacks": [
+     {
+      "name": "Supersonic",
+      "cost": [
+       "Psychic"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Confused."
+     },
+     {
+      "name": "Wing Attack",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "23",
+    "rarity": "Common",
+    "nationalPokedexNumbers": [
+     714
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/23/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/23/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Search your deck for up to 2 basic Energy cards, reveal them, and put them into your hand. Shuffle your deck afterward.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkxyn-24",
+    "name": "Professor's Letter",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "24",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/24/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/24/high.png"
+    }
+   },
+   {
+    "id": "tkxyn-25",
+    "name": "Psychic Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "25",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/25/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/25/high.png"
+    }
+   },
+   {
+    "id": "tkxyn-26",
+    "name": "Darkness Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "26",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/26/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/26/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Heal 30 damage from 1 of your Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkxyn-27",
+    "name": "Potion",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "27",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/27/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/27/high.png"
+    }
+   },
+   {
+    "id": "tkxyn-28",
+    "name": "Darkness Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "28",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/28/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/28/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Switch your Active Pokémon with 1 of your Benched Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkxyn-29",
+    "name": "Switch",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "29",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/29/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/29/high.png"
+    }
+   },
+   {
+    "id": "tkxyn-30",
+    "name": "Noivern",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "110",
+    "types": [
+     "Dragon"
+    ],
+    "evolvesFrom": "Noibat",
+    "attacks": [
+     {
+      "name": "Second Bite",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20+",
+      "text": "This attack does 10 more damage for each damage counter on your opponent's Active Pokémon."
+     },
+     {
+      "name": "Sonic Bazooka",
+      "cost": [
+       "Psychic",
+       "Darkness",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "60+",
+      "text": "Flip a coin. If heads, this attack does 30 more damage and your opponent's Active Pokémon is now Confused."
+     }
+    ],
+    "weaknesses": [
+     {
+      "type": "Fairy",
+      "value": "×2"
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "30",
+    "artist": "5ban Graphics",
+    "flavorText": "They fly around on moonless nights and attack careless prey. Nothing can beat them in a battle in the dark.",
+    "nationalPokedexNumbers": [
+     715
+    ],
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-n/30/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-n/30/high.png"
+    }
+   }
+  ]
+ }
+}

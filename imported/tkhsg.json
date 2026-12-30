@@ -1,4 +1,5 @@
 {
+ "source": "TCGdex, with attacks and text from TCGplayer",
  "sets": [
   {
    "id": "tkhsg",
@@ -128,6 +129,7 @@
    },
    {
     "rules": [
+     "Draw 2 cards.",
      "You may play only 1 Supporter card during your turn."
     ],
     "id": "tkhsg-5",
@@ -549,6 +551,7 @@
    },
    {
     "rules": [
+     "Draw 2 cards.",
      "You may play only 1 Supporter card during your turn."
     ],
     "id": "tkhsg-18",
@@ -645,15 +648,24 @@
     "attacks": [
      {
       "name": "Hydro Splash",
-      "cost": [],
-      "convertedEnergyCost": 0,
+      "cost": [
+       "Water",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
       "damage": "50",
       "text": ""
      },
      {
       "name": "Hyper Beam",
-      "cost": [],
-      "convertedEnergyCost": 0,
+      "cost": [
+       "Water",
+       "Water",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
       "damage": "80",
       "text": "Discard an Energy card attached to the Defending Pokémon."
      }
@@ -671,7 +683,7 @@
    },
    {
     "rules": [
-     "Move a Basic Energy from 1 of your Pokémon to another of your Pokémon."
+     "Move a basic Energy card attached to 1 of your Pokémon to another of your Pokémon."
     ],
     "id": "tkhsg-21",
     "name": "Energy Switch",
@@ -691,6 +703,7 @@
    },
    {
     "rules": [
+     "Choose 1 Pokémon in your hand, show it to your opponent, and put it on top of your deck. If you do, search your deck for a Pokémon, show it to your opponent, and put it into your hand. Shuffle your deck afterward.",
      "You may play any number of Item cards during your turn."
     ],
     "id": "tkhsg-22",
@@ -711,6 +724,7 @@
    },
    {
     "rules": [
+     "Flip a coin. If heads, search your deck for a Pokémon, show it to your opponent, and put it into your hand. Shuffle your deck afterward.",
      "You may play any number of Item cards during your turn."
     ],
     "id": "tkhsg-23",
@@ -790,6 +804,7 @@
    },
    {
     "rules": [
+     "Search your deck for an Evolution card, show it to your opponent, and put it into your hand. Shuffle your deck afterward.",
      "You may play only 1 Supporter card during your turn."
     ],
     "id": "tkhsg-25",
@@ -826,6 +841,7 @@
    },
    {
     "rules": [
+     "Choose 1 Pokémon in your hand, show it to your opponent, and put it on top of your deck. If you do, search your deck for a Pokémon, show it to your opponent, and put it into your hand. Shuffle your deck afterward.",
      "You may play any number of Item cards during your turn."
     ],
     "id": "tkhsg-27",
@@ -846,6 +862,7 @@
    },
    {
     "rules": [
+     "Switch 1 of your active Pokémon with 1 of your Benched Pokémon.",
      "You may play any number of Item cards during your turn."
     ],
     "id": "tkhsg-28",

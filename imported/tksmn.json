@@ -1,0 +1,1161 @@
+{
+ "source": "TCGplayer",
+ "sets": [
+  {
+   "id": "tksmn",
+   "name": "SM Trainer Kit Alolan Ninetales",
+   "series": "Sun & Moon",
+   "printedTotal": 30,
+   "total": 30,
+   "legalities": {
+    "unlimited": "Legal",
+    "expanded": "Legal"
+   },
+   "releaseDate": "2018/04/06",
+   "updatedAt": "2018/04/06 00:00:00",
+   "images": {
+    "symbol": "https://images.scrydex.com/pokemon/tksmn-symbol/symbol",
+    "logo": "https://images.scrydex.com/pokemon/tksmn-logo/logo"
+   }
+  }
+ ],
+ "cards": {
+  "tksmn": [
+   {
+    "id": "tksmn-1",
+    "name": "Grass Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "1",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168225_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168225_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksmn-2",
+    "name": "Grass Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "2",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168226_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168226_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksmn-3",
+    "name": "Grass Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "3",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168227_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168227_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Diggersby"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     659
+    ],
+    "id": "tksmn-4",
+    "name": "Bunnelby",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Mud Shot",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "4",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168238_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168238_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksmn-5",
+    "name": "Grass Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "5",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168228_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168228_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesFrom": "Oddish",
+    "evolvesTo": [
+     "Vileplume",
+     "Bellossom"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     44
+    ],
+    "id": "tksmn-6",
+    "name": "Gloom",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "80",
+    "attacks": [
+     {
+      "name": "Stinky Scent",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Your opponent's Active Pokémon is now Confused."
+     },
+     {
+      "name": "Razor Leaf",
+      "cost": [
+       "Grass",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "6",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168239_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168239_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksmn-7",
+    "name": "Grass Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "7",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168229_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168229_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksmn-8",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "8",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168231_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168231_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksmn-9",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "9",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168232_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168232_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksmn-10",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "10",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168233_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168233_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesTo": [
+     "Gloom"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     43
+    ],
+    "id": "tksmn-11",
+    "name": "Oddish",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Poison Powder",
+      "cost": [
+       "Grass"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Your opponent's Active Pokémon is now Poisoned."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "11",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168240_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168240_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksmn-12",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "12",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168234_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168234_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Grass"
+    ],
+    "evolvesTo": [
+     "Gogoat"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     672
+    ],
+    "id": "tksmn-13",
+    "name": "Skiddo",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Seed Bomb",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "13",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168241_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168241_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesTo": [
+     "Ninetales"
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     37
+    ],
+    "id": "tksmn-14",
+    "name": "Alolan Vulpix",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Beacon",
+      "cost": [],
+      "convertedEnergyCost": 0,
+      "damage": "",
+      "text": "Search your deck for up to 2 Pokémon, reveal them, and put them into your hand. Then, shuffle your deck."
+     },
+     {
+      "name": "Icy Snow",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "14",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168242_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168242_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksmn-15",
+    "name": "Potion",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "Heal 30 damage from 1 of your Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "15",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168243_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168243_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Watchog"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     504
+    ],
+    "id": "tksmn-16",
+    "name": "Patrat",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Glance",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "",
+      "text": "Look at the top card of your opponent's deck."
+     },
+     {
+      "name": "Tackle",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "16",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168244_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168244_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Fairy"
+    ],
+    "evolvesFrom": "Alolan Vulpix",
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Darkness",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     38
+    ],
+    "id": "tksmn-17",
+    "name": "Alolan Ninetales",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "110",
+    "attacks": [
+     {
+      "name": "Smash Kick",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Spiral Drain",
+      "cost": [
+       "Fairy",
+       "Fairy",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "80",
+      "text": "Heal 30 damage from this Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "17",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168246_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168246_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesFrom": "Bunnelby",
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     660
+    ],
+    "id": "tksmn-18",
+    "name": "Diggersby",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "130",
+    "attacks": [
+     {
+      "name": "Dig",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "60",
+      "text": "Flip a coin. If heads, prevent all effects of attacks, including damage, done to this Pokémon during your opponent's next turn."
+     },
+     {
+      "name": "Hammer Arm",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 4,
+      "damage": "90",
+      "text": "Discard the top card of your opponent's deck."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "18",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168248_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168248_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksmn-19",
+    "name": "Hau",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "rules": [
+     "Draw 3 cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "number": "19",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168218_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168218_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksmn-20",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "20",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168235_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168235_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksmn-21",
+    "name": "Great Ball",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "Look at the top 7 cards of your deck. You may reveal a Pokémon you find there and put it into your hand. Shuffle the other cards back into your deck.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "21",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168222_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168222_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Fairy"
+    ],
+    "evolvesTo": [
+     "Wigglytuff"
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Darkness",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     39
+    ],
+    "id": "tksmn-22",
+    "name": "Jigglypuff",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Rollout",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "10",
+      "text": ""
+     },
+     {
+      "name": "Double Slap",
+      "cost": [
+       "Fairy",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20×",
+      "text": "Flip 2 coins. This attack does 20 damage for each heads."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "22",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168249_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168249_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksmn-23",
+    "name": "Hau",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Supporter"
+    ],
+    "rules": [
+     "Draw 3 cards.",
+     "You may play only 1 Supporter card during your turn."
+    ],
+    "number": "23",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168217_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168217_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksmn-24",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "24",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168236_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168236_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksmn-25",
+    "name": "Great Ball",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "rules": [
+     "Look at the top 7 cards of your deck. You may reveal a Pokémon you find there and put it into your hand. Shuffle the other cards back into your deck.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "number": "25",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168221_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168221_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Vaporeon",
+     "Jolteon",
+     "Flareon",
+     "Sylveon",
+     "Espeon",
+     "Umbreon",
+     "Leafeon",
+     "Glaceon"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     133
+    ],
+    "id": "tksmn-26",
+    "name": "Eevee",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Gnaw",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "26",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168250_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168250_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksmn-27",
+    "name": "Grass Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "27",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168230_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168230_in_1000x1000.jpg"
+    }
+   },
+   {
+    "id": "tksmn-28",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "28",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168237_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168237_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Water"
+    ],
+    "evolvesTo": [
+     "Ninetales"
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     37
+    ],
+    "id": "tksmn-29",
+    "name": "Alolan Vulpix",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Beacon",
+      "cost": [],
+      "convertedEnergyCost": 0,
+      "damage": "",
+      "text": "Search your deck for up to 2 Pokémon, reveal them, and put them into your hand. Then, shuffle your deck."
+     },
+     {
+      "name": "Icy Snow",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "29",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168251_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168251_in_1000x1000.jpg"
+    }
+   },
+   {
+    "types": [
+     "Fairy"
+    ],
+    "evolvesFrom": "Alolan Vulpix",
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Darkness",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     38
+    ],
+    "id": "tksmn-30",
+    "name": "Alolan Ninetales",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "110",
+    "attacks": [
+     {
+      "name": "Smash Kick",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Spiral Drain",
+      "cost": [
+       "Fairy",
+       "Fairy",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "80",
+      "text": "Heal 30 damage from this Pokémon."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "30",
+    "rarity": "Promo",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://tcgplayer-cdn.tcgplayer.com/product/168247_200w.jpg",
+     "large": "https://tcgplayer-cdn.tcgplayer.com/product/168247_in_1000x1000.jpg"
+    }
+   }
+  ]
+ },
+ "links": {
+  "tksmn-1": {
+   "tp": 168225
+  },
+  "tksmn-2": {
+   "tp": 168226
+  },
+  "tksmn-3": {
+   "tp": 168227
+  },
+  "tksmn-4": {
+   "tp": 168238
+  },
+  "tksmn-5": {
+   "tp": 168228
+  },
+  "tksmn-6": {
+   "tp": 168239
+  },
+  "tksmn-7": {
+   "tp": 168229
+  },
+  "tksmn-8": {
+   "tp": 168231
+  },
+  "tksmn-9": {
+   "tp": 168232
+  },
+  "tksmn-10": {
+   "tp": 168233
+  },
+  "tksmn-11": {
+   "tp": 168240
+  },
+  "tksmn-12": {
+   "tp": 168234
+  },
+  "tksmn-13": {
+   "tp": 168241
+  },
+  "tksmn-14": {
+   "tp": 168242
+  },
+  "tksmn-15": {
+   "tp": 168243
+  },
+  "tksmn-16": {
+   "tp": 168244
+  },
+  "tksmn-17": {
+   "tp": 168246
+  },
+  "tksmn-18": {
+   "tp": 168248
+  },
+  "tksmn-19": {
+   "tp": 168218
+  },
+  "tksmn-20": {
+   "tp": 168235
+  },
+  "tksmn-21": {
+   "tp": 168222
+  },
+  "tksmn-22": {
+   "tp": 168249
+  },
+  "tksmn-23": {
+   "tp": 168217
+  },
+  "tksmn-24": {
+   "tp": 168236
+  },
+  "tksmn-25": {
+   "tp": 168221
+  },
+  "tksmn-26": {
+   "tp": 168250
+  },
+  "tksmn-27": {
+   "tp": 168230
+  },
+  "tksmn-28": {
+   "tp": 168237
+  },
+  "tksmn-29": {
+   "tp": 168251
+  },
+  "tksmn-30": {
+   "tp": 168247
+  }
+ }
+}

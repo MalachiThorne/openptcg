@@ -1,0 +1,1091 @@
+{
+ "source": "TCGdex, with attacks and text from TCGplayer",
+ "sets": [
+  {
+   "id": "tkxysy",
+   "name": "XY Trainer Kit Sylveon",
+   "series": "XY",
+   "printedTotal": 30,
+   "total": 30,
+   "legalities": {
+    "unlimited": "Legal",
+    "expanded": "Legal"
+   },
+   "ptcgoCode": "TK6S",
+   "releaseDate": "2014/03/12",
+   "updatedAt": "2014/03/12 00:00:00",
+   "images": {
+    "symbol": "https://assets.tcgdex.net/en/tk/tk-xy-sy/symbol.png",
+    "logo": "https://assets.tcgdex.net/en/tk/tk-xy-sy/logo.png"
+   }
+  }
+ ],
+ "cards": {
+  "tkxysy": [
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Fletchinder"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     661
+    ],
+    "id": "tkxysy-1",
+    "name": "Fletchling",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Razor Wind",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "Flip a coin. If tails, this attack does nothing."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "1",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/1/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/1/high.png"
+    }
+   },
+   {
+    "id": "tkxysy-2",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "2",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/2/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/2/high.png"
+    }
+   },
+   {
+    "id": "tkxysy-3",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "3",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/3/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/3/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Switch your Active Pokémon with 1 of your Benched Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkxysy-4",
+    "name": "Switch",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "4",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/4/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/4/high.png"
+    }
+   },
+   {
+    "id": "tkxysy-5",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "5",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/5/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/5/high.png"
+    }
+   },
+   {
+    "id": "tkxysy-6",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "6",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/6/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/6/high.png"
+    }
+   },
+   {
+    "id": "tkxysy-7",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "7",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/7/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/7/high.png"
+    }
+   },
+   {
+    "id": "tkxysy-8",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "8",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/8/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/8/high.png"
+    }
+   },
+   {
+    "id": "tkxysy-9",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "9",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/9/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/9/high.png"
+    }
+   },
+   {
+    "id": "tkxysy-10",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "10",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/10/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/10/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fairy"
+    ],
+    "evolvesTo": [
+     "Granbull"
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Darkness",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     209
+    ],
+    "id": "tkxysy-11",
+    "name": "Snubbull",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Headbutt",
+      "cost": [
+       "Fairy",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "11",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/11/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/11/high.png"
+    }
+   },
+   {
+    "id": "tkxysy-12",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "12",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/12/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/12/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Vaporeon",
+     "Jolteon",
+     "Flareon",
+     "Sylveon",
+     "Espeon",
+     "Umbreon",
+     "Leafeon",
+     "Glaceon"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     133
+    ],
+    "id": "tkxysy-13",
+    "name": "Eevee",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Surprise Attack",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "Flip a coin. If tails, this attack does nothing."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "13",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/13/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/13/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fairy"
+    ],
+    "evolvesFrom": "Snubbull",
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Darkness",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     210
+    ],
+    "id": "tkxysy-14",
+    "name": "Granbull",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "100",
+    "attacks": [
+     {
+      "name": "Headbutt",
+      "cost": [
+       "Fairy",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Double Stomp",
+      "cost": [
+       "Fairy",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "50+",
+      "text": "Flip 2 coins. This attack does 20 more damage for each heads."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "14",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/14/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/14/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fairy"
+    ],
+    "evolvesFrom": "Eevee",
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Darkness",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     700
+    ],
+    "id": "tkxysy-15",
+    "name": "Sylveon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Disarming Voice",
+      "cost": [
+       "Fairy"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "Your opponent's Active Pokémon is now Confused."
+     },
+     {
+      "name": "Fairy Wind",
+      "cost": [
+       "Fairy",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "60",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "15",
+    "artist": "5ban Graphics",
+    "flavorText": "It sends a soothing aura from its ribbonlike feelers to calm fights.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/15/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/15/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     676
+    ],
+    "id": "tkxysy-16",
+    "name": "Furfrou",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Tight Jaw",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+     },
+     {
+      "name": "Sharp Fang",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "16",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/16/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/16/high.png"
+    }
+   },
+   {
+    "id": "tkxysy-17",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "17",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/17/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/17/high.png"
+    }
+   },
+   {
+    "id": "tkxysy-18",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "18",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/18/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/18/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Fletchinder"
+    ],
+    "weaknesses": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Fighting",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     661
+    ],
+    "id": "tkxysy-19",
+    "name": "Fletchling",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "50",
+    "attacks": [
+     {
+      "name": "Razor Wind",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "Flip a coin. If tails, this attack does nothing."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "19",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/19/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/19/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Heal 30 damage from 1 of your Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkxysy-20",
+    "name": "Potion",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "20",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/20/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/20/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "evolvesTo": [
+     "Vaporeon",
+     "Jolteon",
+     "Flareon",
+     "Sylveon",
+     "Espeon",
+     "Umbreon",
+     "Leafeon",
+     "Glaceon"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     133
+    ],
+    "id": "tkxysy-21",
+    "name": "Eevee",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "60",
+    "attacks": [
+     {
+      "name": "Surprise Attack",
+      "cost": [
+       "Colorless"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "Flip a coin. If tails, this attack does nothing."
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "21",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/21/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/21/high.png"
+    }
+   },
+   {
+    "types": [
+     "Colorless"
+    ],
+    "weaknesses": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     676
+    ],
+    "id": "tkxysy-22",
+    "name": "Furfrou",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Tight Jaw",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+     },
+     {
+      "name": "Sharp Fang",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "50",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "22",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/22/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/22/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Flip a coin. If heads, switch 1 of your opponent's Benched Pokémon with his or her Active Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkxysy-23",
+    "name": "Pokémon Catcher",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "23",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/23/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/23/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Heal 30 damage from 1 of your Pokémon.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkxysy-24",
+    "name": "Potion",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "24",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/24/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/24/high.png"
+    }
+   },
+   {
+    "id": "tkxysy-25",
+    "name": "Fairy Energy",
+    "supertype": "Energy",
+    "subtypes": [
+     "Basic"
+    ],
+    "number": "25",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/25/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/25/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Flip a coin. If heads, search your deck for a Pokémon, reveal it, and put it into your hand. Shuffle your deck afterward.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkxysy-26",
+    "name": "Poké Ball",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "26",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/26/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/26/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fairy"
+    ],
+    "evolvesTo": [
+     "Granbull"
+    ],
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Darkness",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     209
+    ],
+    "id": "tkxysy-27",
+    "name": "Snubbull",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Basic"
+    ],
+    "hp": "70",
+    "attacks": [
+     {
+      "name": "Headbutt",
+      "cost": [
+       "Fairy",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "20",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 2,
+    "number": "27",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/27/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/27/high.png"
+    }
+   },
+   {
+    "rules": [
+     "Search your deck for up to 2 basic Energy cards, reveal them, and put them into your hand. Shuffle your deck afterward.",
+     "You may play any number of Item cards during your turn."
+    ],
+    "id": "tkxysy-28",
+    "name": "Professor's Letter",
+    "supertype": "Trainer",
+    "subtypes": [
+     "Item"
+    ],
+    "number": "28",
+    "rarity": "Uncommon",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/28/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/28/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fairy"
+    ],
+    "evolvesFrom": "Snubbull",
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Darkness",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     210
+    ],
+    "id": "tkxysy-29",
+    "name": "Granbull",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "100",
+    "attacks": [
+     {
+      "name": "Headbutt",
+      "cost": [
+       "Fairy",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 2,
+      "damage": "30",
+      "text": ""
+     },
+     {
+      "name": "Double Stomp",
+      "cost": [
+       "Fairy",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "50+",
+      "text": "Flip 2 coins. This attack does 20 more damage for each heads."
+     }
+    ],
+    "retreatCost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "convertedRetreatCost": 3,
+    "number": "29",
+    "rarity": "Common",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/29/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/29/high.png"
+    }
+   },
+   {
+    "types": [
+     "Fairy"
+    ],
+    "evolvesFrom": "Eevee",
+    "weaknesses": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "resistances": [
+     {
+      "type": "Darkness",
+      "value": "-20"
+     }
+    ],
+    "nationalPokedexNumbers": [
+     700
+    ],
+    "id": "tkxysy-30",
+    "name": "Sylveon",
+    "supertype": "Pokémon",
+    "subtypes": [
+     "Stage 1"
+    ],
+    "hp": "90",
+    "attacks": [
+     {
+      "name": "Disarming Voice",
+      "cost": [
+       "Fairy"
+      ],
+      "convertedEnergyCost": 1,
+      "damage": "20",
+      "text": "Your opponent's Active Pokémon is now Confused."
+     },
+     {
+      "name": "Fairy Wind",
+      "cost": [
+       "Fairy",
+       "Colorless",
+       "Colorless"
+      ],
+      "convertedEnergyCost": 3,
+      "damage": "60",
+      "text": ""
+     }
+    ],
+    "retreatCost": [
+     "Colorless"
+    ],
+    "convertedRetreatCost": 1,
+    "number": "30",
+    "artist": "5ban Graphics",
+    "flavorText": "It sends a soothing aura from its ribbonlike feelers to calm fights.",
+    "legalities": {
+     "unlimited": "Legal",
+     "expanded": "Legal"
+    },
+    "images": {
+     "small": "https://assets.tcgdex.net/en/tk/tk-xy-sy/30/low.png",
+     "large": "https://assets.tcgdex.net/en/tk/tk-xy-sy/30/high.png"
+    }
+   }
+  ]
+ }
+}

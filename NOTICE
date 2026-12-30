@@ -1,5 +1,7 @@
-mapping/links.json, mapping/facts.json and everything in imported/ are derived from
-https://github.com/tcgdex/cards-database, used under this license:
+mapping/links.json, mapping/facts.json and the files in imported/ whose "source" names TCGdex are derived
+from https://github.com/tcgdex/cards-database, used under the license below. Where "source" names TCGplayer,
+the cards, or their attacks and text, come from TCGplayer's product list through https://tcgcsv.com. This
+license does not cover them:
 
 MIT License
 

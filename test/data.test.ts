@@ -16,8 +16,8 @@ test('no two cards share a shop product', () => {
       if (seen.has(product)) shared.push(`${seen.get(product)} and ${id}`)
       seen.set(product, id)
     }
-    // The same Potion came in both halves of one trainer kit, and Cardmarket sells it once.
-    assert.deepEqual(shared, shop === 'cm' ? ['tk1a-9 and tk1b-9'] : [])
+    // The same Trainer cards came in both halves of these trainer kits, and Cardmarket sells them once.
+    assert.deepEqual(shared, shop === 'cm' ? ['tk1a-9 and tk1b-9', ...[19, 21, 23, 25].map((n) => `tksml-${n} and tksmr-${n}`)] : [])
   }
 })
 

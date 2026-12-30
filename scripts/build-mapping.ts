@@ -23,6 +23,8 @@ const SAME_SET = Object.fromEntries(Object.entries(OUR_ID).map(([theirs, ours]) 
 const setKey = (name: string) => name.toLowerCase().replace(/&/g, 'and').replace(/pok[eé]mon|set$|[^a-z0-9]/g, '')
 
 const { datasets } = await loadCards()
+/** Cards that were read from a TCGplayer product, so there is nothing to work out. */
+const given = Object.assign({}, ...datasets.map((data) => (data as { links?: Record<string, PriceLink> }).links ?? {})) as Record<string, PriceLink>
 const base = { sets: [...new Map(datasets.flatMap((data) => data.sets).map((set) => [set.id, set])).values()] as CardSet[], cards: {} as Record<string, RawCard[]> }
 for (const data of datasets) for (const [id, cards] of Object.entries(data.cards)) (base.cards[id] ??= []).push(...cards)
 const dexSets = await loadTcgdex(clone)
@@ -41,7 +43,7 @@ for (const set of base.sets) {
   const dex = byId.get(SAME_SET[set.id] ?? '') ?? imported.get(set.id) ?? byName.get(setKey(set.name))
   const cards = base.cards[set.id] ?? []
   total += cards.length
-  if (!dex) report.push(`${set.id}: not in TCGdex`)
+  if (!dex && !cards.some((card) => given[card.id])) report.push(`${set.id}: not in TCGdex`)
   const byNumber = new Map((dex?.cards ?? []).map((card) => [numberKey(card.number), card]))
   // Some reprint sets are numbered differently. A name that appears once on both sides is still a safe match.
   const uniqueName = (name: string) => cards.filter((c) => nameKey(c.name) === name).length === 1 && dex?.cards.filter((c) => nameKey(c.name) === name).length === 1
@@ -57,7 +59,7 @@ for (const set of base.sets) {
   const hints = (key: 'tp' | 'cm') => new Map([...hinted].flatMap(([id, l]) => (l[key] === undefined ? [] : [[id, l[key]] as const])))
   const tcgplayer = matchTcgplayer(cards, hints('tp')), cardmarket = matchCardmarket(cards, hints('cm'))
   for (const card of cards) {
-    const { img, reverse } = hinted.get(card.id) ?? {}, tp = tcgplayer.get(card.id), cm = cardmarket.get(card.id)
+    const { img, reverse } = hinted.get(card.id) ?? {}, tp = given[card.id]?.tp ?? tcgplayer.get(card.id), cm = cardmarket.get(card.id)
     const entry: PriceLink = { ...(img && { img }), ...(tp && { tp }), ...(cm && { cm }), ...(reverse && { reverse }) }
     if (Object.keys(entry).length) links[card.id] = entry
   }
