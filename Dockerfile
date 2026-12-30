@@ -20,5 +20,5 @@ COPY --from=files --chown=node:node /app ./
 USER node
 ENV PORT=3000 PRICES_DIR=/app/prices VERSION=$VERSION
 EXPOSE 3000
-HEALTHCHECK --start-period=60s CMD wget -qO- http://localhost:3000/health || exit 1
+HEALTHCHECK --start-period=60s CMD wget -qO- "http://localhost:$PORT/health" || exit 1
 CMD ["node", "scripts/start.ts"]
