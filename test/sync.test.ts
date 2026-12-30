@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { convertCard, learnPrints, learnSpecies } from '../scripts/convert.ts'
 import { flaw, missingCards } from '../scripts/sync.ts'
@@ -30,6 +31,15 @@ test("a card takes the labels TCGdex leaves out from another print of it, but ke
   const print = { ...card('old-5', 'Z ex'), hp: '60', subtypes: ['Basic', 'Tera', 'ex'], rules: ['Tera rule', 'ex rule'], artist: 'Somebody', attacks: [{ name: 'Hit', damage: '10', convertedEnergyCost: 1 }], weaknesses: [{ type: 'Water', value: '×2' }] }
   const converted = convertCard(dexCard('007', 'Z ex', { illustrator: 'Else' }), dexSet([]), 'new', new Map(), learnPrints([print]))
   assert.deepEqual([converted.id, converted.artist, converted.subtypes, converted.rules, converted.weaknesses], ['new-7', 'Else', ['Basic', 'Tera', 'ex'], ['Tera rule', 'ex rule'], [{ type: 'Water', value: '×2' }]])
+})
+
+test('a picture from another host replaces both sizes, and only for cards we have', async () => {
+  const store = await loadStore('original')
+  const pictures = JSON.parse(await readFile(new URL('../mapping/pictures.json', import.meta.url), 'utf8')) as Record<string, { images: { small: string; large: string } }>
+  for (const [id, { images }] of Object.entries(pictures)) {
+    assert.ok(store.cardById.has(id), id)
+    assert.ok(images.small && images.large && new URL(images.small).host === new URL(images.large).host, id)
+  }
 })
 
 test('imported cards are complete, linked and allowed where they should be', async () => {
