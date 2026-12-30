@@ -1,0 +1,30 @@
+# Puts a published version live. Runs after every change to main, or by hand to go back to an older version.
+name: Release
+on:
+  workflow_call:
+    inputs:
+      version: { type: string, required: true }
+  workflow_dispatch:
+    inputs:
+      version: { description: The first 12 characters of a commit on main, type: string, required: true }
+permissions: {}
+# One release at a time, and never stopped halfway.
+concurrency: { group: production, cancel-in-progress: false }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: { name: production, url: "${{ vars.API_URL }}" }
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+        env: { TOKEN: "${{ github.token }}" }
+      - run: bash deploy/deploy.sh
+        env:
+          IMAGE: ghcr.io/malachithorne/openptcg
+          VERSION: ${{ inputs.version }}
+          API_URL: ${{ vars.API_URL }}
+          DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}

@@ -1,0 +1,21 @@
+# How a change goes live
+
+1. **Test.** Every pull request runs the full test suite, builds the Docker image and checks it from the outside.
+2. **Publish.** On `main`, the image goes to `ghcr.io/malachithorne/openptcg`, for Intel and ARM. It is started twice and checked before it becomes `latest`.
+3. **Release.** The `live` tag moves to the new version and the host is told to pull it. The live address is then checked until it runs that version. If it does not work within 10 minutes, the version before is put back and the run fails.
+
+Steps 1 and 2 always run. Step 3 is off until a host is set up.
+
+## Set up a host
+
+Any host that runs a Docker image and has a deploy hook (an address that makes it pull and restart) will do.
+
+1. Run `ghcr.io/malachithorne/openptcg:live`, port 3000, with a volume at `/app/data` for the cards and one at `/app/prices`. The user inside the container is `node` (1000), who must be able to write to both.
+2. Set `PUBLIC_URL`, `RATE_LIMIT` and, behind a proxy, `CLIENT_IP_HEADER`. The main README explains them.
+3. On GitHub, under **Settings → Secrets and variables → Actions**, add the secret `DEPLOY_HOOK_URL` and the variable `API_URL`, such as `https://api.example.com`.
+
+To approve each release yourself, open **Settings → Environments → production** and add yourself as a required reviewer.
+
+## Go back to an older version
+
+**Actions → Release → Run workflow**, with the first 12 characters of the commit you want.
