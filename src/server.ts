@@ -82,9 +82,12 @@ const server = createServer(async (incoming, outgoing) => {
     const request = new Request(new URL(incoming.url ?? '/', 'http://localhost'), { method: incoming.method, headers: incoming.headers as Record<string, string> })
     const client = clientOf(incoming)
     const wait = new URL(request.url).pathname === '/health' ? 0 : limiter.wait(client)
-    const started = performance.now()
+    let started = performance.now()
     const response = wait > 0 ? tooMany(wait) : app(request)
+    limiter.spend(client, performance.now() - started)
     let body: Buffer = Buffer.from(await response.arrayBuffer())
+    // Other visitors may have been served during that wait, so it is not counted.
+    started = performance.now()
     const headers = Object.fromEntries(response.headers)
     headers.vary = 'Accept-Encoding'
     const gzipped = body.length > 1024 && acceptsGzip(String(incoming.headers['accept-encoding'] ?? ''))

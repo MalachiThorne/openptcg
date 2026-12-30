@@ -10,6 +10,8 @@ jobs:
   look:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Stops when any part of a pipe fails.
+    defaults: { run: { shell: bash } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
