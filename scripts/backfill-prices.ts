@@ -3,7 +3,7 @@
  * Cardmarket has no such archive, so its history starts on the day a server first runs with HISTORY=on.
  * Usage: node scripts/backfill-prices.ts [first day] [last day]     such as 2024-02-08 2026-12-29
  *
- * All days are about 3 GB and take about two hours, because the site allows one archive every 5 seconds.
+ * All days are about 3 GB and take most of a night, because the site limits how often we may ask.
  * It also asks that nobody downloads a day twice, so the archives are kept in data/archive. Don't delete them, and don't run this every day.
  * Writes history.db in PRICES_DIR. Can be stopped and started again. Needs 7-Zip.
  */
@@ -20,7 +20,10 @@ import { loadStore } from '../src/load.ts'
 import { priceType } from '../src/prices.ts'
 import { pricesDir, root } from '../src/settings.ts'
 
-const POKEMON = '3', PAUSE = 5500, DAY = 24 * 60 * 60 * 1000
+const POKEMON = '3', DAY = 24 * 60 * 60 * 1000
+const MINUTE = 60 * 1000
+/** The site allows one archive every 5 seconds, but has stopped us at that pace. */
+let pause = 15_000
 const run = promisify(execFile)
 const sevenZip = process.env.SEVEN_ZIP ?? ['C:/Program Files/7-Zip/7z.exe', '/usr/bin/7zz', '/usr/bin/7z', '/opt/homebrew/bin/7zz'].find(existsSync) ?? '7z'
 const archives = process.env.ARCHIVE_DIR ?? fileURLToPath(new URL('data/archive/', root))
@@ -29,11 +32,17 @@ const [first = '2024-02-08', last = new Date(Date.now() - DAY).toISOString().sli
 for (const date of [first, last]) if (!/^\d{4}-\d\d-\d\d$/.test(date) || Number.isNaN(Date.parse(date))) throw new Error(`"${date}" is not a day like 2026-12-30`)
 
 type Answer = { status: number; ok: boolean; body: Buffer }
-/** A dropped connection is tried again after a while. An answer never is, so the site is not asked twice for the same thing. */
+/** A dropped connection is tried again after a while. When the site asks us to slow down, we wait and then ask only half as often. */
 async function ask(url: string): Promise<Answer> {
   for (let attempt = 1; ; attempt++) {
     try {
       const response = await fetch(url, { headers: { 'User-Agent': 'openptcg/0.1' }, signal: AbortSignal.timeout(300_000) })
+      if (response.status === 429 && attempt < 4) {
+        console.log(`Asked to slow down at ${new Date().toLocaleTimeString()}. Waiting 15 minutes`)
+        pause *= 2
+        await sleep(15 * MINUTE)
+        continue
+      }
       return { status: response.status, ok: response.ok, body: Buffer.from(await response.arrayBuffer()) }
     } catch (error) {
       if (attempt === 8) throw error
@@ -46,10 +55,9 @@ async function ask(url: string): Promise<Answer> {
 async function archiveOf(date: string): Promise<string | undefined> {
   const file = join(archives, `${date}.7z`)
   if (existsSync(file)) return file
-  await sleep(PAUSE)
+  await sleep(pause)
   const response = await ask(`https://tcgcsv.com/archive/tcgplayer/prices-${date}.ppmd.7z`)
   if (response.status === 404 || response.status === 403) return undefined
-  if (response.status === 429) throw new Error('The site asks us to slow down. Wait 15 minutes and start again')
   if (!response.ok) throw new Error(`${response.status} for ${date}`)
   await writeFile(`${file}.part`, response.body)
   await rename(`${file}.part`, file)
