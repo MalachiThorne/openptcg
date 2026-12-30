@@ -1,0 +1,576 @@
+openapi: 3.1.0
+info:
+  title: OpenPTCG v2 API
+  version: v2
+  description: Search Pokémon TCG cards and sets from an OpenPTCG server. URLs are relative to your server.
+servers:
+- url: http://localhost:3000
+  description: Default local server
+paths:
+  /v2/cards:
+    get:
+      operationId: listCards
+      summary: Search cards
+      parameters:
+      - $ref: '#/components/parameters/Query'
+      - $ref: '#/components/parameters/Page'
+      - $ref: '#/components/parameters/PageSize'
+      - $ref: '#/components/parameters/OrderBy'
+      - $ref: '#/components/parameters/Select'
+      responses:
+        '200':
+          description: A page of matching cards.
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Page'
+                - type: object
+                  properties:
+                    data:
+                      type: array
+                      items:
+                        anyOf:
+                        - $ref: '#/components/schemas/Card'
+                        - $ref: '#/components/schemas/SelectedFields'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /v2/cards/{id}:
+    get:
+      operationId: getCard
+      summary: Get one card
+      parameters:
+      - $ref: '#/components/parameters/CardId'
+      - $ref: '#/components/parameters/Select'
+      responses:
+        '200':
+          description: The requested card.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    anyOf:
+                    - $ref: '#/components/schemas/Card'
+                    - $ref: '#/components/schemas/SelectedFields'
+                required:
+                - data
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /v2/sets:
+    get:
+      operationId: listSets
+      summary: Search sets
+      parameters:
+      - $ref: '#/components/parameters/Query'
+      - $ref: '#/components/parameters/Page'
+      - $ref: '#/components/parameters/PageSize'
+      - $ref: '#/components/parameters/OrderBy'
+      - $ref: '#/components/parameters/Select'
+      responses:
+        '200':
+          description: A page of matching sets.
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Page'
+                - type: object
+                  properties:
+                    data:
+                      type: array
+                      items:
+                        anyOf:
+                        - $ref: '#/components/schemas/CardSet'
+                        - $ref: '#/components/schemas/SelectedFields'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /v2/sets/{id}:
+    get:
+      operationId: getSet
+      summary: Get one set
+      parameters:
+      - $ref: '#/components/parameters/SetId'
+      - $ref: '#/components/parameters/Select'
+      responses:
+        '200':
+          description: The requested set.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    anyOf:
+                    - $ref: '#/components/schemas/CardSet'
+                    - $ref: '#/components/schemas/SelectedFields'
+                required:
+                - data
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /v2/types:
+    get:
+      operationId: listTypes
+      summary: List card types
+      responses:
+        '200':
+          description: The available card types.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StringList'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /v2/subtypes:
+    get:
+      operationId: listSubtypes
+      summary: List card subtypes
+      responses:
+        '200':
+          description: The available card subtypes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StringList'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /v2/supertypes:
+    get:
+      operationId: listSupertypes
+      summary: List card supertypes
+      responses:
+        '200':
+          description: The available card supertypes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StringList'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /v2/rarities:
+    get:
+      operationId: listRarities
+      summary: List card rarities
+      responses:
+        '200':
+          description: The available card rarities.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StringList'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+components:
+  parameters:
+    CardId:
+      name: id
+      in: path
+      required: true
+      description: The full card ID, such as sv3-125.
+      schema:
+        type: string
+    SetId:
+      name: id
+      in: path
+      required: true
+      description: The set ID, such as sv3.
+      schema:
+        type: string
+    Query:
+      name: q
+      in: query
+      description: Search expression. Omit it or use * to match every item.
+      schema:
+        type: string
+    Page:
+      name: page
+      in: query
+      description: Page number, starting at one.
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    PageSize:
+      name: pageSize
+      in: query
+      description: Requested page size. Values over 250 are capped at 250.
+      schema:
+        type: integer
+        minimum: 1
+        default: 250
+    OrderBy:
+      name: orderBy
+      in: query
+      description: Up to ten comma-separated fields. Prefix a field with - for descending order.
+      schema:
+        type: string
+    Select:
+      name: select
+      in: query
+      description: Comma-separated response fields. Use dot paths for nested fields, such as set.name.
+      schema:
+        type: string
+  responses:
+    NotModified:
+      description: The representation is unchanged when If-None-Match matches its ETag.
+    BadRequest:
+      description: The query, page arguments, or sort fields are invalid.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: No item has the requested ID.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    TooManyRequests:
+      description: Request limit exceeded when rate limiting is enabled.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+      headers:
+        Retry-After:
+          description: Seconds to wait before retrying.
+          schema:
+            type: integer
+            minimum: 1
+  schemas:
+    Legalities:
+      type: object
+      properties:
+        unlimited:
+          type: string
+        expanded:
+          type: string
+        standard:
+          type: string
+    CardSet:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        series:
+          type: string
+        printedTotal:
+          type: integer
+          minimum: 0
+        total:
+          type: integer
+          minimum: 0
+        legalities:
+          $ref: '#/components/schemas/Legalities'
+        ptcgoCode:
+          type: string
+        releaseDate:
+          type: string
+          description: Release date in YYYY/MM/DD format.
+        updatedAt:
+          type: string
+          description: Update timestamp in YYYY/MM/DD HH:mm:ss format.
+        images:
+          type: object
+          properties:
+            symbol:
+              type: string
+            logo:
+              type: string
+          required:
+          - symbol
+          - logo
+      required:
+      - id
+      - name
+      - series
+      - total
+      - legalities
+      - releaseDate
+      - updatedAt
+      - images
+    TcgplayerPrice:
+      type: object
+      properties:
+        low:
+          type:
+          - number
+          - 'null'
+        mid:
+          type:
+          - number
+          - 'null'
+        high:
+          type:
+          - number
+          - 'null'
+        market:
+          type:
+          - number
+          - 'null'
+        directLow:
+          type:
+          - number
+          - 'null'
+      required:
+      - low
+      - mid
+      - high
+      - market
+      - directLow
+    TcgplayerPriceBlock:
+      type: object
+      properties:
+        url:
+          type: string
+        updatedAt:
+          type: string
+          description: Price snapshot date in YYYY/MM/DD format.
+        prices:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/TcgplayerPrice'
+      required:
+      - url
+      - updatedAt
+      - prices
+    CardmarketPriceBlock:
+      type: object
+      properties:
+        url:
+          type: string
+        updatedAt:
+          type: string
+          description: Price snapshot date in YYYY/MM/DD format.
+        prices:
+          type: object
+          additionalProperties:
+            type: number
+      required:
+      - url
+      - updatedAt
+      - prices
+    Card:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        supertype:
+          type: string
+        subtypes:
+          type: array
+          items:
+            type: string
+        level:
+          type: string
+        hp:
+          type: string
+        types:
+          type: array
+          items:
+            type: string
+        evolvesFrom:
+          type: string
+        evolvesTo:
+          type: array
+          items:
+            type: string
+        rules:
+          type: array
+          items:
+            type: string
+        ancientTrait:
+          type: object
+          properties:
+            name:
+              type: string
+            text:
+              type: string
+          required:
+          - name
+          - text
+        abilities:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              text:
+                type: string
+              type:
+                type: string
+            required:
+            - name
+            - text
+            - type
+        attacks:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              cost:
+                type: array
+                items:
+                  type: string
+              convertedEnergyCost:
+                type: integer
+                minimum: 0
+              damage:
+                type: string
+              text:
+                type: string
+            required:
+            - name
+            - convertedEnergyCost
+        weaknesses:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+              value:
+                type: string
+            required:
+            - type
+            - value
+        resistances:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+              value:
+                type: string
+            required:
+            - type
+            - value
+        retreatCost:
+          type: array
+          items:
+            type: string
+        convertedRetreatCost:
+          type: integer
+          minimum: 0
+        number:
+          type: string
+          description: The printed collector number, which can contain letters.
+        artist:
+          type: string
+        rarity:
+          type: string
+        flavorText:
+          type: string
+        nationalPokedexNumbers:
+          type: array
+          items:
+            type: integer
+        legalities:
+          $ref: '#/components/schemas/Legalities'
+        regulationMark:
+          type: string
+        images:
+          type: object
+          properties:
+            small:
+              type: string
+            large:
+              type: string
+          required:
+          - small
+        set:
+          $ref: '#/components/schemas/CardSet'
+        tcgplayer:
+          $ref: '#/components/schemas/TcgplayerPriceBlock'
+        cardmarket:
+          $ref: '#/components/schemas/CardmarketPriceBlock'
+      required:
+      - id
+      - name
+      - supertype
+      - number
+      - images
+      - set
+    SelectedFields:
+      type: object
+      description: A partial card or set when select is supplied. Only requested fields that exist are
+        included.
+    Page:
+      type: object
+      properties:
+        page:
+          type: integer
+          minimum: 1
+        pageSize:
+          type: integer
+          minimum: 1
+          maximum: 250
+        count:
+          type: integer
+          minimum: 0
+        totalCount:
+          type: integer
+          minimum: 0
+      required:
+      - data
+      - page
+      - pageSize
+      - count
+      - totalCount
+    StringList:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            type: string
+      required:
+      - data
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: integer
+            message:
+              type: string
+          required:
+          - code
+          - message
+      required:
+      - error
