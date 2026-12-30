@@ -38,6 +38,7 @@ You need Node 24 or newer.
 npm install
 npm run data        # downloads the card data once
 npm test            # about 15 seconds, no network needed
+npm run e2e         # a few seconds: uses a real server the way an app does
 npm run typecheck
 npm start           # http://localhost:3000/v2/cards
 ```
@@ -52,6 +53,7 @@ npm start           # http://localhost:3000/v2/cards
 | `src/legality.ts` | The Standard rotation |
 | `src/server.ts`, `src/http.ts`, `src/limit.ts` | The Node server, caching and request limits |
 | `scripts/` | Tools that prepare data. The server never runs them |
+| `e2e/` | End-to-end tests, for a server started here or, with `npm run e2e -- <address>`, any other. They check every answer against `docs/openapi.yaml`, so describe a new field there |
 | `deploy/` | How a version goes live |
 | `corrections/` | Card fixes made by hand |
 | `mapping/`, `imported/` | Written by scripts. Don't edit these files: a correction does the same and is never overwritten |

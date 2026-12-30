@@ -16,16 +16,20 @@ jobs:
       - run: npm run typecheck
       - run: npm run data
       - run: npm test
+      - run: npm run e2e
   docker:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 24 }
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
       - run: docker build -t openptcg --build-arg VERSION=ci .
       - run: docker run -d -p 3000:3000 -e PRICES=off -v prices:/app/prices --name api openptcg
       - run: node scripts/smoke.ts http://localhost:3000 ci
+      - run: npm run e2e -- http://localhost:3000
+      - run: pip install pokemontcgsdk==3.4.0 && python e2e/python_sdk.py http://localhost:3000
       - run: |
           docker exec api sh -c 'touch /app/prices/test && rm /app/prices/test'
           time docker stop api
