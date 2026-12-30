@@ -208,6 +208,9 @@ test('an answer the app already has is not sent again', async (t) => {
 
 test('gzip is only used when the client accepts it', () => {
   for (const header of ['gzip', 'gzip, deflate, br', 'deflate, GZIP;q=0.5', 'gzip; q=1.0', 'gzip;q=0.01']) assert.ok(acceptsGzip(header), header)
+  const started = performance.now()
+  acceptsGzip(`gzip${' '.repeat(15_000)}x`)
+  assert.ok(performance.now() - started < 50, 'a long header must not hold up the server')
   for (const header of [undefined, '', 'br', 'gzip;q=0', 'deflate, gzip; q=0.000', 'notgzip']) assert.ok(!acceptsGzip(header), header)
 })
 

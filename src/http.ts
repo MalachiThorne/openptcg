@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 /** "gzip;q=0" means the client refuses gzip. */
 export function acceptsGzip(header: string | undefined): boolean {
   return (header ?? '').split(',').some((part) => {
-    const [name, ...settings] = part.trim().toLowerCase().split(/\s*;\s*/)
+    const [name, ...settings] = part.toLowerCase().split(';').map((piece) => piece.trim())
     return name === 'gzip' && !settings.some((setting) => /^q=0(\.0*)?$/.test(setting))
   })
 }
