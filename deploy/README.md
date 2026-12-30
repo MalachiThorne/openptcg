@@ -12,7 +12,8 @@ Any host that runs a Docker image and has a deploy hook (an address that makes i
 
 1. Run `ghcr.io/malachithorne/openptcg:live`, port 3000, with a volume at `/app/data` for the cards and one at `/app/prices`. The user inside the container is `node` (1000), who must be able to write to both.
 2. Set `PUBLIC_URL`, `RATE_LIMIT` and, behind a proxy, `CLIENT_IP_HEADER`. The main README explains them.
-3. On GitHub, under **Settings → Secrets and variables → Actions**, add the secret `DEPLOY_HOOK_URL` and the variable `API_URL`, such as `https://api.example.com`.
+3. On GitHub, open **Settings → Environments → production** and add the secret `DEPLOY_HOOK_URL`. Keep it there and not with the repository's secrets, because only `main` can use this environment.
+4. Under **Settings → Secrets and variables → Actions → Variables**, add `API_URL`, such as `https://api.example.com`. This turns releases on.
 
 To approve each release yourself, open **Settings → Environments → production** and add yourself as a required reviewer.
 
