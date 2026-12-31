@@ -1,10 +1,11 @@
 /** Converts TCGdex cards (MIT) into this API's card format. */
-import type { DexCard, DexSet } from './tcgdex.ts'
+import type { DexCard, DexSet, Language } from './tcgdex.ts'
+import { ORDER } from '../src/store.ts'
 import type { RawCard } from '../src/types.ts'
 
 /** The letters that stand for the energy types in card texts. */
 export const SYMBOLS: Record<string, string> = { G: 'Grass', R: 'Fire', W: 'Water', L: 'Lightning', P: 'Psychic', F: 'Fighting', D: 'Darkness', M: 'Metal', Y: 'Fairy', N: 'Dragon', C: 'Colorless' }
-const STAGES: Record<string, string> = { Basic: 'Basic', Stage1: 'Stage 1', Stage2: 'Stage 2', BREAK: 'BREAK', VMAX: 'VMAX', VSTAR: 'VSTAR', MEGA: 'MEGA' }
+const STAGES: Record<string, string> = { Basic: 'Basic', Stage1: 'Stage 1', Stage2: 'Stage 2', BREAK: 'BREAK', VMAX: 'VMAX', VSTAR: 'VSTAR', MEGA: 'MEGA', Baby: 'Baby', 'LEVEL-UP': 'Level-Up' }
 const RULES: [RegExp, string][] = [
   [/^Mega .* ex$/, 'Mega Evolution ex Rule: When your Mega Evolution Pokémon ex is Knocked Out, your opponent takes 3 Prize cards.'],
   [/ V$/, 'V rule: When your Pokémon V is Knocked Out, your opponent takes 2 Prize cards.'],
@@ -48,39 +49,92 @@ function subtypes(card: DexCard, stage: string | undefined): string[] {
 const cardName = (card: DexCard, set: DexSet) => (card.category === 'Energy' && card.energyType !== 'Special' && /^(sv|me)$/.test(set.serie) && !card.name.startsWith('Basic ') ? `Basic ${card.name}` : card.name).replace(/[’‘]/g, "'")
 const times = (value: string) => value.replace(/^x/i, '×')
 
+/** How the cards of a language are read. `weakness` and `resistance` are used where TCGdex gives no value. */
+type Style = { language: Language; clean: (text: string) => string; weakness: string; resistance: string }
+const ENGLISH: Style = { language: 'en', clean: spell, weakness: '×2', resistance: '-30' }
+/** The text stays exactly as it is, and nothing is assumed. */
+const JAPANESE: Style = { language: 'ja', clean: (text) => text, weakness: '', resistance: '' }
+
+/** Everything that is read the same way in every language. */
+function shared(card: DexCard, { language, clean, weakness, resistance }: Style): Partial<RawCard> {
+  const pokemon = card.category === 'Pokemon'
+  const retreat = pokemon ? card.retreat ?? 0 : 0
+  return {
+    name: card.name, supertype: pokemon ? 'Pokémon' : card.category ?? 'Trainer', number: card.number.replace(/^0+(?=\d)/, ''),
+    hp: pokemon && card.hp !== undefined ? String(card.hp) : undefined,
+    types: pokemon ? card.types : undefined,
+    evolvesFrom: pokemon ? card.evolveFrom?.[language] : undefined,
+    abilities: card.abilities?.map((a) => ({ name: a.name[language] ?? '', text: clean(a.effect?.[language] ?? ''), type: (a.type ?? '').replace(/^Poke/, 'Poké') })),
+    attacks: card.attacks?.map((a) => ({ name: a.name[language] ?? '', cost: a.cost ?? [], convertedEnergyCost: a.cost?.length ?? 0, damage: String(a.damage ?? ''), text: clean(a.effect?.[language] ?? '') })),
+    weaknesses: card.weaknesses?.map((w) => ({ type: w.type, value: times(w.value ?? weakness) })),
+    resistances: card.resistances?.map((r) => ({ type: r.type, value: r.value ?? resistance })),
+    retreatCost: retreat ? Array<string>(retreat).fill('Colorless') : undefined,
+    convertedRetreatCost: retreat || undefined,
+    artist: card.illustrator, rarity: card.rarity && card.rarity !== 'None' ? titleCase(card.rarity) : undefined,
+    flavorText: card.description?.[language], nationalPokedexNumbers: pokemon ? card.dexId?.filter(Number.isInteger) : undefined, regulationMark: card.regulationMark,
+  }
+}
+
+/** The fields in the usual order, without the empty ones. */
+const tidy = (card: Partial<RawCard>) => Object.fromEntries(ORDER.flatMap((key) => {
+  const value = key === 'set' ? undefined : card[key]
+  return value === undefined || (Array.isArray(value) && value.length === 0) ? [] : [[key, value]]
+})) as RawCard
+
 export function convertCard(card: DexCard, set: DexSet, setId: string, species: Species, prints: Prints = new Map()): RawCard {
   const facts = species.get(speciesName(card.name))
   const evolvesFrom = card.evolveFrom?.en ?? facts?.evolvesFrom
   const stage = card.stage === 'Basic' && evolvesFrom ? facts?.stage ?? 'Stage 1' : STAGES[card.stage ?? '']
-  const number = card.number.replace(/^0+(?=\d)/, '')
   const pokemon = card.category === 'Pokemon'
   const effect = card.effect?.en ? [spell(card.effect.en)] : []
   const rules = pokemon ? RULES.filter(([name]) => name.test(card.name)).slice(0, 1).map(([, rule]) => rule) : [...effect, ...[TRAINER_RULES[card.trainerType ?? '']].filter((r): r is string => Boolean(r))]
   const image = `https://assets.tcgdex.net/en/${set.serie}/${set.id}/${card.number}`
-  const retreat = pokemon ? card.retreat ?? 0 : 0
-  const out: RawCard = {
-    id: `${setId}-${number}`, name: cardName(card, set),
-    supertype: pokemon ? 'Pokémon' : card.category ?? 'Trainer',
-    subtypes: subtypes(card, stage),
-    hp: pokemon && card.hp !== undefined ? String(card.hp) : undefined,
-    types: pokemon ? card.types : undefined,
-    evolvesFrom: pokemon ? evolvesFrom : undefined,
-    rules: rules.length ? rules : undefined,
-    abilities: card.abilities?.map((a) => ({ name: a.name.en ?? '', text: spell(a.effect.en ?? ''), type: a.type.replace('Pokemon', 'Pokémon') })),
-    attacks: card.attacks?.map((a) => ({ name: a.name.en ?? '', cost: a.cost ?? [], convertedEnergyCost: a.cost?.length ?? 0, damage: String(a.damage ?? ''), text: spell(a.effect?.en ?? '') })),
-    weaknesses: card.weaknesses?.map((w) => ({ type: w.type, value: times(w.value ?? '×2') })),
-    resistances: card.resistances?.map((r) => ({ type: r.type, value: r.value ?? '-30' })),
-    retreatCost: retreat ? Array<string>(retreat).fill('Colorless') : undefined,
-    convertedRetreatCost: retreat || undefined,
-    number, artist: card.illustrator, rarity: card.rarity && card.rarity !== 'None' ? titleCase(card.rarity) : undefined,
-    flavorText: card.description?.en, nationalPokedexNumbers: pokemon ? card.dexId : undefined,
-    legalities: { unlimited: 'Legal' }, regulationMark: card.regulationMark,
-    images: { small: `${image}/low.png`, large: `${image}/high.png` },
-  }
-  const converted = Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined && !(Array.isArray(v) && v.length === 0))) as RawCard
+  const base = shared(card, ENGLISH)
+  const converted = tidy({
+    ...base, id: `${setId}-${base.number}`, name: cardName(card, set), subtypes: subtypes(card, stage), evolvesFrom: pokemon ? evolvesFrom : undefined, rules,
+    legalities: { unlimited: 'Legal' }, images: { small: `${image}/low.png`, large: `${image}/high.png` },
+  })
   const print = prints.get(printKey(converted))
   if (!print) return converted
   const { evolvesTo, weaknesses, resistances, nationalPokedexNumbers, types } = print
   const known = { types, evolvesFrom: print.evolvesFrom, evolvesTo, rules: print.rules, weaknesses, resistances, nationalPokedexNumbers, ...converted, subtypes: print.subtypes ?? converted.subtypes, ...(pokemon && print.rules && { rules: print.rules }) }
   return Object.fromEntries(Object.entries(known).filter(([, v]) => v !== undefined)) as RawCard
+}
+
+/** TCGdex has a few Japanese abilities among the attacks, after an "attack" with this name. It is the Japanese word for "Ability". */
+const ABILITY = '特性'
+const SUFFIXES: Record<string, string[]> = { ex: ['ex'], EX: ['EX'], GX: ['GX'], 'TAG TEAM-GX': ['TAG TEAM', 'GX'], V: ['V'], Legend: ['LEGEND'] }
+/** What is printed at the end of a name. TCGdex often leaves this out, and says "EX" for some "ex" cards and VMAX for some VSTAR ones. Old Unown have a letter too, so V needs a regulation mark. */
+function printedLabel(card: DexCard): string | undefined {
+  const label = /(?<![A-Za-z])(?:ex|EX|GX|VMAX|VSTAR|V)$/.exec(card.name)?.[0]
+  return label === 'V' && !card.regulationMark ? undefined : label
+}
+
+function japaneseSubtypes(card: DexCard): string[] {
+  if (card.category === 'Pokemon') {
+    const label = printedLabel(card)
+    if (label === 'VMAX' || label === 'VSTAR') return [label]
+    const suffix = card.suffix === 'TAG TEAM-GX' ? card.suffix : label ?? card.suffix
+    return [STAGES[card.stage ?? ''] ?? [], SUFFIXES[suffix ?? ''] ?? []].flat()
+  }
+  if (card.category === 'Energy' && !card.energyType) return []
+  return subtypes(card, undefined)
+}
+
+/** Only what TCGdex knows: no rules, stages or labels are filled in from English cards. `image` is the address of the picture, if there is one. */
+export function convertJapanese(card: DexCard, setId: string, image?: string): RawCard {
+  const marker = card.attacks?.findIndex((attack) => attack.name.ja === ABILITY && !attack.cost) ?? -1
+  const listed = card.abilities?.filter((ability) => ability.name.ja) ?? []
+  const base = shared(marker < 0 ? { ...card, abilities: listed } : {
+    ...card, attacks: card.attacks!.slice(0, marker),
+    abilities: [...listed, ...card.attacks!.slice(marker + 1).map(({ name, effect }) => ({ type: 'Ability', name, effect }))],
+  }, JAPANESE)
+  // Wide signs and the letter x, which would keep "120+", "20×" and "-30" from being found.
+  const plain = (value = '') => value.normalize('NFKC').replace(/[−₋]/g, '-').replace(/x$/, '×')
+  return tidy({
+    ...base, id: `${setId}-${base.number}`, subtypes: japaneseSubtypes(card), rules: card.effect?.ja ? [card.effect.ja] : [],
+    attacks: base.attacks?.map((attack) => ({ ...attack, damage: plain(attack.damage) })),
+    resistances: base.resistances?.map((resistance) => ({ ...resistance, value: plain(resistance.value) })),
+    images: image ? { small: `${image}/low.png`, large: `${image}/high.png` } : {},
+  })
 }

@@ -26,8 +26,8 @@ export type Query =
   | { kind: 'not'; part: Query }
   | { kind: 'field'; field: string; match: Match }
 
-/** Ignores accents and case. Use this for text from a request: remembering that would let visitors fill the memory. */
-export const foldInput = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').replace(/[’‘]/g, "'").toLowerCase()
+/** Ignores accents and case. The two marks that stay make other letters in Japanese: ハ, バ and パ. Use this for text from a request: remembering that would let visitors fill the memory. */
+export const foldInput = (text: string) => text.normalize('NFD').replace(/(?![\u3099\u309A])\p{M}/gu, '').normalize('NFC').replace(/[’‘]/g, "'").toLowerCase()
 
 const foldCache = new Map<string, string>()
 /** The same for card data, which repeats, so the answer is remembered. */
@@ -40,7 +40,9 @@ export function fold(text: string): string {
   }
   return folded
 }
-const wordsOf = (folded: string): string[] => folded.match(/[\p{L}\p{N}']+/gu) ?? []
+/** Japanese has no spaces, so a word also ends where the script changes: ロケット団のミュウツーex is ロケット, 団, の, ミュウツー and ex. */
+const WORDS = /[\p{sc=Katakana}ー]+|\p{sc=Hiragana}+|\p{sc=Han}+|[[\p{L}\p{N}']--[\p{sc=Katakana}\p{sc=Hiragana}\p{sc=Han}ー]]+/gv
+const wordsOf = (folded: string): string[] => folded.match(WORDS) ?? []
 const wordCache = new Map<string, string[]>()
 function wordsOfCard(folded: string): string[] {
   let words = wordCache.get(folded)

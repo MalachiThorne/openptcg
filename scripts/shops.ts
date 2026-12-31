@@ -46,7 +46,8 @@ export async function cardmarketProducts(cache: string): Promise<CmProduct[]> {
   })
 }
 
-async function cached<T>(folder: string, name: string, url: string): Promise<T> {
+/** Downloads a list once, and reads the saved copy after that. */
+export async function cached<T>(folder: string, name: string, url: string): Promise<T> {
   const file = join(folder, name)
   if (!existsSync(file)) {
     const response = await fetch(url, { headers: { 'User-Agent': 'openptcg/0.1' }, signal: AbortSignal.timeout(60_000) })

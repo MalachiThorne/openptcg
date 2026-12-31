@@ -38,6 +38,7 @@ docker run -p 3000:3000 -v openptcg-data:/app/data -v openptcg-prices:/app/price
 | `MAX_SEARCH_MS` | `1000` | A search that runs longer gets a 400, so that one search cannot hold up everybody else. `0` turns this limit off |
 | `DATA_SOURCE` | GitHub | Another address to download the card data from, such as your own copy of the source repository |
 | `PRICES_DIR` | `data` | Where the last prices are kept, so a restart has prices straight away |
+| `JAPANESE` | `on` | `off` leaves the [Japanese cards](#japanese-cards) out, which saves about 40 MB of memory |
 | `HISTORY` | `off` | `on` saves each day's prices in `history.db` in `PRICES_DIR`, about 6 MB a month, and serves them at `/v2/cards/<id>/prices` |
 
 The server does not start when it cannot understand a setting, and says which one. Upper and lower case do not matter in `on`, `off`, `original` and `tcgdex`.
@@ -70,6 +71,24 @@ See the [search guide](docs/search.md) for examples of words, phrases, wildcards
 - Prices belong to the ordinary print of each card. The original sometimes used a rarer print, such as the shadowless Base Set. Every link agrees with the shop's own list on name and number, or name and attacks. A card that cannot be told apart from another print has no price: about 1 in 68 at TCGplayer. At Cardmarket it is about 1 in 29, half of them in 14 small sets, nearly all trainer kits, that have no price link there at all.
 - `/v1` card and set details, searches and errors are tested against 9 recorded responses. The original v1 stopped getting new sets, returned searches in no fixed order and had older wording for some card fields; here it serves every set with the current data.
 
+## Japanese cards
+
+Put `/ja` in front of `/v2`. An app again changes only its address:
+
+```
+https://your-server/v2/cards?q=name:charizard   →   https://your-server/ja/v2/cards?q=name:リザードン
+```
+
+`/ja/v2/cards`, `/ja/v2/sets`, single cards and sets, `/ja/v2/types`, `/ja/v2/subtypes`, `/ja/v2/supertypes` and `/ja/v2/rarities` take the same `q`, `orderBy`, `select`, `page` and `pageSize`, and send the same shape. `/v2` and `/v1` never return a Japanese card. The original API had nothing like this.
+
+There are 11,537 cards in 100 sets, from TCGdex, nearly all from December 2016 on. What to know:
+
+- **IDs end their set in `_ja`**, such as `SV3_ja` and `SV3_ja-66`. English and Japanese sets share codes for different cards, such as `sv3`, so this lets an app keep both in one list. Capitals matter in an address, but not in a search.
+- **Names and texts are Japanese.** Types, subtypes, supertypes and rarities are the English words, so filters such as `types:fire` work.
+- **What TCGdex lacks is left out, never guessed.** 7,527 cards have no picture (`images` is `{}`), 2,936 no rarity, 15 Pokémon no attacks and 1 no HP. Mega Evolution cards are mostly not marked `MEGA`.
+- **No prices, and `legalities` is always `{}`.** Japan has its own rotation, which our source does not give.
+- **Most sets before December 2016 are missing.** For 26 sets from 1996 to 2006, 2,184 cards, TCGdex has a machine translation of the English card: its Venusaur is called 金星, the planet Venus. We leave those out. They come in by themselves once TCGdex has the real text. It names 79 more sets without any cards. Its Sword & Shield promos have no Japanese set name, so they are left out too.
+
 ## Keeping the cards up to date
 
 The original data stops at Delta Reign (November 2026). One command brings in what is new:
@@ -82,11 +101,12 @@ npm run update-cards
 1. **Find:** compares our cards with [TCGdex](https://github.com/tcgdex/cards-database) and converts the ones we lack into this API's format, in `imported/`. A few sets that TCGdex lacks, listed in `SHOP_SETS` in `scripts/sets.ts`, are read from TCGplayer's product list.
 2. **Check:** leaves out cards without HP, attacks or text, and new sets with too many holes. A set shown as complete when it is not would mislead apps.
 3. **Link:** matches each card with the shops' own product lists, and fills in missing artists and Pokédex numbers.
-4. **Report:** lists what was left out, and what TCGplayer sells that we still lack.
+4. **Japanese:** writes TCGdex's Japanese cards to `imported/ja/` and counts what they lack.
+5. **Report:** lists what was left out, and what TCGplayer sells that we still lack.
 
 A GitHub workflow does this every Monday. When something changes, it puts the result on a branch and opens an issue, and a person checks it before it reaches `main`. Servers get new cards when they update to the new version.
 
-To set how a set is named or to leave one out, edit `scripts/sets.ts`. To fix a card, use `corrections/`. Files in `imported/` are written again each time.
+To set how a set is named or to leave one out, edit `scripts/sets.ts`. To fix a card, use `corrections/`. Files in `imported/` are written again each time. `corrections/` does not reach Japanese cards yet.
 
 ## Price history
 
@@ -107,6 +127,7 @@ Past prices belong to TCGplayer and Cardmarket. Check their terms before you pub
 - **Cards:** [PokemonTCG/pokemon-tcg-data](https://github.com/PokemonTCG/pokemon-tcg-data), downloaded at a fixed version. That repository has no license file, so this project does not include a copy.
 - **35 promo cards** missing from that repository (`extra/recovered.json`), saved from the original API.
 - **New sets and promos (`imported/`), picture links, and artists, Pokédex numbers and flavor text the source leaves out:** TCGdex, MIT licensed. See `NOTICE`. `npm run fill-gaps -- <TCGdex clone>` fills the gaps again.
+- **Japanese cards (`imported/ja/`):** TCGdex, MIT licensed. Pictures are links to TCGdex, only for cards it has one of.
 - **Six sets TCGdex lacks, and the attacks and text missing from its trainer kits:** TCGplayer's product list, through [tcgcsv.com](https://tcgcsv.com). Each file in `imported/` names its sources under `source`. The shop's text was checked against the pictures of the cards, and differences are fixed in `corrections/`. This data belongs to TCGplayer, so check its terms before you use it commercially. To leave it out, delete the files whose `source` mentions TCGplayer.
 - **Pictures:** links to the hosts the source data uses, which are the Pokémon TCG API's own and Scrydex, or to TCGdex or TCGplayer. This project stores no pictures. `npm run check-pictures -- --all` finds broken links and other hosts. On 2026-12-30, 173 of 21,673 cards had no picture anywhere, nearly all from trainer kits.
 - **Corrections:** made by hand, in `corrections/`. These win over everything else.

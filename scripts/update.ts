@@ -23,6 +23,8 @@ await rm(shops, { recursive: true, force: true })
 
 console.log('## New cards\n')
 run(process.execPath, path('sync.ts'), clone, shops)
+console.log('\n## Japanese cards\n')
+run(process.execPath, path('sync-japanese.ts'), clone, shops)
 console.log('\n## Price links\n')
 run(process.execPath, path('build-mapping.ts'), clone, shops)
 run(process.execPath, path('fill-gaps.ts'), clone)

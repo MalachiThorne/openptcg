@@ -38,6 +38,14 @@ test('accents and case do not matter', async () => {
   assert.deepEqual(plain, accented)
 })
 
+test('Japanese cards are searched in Japanese', async (t) => {
+  if (!(await json('/health')).japanese) return t.skip('this server has no Japanese cards')
+  const { data, totalCount } = await json(`/ja/v2/cards?q=${encodeURIComponent('name:ピカチュウ hp:[60 TO *]')}&orderBy=-set.releaseDate`)
+  assert.ok(totalCount > 20)
+  for (const card of data) assert.ok(card.name.includes('ピカチュウ') && hp(card) >= 60, `${card.id} ${card.name}`)
+  assert.equal((await search('name:ピカチュウ')).totalCount, 0, 'only at the Japanese address')
+})
+
 test('nothing found is an empty page, not an error', async () => {
   assert.deepEqual(await search('name:nosuchpokemon'), { data: [], page: 1, pageSize: 250, count: 0, totalCount: 0 })
 })

@@ -57,7 +57,7 @@ npm start           # http://localhost:3000/v2/cards
 | `e2e/` | End-to-end tests, for a server started here or, with `npm run e2e -- <address>`, any other. They check every answer against `docs/openapi.yaml`, so describe a new field there |
 | `deploy/` | How a version goes live |
 | `corrections/` | Card fixes made by hand |
-| `mapping/`, `imported/` | Written by scripts. Don't edit these files: a correction does the same and is never overwritten |
+| `mapping/`, `imported/` | Written by scripts. Japanese cards are in `imported/ja/`; `corrections/` does not reach them yet, so fix those at [TCGdex](https://github.com/tcgdex/cards-database). Don't edit these files: a correction does the same and is never overwritten |
 
 A few rules keep this useful as a replacement:
 

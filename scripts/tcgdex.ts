@@ -4,6 +4,9 @@ import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import ts from 'typescript'
 
+/** Asian cards are in a folder of their own, because their sets are not the English ones. */
+const FOLDERS = { en: 'data', ja: 'data-asia' } as const
+export type Language = keyof typeof FOLDERS
 type Text = Record<string, string | undefined>
 type Shops = { tcgplayer?: unknown; cardmarket?: unknown }
 export type DexSource = {
@@ -23,7 +26,7 @@ export type DexSource = {
   regulationMark?: string
   effect?: Text
   description?: Text
-  abilities?: { type: string; name: Text; effect: Text }[]
+  abilities?: { type?: string; name: Text; effect?: Text }[]
   attacks?: { cost?: string[]; name: Text; effect?: Text; damage?: number | string }[]
   weaknesses?: { type: string; value?: string }[]
   resistances?: { type: string; value?: string }[]
@@ -78,25 +81,29 @@ export function parseSource(text: string, file: string): DexSource {
 }
 const read = async (file: string) => parseSource(await readFile(file, 'utf8'), file)
 
-export async function loadTcgdex(clone: string, only?: string): Promise<DexSet[]> {
-  const root = join(clone, 'data')
+/** The sets and cards that have a name in this language. */
+export async function loadTcgdex(clone: string, language: Language = 'en'): Promise<DexSet[]> {
+  const root = join(clone, FOLDERS[language])
   const sets: DexSet[] = []
   for (const serie of await readdir(root, { withFileTypes: true })) {
     if (!serie.isDirectory() || serie.name.includes('Pocket')) continue
     const serieInfo = await read(join(root, `${serie.name}.ts`))
+    const serieName = serieInfo.name[language]
+    if (!serieName) continue
     for (const file of await readdir(join(root, serie.name))) {
       if (!file.endsWith('.ts')) continue
       const info = await read(join(root, serie.name, file))
-      if (!info.name.en || (only && info.id !== only)) continue
+      const setName = info.name[language]
+      if (!setName) continue
       const folder = join(root, serie.name, file.slice(0, -3))
       const files = existsSync(folder) ? (await readdir(folder)).filter((f) => f.endsWith('.ts')) : []
       const cards = await Promise.all(files.map(async (f) => {
         const card = await read(join(folder, f))
-        return { ...card, number: f.slice(0, -3), name: card.name.en ?? '' }
+        return { ...card, number: f.slice(0, -3), name: card.name[language] ?? '' }
       }))
-      const date = typeof info.releaseDate === 'string' ? info.releaseDate : info.releaseDate?.en ?? ''
+      const date = typeof info.releaseDate === 'string' ? info.releaseDate : info.releaseDate?.[language] ?? ''
       sets.push({
-        id: info.id!, serie: serieInfo.id!, serieName: serieInfo.name.en!, name: info.name.en, releaseDate: date.replaceAll('-', '/'),
+        id: info.id!, serie: serieInfo.id!, serieName, name: setName, releaseDate: date.replaceAll('-', '/'),
         official: info.cardCount?.official ?? cards.length, code: info.abbreviations?.official ?? info.tcgOnline,
         group: typeof info.thirdParty?.tcgplayer === 'number' ? info.thirdParty.tcgplayer : undefined,
         cards: cards.filter((c) => c.name).sort((a, b) => a.number.localeCompare(b.number, 'en', { numeric: true })),

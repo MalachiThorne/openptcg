@@ -1,5 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises'
 import { cardFile, root } from './settings.ts'
+import { unknownFormat } from './legality.ts'
 import { buildStore, type Corrections, type Dataset, type Images, type Store } from './store.ts'
 import type { PriceLink } from './types.ts'
 
@@ -29,3 +30,6 @@ export async function loadStore(images: Images, folders?: string[]): Promise<Sto
   const { datasets, links } = await loadCards(folders)
   return buildStore(datasets, links, images, await loadCorrections())
 }
+
+/** Japanese cards, written by scripts/sync-japanese.ts. A store of their own, so that no English answer can contain one. */
+export const loadJapanese = async (): Promise<Store> => buildStore(await readFolder<Dataset>('imported/ja/'), {}, 'original', [], unknownFormat)

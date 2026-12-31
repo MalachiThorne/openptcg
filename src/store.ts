@@ -1,5 +1,5 @@
 import type { Card, CardSet, Correction, PriceLink, RawCard } from './types.ts'
-import { HOME_PLAY, standardFormat, withStandard } from './legality.ts'
+import { HOME_PLAY, standardFormat, withStandard, type Format } from './legality.ts'
 import { fold } from './query.ts'
 
 export type Dataset = { sets: CardSet[]; cards: Record<string, RawCard[]> }
@@ -24,7 +24,7 @@ function correct(card: RawCard, link: PriceLink, { tcgplayerProduct: tp, cardmar
 }
 
 /** Later datasets win, card by card, so corrections and new sets layer over the base data. */
-export function buildStore(datasets: Dataset[], priceLinks: Record<string, PriceLink>, images: Images = 'original', corrections: Corrections[] = []): Store {
+export function buildStore(datasets: Dataset[], priceLinks: Record<string, PriceLink>, images: Images = 'original', corrections: Corrections[] = [], format: (cards: Iterable<RawCard>) => Format = standardFormat): Store {
   const links = { ...priceLinks }
   const setById = new Map<string, CardSet>()
   const raw = new Map<string, Map<string, RawCard>>()
@@ -50,7 +50,7 @@ export function buildStore(datasets: Dataset[], priceLinks: Record<string, Price
       }
     }
   }
-  const standard = standardFormat([...raw.values()].flatMap((cards) => [...cards.values()]))
+  const standard = format([...raw.values()].flatMap((cards) => [...cards.values()]))
   for (const [id, set] of setById) {
     const members = [...(raw.get(id)?.values() ?? [])]
     // Apps page through a set until they reach its total, so it can never be less than the cards there are.

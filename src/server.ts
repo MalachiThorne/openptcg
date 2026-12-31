@@ -9,7 +9,7 @@ import { downloadPrices, savedPrices, savePrices } from './collect.ts'
 import { openHistory } from './history.ts'
 import { acceptsGzip, alreadyHas, etagOf } from './http.ts'
 import { addressOf, createLimiter, tooMany } from './limit.ts'
-import { loadStore } from './load.ts'
+import { loadJapanese, loadStore } from './load.ts'
 import { applyPrices } from './prices.ts'
 import { addressSetting, choiceSetting, numberSetting, pricesDir } from './settings.ts'
 
@@ -18,9 +18,11 @@ const publicUrl = addressSetting('PUBLIC_URL', `http://localhost:${port}`)
 const images = choiceSetting('IMAGE_SOURCE', ['original', 'tcgdex'], 'original')
 const refreshDaily = choiceSetting('PRICES', ['on', 'off'], 'on') === 'on'
 const keepHistory = choiceSetting('HISTORY', ['on', 'off'], 'off') === 'on'
+const serveJapanese = choiceSetting('JAPANESE', ['on', 'off'], 'on') === 'on'
 const HOUR = 60 * 60 * 1000
 
 const store = await loadStore(images)
+const japanese = serveJapanese ? await loadJapanese() : undefined
 let prices = await savedPrices()
 applyPrices(store, prices, publicUrl)
 
@@ -39,7 +41,7 @@ async function refreshPrices(): Promise<boolean> {
   return updated === 2
 }
 
-const app = createApp(() => store, history)
+const app = createApp(() => store, history, japanese)
 const limiter = createLimiter(numberSetting('RATE_LIMIT', 0), numberSetting('MAX_VISITOR_MS', 5000))
 const ipHeader = process.env.CLIENT_IP_HEADER?.toLowerCase()
 /** Behind a proxy every connection comes from the proxy, so the visitor's address is read from the header it sets. */
@@ -118,6 +120,7 @@ const server = createServer(async (incoming, outgoing) => {
 })
 server.listen(port, () => {
   const address = server.address()
+  if (japanese) console.log(`Serving ${japanese.cards.length} Japanese cards at /ja/v2`)
   console.log(`Serving ${store.cards.length} cards on port ${typeof address === 'object' ? address?.port : port}, public address ${publicUrl}`)
 })
 
