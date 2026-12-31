@@ -32,7 +32,7 @@ docker run -p 3000:3000 -v openptcg-data:/app/data -v openptcg-prices:/app/price
 | `PUBLIC_URL` | `http://localhost:PORT` | Your public address, with `https://` or `http://`. Used in price links, so set it when you host this |
 | `PRICES` | `on` | `off` stops the daily price download |
 | `IMAGE_SOURCE` | `original` | `tcgdex` serves card image links from TCGdex, in case the original image host closes. TCGdex has no picture for some older and promo cards. Those keep the picture from another host, where we know one |
-| `RATE_LIMIT` | `0` | Requests allowed per minute from one address. `0` means no limit. Over that, the answer is a 429 with `Retry-After` |
+| `RATE_LIMIT` | `0` | Requests allowed per minute from one address. `0` means no limit. Over that, the answer is a 429 with `Retry-After`. Every answer except `/health` then [says how much is left](#request-limit) |
 | `CLIENT_IP_HEADER` | none | The header your proxy puts the visitor's address in, such as `X-Forwarded-For` or `CF-Connecting-IP`. Set it when you use `RATE_LIMIT` behind a proxy, and only then, because visitors can fake it otherwise |
 | `MAX_VISITOR_MS` | `5000` | With `RATE_LIMIT` on, how much of the server's time one address may use per minute, so that a few slow searches cannot hold up everybody else. An ordinary name search takes about 10, and downloading every card about 1000. `0` turns this limit off |
 | `MAX_SEARCH_MS` | `1000` | A search that runs longer gets a 400, so that one search cannot hold up everybody else. `0` turns this limit off |
@@ -48,6 +48,18 @@ The server does not start when it cannot understand a setting, and says which on
 Using an SDK? See [`docs/sdks`](docs/sdks) for how to point it at your server.
 
 Use the [OpenAPI specification](docs/openapi.yaml) to explore the v2 endpoints or generate a client for your server.
+
+### Request limit
+
+With `RATE_LIMIT` on, every answer except `/health` has three headers, so an app can slow down before it gets a 429. Web pages can read them too.
+
+| Header | What it says |
+|---|---|
+| `RateLimit-Limit` | Requests allowed per minute |
+| `RateLimit-Remaining` | How many are left right now. Also `0` when the time in `MAX_VISITOR_MS` is used up |
+| `RateLimit-Reset` | Seconds until the full number is available again |
+
+An answer that comes from a cache, such as the browser's, can show older numbers.
 
 ## What is the same
 

@@ -21,6 +21,8 @@ export type Limiter = {
   wait(address: string): number
   /** Records how long the server worked on a request. */
   spend(address: string, ms: number): void
+  /** The headers that say how much is left. `exposed` is what web pages may already read. Empty when there is no limit. */
+  headers(address: string, exposed?: string): Record<string, string>
 }
 
 /**
@@ -29,7 +31,7 @@ export type Limiter = {
  * Counting requests alone is not enough: a few slow searches can cost as much as thousands of ordinary requests.
  */
 export function createLimiter(perMinute: number, busyMs: number, now: () => number = Date.now): Limiter {
-  if (perMinute === 0) return { wait: () => 0, spend: () => {} }
+  if (perMinute === 0) return { wait: () => 0, spend: () => {}, headers: () => ({}) }
   let windowEnds = 0
   let used = new Map<string, { requests: number; ms: number }>()
   const usage = (address: string) => {
@@ -38,15 +40,31 @@ export function createLimiter(perMinute: number, busyMs: number, now: () => numb
     if (!entry) used.set(key, (entry = { requests: 0, ms: 0 }))
     return entry
   }
+  const outOfTime = (entry: { ms: number }) => busyMs !== 0 && entry.ms >= busyMs
   return {
     wait(address) {
       const time = now()
       if (time >= windowEnds) { windowEnds = time + MINUTE; used = new Map() }
       const entry = usage(address)
       entry.requests++
-      return entry.requests <= perMinute && (busyMs === 0 || entry.ms < busyMs) ? 0 : Math.ceil((windowEnds - time) / 1000)
+      return entry.requests <= perMinute && !outOfTime(entry) ? 0 : Math.ceil((windowEnds - time) / 1000)
     },
     spend(address, ms) { usage(address).ms += ms },
+    headers(address, exposed) {
+      const time = now()
+      // The minute can end while an answer is being made. Then everything is available again.
+      const ended = time >= windowEnds
+      const entry = usage(address)
+      // Without time left the next request is refused, however few were made.
+      const remaining = ended ? perMinute : outOfTime(entry) ? 0 : Math.max(0, perMinute - entry.requests)
+      const names = 'RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset'
+      return {
+        'ratelimit-limit': String(perMinute),
+        'ratelimit-remaining': String(remaining),
+        'ratelimit-reset': String(ended ? 0 : Math.ceil((windowEnds - time) / 1000)),
+        'access-control-expose-headers': exposed ? `${exposed}, ${names}` : names,
+      }
+    },
   }
 }
 
