@@ -18,6 +18,15 @@ export function choiceSetting<T extends string>(name: string, allowed: readonly 
   return choice
 }
 
+/** A secret that is long enough not to be guessed. */
+export function secretSetting(name: string, env: NodeJS.ProcessEnv = process.env): string | undefined {
+  const text = env[name]?.trim()
+  if (!text) return undefined
+  // The value itself stays out of the message, because logs are read by more people than settings.
+  if (text.length < 32) throw new Error(`${name} must have at least 32 characters`)
+  return text
+}
+
 /** A web address without the slash at the end. */
 export function addressSetting(name: string, fallback: string, env: NodeJS.ProcessEnv = process.env): string {
   const text = env[name]?.trim()

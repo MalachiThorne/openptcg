@@ -1,0 +1,26 @@
+# Looks at the live API from the outside, and opens an issue when it is down or its prices are old. Off until the variable API_URL is set.
+name: Watch
+on:
+  # GitHub may start these late, and pauses them after 60 days without a change to the repository.
+  schedule: [{ cron: '3-59/5 * * * *' }]
+  workflow_dispatch:
+    inputs:
+      address: { description: Another address to check, to try this out }
+permissions: {}
+concurrency: watch
+jobs:
+  watch:
+    if: vars.API_URL != '' || inputs.address != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: read, issues: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: bash deploy/watch.sh
+        env:
+          API_URL: ${{ inputs.address || vars.API_URL }}
+          OWNER: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ github.token }}

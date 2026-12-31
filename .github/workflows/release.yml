@@ -20,7 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 24 }
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --ignore-scripts
       - run: '[[ "$VERSION" =~ ^[0-9a-f]{12}$ ]] || { echo "Not a version: use the first 12 characters of a commit."; exit 1; }'
         env: { VERSION: "${{ inputs.version }}" }
       - run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
@@ -31,3 +32,5 @@ jobs:
           VERSION: ${{ inputs.version }}
           API_URL: ${{ vars.API_URL }}
           DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
+          # Not when going back by hand: today's tests also check what an older version did not have yet.
+          SKIP_LIMIT_KEY: ${{ github.event_name == 'push' && secrets.SKIP_LIMIT_KEY || '' }}
