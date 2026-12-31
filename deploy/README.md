@@ -24,6 +24,8 @@ Every 5 minutes, GitHub looks at the live address from the outside (`.github/wor
 
 GitHub sometimes starts these checks late, and pauses them after 60 days without a change to the repository. If minutes matter to you, use a monitoring service as well.
 
+For charts of speed, use and memory, and emails about them, see [`monitoring/`](monitoring/README.md).
+
 ## Go back to an older version
 
 **Actions → Release → Run workflow**, with the first 12 characters of the commit you want. The end-to-end tests are left out then, because they also check what an older version did not have yet.
