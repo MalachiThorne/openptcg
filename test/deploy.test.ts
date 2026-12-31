@@ -18,7 +18,7 @@ const STAND_INS = {
 }
 
 /** Releases a version that does not work, over the version in `live`. */
-async function failedRelease(t: TestContext, live: string) {
+async function failedRelease(t: TestContext, live: string, hook = 'https://hook.example') {
   const folder = await mkdtemp(join(tmpdir(), 'openptcg-'))
   t.after(() => rm(folder, { recursive: true, force: true }))
   for (const [name, script] of Object.entries(STAND_INS)) {
@@ -27,7 +27,7 @@ async function failedRelease(t: TestContext, live: string) {
   }
   return spawnSync('bash', ['deploy/deploy.sh'], {
     cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8',
-    env: { ...process.env, PATH: folder + delimiter + process.env.PATH, IMAGE: 'image', VERSION: 'new', API_URL: 'https://api.example', DEPLOY_HOOK_URL: 'https://hook.example', LIVE: live },
+    env: { ...process.env, PATH: folder + delimiter + process.env.PATH, IMAGE: 'image', VERSION: 'new', API_URL: 'https://api.example', DEPLOY_HOOK_URL: hook, LIVE: live },
   })
 }
 
@@ -43,4 +43,10 @@ test('taking a release back does not claim success when the old version is unkno
   assert.match(run.stdout, /live now points to image@sha256:abc123/)
   assert.doesNotMatch(run.stdout, /live again/)
   assert.match(run.stdout, /could not be confirmed/)
+})
+
+test('a host without a deploy hook is released to as well, and still checked', { skip }, async (t) => {
+  const run = await failedRelease(t, 'old', '')
+  assert.equal(run.status, 1)
+  assert.match(run.stdout, /No deploy hook is set[^]*live now points to image@sha256:abc123[^]*old is live again/)
 })
