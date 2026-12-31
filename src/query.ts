@@ -6,7 +6,7 @@ export class QueryError extends Error {}
 
 const MAX_DEPTH = 50
 /** Searches run on the one thread that serves everybody, so a search that takes longer than this is refused. 0 turns that off. */
-const MAX_SEARCH_MS = numberSetting('MAX_SEARCH_MS', 1000) || Infinity
+export const MAX_SEARCH_MS = numberSetting('MAX_SEARCH_MS', 1000) || Infinity
 
 export function filterWithinLimit<T>(items: readonly T[], keep: (item: T) => boolean): T[] {
   const deadline = performance.now() + MAX_SEARCH_MS

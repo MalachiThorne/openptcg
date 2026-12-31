@@ -36,6 +36,7 @@ docker run -p 3000:3000 -v openptcg-data:/app/data -v openptcg-prices:/app/price
 | `CLIENT_IP_HEADER` | none | The header your proxy puts the visitor's address in, such as `X-Forwarded-For` or `CF-Connecting-IP`. Set it when you use `RATE_LIMIT` behind a proxy, and only then, because visitors can fake it otherwise |
 | `MAX_VISITOR_MS` | `5000` | With `RATE_LIMIT` on, how much of the server's time one address may use per minute, so that a few slow searches cannot hold up everybody else. An ordinary name search takes about 10, and downloading every card about 1000. `0` turns this limit off |
 | `SKIP_LIMIT_KEY` | none | A secret of at least 32 characters. Requests that send it in the header `X-Skip-Limit-Key` are not limited. For your own tests of a public server: keep it out of apps |
+| `METRICS_PORT` | none | A second port with [numbers about use, speed and prices](#numbers-about-use). Keep it private |
 | `MAX_SEARCH_MS` | `1000` | A search that runs longer gets a 400, so that one search cannot hold up everybody else. `0` turns this limit off |
 | `DATA_SOURCE` | GitHub | Another address to download the card data from, such as your own copy of the source repository |
 | `PRICES_DIR` | `data` | Where the last prices are kept, so a restart has prices straight away |
@@ -61,6 +62,15 @@ With `RATE_LIMIT` on, every answer except `/health` has three headers, so an app
 | `RateLimit-Reset` | Seconds until the full number is available again |
 
 An answer that comes from a cache, such as the browser's, can show older numbers.
+
+### Numbers about use
+
+With `METRICS_PORT` set, that port has two pages. They are for you, so do not open the port to the internet.
+
+- `/metrics`: requests, response times, price downloads and memory, for Prometheus or Grafana.
+- `/usage`: today's totals. A file for each day, with p50, p95 and p99, is kept in the folder `usage` in `PRICES_DIR`.
+
+Visitors' addresses are never stored. To count visitors, each address is scrambled with a secret that is only in memory and thrown away every day. Searches that found nothing are kept only when they were made at least 3 times. After a restart, the visitor count of that day can be too low.
 
 ## What is the same
 
