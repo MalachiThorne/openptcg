@@ -94,6 +94,12 @@ With `HISTORY=on`, the server keeps one price per card and day: TCGplayer's mark
 
 The history starts on the day you turn it on. `npm run backfill-prices` adds TCGplayer's prices since February 8, 2024, from [tcgcsv.com's archive](https://tcgcsv.com/docs#usage-guidelines). That is about 3 GB from a site one person pays for, so run it once, keep the files, and only if you need the past. It needs 7-Zip and about 9 hours.
 
+### Collect prices without a server
+
+`npm run collect-prices` saves one day of prices and ends. Run it every 6 hours as a scheduled job (cron, or Task Scheduler on Windows) when no server is running all the time, because Cardmarket keeps no archive: a day nobody saved is gone. Once a day is not enough, because the shops publish at changing times.
+
+It writes the same `prices.json` and `history.db` as the server, and Cardmarket's whole file of the day in `cardmarket/`, about 2 MB each. TCGplayer days it missed are filled from the archive, 30 at a time. It ends with code 1 when something is missing, so the job shows as failed. A day that is lost for good is reported once. Running it twice changes nothing.
+
 Past prices belong to TCGplayer and Cardmarket. Check their terms before you publish a history or build something paid on it.
 
 ## Where the data comes from

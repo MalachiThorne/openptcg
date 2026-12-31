@@ -32,12 +32,16 @@ export function openHistory(file: string) {
   const db = new DatabaseSync(file)
   db.exec(`PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA busy_timeout = 5000;
     CREATE TABLE IF NOT EXISTS price (product INTEGER, shop INTEGER, kind TEXT, month INTEGER, cents BLOB NOT NULL, PRIMARY KEY (product, shop, kind, month)) WITHOUT ROWID;
-    CREATE TABLE IF NOT EXISTS saved (shop INTEGER, date TEXT, PRIMARY KEY (shop, date)) WITHOUT ROWID;`)
+    CREATE TABLE IF NOT EXISTS saved (shop INTEGER, date TEXT, PRIMARY KEY (shop, date)) WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS lost (shop INTEGER, date TEXT, PRIMARY KEY (shop, date)) WITHOUT ROWID;`)
   const find = db.prepare('SELECT cents FROM price WHERE product = ? AND shop = ? AND kind = ? AND month = ?')
   const put = db.prepare('INSERT OR REPLACE INTO price VALUES (?, ?, ?, ?, ?)')
   const range = db.prepare('SELECT kind, month, cents FROM price WHERE product = ? AND shop = ? AND month BETWEEN ? AND ? ORDER BY kind, month')
   const mark = db.prepare('INSERT OR IGNORE INTO saved VALUES (?, ?)')
   const marked = db.prepare('SELECT 1 FROM saved WHERE shop = ? AND date = ?')
+  const all = db.prepare('SELECT date FROM saved WHERE shop = ? ORDER BY date')
+  const lose = db.prepare('INSERT OR IGNORE INTO lost VALUES (?, ?)')
+  const allLost = db.prepare('SELECT date FROM lost WHERE shop = ?')
   const has = (shop: Shop, date: string) => marked.get(SHOP[shop], date) !== undefined
 
   /** Saves whole days. Works in small steps, so visitors are answered in between. A day that was cut short is saved again next time. */
@@ -54,7 +58,8 @@ export function openHistory(file: string) {
     }
     const queue = [...rows.values()]
     for (let i = 0; i < queue.length; i += AT_ONCE) {
-      db.exec('BEGIN')
+      // Takes the file for itself from the start. A plain BEGIN fails at once if somebody else writes between our read and our write.
+      db.exec('BEGIN IMMEDIATE')
       try {
         for (const { product, kind, month, cells } of queue.slice(i, i + AT_ONCE)) {
           const old = find.get(product, SHOP[shop], kind, month)?.cents
@@ -72,6 +77,11 @@ export function openHistory(file: string) {
   return {
     has,
     save,
+    /** Every saved day, oldest first. */
+    days: (shop: Shop): string[] => all.all(SHOP[shop]).map(({ date }) => String(date)),
+    /** Days nobody can get any more, so that they are reported once and not looked for again. */
+    lostDays: (shop: Shop): Set<string> => new Set(allLost.all(SHOP[shop]).map(({ date }) => String(date))),
+    giveUp(shop: Shop, days: readonly string[]): void { for (const date of days) lose.run(SHOP[shop], date) },
     async saveToday({ tcgplayer, cardmarket }: Prices): Promise<void> {
       if (tcgplayer && !has('tcgplayer', tcgplayer.updatedAt)) await save('tcgplayer', new Map([[tcgplayer.updatedAt, tcgplayerPrices(tcgplayer.products)]]))
       if (cardmarket && !has('cardmarket', cardmarket.updatedAt)) await save('cardmarket', new Map([[cardmarket.updatedAt, cardmarketPrices(cardmarket.products)]]))
