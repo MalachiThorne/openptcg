@@ -108,15 +108,22 @@ function pastPrices(store: Store, history: History, id: string, params: URLSearc
   return json({ data: { id, from, to, tcgplayer: shop('tcgplayer', 'USD', link?.tp), cardmarket } })
 }
 
-function health(store: Store, history: boolean): Response {
+function handleV2(store: Store, resource: string | undefined, id: string | undefined, params: URLSearchParams): Response {
+  if (resource === 'cards') return id === undefined ? search(store.cardsByNumber, params) : one(store.cardById.get(id), params)
+  if (resource === 'sets') return id === undefined ? search(store.sets, params) : one(store.setById.get(id), params)
+  if (id === undefined && (resource === 'types' || resource === 'subtypes' || resource === 'supertypes' || resource === 'rarities')) return json({ data: store.lists[resource] })
+  return failure(404)
+}
+
+function health(store: Store, history: boolean, japanese: Store | undefined): Response {
   const shop = (key: 'tcgplayer' | 'cardmarket') => {
     const updatedAt = store.cards.find((card) => card[key])?.[key]?.updatedAt ?? null
     return { updatedAt, stale: isStale(updatedAt) }
   }
-  return json({ ok: true, version: process.env.VERSION || 'dev', sets: store.sets.length, cards: store.cards.length, history, prices: { tcgplayer: shop('tcgplayer'), cardmarket: shop('cardmarket') } }, 200, { 'Cache-Control': 'no-store' })
+  return json({ ok: true, version: process.env.VERSION || 'dev', sets: store.sets.length, cards: store.cards.length, japanese: japanese ? { sets: japanese.sets.length, cards: japanese.cards.length } : null, history, prices: { tcgplayer: shop('tcgplayer'), cardmarket: shop('cardmarket') } }, 200, { 'Cache-Control': 'no-store' })
 }
 
-export function createApp(getStore: () => Store, history?: History): (request: Request) => Response {
+export function createApp(getStore: () => Store, history?: History, japanese?: Store): (request: Request) => Response {
   return (request) => {
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: { ...CORS, 'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS', 'Access-Control-Allow-Headers': request.headers.get('Access-Control-Request-Headers') ?? 'X-Api-Key, Content-Type', 'Access-Control-Max-Age': '86400' } })
@@ -126,19 +133,17 @@ export function createApp(getStore: () => Store, history?: History): (request: R
       const store = getStore()
       const url = new URL(request.url)
       const [version, resource, id, extra, ...rest] = url.pathname.split('/').filter(Boolean).map(decodeURIComponent)
-      if (version === 'health') return health(store, history !== undefined)
+      if (version === 'health') return health(store, history !== undefined, japanese)
       if (history && version === 'v2' && resource === 'cards' && extra === 'prices' && rest.length === 0) return pastPrices(store, history, id!, url.searchParams)
+      // The same addresses as /v2 with the language in front, such as /ja/v2/cards/SV3_ja-6.
+      if (version === 'ja') return japanese && resource === 'v2' && rest.length === 0 ? handleV2(japanese, id, extra, url.searchParams) : failure(404)
       if (extra !== undefined) return failure(404)
       if (version === 'prices' && resource && id) {
         const target = shopUrl(store, resource, id)
         return target ? new Response(null, { status: 302, headers: { Location: target, ...CORS } }) : failure(404)
       }
       if (version === 'v1') return handleV1(store, resource, id, url.searchParams)
-      if (version !== 'v2') return failure(404)
-      if (resource === 'cards') return id === undefined ? search(store.cardsByNumber, url.searchParams) : one(store.cardById.get(id), url.searchParams)
-      if (resource === 'sets') return id === undefined ? search(store.sets, url.searchParams) : one(store.setById.get(id), url.searchParams)
-      if (id === undefined && (resource === 'types' || resource === 'subtypes' || resource === 'supertypes' || resource === 'rarities')) return json({ data: store.lists[resource] })
-      return failure(404)
+      return version === 'v2' ? handleV2(store, resource, id, url.searchParams) : failure(404)
     } catch (error) {
       if (error instanceof QueryError || error instanceof URIError) return failure(400)
       console.error(error)

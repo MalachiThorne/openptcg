@@ -23,6 +23,18 @@ curl --get 'http://localhost:3000/v2/cards' --data-urlencode 'q=name:pikachu'
 | Nested field | `set.id:base1` | Cards whose set has the ID `base1`. |
 | Nested array field | `attacks.name:thunderbolt` | Cards with at least one matching attack name. |
 
+## Search in Japanese
+
+`GET /ja/v2/cards` takes the same filters. Japanese has no spaces, so a word
+also ends where the script changes, such as from hiragana to katakana.
+
+| Example `q` value | What it matches |
+| --- | --- |
+| `name:ピカチュウ` | **ピカチュウ**, **ピカチュウex** and **マチスのピカチュウ**. |
+| `name:ミュウ` | **ミュウ** and **ミュウex**, not **ミュウツー**. |
+| `name:*リザードン*` | Also names with more katakana around it, such as **メガリザードンXex**. |
+| `!name:ピカチュウ` | A complete name of **ピカチュウ**. |
+
 ## Combine filters
 
 Terms separated by spaces are combined with AND. A leading `-` excludes a

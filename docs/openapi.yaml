@@ -213,6 +213,184 @@ paths:
           $ref: '#/components/responses/NotModified'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+  /ja/v2/cards:
+    get:
+      operationId: listJapaneseCards
+      summary: Search Japanese cards
+      parameters:
+      - $ref: '#/components/parameters/Query'
+      - $ref: '#/components/parameters/Page'
+      - $ref: '#/components/parameters/PageSize'
+      - $ref: '#/components/parameters/OrderBy'
+      - $ref: '#/components/parameters/Select'
+      responses:
+        '200':
+          description: A page of matching cards.
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Page'
+                - type: object
+                  properties:
+                    data:
+                      type: array
+                      items:
+                        anyOf:
+                        - $ref: '#/components/schemas/JapaneseCard'
+                        - $ref: '#/components/schemas/SelectedFields'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ja/v2/cards/{id}:
+    get:
+      operationId: getJapaneseCard
+      summary: Get one Japanese card
+      parameters:
+      - $ref: '#/components/parameters/JapaneseCardId'
+      - $ref: '#/components/parameters/Select'
+      responses:
+        '200':
+          description: The requested card.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    anyOf:
+                    - $ref: '#/components/schemas/JapaneseCard'
+                    - $ref: '#/components/schemas/SelectedFields'
+                required:
+                - data
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ja/v2/sets:
+    get:
+      operationId: listJapaneseSets
+      summary: Search Japanese sets
+      parameters:
+      - $ref: '#/components/parameters/Query'
+      - $ref: '#/components/parameters/Page'
+      - $ref: '#/components/parameters/PageSize'
+      - $ref: '#/components/parameters/OrderBy'
+      - $ref: '#/components/parameters/Select'
+      responses:
+        '200':
+          description: A page of matching sets.
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Page'
+                - type: object
+                  properties:
+                    data:
+                      type: array
+                      items:
+                        anyOf:
+                        - $ref: '#/components/schemas/JapaneseSet'
+                        - $ref: '#/components/schemas/SelectedFields'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ja/v2/sets/{id}:
+    get:
+      operationId: getJapaneseSet
+      summary: Get one Japanese set
+      parameters:
+      - $ref: '#/components/parameters/JapaneseSetId'
+      - $ref: '#/components/parameters/Select'
+      responses:
+        '200':
+          description: The requested set.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    anyOf:
+                    - $ref: '#/components/schemas/JapaneseSet'
+                    - $ref: '#/components/schemas/SelectedFields'
+                required:
+                - data
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ja/v2/types:
+    get:
+      operationId: listJapaneseTypes
+      summary: List Japanese card types
+      responses:
+        '200':
+          description: The available card types.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StringList'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ja/v2/subtypes:
+    get:
+      operationId: listJapaneseSubtypes
+      summary: List Japanese card subtypes
+      responses:
+        '200':
+          description: The available card subtypes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StringList'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ja/v2/supertypes:
+    get:
+      operationId: listJapaneseSupertypes
+      summary: List Japanese card supertypes
+      responses:
+        '200':
+          description: The available card supertypes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StringList'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ja/v2/rarities:
+    get:
+      operationId: listJapaneseRarities
+      summary: List Japanese card rarities
+      responses:
+        '200':
+          description: The available card rarities.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StringList'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
 components:
   parameters:
     CardId:
@@ -227,6 +405,20 @@ components:
       in: path
       required: true
       description: The set ID, such as sv3.
+      schema:
+        type: string
+    JapaneseCardId:
+      name: id
+      in: path
+      required: true
+      description: The full card ID, such as SV3_ja-66. Capitals matter.
+      schema:
+        type: string
+    JapaneseSetId:
+      name: id
+      in: path
+      required: true
+      description: The set ID, such as SV3_ja. Capitals matter.
       schema:
         type: string
     Query:
@@ -603,6 +795,111 @@ components:
       - name
       - supertype
       - number
+      - images
+      - set
+    JapaneseSet:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/CardSet/properties/id'
+        name:
+          $ref: '#/components/schemas/CardSet/properties/name'
+        series:
+          $ref: '#/components/schemas/CardSet/properties/series'
+        printedTotal:
+          $ref: '#/components/schemas/CardSet/properties/printedTotal'
+        total:
+          $ref: '#/components/schemas/CardSet/properties/total'
+        releaseDate:
+          $ref: '#/components/schemas/CardSet/properties/releaseDate'
+        updatedAt:
+          $ref: '#/components/schemas/CardSet/properties/updatedAt'
+        legalities:
+          type: object
+          description: Always empty. Our source does not say what Japan allows.
+          properties: {}
+        images:
+          type: object
+          description: Empty when our source has no picture.
+          properties:
+            symbol:
+              type: string
+            logo:
+              type: string
+      required:
+      - id
+      - name
+      - series
+      - printedTotal
+      - total
+      - legalities
+      - releaseDate
+      - updatedAt
+      - images
+    JapaneseCard:
+      type: object
+      description: A card without prices. Names and texts are in Japanese. Types, subtypes, supertypes and rarities are in English, as in Card.
+      properties:
+        id:
+          $ref: '#/components/schemas/Card/properties/id'
+        name:
+          $ref: '#/components/schemas/Card/properties/name'
+        supertype:
+          $ref: '#/components/schemas/Card/properties/supertype'
+        subtypes:
+          $ref: '#/components/schemas/Card/properties/subtypes'
+        hp:
+          $ref: '#/components/schemas/Card/properties/hp'
+        types:
+          $ref: '#/components/schemas/Card/properties/types'
+        evolvesFrom:
+          $ref: '#/components/schemas/Card/properties/evolvesFrom'
+        rules:
+          $ref: '#/components/schemas/Card/properties/rules'
+        abilities:
+          $ref: '#/components/schemas/Card/properties/abilities'
+        attacks:
+          $ref: '#/components/schemas/Card/properties/attacks'
+        weaknesses:
+          $ref: '#/components/schemas/Card/properties/weaknesses'
+        resistances:
+          $ref: '#/components/schemas/Card/properties/resistances'
+        retreatCost:
+          $ref: '#/components/schemas/Card/properties/retreatCost'
+        convertedRetreatCost:
+          $ref: '#/components/schemas/Card/properties/convertedRetreatCost'
+        number:
+          $ref: '#/components/schemas/Card/properties/number'
+        artist:
+          $ref: '#/components/schemas/Card/properties/artist'
+        rarity:
+          $ref: '#/components/schemas/Card/properties/rarity'
+        flavorText:
+          $ref: '#/components/schemas/Card/properties/flavorText'
+        nationalPokedexNumbers:
+          $ref: '#/components/schemas/Card/properties/nationalPokedexNumbers'
+        regulationMark:
+          $ref: '#/components/schemas/Card/properties/regulationMark'
+        legalities:
+          type: object
+          description: Always empty. Our source does not say what Japan allows.
+          properties: {}
+        images:
+          type: object
+          description: Empty when our source has no picture.
+          properties:
+            small:
+              type: string
+            large:
+              type: string
+        set:
+          $ref: '#/components/schemas/JapaneseSet'
+      required:
+      - id
+      - name
+      - supertype
+      - number
+      - legalities
       - images
       - set
     SelectedFields:

@@ -141,6 +141,15 @@ test('a mistyped choice or address stops the server from starting', () => {
   for (const text of ['cards.example', 'cards.example:3000', 'localhost:3000', 'ftp://cards.example', 'https://']) assert.throws(() => address(text), /PUBLIC_URL must be a full web address, such as https:\/\/api.example.com, not/, text)
 })
 
+test('Japanese cards are served unless they are turned off', async (t) => {
+  const [on, off] = await Promise.all([start(t, { PRICES: 'off' }), start(t, { PRICES: 'off', JAPANESE: 'off' })])
+  const health = async (server: typeof on) => (await (await server.get('/health')).json() as any).japanese
+  assert.equal((await on.get('/ja/v2/cards/SV3_ja-66')).status, 200)
+  assert.ok((await health(on)).cards > 11_000)
+  assert.equal((await off.get('/ja/v2/cards/SV3_ja-66')).status, 404)
+  assert.equal(await health(off), null)
+})
+
 test('0 turns each limit off', async (t) => {
   const server = await start(t, { PRICES: 'Off', RATE_LIMIT: '9', MAX_VISITOR_MS: '0', MAX_SEARCH_MS: '0' })
   for (let i = 0; i < 2; i++) assert.equal((await server.get('/v2/cards?q=name:charizard')).status, 200)
