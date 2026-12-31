@@ -11,7 +11,9 @@ import { openHistory } from './history.ts'
 import { acceptsGzip, alreadyHas, etagOf } from './http.ts'
 import { addressOf, createLimiter, tooMany } from './limit.ts'
 import { loadJapanese, loadStore } from './load.ts'
+import { createMetrics, keepDays } from './metrics.ts'
 import { applyPrices } from './prices.ts'
+import { MAX_SEARCH_MS } from './query.ts'
 import { addressSetting, choiceSetting, numberSetting, pricesDir, secretSetting } from './settings.ts'
 
 const port = numberSetting('PORT', 3000)
@@ -20,6 +22,7 @@ const images = choiceSetting('IMAGE_SOURCE', ['original', 'tcgdex'], 'original')
 const refreshDaily = choiceSetting('PRICES', ['on', 'off'], 'on') === 'on'
 const keepHistory = choiceSetting('HISTORY', ['on', 'off'], 'off') === 'on'
 const serveJapanese = choiceSetting('JAPANESE', ['on', 'off'], 'on') === 'on'
+const metricsPort = process.env.METRICS_PORT?.trim() ? numberSetting('METRICS_PORT', 0) : undefined
 const HOUR = 60 * 60 * 1000
 
 const store = await loadStore(images)
@@ -30,9 +33,15 @@ applyPrices(store, prices, publicUrl)
 if (keepHistory) await mkdir(pricesDir, { recursive: true })
 const history = keepHistory ? openHistory(fileURLToPath(new URL('history.db', pricesDir))) : undefined
 
+const metrics = metricsPort === undefined ? undefined : createMetrics(process.env.VERSION || 'dev')
+const days = metrics && keepDays(metrics, new URL('usage/', pricesDir))
+await days?.load()
+
 /** Returns whether both shops updated. */
 async function refreshPrices(): Promise<boolean> {
-  const { prices: fresh, updated } = await downloadPrices(store.links, prices)
+  const started = performance.now()
+  const { prices: fresh, updated, ok } = await downloadPrices(store.links, prices)
+  for (const shop of ['tcgplayer', 'cardmarket'] as const) metrics?.pull({ shop, ok: ok[shop], seconds: (performance.now() - started) / 1000 })
   if (updated === 0) return false
   prices = fresh
   applyPrices(store, prices, publicUrl)
@@ -85,9 +94,18 @@ function read(incoming: IncomingMessage): Request | undefined {
 const compress = promisify(gzip)
 const server = createServer(async (incoming, outgoing) => {
   if (!(await takeTurn(incoming.socket, outgoing))) return
+  const arrived = performance.now()
   const request = read(incoming)
   const client = clientOf(incoming)
-  const limited = (!request || new URL(request.url).pathname !== '/health') && !skipsLimit(incoming)
+  const url = request && new URL(request.url)
+  const ourTest = skipsLimit(incoming)
+  const limited = url?.pathname !== '/health' && !ourTest
+  /** Our own tests are left out, or every release would look like a busy hour. */
+  const count = (status: number, nothingFound = false) => {
+    if (ourTest) return
+    const ms = performance.now() - arrived
+    metrics?.visit({ path: url?.pathname ?? '', status, ms, client, search: nothingFound ? url?.searchParams.get('q') : null, stopped: status === 400 && ms >= MAX_SEARCH_MS })
+  }
   const addLimit = (headers: Record<string, string>) => (limited ? Object.assign(headers, limiter.headers(client, headers['access-control-expose-headers'])) : headers)
   try {
     const wait = limited ? limiter.wait(client) : 0
@@ -109,8 +127,11 @@ const server = createServer(async (incoming, outgoing) => {
     if (unchanged) {
       delete headers['content-type']
       outgoing.writeHead(304, headers).end()
+      count(304)
       return
     }
+    // Only the empty answer is this short.
+    const nothingFound = response.status === 200 && body.length < 200 && body.includes('"totalCount":0')
     if (gzipped) {
       body = await compress(body)
       headers['content-encoding'] = 'gzip'
@@ -118,12 +139,14 @@ const server = createServer(async (incoming, outgoing) => {
     if (response.status !== 204) headers['content-length'] = String(body.length)
     outgoing.writeHead(response.status, headers)
     outgoing.end(incoming.method === 'HEAD' ? undefined : body)
+    count(response.status, nothingFound)
   } catch (error) {
     console.error(error)
     // Too late for another answer, so the visitor sees the connection close.
     if (outgoing.headersSent) { outgoing.destroy(); return }
     const response = failure(500)
     outgoing.writeHead(500, addLimit(Object.fromEntries(response.headers))).end(await response.text())
+    count(500)
   }
 })
 server.listen(port, () => {
@@ -131,6 +154,21 @@ server.listen(port, () => {
   if (japanese) console.log(`Serving ${japanese.cards.length} Japanese cards at /ja/v2`)
   console.log(`Serving ${store.cards.length} cards on port ${typeof address === 'object' ? address?.port : port}, public address ${publicUrl}`)
 })
+
+if (metrics && days) {
+  // A port of its own, so that the numbers stay private as long as nobody opens it to the internet.
+  const inside = createServer((incoming, outgoing) => {
+    if (incoming.url === '/usage') { outgoing.setHeader('Content-Type', 'application/json').end(JSON.stringify(metrics.today())); return }
+    if (incoming.url !== '/metrics') { outgoing.writeHead(404).end(); return }
+    const shop = (shopPrices: { updatedAt: string; products: object } | undefined) => ({ updatedAt: shopPrices?.updatedAt, count: Object.keys(shopPrices?.products ?? {}).length })
+    outgoing.setHeader('Content-Type', 'text/plain; version=0.0.4').end(metrics.text({ tcgplayer: shop(prices.tcgplayer), cardmarket: shop(prices.cardmarket) }))
+  })
+  inside.listen(metricsPort, () => {
+    const address = inside.address()
+    console.log(`Metrics on port ${typeof address === 'object' ? address?.port : metricsPort}`)
+  })
+  setInterval(() => void days.save(), 5 * 60 * 1000).unref()
+}
 
 if (refreshDaily) {
   const refresh = async (): Promise<void> => {
@@ -141,7 +179,8 @@ if (refreshDaily) {
 }
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.on(signal, () => {
-    server.close(() => process.exit(0))
+    const saved = days?.save()
+    server.close(async () => { await saved; process.exit(0) })
     setTimeout(() => process.exit(0), 5000).unref()
   })
 }

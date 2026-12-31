@@ -13,7 +13,7 @@ export const savedPrices = (): Promise<Prices> => readFile(priceFile, 'utf8').th
   return {}
 })
 
-export type Download = { prices: Prices; updated: number }
+export type Download = { prices: Prices; updated: number; ok: { tcgplayer: boolean; cardmarket: boolean } }
 /**
  * Each shop is independent: if one fails, the other still updates and the old prices stay.
  * `keepGuide` gets Cardmarket's whole file as soon as it is here, even when its prices are then refused.
@@ -35,6 +35,7 @@ export async function downloadPrices(links: Store['links'], old: Prices, keepGui
       tcgplayer: tcgplayer.status === 'fulfilled' ? tcgplayer.value : old.tcgplayer,
       cardmarket: cardmarket.status === 'fulfilled' ? cardmarket.value : old.cardmarket,
     },
+    ok: { tcgplayer: tcgplayer.status === 'fulfilled', cardmarket: cardmarket.status === 'fulfilled' },
     updated: [tcgplayer, cardmarket].filter(({ status }) => status === 'fulfilled').length,
   }
 }
