@@ -80,10 +80,12 @@ function read(incoming: IncomingMessage): Request | undefined {
 const compress = promisify(gzip)
 const server = createServer(async (incoming, outgoing) => {
   if (!(await takeTurn(incoming.socket, outgoing))) return
+  const request = read(incoming)
+  const client = clientOf(incoming)
+  const limited = !request || new URL(request.url).pathname !== '/health'
+  const addLimit = (headers: Record<string, string>) => (limited ? Object.assign(headers, limiter.headers(client, headers['access-control-expose-headers'])) : headers)
   try {
-    const request = read(incoming)
-    const client = clientOf(incoming)
-    const wait = request && new URL(request.url).pathname === '/health' ? 0 : limiter.wait(client)
+    const wait = limited ? limiter.wait(client) : 0
     let started = performance.now()
     const response = wait > 0 ? tooMany(wait) : request ? app(request) : failure(400)
     limiter.spend(client, performance.now() - started)
@@ -98,6 +100,7 @@ const server = createServer(async (incoming, outgoing) => {
     }
     const unchanged = headers.etag !== undefined && alreadyHas(incoming.headers['if-none-match'], headers.etag)
     limiter.spend(client, performance.now() - started)
+    addLimit(headers)
     if (unchanged) {
       delete headers['content-type']
       outgoing.writeHead(304, headers).end()
@@ -115,7 +118,7 @@ const server = createServer(async (incoming, outgoing) => {
     // Too late for another answer, so the visitor sees the connection close.
     if (outgoing.headersSent) { outgoing.destroy(); return }
     const response = failure(500)
-    outgoing.writeHead(500, Object.fromEntries(response.headers)).end(await response.text())
+    outgoing.writeHead(500, addLimit(Object.fromEntries(response.headers))).end(await response.text())
   }
 })
 server.listen(port, () => {

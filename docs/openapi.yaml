@@ -19,6 +19,13 @@ paths:
       - $ref: '#/components/parameters/Select'
       responses:
         '200':
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           description: A page of matching cards.
           content:
             application/json:
@@ -48,6 +55,13 @@ paths:
       - $ref: '#/components/parameters/Select'
       responses:
         '200':
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           description: The requested card.
           content:
             application/json:
@@ -76,6 +90,13 @@ paths:
       - $ref: '#/components/parameters/Days'
       responses:
         '200':
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           description: One price per day for each version of the card. Days without a price are left out.
           content:
             application/json:
@@ -106,6 +127,13 @@ paths:
       - $ref: '#/components/parameters/Select'
       responses:
         '200':
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           description: A page of matching sets.
           content:
             application/json:
@@ -135,6 +163,13 @@ paths:
       - $ref: '#/components/parameters/Select'
       responses:
         '200':
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           description: The requested set.
           content:
             application/json:
@@ -159,6 +194,13 @@ paths:
       summary: List card types
       responses:
         '200':
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           description: The available card types.
           content:
             application/json:
@@ -174,6 +216,13 @@ paths:
       summary: List card subtypes
       responses:
         '200':
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           description: The available card subtypes.
           content:
             application/json:
@@ -189,6 +238,13 @@ paths:
       summary: List card supertypes
       responses:
         '200':
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           description: The available card supertypes.
           content:
             application/json:
@@ -204,6 +260,13 @@ paths:
       summary: List card rarities
       responses:
         '200':
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           description: The available card rarities.
           content:
             application/json:
@@ -225,6 +288,13 @@ paths:
       - $ref: '#/components/parameters/Select'
       responses:
         '200':
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           description: A page of matching cards.
           content:
             application/json:
@@ -254,6 +324,13 @@ paths:
       - $ref: '#/components/parameters/Select'
       responses:
         '200':
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           description: The requested card.
           content:
             application/json:
@@ -284,6 +361,13 @@ paths:
       - $ref: '#/components/parameters/Select'
       responses:
         '200':
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           description: A page of matching sets.
           content:
             application/json:
@@ -313,6 +397,13 @@ paths:
       - $ref: '#/components/parameters/Select'
       responses:
         '200':
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           description: The requested set.
           content:
             application/json:
@@ -337,6 +428,13 @@ paths:
       summary: List Japanese card types
       responses:
         '200':
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           description: The available card types.
           content:
             application/json:
@@ -352,6 +450,13 @@ paths:
       summary: List Japanese card subtypes
       responses:
         '200':
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           description: The available card subtypes.
           content:
             application/json:
@@ -367,6 +472,13 @@ paths:
       summary: List Japanese card supertypes
       responses:
         '200':
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           description: The available card supertypes.
           content:
             application/json:
@@ -382,6 +494,13 @@ paths:
       summary: List Japanese card rarities
       responses:
         '200':
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           description: The available card rarities.
           content:
             application/json:
@@ -463,17 +582,54 @@ components:
       description: Comma-separated response fields. Use dot paths for nested fields, such as set.name.
       schema:
         type: string
+  headers:
+    RateLimit-Limit:
+      description: Requests allowed per minute. Only sent when rate limiting is enabled.
+      schema:
+        type: integer
+        minimum: 1
+    RateLimit-Remaining:
+      description: Requests left right now. Also 0 when the server time allowed per minute is used up. Only sent when rate limiting is enabled.
+      schema:
+        type: integer
+        minimum: 0
+    RateLimit-Reset:
+      description: Seconds until the full number of requests is available again. Only sent when rate limiting is enabled.
+      schema:
+        type: integer
+        minimum: 0
   responses:
     NotModified:
       description: The representation is unchanged when If-None-Match matches its ETag.
+      headers:
+        RateLimit-Limit:
+          $ref: '#/components/headers/RateLimit-Limit'
+        RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimit-Remaining'
+        RateLimit-Reset:
+          $ref: '#/components/headers/RateLimit-Reset'
     BadRequest:
       description: The query, page arguments, or sort fields are invalid.
+      headers:
+        RateLimit-Limit:
+          $ref: '#/components/headers/RateLimit-Limit'
+        RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimit-Remaining'
+        RateLimit-Reset:
+          $ref: '#/components/headers/RateLimit-Reset'
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
     NotFound:
       description: No item has the requested ID.
+      headers:
+        RateLimit-Limit:
+          $ref: '#/components/headers/RateLimit-Limit'
+        RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimit-Remaining'
+        RateLimit-Reset:
+          $ref: '#/components/headers/RateLimit-Reset'
       content:
         application/json:
           schema:
@@ -485,6 +641,12 @@ components:
           schema:
             $ref: '#/components/schemas/Error'
       headers:
+        RateLimit-Limit:
+          $ref: '#/components/headers/RateLimit-Limit'
+        RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimit-Remaining'
+        RateLimit-Reset:
+          $ref: '#/components/headers/RateLimit-Reset'
         Retry-After:
           description: Seconds to wait before retrying.
           schema:

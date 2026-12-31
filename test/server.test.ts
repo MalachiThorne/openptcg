@@ -210,6 +210,47 @@ test('the request limit is per visitor and never blocks health checks', async (t
   for (const path of ['/v2/types?x=/health', '/v2/cards/health', '/v2/cards/x/health']) assert.equal((await from('203.0.113.1', path)).status, 429, path)
 })
 
+const LIMIT_HEADERS = ['ratelimit-limit', 'ratelimit-remaining', 'ratelimit-reset', 'access-control-expose-headers']
+
+test('every limited answer says how many requests are left', async (t) => {
+  const server = await start(t, { PRICES: 'off', RATE_LIMIT: '4', MAX_VISITOR_MS: '0' })
+  const names = 'RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset'
+  const check = (response: Response, status: number, remaining: string, exposed = names) => {
+    assert.equal(response.status, status)
+    assert.deepEqual(['ratelimit-limit', 'ratelimit-remaining', 'access-control-expose-headers'].map((name) => response.headers.get(name)), ['4', remaining, exposed])
+    const reset = Number(response.headers.get('ratelimit-reset'))
+    assert.ok(reset > 0 && reset <= 60, `reset is ${reset}`)
+  }
+  const first = await server.get('/v2/types')
+  check(first, 200, '3')
+  check(await server.get('/v2/types', { headers: { 'If-None-Match': first.headers.get('etag')! } }), 304, '2')
+  check(await server.get('/v1/cards?pageSize=1'), 200, '1', `Page-Size, Count, Total-Count, ${names}`)
+  check(await server.get('/v2/cards/none'), 404, '0')
+  for (let i = 0; i < 2; i++) check(await server.get('/v2/types'), 429, '0')
+  const health = await server.get('/health')
+  assert.equal(health.status, 200)
+  assert.deepEqual(LIMIT_HEADERS.map((name) => health.headers.get(name)), [null, null, null, null])
+})
+
+test('without a request limit no answer mentions one', async (t) => {
+  const server = await start(t, { PRICES: 'off', RATE_LIMIT: '0' })
+  const response = await server.get('/v2/types')
+  assert.deepEqual(LIMIT_HEADERS.map((name) => response.headers.get(name)), [null, null, null, null])
+})
+
+test('no requests are left once the time is used up, and all are back after the minute', () => {
+  let time = 0
+  const limiter = createLimiter(5, 1000, () => time)
+  const left = () => { const headers = limiter.headers('203.0.113.1'); return [headers['ratelimit-remaining'], headers['ratelimit-reset']] }
+  limiter.wait('203.0.113.1')
+  assert.deepEqual(left(), ['4', '60'])
+  time = 20_500
+  limiter.spend('203.0.113.1', 1000)
+  assert.deepEqual(left(), ['0', '40'])
+  time = 60_000
+  assert.deepEqual(left(), ['5', '0'])
+})
+
 test('the request limit resets each minute and groups an IPv6 network', () => {
   let time = 0
   const { wait: limit } = createLimiter(1, 1000, () => time)
