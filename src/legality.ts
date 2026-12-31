@@ -15,8 +15,12 @@ const basicEnergy = (card: RawCard) => card.supertype === 'Energy' && (card.subt
 const sameCard = (card: RawCard) =>
   card.supertype === 'Pokémon' ? JSON.stringify([card.name, card.hp, card.abilities?.map((a) => [a.name, a.text]), card.attacks?.map((a) => [a.name, a.cost ?? [], a.damage ?? '', a.text ?? ''])]) : card.name
 
+export type Format = { card: (card: RawCard) => boolean; set: (cards: RawCard[]) => boolean }
+/** For Japanese cards: Japan has its own rotation, and our source does not say what it allows. */
+export const unknownFormat = (): Format => ({ card: () => false, set: () => false })
+
 /** The source data stopped following the Standard rotation in 2024, so it is worked out here instead. */
-export function standardFormat(cards: Iterable<RawCard>): { card: (card: RawCard) => boolean; set: (cards: RawCard[]) => boolean } {
+export function standardFormat(cards: Iterable<RawCard>): Format {
   const reprinted = new Set<string>()
   for (const card of cards) if (marked(card)) reprinted.add(sameCard(card))
   const legal = (card: RawCard) => marked(card) || basicEnergy(card) || reprinted.has(sameCard(card))

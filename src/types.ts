@@ -10,7 +10,8 @@ export type CardSet = {
   ptcgoCode?: string
   releaseDate: string
   updatedAt: string
-  images: { symbol: string; logo: string }
+  /** Some Japanese sets have none. */
+  images: { symbol?: string; logo?: string }
 }
 
 export type TcgPrice = { low: number | null; mid: number | null; high: number | null; market: number | null; directLow: number | null }
@@ -42,7 +43,8 @@ export type RawCard = {
   nationalPokedexNumbers?: number[]
   legalities?: Legalities
   regulationMark?: string
-  images: { small: string; large?: string }
+  /** Many Japanese cards have none. */
+  images: { small?: string; large?: string }
 }
 
 export type Card = RawCard & {

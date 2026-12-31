@@ -25,6 +25,9 @@ const checks: Record<string, () => Promise<void>> = {
   'a search': async () => assert.ok((await json('/v2/cards?q=name:charizard%20set.id:base1')).totalCount === 1),
   'sets': async () => assert.ok((await json('/v2/sets')).totalCount >= 190),
   'version 1': async () => assert.equal((await json('/v1/cards/base1-4')).card.name, 'Charizard'),
+  'a Japanese card': async () => {
+    if ((await json('/health')).japanese) assert.equal((await json('/ja/v2/cards/SV3_ja-66')).data.name, 'リザードンex')
+  },
   'an unknown card': async () => assert.equal((await get('/v2/cards/none')).status, 404),
   'a broken search': async () => assert.equal((await get('/v2/cards?q=name:(')).status, 400),
   'use from a web page': async () => assert.equal((await get('/v2/types')).headers.get('access-control-allow-origin'), '*'),

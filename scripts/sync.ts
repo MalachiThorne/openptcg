@@ -4,11 +4,11 @@
  * Usage: node scripts/sync.ts <path to a clone of https://github.com/tcgdex/cards-database> [folder to keep the shops' lists in]
  * Safe to run again: files are rebuilt from scratch, so cards improve when TCGdex does.
  */
-import { mkdir, readdir, rm, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { loadCards } from '../src/load.ts'
 import type { CardSet, PriceLink, RawCard } from '../src/types.ts'
 import { convertCard, learnPrints, learnSpecies } from './convert.ts'
+import { replaceFiles } from './folder.ts'
 import { link } from './links.ts'
 import { KIT_SERIES, MISSING, OFFICIAL, ourId, SET_FACTS, SHOP_SETS, SKIP_TCGDEX } from './sets.ts'
 import { nameKey, numberKey, tcgplayerGroup } from './shops.ts'
@@ -115,9 +115,6 @@ if (import.meta.main) {
     console.log(`- **${set.name}** (\`${set.id}\`): ${cards.length} cards, a new set from TCGplayer.`)
   }
 
-  const folder = new URL('../imported/', import.meta.url)
-  await mkdir(folder, { recursive: true })
-  for (const [name, text] of files) await writeFile(new URL(name, folder), text)
-  for (const name of await readdir(folder)) if (name.endsWith('.json') && !files.has(name)) await rm(new URL(name, folder))
+  await replaceFiles(new URL('../imported/', import.meta.url), files)
   console.log(`\n${added} cards come from TCGdex and TCGplayer.`)
 }

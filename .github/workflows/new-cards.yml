@@ -28,7 +28,7 @@ jobs:
         run: npm run --silent check-pictures -- --all | tee -a report.md
       - run: npm test
       - uses: actions/upload-artifact@v4
-        with: { name: cards, path: "imported/*.json\nmapping/*.json\nreport.md", retention-days: 7 }
+        with: { name: cards, path: "imported/*.json\nimported/ja/*.json\nmapping/*.json\nreport.md", retention-days: 7 }
   # Can write, so it runs no project code: it only copies JSON files into a fresh checkout.
   publish:
     needs: build
@@ -46,11 +46,11 @@ jobs:
           REPO: ${{ github.repository }}
           CARDS: ${{ runner.temp }}/cards
         run: |
-          rm -f imported/*.json
-          for folder in imported mapping; do
+          rm -f imported/*.json imported/ja/*.json
+          for folder in imported imported/ja mapping; do
             find "$CARDS/$folder" -maxdepth 1 -type f -name '*.json' -exec cp -t "$folder" {} +
           done
-          jq empty imported/*.json mapping/*.json
+          jq empty imported/*.json imported/ja/*.json mapping/*.json
           git add imported mapping
           if git diff --cached --quiet; then echo 'No new cards.'; exit 0; fi
           bot='41898282+github-actions[bot]@users.noreply.github.com'
