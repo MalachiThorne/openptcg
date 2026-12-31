@@ -35,6 +35,7 @@ docker run -p 3000:3000 -v openptcg-data:/app/data -v openptcg-prices:/app/price
 | `RATE_LIMIT` | `0` | Requests allowed per minute from one address. `0` means no limit. Over that, the answer is a 429 with `Retry-After`. Every answer except `/health` then [says how much is left](#request-limit) |
 | `CLIENT_IP_HEADER` | none | The header your proxy puts the visitor's address in, such as `X-Forwarded-For` or `CF-Connecting-IP`. Set it when you use `RATE_LIMIT` behind a proxy, and only then, because visitors can fake it otherwise |
 | `MAX_VISITOR_MS` | `5000` | With `RATE_LIMIT` on, how much of the server's time one address may use per minute, so that a few slow searches cannot hold up everybody else. An ordinary name search takes about 10, and downloading every card about 1000. `0` turns this limit off |
+| `SKIP_LIMIT_KEY` | none | A secret of at least 32 characters. Requests that send it in the header `X-Skip-Limit-Key` are not limited. For your own tests of a public server: keep it out of apps |
 | `MAX_SEARCH_MS` | `1000` | A search that runs longer gets a 400, so that one search cannot hold up everybody else. `0` turns this limit off |
 | `DATA_SOURCE` | GitHub | Another address to download the card data from, such as your own copy of the source repository |
 | `PRICES_DIR` | `data` | Where the last prices are kept, so a restart has prices straight away |

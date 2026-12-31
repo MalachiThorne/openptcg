@@ -20,6 +20,7 @@ bash deploy/oracle/create.sh api.example.com ~/.ssh/openptcg.pub
 
 - It prints an address. Add the DNS record it asks for. The certificate follows by itself.
 - **"No free server left right now"** is common. Run it again later. It continues where it stopped, and never makes a second server.
+- To test every release completely, put `SKIP_LIMIT_KEY=<your secret>` in front of the command. [Set up a host](../README.md#set-up-a-host) explains it.
 - To use your own copy of the image, change its address in `server.yaml` first.
 
 The server runs the image tagged `live` and looks for a new one every minute, so it needs no deploy hook. It starts with the first release: do step 4 of [Set up a host](../README.md#set-up-a-host), then run **Actions → Release**.

@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Creates a free server on Oracle Cloud that runs openptcg. Running it again continues where it stopped, and never makes a second server.
 # Usage: bash deploy/oracle/create.sh <domain> <file with your public SSH key>
-# Optional: CPUS (1) and MEMORY in GB (2). See README.md in this folder before you raise them.
+# Optional: CPUS (1) and MEMORY in GB (2), see README.md in this folder before you raise them. SKIP_LIMIT_KEY, for testing every release completely.
 set -euo pipefail
 domain="${1:?Give the domain, such as api.example.com}" key="${2:?Give the file with your public SSH key}"
-cpus="${CPUS:-1}" memory="${MEMORY:-2}" name=openptcg
+cpus="${CPUS:-1}" memory="${MEMORY:-2}" skip_key="${SKIP_LIMIT_KEY:-}" name=openptcg
 [[ "$domain" =~ ^[a-z0-9.-]+$ ]] || { echo "Not a domain: $domain"; exit 1; }
 [[ "$cpus" =~ ^[12]$ && "$memory" =~ ^([1-9]|1[0-2])$ ]] || { echo 'Only 1 or 2 CPUs and 1 to 12 GB of memory are free.'; exit 1; }
+[[ "$skip_key" =~ ^([A-Za-z0-9]{32,})?$ ]] || { echo "SKIP_LIMIT_KEY must be at least 32 letters and numbers."; exit 1; }
 [[ "$(cat "$key")" =~ ^(ssh|ecdsa)- ]] || { echo "Not a public SSH key: $key"; exit 1; }
 
 # The first match's ID, or nothing.
@@ -37,7 +38,9 @@ if [ -z "$server" ]; then
   [ -n "$image" ] || { echo 'Oracle offers no Ubuntu 24.04 image for this kind of server.'; exit 1; }
   setup="$(mktemp)" errors="$(mktemp)"
   trap 'rm -f "$setup" "$errors"' EXIT
-  sed "s/DOMAIN_HERE/$domain/g" "$(dirname "$0")/server.yaml" > "$setup"
+  settings="$(<"$(dirname "$0")/server.yaml")"
+  settings="${settings//SKIP_LIMIT_KEY_HERE/$skip_key}"
+  echo "${settings//DOMAIN_HERE/$domain}" > "$setup"
 
   for place in $(ask iam availability-domain list --query 'join(`" "`, data[].name)'); do
     echo "Asking for a server in $place."

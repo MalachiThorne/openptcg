@@ -1,4 +1,5 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
+import { createHash, timingSafeEqual } from 'node:crypto'
 import { mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import type { Socket } from 'node:net'
@@ -11,7 +12,7 @@ import { acceptsGzip, alreadyHas, etagOf } from './http.ts'
 import { addressOf, createLimiter, tooMany } from './limit.ts'
 import { loadJapanese, loadStore } from './load.ts'
 import { applyPrices } from './prices.ts'
-import { addressSetting, choiceSetting, numberSetting, pricesDir } from './settings.ts'
+import { addressSetting, choiceSetting, numberSetting, pricesDir, secretSetting } from './settings.ts'
 
 const port = numberSetting('PORT', 3000)
 const publicUrl = addressSetting('PUBLIC_URL', `http://localhost:${port}`)
@@ -43,6 +44,10 @@ async function refreshPrices(): Promise<boolean> {
 
 const app = createApp(() => store, history, japanese)
 const limiter = createLimiter(numberSetting('RATE_LIMIT', 0), numberSetting('MAX_VISITOR_MS', 5000))
+const skipKey = secretSetting('SKIP_LIMIT_KEY')
+const digest = (text: string) => createHash('sha256').update(text).digest()
+/** Our own tests of a live server make more requests than a visitor may. Compared in constant time, so the key cannot be guessed letter by letter. */
+const skipsLimit = (incoming: IncomingMessage) => skipKey !== undefined && timingSafeEqual(digest(String(incoming.headers['x-skip-limit-key'] ?? '')), digest(skipKey))
 const ipHeader = process.env.CLIENT_IP_HEADER?.toLowerCase()
 /** Behind a proxy every connection comes from the proxy, so the visitor's address is read from the header it sets. */
 function clientOf(incoming: IncomingMessage): string {
@@ -82,7 +87,7 @@ const server = createServer(async (incoming, outgoing) => {
   if (!(await takeTurn(incoming.socket, outgoing))) return
   const request = read(incoming)
   const client = clientOf(incoming)
-  const limited = !request || new URL(request.url).pathname !== '/health'
+  const limited = (!request || new URL(request.url).pathname !== '/health') && !skipsLimit(incoming)
   const addLimit = (headers: Record<string, string>) => (limited ? Object.assign(headers, limiter.headers(client, headers['access-control-expose-headers'])) : headers)
   try {
     const wait = limited ? limiter.wait(client) : 0

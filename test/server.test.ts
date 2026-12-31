@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { acceptsGzip } from '../src/http.ts'
 import { addressOf, createLimiter } from '../src/limit.ts'
 import { acceptPrices } from '../src/prices.ts'
-import { addressSetting, choiceSetting, numberSetting } from '../src/settings.ts'
+import { addressSetting, choiceSetting, numberSetting, secretSetting } from '../src/settings.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const fake = new URL('fixtures/fake-shops.mjs', import.meta.url).href
@@ -230,6 +230,22 @@ test('every limited answer says how many requests are left', async (t) => {
   const health = await server.get('/health')
   assert.equal(health.status, 200)
   assert.deepEqual(LIMIT_HEADERS.map((name) => health.headers.get(name)), [null, null, null, null])
+})
+
+test('only the right key skips the limit', async (t) => {
+  const key = 'k'.repeat(32)
+  const server = await start(t, { PRICES: 'off', RATE_LIMIT: '1', SKIP_LIMIT_KEY: key })
+  const send = (value: string) => server.get('/v2/types', { headers: { 'X-Skip-Limit-Key': value } })
+  for (let i = 0; i < 3; i++) {
+    const answer = await send(key)
+    assert.equal(answer.status, 200)
+    assert.equal(answer.headers.get('ratelimit-limit'), null)
+  }
+  assert.equal((await send('wrong')).headers.get('ratelimit-remaining'), '0')
+  for (const wrong of ['wrong', '', key + 'k']) assert.equal((await send(wrong)).status, 429)
+  const without = await start(t, { PRICES: 'off', RATE_LIMIT: '1', SKIP_LIMIT_KEY: '' })
+  assert.deepEqual([(await without.get('/v2/types', { headers: { 'X-Skip-Limit-Key': '' } })).status, (await without.get('/v2/types', { headers: { 'X-Skip-Limit-Key': '' } })).status], [200, 429])
+  assert.throws(() => secretSetting('SKIP_LIMIT_KEY', { SKIP_LIMIT_KEY: 'short' }), /at least 32 characters$/)
 })
 
 test('without a request limit no answer mentions one', async (t) => {

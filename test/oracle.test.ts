@@ -42,6 +42,13 @@ async function setUp(t: TestContext) {
   }
 }
 
+test('passes the key for the tests to the server, and refuses a weak one', { skip }, async (t) => {
+  const { create, read } = await setUp(t)
+  assert.equal(create({ SKIP_LIMIT_KEY: 'short' }).status, 1)
+  assert.equal(create({ SKIP_LIMIT_KEY: 'k'.repeat(32) }).status, 0)
+  assert.match(await read('setup'), /SKIP_LIMIT_KEY: "k{32}"\n/)
+})
+
 test('creates one server, and running it again does not make a second', { skip }, async (t) => {
   const { create, read, launches } = await setUp(t)
   const first = create()
@@ -50,6 +57,7 @@ test('creates one server, and running it again does not make a second', { skip }
   assert.match((await launches())[0]!, /VM\.Standard\.A1\.Flex.*"ocpus":1,"memoryInGBs":2/)
   const setup = await read('setup')
   assert.match(setup, /PUBLIC_URL: https:\/\/api\.example\.com\n/)
+  assert.match(setup, /SKIP_LIMIT_KEY: ""\n/)
   assert.doesNotMatch(setup, /: https:\/\/DOMAIN_HERE|^ +DOMAIN_HERE/m)
   assert.equal(create().status, 0)
   assert.equal((await launches()).length, 1)
