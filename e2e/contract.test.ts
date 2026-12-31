@@ -33,6 +33,7 @@ const EXAMPLES: Record<string, { path: string; check: (body: any) => void }> = {
   '/v2/cards': { path: '/v2/cards?pageSize=1', check: (body) => check('Page', body, 'a page of cards') },
   '/v2/sets': { path: '/v2/sets?pageSize=1', check: (body) => check('Page', body, 'a page of sets') },
   '/v2/cards/{id}': { path: '/v2/cards/base1-4', check: (body) => check('Card', body.data, 'base1-4') },
+  '/v2/cards/{id}/prices': { path: '/v2/cards/sv3-125/prices', check: (body) => { check('PastPrices', body.data, 'past prices'); assert.ok(Object.keys(body.data.tcgplayer.prices).length > 0) } },
   '/v2/sets/{id}': { path: '/v2/sets/base1', check: (body) => check('CardSet', body.data, 'base1') },
   ...Object.fromEntries(['types', 'subtypes', 'supertypes', 'rarities'].map((name) => [`/v2/${name}`, {
     path: `/v2/${name}`,
@@ -40,7 +41,8 @@ const EXAMPLES: Record<string, { path: string; check: (body: any) => void }> = {
   }])),
 }
 for (const path of Object.keys(api.paths)) {
-  test(`${path} answers as described`, async () => {
+  test(`${path} answers as described`, async (t) => {
+    if (path.endsWith('/prices') && !(await json('/health')).history) return t.skip('this server keeps no price history')
     const example = EXAMPLES[path]
     assert.ok(example, `${path} is in docs/openapi.yaml but has no example in this file`)
     example.check(await json(example.path))

@@ -66,6 +66,34 @@ paths:
           $ref: '#/components/responses/NotFound'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+  /v2/cards/{id}/prices:
+    get:
+      operationId: getCardPrices
+      summary: Get past prices of one card
+      description: Only on servers that keep a price history. Others answer 404. /health says "history" true or false.
+      parameters:
+      - $ref: '#/components/parameters/CardId'
+      - $ref: '#/components/parameters/Days'
+      responses:
+        '200':
+          description: One price per day for each version of the card. Days without a price are left out.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/PastPrices'
+                required:
+                - data
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
   /v2/sets:
     get:
       operationId: listSets
@@ -207,6 +235,14 @@ components:
       description: Search expression. Omit it or use * to match every item.
       schema:
         type: string
+    Days:
+      name: days
+      in: query
+      description: How many days back, today included. Values over 3660 are capped at 3660.
+      schema:
+        type: integer
+        minimum: 1
+        default: 90
     Page:
       name: page
       in: query
@@ -377,6 +413,51 @@ components:
       - url
       - updatedAt
       - prices
+    PastShopPrices:
+      type: object
+      properties:
+        currency:
+          type: string
+        prices:
+          type: object
+          description: TCGplayer's market price for each version of the card, such as holofoil. For Cardmarket, trendPrice and reverseHoloTrend.
+          additionalProperties:
+            type: array
+            items:
+              type: object
+              properties:
+                date:
+                  type: string
+                  description: Date in YYYY/MM/DD format.
+                price:
+                  type: number
+              required:
+              - date
+              - price
+      required:
+      - currency
+      - prices
+    PastPrices:
+      type: object
+      properties:
+        id:
+          type: string
+        from:
+          type: string
+          description: First day, in YYYY/MM/DD format.
+        to:
+          type: string
+          description: Last day, in YYYY/MM/DD format.
+        tcgplayer:
+          $ref: '#/components/schemas/PastShopPrices'
+        cardmarket:
+          $ref: '#/components/schemas/PastShopPrices'
+      required:
+      - id
+      - from
+      - to
+      - tcgplayer
+      - cardmarket
     Card:
       type: object
       properties:

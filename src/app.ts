@@ -1,5 +1,6 @@
 /** The HTTP API as a plain Request -> Response function. The network work is in server.ts. */
 import { compile, filterWithinLimit, parseQuery, QueryError, valuesAt } from './query.ts'
+import type { History } from './history.ts'
 import { shopUrl } from './prices.ts'
 import { compare, digits, type Store } from './store.ts'
 import { handleV1 } from './v1.ts'
@@ -13,6 +14,7 @@ const MESSAGES: Record<number, string> = {
 }
 const CORS = { 'Access-Control-Allow-Origin': '*' }
 export const MAX_PAGE_SIZE = 250
+const MAX_HISTORY_DAYS = 3660
 const MAX_SORT_FIELDS = 10
 
 export function json(body: unknown, status = 200, headers: Record<string, string> = {}): Response {
@@ -93,16 +95,29 @@ function one(item: object | undefined, params: URLSearchParams): Response {
   return json({ data: fields.length ? project(item, fields) : item })
 }
 
+/** The prices of one card over the last days, for a chart. */
+function pastPrices(store: Store, history: History, id: string, params: URLSearchParams): Response {
+  if (!store.cardById.has(id)) return failure(404)
+  const days = Math.min(positive(params.get('days'), 90), MAX_HISTORY_DAYS)
+  const date = (back: number) => new Date(Date.now() - back * 24 * 60 * 60 * 1000).toISOString().slice(0, 10).replaceAll('-', '/')
+  const from = date(days - 1), to = date(0), link = store.links[id]
+  const shop = (name: 'tcgplayer' | 'cardmarket', currency: string, product: number | undefined) => ({ currency, prices: product === undefined ? {} : history.read(name, product, from, to) })
+  const cardmarket = shop('cardmarket', 'EUR', link?.cm)
+  // As with today's prices: Cardmarket also lists a "reverse holo" price for cards that were never printed that way.
+  if (link?.reverse !== 1) delete cardmarket.prices.reverseHoloTrend
+  return json({ data: { id, from, to, tcgplayer: shop('tcgplayer', 'USD', link?.tp), cardmarket } })
+}
+
 const STALE_AFTER = 3 * 24 * 60 * 60 * 1000
-function health(store: Store): Response {
+function health(store: Store, history: boolean): Response {
   const shop = (key: 'tcgplayer' | 'cardmarket') => {
     const updatedAt = store.cards.find((card) => card[key])?.[key]?.updatedAt ?? null
     return { updatedAt, stale: updatedAt === null || Date.now() - Date.parse(`${updatedAt.replaceAll('/', '-')}T00:00:00Z`) > STALE_AFTER }
   }
-  return json({ ok: true, version: process.env.VERSION || 'dev', sets: store.sets.length, cards: store.cards.length, prices: { tcgplayer: shop('tcgplayer'), cardmarket: shop('cardmarket') } }, 200, { 'Cache-Control': 'no-store' })
+  return json({ ok: true, version: process.env.VERSION || 'dev', sets: store.sets.length, cards: store.cards.length, history, prices: { tcgplayer: shop('tcgplayer'), cardmarket: shop('cardmarket') } }, 200, { 'Cache-Control': 'no-store' })
 }
 
-export function createApp(getStore: () => Store): (request: Request) => Response {
+export function createApp(getStore: () => Store, history?: History): (request: Request) => Response {
   return (request) => {
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: { ...CORS, 'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS', 'Access-Control-Allow-Headers': request.headers.get('Access-Control-Request-Headers') ?? 'X-Api-Key, Content-Type', 'Access-Control-Max-Age': '86400' } })
@@ -111,8 +126,9 @@ export function createApp(getStore: () => Store): (request: Request) => Response
     try {
       const store = getStore()
       const url = new URL(request.url)
-      const [version, resource, id, extra] = url.pathname.split('/').filter(Boolean).map(decodeURIComponent)
-      if (version === 'health') return health(store)
+      const [version, resource, id, extra, ...rest] = url.pathname.split('/').filter(Boolean).map(decodeURIComponent)
+      if (version === 'health') return health(store, history !== undefined)
+      if (history && version === 'v2' && resource === 'cards' && extra === 'prices' && rest.length === 0) return pastPrices(store, history, id!, url.searchParams)
       if (extra !== undefined) return failure(404)
       if (version === 'prices' && resource && id) {
         const target = shopUrl(store, resource, id)

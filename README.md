@@ -38,6 +38,7 @@ docker run -p 3000:3000 -v openptcg-data:/app/data -v openptcg-prices:/app/price
 | `MAX_SEARCH_MS` | `1000` | A search that runs longer gets a 400, so that one search cannot hold up everybody else. `0` turns this limit off |
 | `DATA_SOURCE` | GitHub | Another address to download the card data from, such as your own copy of the source repository |
 | `PRICES_DIR` | `data` | Where the last prices are kept, so a restart has prices straight away |
+| `HISTORY` | `off` | `on` saves each day's prices in `history.db` in `PRICES_DIR`, about 6 MB a month, and serves them at `/v2/cards/<id>/prices` |
 
 The server does not start when it cannot understand a setting, and says which one. Upper and lower case do not matter in `on`, `off`, `original` and `tcgdex`.
 
@@ -86,6 +87,14 @@ npm run update-cards
 A GitHub workflow does this every Monday. When something changes, it puts the result on a branch and opens an issue, and a person checks it before it reaches `main`. Servers get new cards when they update to the new version.
 
 To set how a set is named or to leave one out, edit `scripts/sets.ts`. To fix a card, use `corrections/`. Files in `imported/` are written again each time.
+
+## Price history
+
+With `HISTORY=on`, the server keeps one price per card and day: TCGplayer's market price and Cardmarket's trend. `/v2/cards/sv3-125/prices?days=90` returns them for a chart. The original API had nothing like this.
+
+The history starts on the day you turn it on. `npm run backfill-prices` adds TCGplayer's prices since February 8, 2024, from [tcgcsv.com's archive](https://tcgcsv.com/docs#usage-guidelines). That is about 3 GB from a site one person pays for, so run it once, keep the files, and only if you need the past. It needs 7-Zip and about 9 hours.
+
+Past prices belong to TCGplayer and Cardmarket. Check their terms before you publish a history or build something paid on it.
 
 ## Where the data comes from
 

@@ -18,7 +18,7 @@ if (!address) {
   const links = JSON.parse(await readFile(join(root, 'mapping/links.json'), 'utf8')) as Record<string, { cm?: number }>
   const server = spawn(process.execPath, ['--import', new URL('../test/fixtures/fake-shops.mjs', import.meta.url).href, 'src/server.ts'], {
     cwd: root, stdio: ['ignore', 'pipe', 'inherit'],
-    env: { ...process.env, PORT: '0', PRICES: 'on', RATE_LIMIT: '0', MAX_VISITOR_MS: '0', PRICES_DIR: folder, FAKE_SHOPS: 'good', FAKE_CARDMARKET: JSON.stringify([{ idProduct: links['sv3-125']!.cm, avg: 7, low: 1, trend: 5 }]) },
+    env: { ...process.env, PORT: '0', PRICES: 'on', HISTORY: 'on', RATE_LIMIT: '0', MAX_VISITOR_MS: '0', PRICES_DIR: folder, FAKE_SHOPS: 'good', FAKE_CARDMARKET: JSON.stringify([{ idProduct: links['sv3-125']!.cm, avg: 7, low: 1, trend: 5 }]) },
   })
   const closed = new Promise((resolve) => server.once('exit', resolve))
   stop = async () => { server.kill(); await closed; await rm(folder, { recursive: true, force: true }) }

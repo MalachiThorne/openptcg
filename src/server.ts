@@ -1,9 +1,11 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
 import type { Socket } from 'node:net'
 import { promisify } from 'node:util'
 import { gzip } from 'node:zlib'
 import { createApp, failure } from './app.ts'
+import { openHistory } from './history.ts'
 import { acceptsGzip, alreadyHas, etagOf } from './http.ts'
 import { addressOf, createLimiter, tooMany } from './limit.ts'
 import { loadStore } from './load.ts'
@@ -14,6 +16,7 @@ const port = numberSetting('PORT', 3000)
 const publicUrl = addressSetting('PUBLIC_URL', `http://localhost:${port}`)
 const images = choiceSetting('IMAGE_SOURCE', ['original', 'tcgdex'], 'original')
 const downloadPrices = choiceSetting('PRICES', ['on', 'off'], 'on') === 'on'
+const keepHistory = choiceSetting('HISTORY', ['on', 'off'], 'off') === 'on'
 const priceFile = new URL('prices.json', pricesDir)
 const HOUR = 60 * 60 * 1000
 
@@ -23,6 +26,9 @@ let prices: Prices = await readFile(priceFile, 'utf8').then(readSaved).catch((er
   return {}
 })
 applyPrices(store, prices, publicUrl)
+
+if (keepHistory) await mkdir(pricesDir, { recursive: true })
+const history = keepHistory ? openHistory(fileURLToPath(new URL('history.db', pricesDir))) : undefined
 
 /** Returns whether both shops updated. Each is independent: if one fails, the other still updates and the old prices stay. */
 async function refreshPrices(): Promise<boolean> {
@@ -46,10 +52,12 @@ async function refreshPrices(): Promise<boolean> {
   await writeFile(temporary, JSON.stringify(prices))
   await rename(temporary, priceFile)
   console.log(`Prices updated: TCGplayer ${prices.tcgplayer?.updatedAt ?? 'none'}, Cardmarket ${prices.cardmarket?.updatedAt ?? 'none'}`)
+  // A full disk must not stop the prices themselves.
+  await history?.saveToday(prices).catch((error) => console.error('Price history was not saved:', error))
   return updated === 2
 }
 
-const app = createApp(() => store)
+const app = createApp(() => store, history)
 const limiter = createLimiter(numberSetting('RATE_LIMIT', 0), numberSetting('MAX_VISITOR_MS', 5000))
 const ipHeader = process.env.CLIENT_IP_HEADER?.toLowerCase()
 /** Behind a proxy every connection comes from the proxy, so the visitor's address is read from the header it sets. */
