@@ -1,0 +1,44 @@
+// Collects the API's and the server's numbers once a minute and sends them to Grafana.
+logging { level = "warn" }
+
+prometheus.exporter.unix "server" {
+  rootfs_path    = "/host"
+  procfs_path    = "/host/proc"
+  sysfs_path     = "/host/sys"
+  set_collectors = ["cpu", "filesystem", "loadavg", "meminfo", "netdev", "stat", "uname"]
+  filesystem { mount_points_exclude = "^/(dev|proc|sys|run|snap|boot|var/lib/(docker|containerd))($|/)" }
+  netdev { device_exclude = "^(lo|docker|br-|veth).*" }
+}
+
+prometheus.scrape "api" {
+  targets         = [{ "__address__" = "127.0.0.1:9464", "instance" = "openptcg" }]
+  job_name        = "openptcg"
+  scrape_interval = "60s"
+  forward_to      = [prometheus.remote_write.grafana.receiver]
+}
+
+prometheus.scrape "server" {
+  targets         = prometheus.exporter.unix.server.targets
+  job_name        = "server"
+  scrape_interval = "60s"
+  forward_to      = [prometheus.relabel.server.receiver]
+}
+
+// The container's own name changes with every start, and each new name would begin new charts.
+prometheus.relabel "server" {
+  rule {
+    target_label = "instance"
+    replacement  = "openptcg"
+  }
+  forward_to = [prometheus.remote_write.grafana.receiver]
+}
+
+prometheus.remote_write "grafana" {
+  endpoint {
+    url = sys.env("GRAFANA_METRICS_URL")
+    basic_auth {
+      username = sys.env("GRAFANA_METRICS_USER")
+      password = sys.env("GRAFANA_METRICS_KEY")
+    }
+  }
+}

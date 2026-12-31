@@ -21,12 +21,29 @@ write_files:
             SKIP_LIMIT_KEY: "SKIP_LIMIT_KEY_HERE"
             # Caddy replaces whatever a visitor puts in this header, so it cannot be faked.
             CLIENT_IP_HEADER: X-Forwarded-For
+            METRICS_PORT: "9464"
+          # Only for programs on this server, not for the internet.
+          ports: ["127.0.0.1:9464:9464"]
           volumes: [data:/app/data, prices:/app/prices]
         web:
           <<: *every
           image: caddy:2-alpine
           ports: ["80:80", "443:443", "443:443/udp"]
           volumes: [./Caddyfile:/etc/caddy/Caddyfile:ro, certificates:/data]
+        # Starts once monitoring.env exists. See deploy/monitoring/README.md.
+        monitor:
+          <<: *every
+          image: grafana/alloy:v1.23.0
+          profiles: [monitoring]
+          # Otherwise it would see its own network and processes, not the server's.
+          network_mode: host
+          pid: host
+          command: [run, --disable-reporting, --server.http.listen-addr=127.0.0.1:12345, --storage.path=/tmp/alloy, /etc/alloy/config.alloy]
+          environment: { GOMEMLIMIT: 200MiB }
+          env_file: [{ path: monitoring.env, required: false }]
+          mem_limit: 350m
+          # Not the whole disk: how full it is can be seen from inside, and nothing else on it is needed.
+          volumes: [./config.alloy:/etc/alloy/config.alloy:ro, /proc:/host/proc:ro, /sys:/host/sys:ro]
       volumes: { data: {}, prices: {}, certificates: {} }
   - path: /opt/openptcg/Caddyfile
     content: |
@@ -46,6 +63,8 @@ write_files:
       # Separate, so that the certificate does not wait for the first release.
       ExecStart=docker compose up -d --quiet-pull web
       ExecStart=docker compose up -d --quiet-pull --pull always api
+      # Numbers are less important than the API, so a problem here stops nothing.
+      ExecStart=-/bin/sh -c "[ ! -e monitoring.env ] || docker compose up -d --quiet-pull monitor"
       ExecStart=docker image prune -f
   - path: /etc/systemd/system/openptcg.timer
     content: |
