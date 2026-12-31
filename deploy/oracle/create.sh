@@ -47,8 +47,13 @@ if [ -z "$server" ]; then
     if oci compute instance launch -c "$account" --availability-domain "$place" --display-name $name --subnet-id "$subnet" --image-id "$image" \
       --shape $shape --shape-config "{\"ocpus\":$cpus,\"memoryInGBs\":$memory}" --boot-volume-size-in-gbs 50 --assign-public-ip true \
       --ssh-authorized-keys-file "$key" --user-data-file "$setup" >/dev/null 2>"$errors"; then break; fi
-    # Full is normal for free servers, so the next place is tried. Anything else is a real problem.
-    grep -qi 'out of host capacity' "$errors" || { cat "$errors"; exit 1; }
+    # Full is normal for free servers, so the next place is tried.
+    if grep -qi 'out of host capacity' "$errors"; then continue; fi
+    cat "$errors"
+    # Without an answer, the server may still be on its way. Asking elsewhere could make a second one.
+    grep -qiE 'timed out|connection|"status": (429|5[0-9][0-9])' "$errors" || exit 1
+    echo 'Oracle did not answer properly. Run this again in a few minutes.'
+    exit 2
   done
   server="$(find_server)"
   [ -n "$server" ] || { echo 'Oracle has no free server left right now. Run this again later. Nothing is lost.'; exit 2; }

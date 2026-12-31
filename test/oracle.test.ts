@@ -72,6 +72,14 @@ test('tries the next place when one is full, and says so when all are', { skip }
   assert.equal((await launches()).length, 4)
 })
 
+test('a lost connection means trying again later, and not asking for a second server', { skip }, async (t) => {
+  const { create, launches } = await setUp(t)
+  const run = create({ FULL: 'place-1', PROBLEM: 'The request timed out. The operation may have completed.' })
+  assert.equal(run.status, 2, run.stdout + run.stderr)
+  assert.match(run.stdout, /Run this again in a few minutes/)
+  assert.equal((await launches()).length, 1)
+})
+
 test('stops at any other problem and shows it', { skip }, async (t) => {
   const { create, launches } = await setUp(t)
   const run = create({ FULL: 'place-1', PROBLEM: 'NotAuthorized' })
