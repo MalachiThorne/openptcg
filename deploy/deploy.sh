@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Puts a published version live, checks it from the outside, and goes back to the one before if it does not work.
 # The host always runs the image tagged "live". This moves that tag, then calls the host's deploy hook to make it pull.
-# Needs: IMAGE, VERSION, API_URL, DEPLOY_HOOK_URL. Optional: WAIT, the seconds a release may take (600).
+# Needs: IMAGE, VERSION, API_URL. Optional: DEPLOY_HOOK_URL, for a host that does not look for new versions itself, and WAIT, the seconds a release may take (600).
 set -euo pipefail
-: "${IMAGE:?}" "${VERSION:?}" "${API_URL:?}" "${DEPLOY_HOOK_URL:?}"
+: "${IMAGE:?}" "${VERSION:?}" "${API_URL:?}"
 wait="${WAIT:-600}"
 
 go_live() {
   docker buildx imagetools create --tag "$IMAGE:live" "$1"
+  if [ -z "${DEPLOY_HOOK_URL:-}" ]; then echo 'No deploy hook is set, so the host has to pull the new version itself.'; return 0; fi
   # The hook's address is a secret, so nothing about the request is printed.
   curl -fsS -o /dev/null -X POST --retry 3 --max-time 60 "$DEPLOY_HOOK_URL" 2>/dev/null || { echo 'The deploy hook did not accept the request.'; return 1; }
 }

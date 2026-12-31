@@ -1,0 +1,61 @@
+#cloud-config
+# What a new Ubuntu server does on its first start. create.sh fills in DOMAIN_HERE.
+package_update: true
+packages: [docker.io, docker-compose-v2]
+# Room for the few moments that need more memory, such as downloading the cards.
+swap: { filename: /swap.img, size: 2G }
+write_files:
+  - path: /opt/openptcg/compose.yaml
+    content: |
+      name: openptcg
+      x-every-service: &every
+        restart: unless-stopped
+        logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+      services:
+        api:
+          <<: *every
+          image: ghcr.io/malachithorne/openptcg:${TAG:-live}
+          environment:
+            PUBLIC_URL: https://DOMAIN_HERE
+            RATE_LIMIT: "30"
+            # Caddy replaces whatever a visitor puts in this header, so it cannot be faked.
+            CLIENT_IP_HEADER: X-Forwarded-For
+          volumes: [data:/app/data, prices:/app/prices]
+        web:
+          <<: *every
+          image: caddy:2-alpine
+          ports: ["80:80", "443:443", "443:443/udp"]
+          volumes: [./Caddyfile:/etc/caddy/Caddyfile:ro, certificates:/data]
+      volumes: { data: {}, prices: {}, certificates: {} }
+  - path: /opt/openptcg/Caddyfile
+    content: |
+      # Caddy gets the https certificate by itself once the domain points here.
+      DOMAIN_HERE {
+        reverse_proxy api:3000
+      }
+  - path: /etc/systemd/system/openptcg.service
+    content: |
+      [Unit]
+      Description=Run the version of openptcg that is tagged "live"
+      Wants=network-online.target docker.service
+      After=network-online.target docker.service
+      [Service]
+      Type=oneshot
+      WorkingDirectory=/opt/openptcg
+      # Separate, so that the certificate does not wait for the first release.
+      ExecStart=docker compose up -d --quiet-pull web
+      ExecStart=docker compose up -d --quiet-pull --pull always api
+      ExecStart=docker image prune -f
+  - path: /etc/systemd/system/openptcg.timer
+    content: |
+      [Unit]
+      Description=Look for a new version of openptcg every minute
+      [Timer]
+      OnBootSec=30
+      OnUnitInactiveSec=60
+      [Install]
+      WantedBy=timers.target
+runcmd:
+  - systemctl daemon-reload
+  - systemctl enable --now openptcg.timer
+  - systemctl start --no-block openptcg.service
