@@ -250,14 +250,14 @@ test('only the right key skips the limit', async (t) => {
 
 test('numbers about use are on a port of their own, without our own tests', async (t) => {
   const key = 'k'.repeat(32)
-  const server = await start(t, { FAKE_SHOPS: 'good', METRICS_PORT: '0', SKIP_LIMIT_KEY: key })
+  const server = await start(t, { FAKE_SHOPS: 'good', METRICS_PORT: '0', SKIP_LIMIT_KEY: key, CLIENT_IP_HEADER: 'X-Forwarded-For' })
   const port = (await server.until(/Metrics on port (\d+)/))[1]
   await server.until(/Prices updated/)
   await server.get('/v2/cards/base1-4')
   await server.get('/v2/cards/base1-4', { headers: { 'X-Skip-Limit-Key': key } })
   await server.get('/v2/cards/none')
   await server.get('/v2/cards/%')
-  for (let i = 0; i < 3; i++) assert.equal(((await (await server.get('/v2/cards?q=name:pikablu')).json()) as any).totalCount, 0)
+  for (let i = 0; i < 3; i++) assert.equal(((await (await server.get('/v2/cards?q=name:pikablu', { headers: { 'X-Forwarded-For': `203.0.113.${i}` } })).json()) as any).totalCount, 0)
   const text = await (await fetch(`http://localhost:${port}/metrics`)).text()
   for (const line of ['route="card",status="200"} 1', 'route="card",status="404"} 1', 'route="card",status="400"} 1', 'route="card search",status="200"} 3', 'shop="tcgplayer",result="ok"} 1', 'openptcg_prices{shop="tcgplayer"} 1']) assert.ok(text.includes(line), `${line}\n${text}`)
   assert.deepEqual(((await (await fetch(`http://localhost:${port}/usage`)).json()) as any).nothingFound, { 'name:pikablu': 3 })

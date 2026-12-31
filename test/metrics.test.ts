@@ -56,11 +56,18 @@ test('a visitor counts once a day, and is never stored', () => {
   assert.deepEqual(metrics.takeFinished(), [])
 })
 
-test('only searches that were tried several times are kept', () => {
+test('only searches that several people made are kept', () => {
   const metrics = createMetrics('test')
-  for (let i = 0; i < 3; i++) metrics.visit(visit({ search: ' name:pikablu ' }))
-  metrics.visit(visit({ search: 'name:"my own name"' }))
-  assert.deepEqual(metrics.today().nothingFound, { 'name:pikablu': 3 })
+  const search = (text: string, client: string) => metrics.visit(visit({ search: text, client }))
+  for (let i = 0; i < 9; i++) search('name:"my own name"', '203.0.113.1')
+  search(' name:pikablu ', '203.0.113.1'); search('name:pikablu', '203.0.113.2')
+  assert.deepEqual(metrics.today().nothingFound, {})
+  search('name:pikablu', '203.0.113.3'); search('name:pikablu', '203.0.113.3')
+  assert.deepEqual(metrics.today().nothingFound, { 'name:pikablu': 4 })
+  const later = createMetrics('test')
+  later.resume(metrics.today())
+  later.visit(visit({ search: 'name:pikablu' }))
+  assert.deepEqual(later.today().nothingFound, { 'name:pikablu': 5 })
 })
 
 test('a day goes on after a restart', async (t) => {

@@ -7,6 +7,7 @@ import { writeWhole } from './collect.ts'
 const STEPS = [2, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000]
 const MAX_VISITORS = 200_000
 const MAX_TEXTS = 2000
+/** So many different visitors must have made a search before its text is kept. */
 const ENOUGH = 3
 
 type Counts = Record<string, number>
@@ -15,6 +16,9 @@ export type Totals = { requests: Record<string, Counts>; times: Record<string, n
 export type Day = Totals & { date: string; visitors: number; nothingFound: Counts }
 export type Visit = { path: string; status: number; ms: number; client: string; search?: string | null; stopped?: boolean }
 export type Pull = { shop: string; ok: boolean; seconds: number }
+
+/** `people` are the first few scrambled addresses that made this search. It is empty again once there were enough. */
+type Search = { count: number; people?: Set<string> }
 
 /** A few fixed names, because every new name would be stored for good and anybody can make up addresses. */
 export function routeOf(path: string): string {
@@ -62,12 +66,12 @@ export function createMetrics(version: string, now: () => Date = () => new Date(
   const total = nothing()
   const pulls: Record<string, { ok: number; failed: number; seconds: number; lastOk?: number }> = {}
   const freshDay = (): Day => ({ date: today(), ...nothing(), visitors: 0, nothingFound: {} })
-  let day = freshDay(), visitors = new Set<string>(), secret = randomBytes(32), texts = new Map<string, number>()
+  let day = freshDay(), visitors = new Set<string>(), secret = randomBytes(32), texts = new Map<string, Search>()
   const finished: Day[] = []
   const snapshot = (): Day => ({
     ...day, visitors: Math.max(day.visitors, visitors.size),
-    // A search that only one person made could say something about them.
-    nothingFound: Object.fromEntries([...texts].filter(([, count]) => count >= ENOUGH).sort((a, b) => b[1] - a[1])),
+    // A search that only one or two people made, however often, could say something about them.
+    nothingFound: Object.fromEntries([...texts].filter(([, search]) => !search.people).map(([text, { count }]): [string, number] => [text, count]).sort((a, b) => b[1] - a[1])),
   })
   const turnDay = () => {
     if (day.date === today()) return
@@ -83,9 +87,15 @@ export function createMetrics(version: string, now: () => Date = () => new Date(
       add(total, route, visit)
       if (route === 'health') return
       add(day, route, visit)
-      if (visitors.size < MAX_VISITORS) visitors.add(createHmac('sha256', secret).update(visit.client).digest('base64url').slice(0, 12))
+      const person = createHmac('sha256', secret).update(visit.client).digest('base64url').slice(0, 12)
+      if (visitors.size < MAX_VISITORS) visitors.add(person)
       const text = visit.search?.trim().slice(0, 200)
-      if (text && (texts.has(text) || texts.size < MAX_TEXTS)) texts.set(text, (texts.get(text) ?? 0) + 1)
+      if (!text || (!texts.has(text) && texts.size >= MAX_TEXTS)) return
+      const search = texts.get(text) ?? { count: 0, people: new Set() }
+      search.count++
+      search.people?.add(person)
+      if (search.people && search.people.size >= ENOUGH) delete search.people
+      texts.set(text, search)
     },
     pull({ shop, ok, seconds }: Pull): void {
       const entry = (pulls[shop] ??= { ok: 0, failed: 0, seconds: 0 })
@@ -98,7 +108,7 @@ export function createMetrics(version: string, now: () => Date = () => new Date(
       if (saved.date !== day.date) return
       const { requests, times, milliseconds, stoppedSearches } = saved
       day = { ...day, requests, times, milliseconds, stoppedSearches, visitors: saved.visitors }
-      texts = new Map(Object.entries(saved.nothingFound))
+      texts = new Map(Object.entries(saved.nothingFound).map(([text, count]) => [text, { count }]))
     },
     today(): Day { turnDay(); return snapshot() },
     /** Days that ended since this was last asked. */

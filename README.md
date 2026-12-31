@@ -70,7 +70,7 @@ With `METRICS_PORT` set, that port has two pages. They are for you, so do not op
 - `/metrics`: requests, response times, price downloads and memory, for Prometheus or Grafana.
 - `/usage`: today's totals. A file for each day, with p50, p95 and p99, is kept in the folder `usage` in `PRICES_DIR`.
 
-Visitors' addresses are never stored. To count visitors, each address is scrambled with a secret that is only in memory and thrown away every day. Searches that found nothing are kept only when they were made at least 3 times. After a restart, the visitor count of that day can be too low.
+Visitors' addresses are never stored. To count visitors, each address is scrambled with a secret that is only in memory and thrown away every day. Searches that found nothing are kept only when at least 3 different visitors made them. After a restart, the visitor count of that day can be too low.
 
 ## What is the same
 
