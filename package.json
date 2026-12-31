@@ -15,6 +15,7 @@
     "update-cards": "node scripts/update.ts",
     "start": "node scripts/start.ts",
     "test": "node --test \"test/*.test.ts\"",
+    "collect-prices": "node scripts/collect-prices.ts",
     "backfill-prices": "node scripts/backfill-prices.ts",
     "e2e": "node scripts/e2e.ts",
     "typecheck": "tsc"

@@ -1,7 +1,7 @@
 /** The HTTP API as a plain Request -> Response function. The network work is in server.ts. */
 import { compile, filterWithinLimit, parseQuery, QueryError, valuesAt } from './query.ts'
 import type { History } from './history.ts'
-import { shopUrl } from './prices.ts'
+import { isStale, shopUrl } from './prices.ts'
 import { compare, digits, type Store } from './store.ts'
 import { handleV1 } from './v1.ts'
 
@@ -108,11 +108,10 @@ function pastPrices(store: Store, history: History, id: string, params: URLSearc
   return json({ data: { id, from, to, tcgplayer: shop('tcgplayer', 'USD', link?.tp), cardmarket } })
 }
 
-const STALE_AFTER = 3 * 24 * 60 * 60 * 1000
 function health(store: Store, history: boolean): Response {
   const shop = (key: 'tcgplayer' | 'cardmarket') => {
     const updatedAt = store.cards.find((card) => card[key])?.[key]?.updatedAt ?? null
-    return { updatedAt, stale: updatedAt === null || Date.now() - Date.parse(`${updatedAt.replaceAll('/', '-')}T00:00:00Z`) > STALE_AFTER }
+    return { updatedAt, stale: isStale(updatedAt) }
   }
   return json({ ok: true, version: process.env.VERSION || 'dev', sets: store.sets.length, cards: store.cards.length, history, prices: { tcgplayer: shop('tcgplayer'), cardmarket: shop('cardmarket') } }, 200, { 'Cache-Control': 'no-store' })
 }

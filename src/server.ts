@@ -1,57 +1,39 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import type { Socket } from 'node:net'
 import { promisify } from 'node:util'
 import { gzip } from 'node:zlib'
 import { createApp, failure } from './app.ts'
+import { downloadPrices, savedPrices, savePrices } from './collect.ts'
 import { openHistory } from './history.ts'
 import { acceptsGzip, alreadyHas, etagOf } from './http.ts'
 import { addressOf, createLimiter, tooMany } from './limit.ts'
 import { loadStore } from './load.ts'
-import { acceptPrices, applyPrices, cardmarketPriced, fetchCardmarket, fetchTcgplayer, readSaved, tcgplayerPriced, type Prices } from './prices.ts'
+import { applyPrices } from './prices.ts'
 import { addressSetting, choiceSetting, numberSetting, pricesDir } from './settings.ts'
 
 const port = numberSetting('PORT', 3000)
 const publicUrl = addressSetting('PUBLIC_URL', `http://localhost:${port}`)
 const images = choiceSetting('IMAGE_SOURCE', ['original', 'tcgdex'], 'original')
-const downloadPrices = choiceSetting('PRICES', ['on', 'off'], 'on') === 'on'
+const refreshDaily = choiceSetting('PRICES', ['on', 'off'], 'on') === 'on'
 const keepHistory = choiceSetting('HISTORY', ['on', 'off'], 'off') === 'on'
-const priceFile = new URL('prices.json', pricesDir)
 const HOUR = 60 * 60 * 1000
 
 const store = await loadStore(images)
-let prices: Prices = await readFile(priceFile, 'utf8').then(readSaved).catch((error: NodeJS.ErrnoException) => {
-  if (error.code !== 'ENOENT') console.error('Saved prices could not be read, starting without them:', error.message)
-  return {}
-})
+let prices = await savedPrices()
 applyPrices(store, prices, publicUrl)
 
 if (keepHistory) await mkdir(pricesDir, { recursive: true })
 const history = keepHistory ? openHistory(fileURLToPath(new URL('history.db', pricesDir))) : undefined
 
-/** Returns whether both shops updated. Each is independent: if one fails, the other still updates and the old prices stay. */
+/** Returns whether both shops updated. */
 async function refreshPrices(): Promise<boolean> {
-  const wanted = (key: 'tp' | 'cm') => new Set(Object.values(store.links).flatMap((link) => link[key] ?? []))
-  const tp = wanted('tp'), cm = wanted('cm')
-  const [tcgplayer, cardmarket] = await Promise.allSettled([
-    fetchTcgplayer(tp, prices.tcgplayer).then((fresh) => acceptPrices(fresh, prices.tcgplayer, tp, tcgplayerPriced)),
-    fetchCardmarket(cm).then((fresh) => acceptPrices(fresh, prices.cardmarket, cm, cardmarketPriced)),
-  ])
-  if (tcgplayer.status === 'rejected') console.error('TCGplayer price refresh failed:', tcgplayer.reason)
-  if (cardmarket.status === 'rejected') console.error('Cardmarket price refresh failed:', cardmarket.reason)
-  const updated = [tcgplayer, cardmarket].filter((result) => result.status === 'fulfilled').length
+  const { prices: fresh, updated } = await downloadPrices(store.links, prices)
   if (updated === 0) return false
-  prices = {
-    tcgplayer: tcgplayer.status === 'fulfilled' ? tcgplayer.value : prices.tcgplayer,
-    cardmarket: cardmarket.status === 'fulfilled' ? cardmarket.value : prices.cardmarket,
-  }
+  prices = fresh
   applyPrices(store, prices, publicUrl)
-  await mkdir(pricesDir, { recursive: true })
-  const temporary = new URL('prices.json.tmp', pricesDir)
-  await writeFile(temporary, JSON.stringify(prices))
-  await rename(temporary, priceFile)
-  console.log(`Prices updated: TCGplayer ${prices.tcgplayer?.updatedAt ?? 'none'}, Cardmarket ${prices.cardmarket?.updatedAt ?? 'none'}`)
+  await savePrices(prices)
   // A full disk must not stop the prices themselves.
   await history?.saveToday(prices).catch((error) => console.error('Price history was not saved:', error))
   return updated === 2
@@ -139,7 +121,7 @@ server.listen(port, () => {
   console.log(`Serving ${store.cards.length} cards on port ${typeof address === 'object' ? address?.port : port}, public address ${publicUrl}`)
 })
 
-if (downloadPrices) {
+if (refreshDaily) {
   const refresh = async (): Promise<void> => {
     const complete = await refreshPrices().catch((error) => { console.error('Price refresh failed:', error); return false })
     setTimeout(refresh, complete ? 24 * HOUR : HOUR).unref()

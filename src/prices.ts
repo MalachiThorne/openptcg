@@ -54,13 +54,19 @@ export async function fetchTcgplayer(wanted: Set<number>, saved?: Prices['tcgpla
   return { updatedAt, products }
 }
 
-export async function fetchCardmarket(wanted: Set<number>): Promise<NonNullable<Prices['cardmarket']>> {
-  const guide = await get<{ createdAt: string; priceGuides: CmRow[] }>(CARDMARKET)
+export type CardmarketGuide = { createdAt: string; priceGuides: CmRow[] }
+/** The prices we want, and the whole file they came from. */
+export async function fetchCardmarket(wanted: Set<number>): Promise<{ prices: NonNullable<Prices['cardmarket']>; guide: CardmarketGuide }> {
+  const guide = await get<CardmarketGuide>(CARDMARKET)
   const products: Record<string, CmRow> = {}
   for (const row of guide.priceGuides) if (wanted.has(row.idProduct)) products[row.idProduct] = row
   if (!/^\d{4}-\d\d-\d\d/.test(guide.createdAt)) throw new Error(`Cardmarket sent the date "${guide.createdAt}"`)
-  return { updatedAt: guide.createdAt.slice(0, 10).replaceAll('-', '/'), products }
+  return { prices: { updatedAt: guide.createdAt.slice(0, 10).replaceAll('-', '/'), products }, guide }
 }
+
+const STALE_AFTER = 3 * 24 * 60 * 60 * 1000
+/** Both shops publish every day, so prices older than three days mean that something is wrong. */
+export const isStale = (updatedAt: string | null | undefined) => !updatedAt || Date.now() - Date.parse(`${updatedAt.replaceAll('/', '-')}T00:00:00Z`) > STALE_AFTER
 
 /** The original API sent 0.0 for values Cardmarket did not have, and apps rely on numbers being there. */
 function cardmarketPrices(row: CmRow, reverse: boolean): Record<string, number> {
