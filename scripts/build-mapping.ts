@@ -7,7 +7,7 @@ import { writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { link } from './links.ts'
 import { cardmarketMatcher, tcgplayerMatcher } from './match.ts'
-import { cardmarketProducts, nameKey, numberKey, tcgplayerProducts } from './shops.ts'
+import { cardmarketProducts, nameKey, numberKey, tcgplayerProducts, tcgplayerReverse } from './shops.ts'
 import { loadTcgdex } from './tcgdex.ts'
 import { loadCards } from '../src/load.ts'
 import type { CardSet, PriceLink, RawCard } from '../src/types.ts'
@@ -33,7 +33,8 @@ const byName = new Map(dexSets.map((set) => [setKey(set.name), set]))
 
 const imported = new Map(dexSets.map((set) => [ourId(set.id), set]))
 
-const matchTcgplayer = tcgplayerMatcher((await tcgplayerProducts(cache)).products)
+const { products } = await tcgplayerProducts(cache)
+const matchTcgplayer = tcgplayerMatcher(products)
 const matchCardmarket = cardmarketMatcher(await cardmarketProducts(cache))
 
 const links: Record<string, PriceLink> = {}
@@ -66,6 +67,10 @@ for (const set of base.sets) {
   const lacking = [tcgplayer, cardmarket].map((found) => cards.length - found.size)
   if (Math.max(...lacking) > cards.length * 0.1) report.push(`${set.id} (${set.name}), ${cards.length} cards: ${lacking[0]} without TCGplayer, ${lacking[1]} without Cardmarket`)
 }
+// TCGdex's variants are not complete, so a reverse holo that TCGplayer lists counts too.
+const linked = new Set(Object.values(links).map((entry) => entry.tp))
+const reversed = await tcgplayerReverse(cache, new Set(products.filter((product) => linked.has(product.id)).map((product) => product.group)))
+for (const entry of Object.values(links)) if (entry.tp && reversed.has(entry.tp)) entry.reverse = 1
 await writeFile(new URL('../mapping/links.json', import.meta.url), `{\n${Object.entries(links).map(([id, l]) => `${JSON.stringify(id)}:${JSON.stringify(l)}`).join(',\n')}\n}\n`)
 const all = Object.values(links)
 console.log(report.join('\n'))
