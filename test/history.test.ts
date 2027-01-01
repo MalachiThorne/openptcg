@@ -64,6 +64,19 @@ test('a damaged file is refused, let go of and left as it is', async (t) => {
   await rm(file)
 })
 
+test('a broken Cardmarket trend leaves a gap in the history, not a fall to 2 cents', async (t) => {
+  const { history } = await open(t)
+  const day = (date: string, trend: number, foil: number) => history.saveToday({ cardmarket: { updatedAt: date, products: {
+    1: { idProduct: 1, trend, low: 199.9, avg7: 334.84, avg30: 835.77, 'trend-holo': foil, 'low-holo': 8.99, 'avg7-holo': 47.18, 'avg30-holo': 52.53 },
+    2: { idProduct: 2, trend: 0.02, low: 0.02, avg7: 0.03, avg30: 0.05 },
+  } } })
+  await day('2026/12/30', 340, 0.02)
+  await day('2026/12/31', 0.02, 50)
+  const read = (product: number) => history.read('cardmarket', product, '2026/12/01', '2026/12/31')
+  assert.deepEqual(read(1), { reverseHoloTrend: [{ date: '2026/12/31', price: 50 }], trendPrice: [{ date: '2026/12/30', price: 340 }] })
+  assert.deepEqual(read(2), { trendPrice: [{ date: '2026/12/30', price: 0.02 }, { date: '2026/12/31', price: 0.02 }] }, 'a card that really costs 2 cents')
+})
+
 test('the API gives the last days of a card, in both currencies', async (t) => {
   const { history } = await open(t)
   const holofoil = (market: number | null) => ({ low: 1, mid: 1, high: 1, market, directLow: null })

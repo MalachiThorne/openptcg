@@ -10,7 +10,7 @@ import type { CardSet, PriceLink, RawCard } from '../src/types.ts'
 import { convertCard, learnPrints, learnSpecies } from './convert.ts'
 import { replaceFiles } from './folder.ts'
 import { link } from './links.ts'
-import { KIT_SERIES, MISSING, OFFICIAL, ourId, SET_FACTS, SHOP_SETS, SKIP_TCGDEX } from './sets.ts'
+import { KIT_SERIES, MISSING, OFFICIAL, ourId, scrydexSet, SET_FACTS, SHOP_SETS, SKIP_TCGDEX } from './sets.ts'
 import { nameKey, numberKey, tcgplayerGroup } from './shops.ts'
 import { loadTcgdex, type DexCard, type DexSet } from './tcgdex.ts'
 import { complete, learnKnown, productPicture, readRow, readSet } from './tcgplayer.ts'
@@ -94,7 +94,7 @@ if (import.meta.main) {
     const image = `https://assets.tcgdex.net/en/${dex.serie}/${dex.id}`
     const set: CardSet = {
       id: setId, name: kit ? `${kit[1]} Trainer Kit ${kit[2]}` : named.name ?? dex.name, series: (kit && KIT_SERIES[kit[1]!]) ?? named.series ?? dex.serieName, printedTotal: official || good.length, total: good.length, legalities, ptcgoCode: dex.code,
-      releaseDate: dex.releaseDate, updatedAt: `${dex.releaseDate} 00:00:00`, images: { symbol: `${image}/symbol.png`, logo: `${image}/logo.png` },
+      releaseDate: dex.releaseDate, updatedAt: `${dex.releaseDate} 00:00:00`, images: { symbol: `${image}/symbol.png`, logo: `${image}/logo.png`, ...Object.fromEntries((named.scrydex ?? []).map((kind) => [kind, scrydexSet(setId)[kind]])) },
     }
     save(setId, { source, sets: known ? [] : [set], cards: { [setId]: good } })
     console.log(`- **${known?.name ?? set.name}** (\`${setId}\`): ${good.length} cards${known ? ' added' : ', a new set'}.${bad.length ? ` Left out ${bad.map((card) => card.number).join(', ')} (${reasons}).` : ''}`)
@@ -109,8 +109,7 @@ if (import.meta.main) {
     if (bad.length) { console.log(`- **${wanted.name}** (\`${wanted.id}\`): left out. Incomplete at TCGplayer: ${bad.map((card) => `${card.number} (${flaw(card)})`).join(', ')}.`); continue }
     const legalities = { unlimited: 'Legal', expanded: 'Legal' }
     for (const card of cards) { card.legalities = legalities; if (wanted.rarity) card.rarity = wanted.rarity }
-    const image = (kind: string) => `https://images.scrydex.com/pokemon/${wanted.id}-${kind}/${kind}`
-    const set: CardSet = { id: wanted.id, name: wanted.name, series: wanted.series, printedTotal: wanted.cards, total: cards.length, legalities, ptcgoCode: wanted.code, releaseDate: wanted.releaseDate, updatedAt: `${wanted.releaseDate} 00:00:00`, images: { symbol: image('symbol'), logo: image('logo') } }
+    const set: CardSet = { id: wanted.id, name: wanted.name, series: wanted.series, printedTotal: wanted.cards, total: cards.length, legalities, ptcgoCode: wanted.code, releaseDate: wanted.releaseDate, updatedAt: `${wanted.releaseDate} 00:00:00`, images: scrydexSet(wanted.id) }
     save(wanted.id, { source: 'TCGplayer', sets: [set], cards: { [wanted.id]: cards }, links: Object.fromEntries(cards.map((card) => [card.id, { tp: products.get(card.number)! }])) })
     console.log(`- **${set.name}** (\`${set.id}\`): ${cards.length} cards, a new set from TCGplayer.`)
   }

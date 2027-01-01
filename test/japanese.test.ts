@@ -17,15 +17,28 @@ import { copyProject } from './project.ts'
 const dexCard = (more: Partial<DexCard> = {}): DexCard => ({ number: '006', name: 'リザードンex', category: 'Pokemon', stage: 'Stage2', hp: 330, types: ['Darkness'], ...more })
 const dexSet = (cards: DexCard[], more: Partial<DexSet> = {}): DexSet => ({ id: 'SV3', serie: 'SV', serieName: 'スカーレット', name: '黒炎の支配者', releaseDate: '2023/07/28', official: 108, cards, ...more })
 
-test('Japanese text is kept as it is, and nothing is filled in', () => {
-  const text = '「基本{R}エネルギー」を　3枚まで選ぶ。 <にげる>'
+test('Japanese text keeps its signs and spaces, and nothing is filled in', () => {
+  const text = '「基本[炎]エネルギー」を　3枚まで選ぶ。 <にげる>'
   assert.deepEqual(convertJapanese(dexCard({ attacks: [{ name: { ja: 'バーニングダーク', en: 'Burning Darkness' }, cost: ['Fire'], damage: '180＋', effect: { ja: text } }], evolveFrom: { en: 'Charmeleon' }, weaknesses: [{ type: 'Grass', value: 'x2' }], resistances: [{ type: 'Fire' }] }), 'SV3_ja'), {
     id: 'SV3_ja-6', name: 'リザードンex', supertype: 'Pokémon', subtypes: ['Stage 2', 'ex'], hp: '330', types: ['Darkness'],
-    attacks: [{ name: 'バーニングダーク', cost: ['Fire'], convertedEnergyCost: 1, damage: '180+', text }], weaknesses: [{ type: 'Grass', value: '×2' }], resistances: [{ type: 'Fire', value: '' }], number: '6', images: {},
+    attacks: [{ name: 'バーニングダーク', cost: ['Fire'], convertedEnergyCost: 1, damage: '180+', text }], weaknesses: [{ type: 'Grass', value: '×2' }], number: '6', images: {},
   })
   assert.deepEqual(convertJapanese(dexCard({ name: '博士の研究', category: 'Trainer', trainerType: 'Supporter', effect: { ja: '7枚引く。' } }), 'x').rules, ['7枚引く。'], 'no English rule for Supporters')
   assert.deepEqual(convertJapanese(dexCard({ dexId: [384.1, 6] }), 'x').nationalPokedexNumbers, [6], 'TCGdex has 384.1 on some Rayquaza')
   assert.equal(convertJapanese(dexCard({ name: '炎', category: 'Energy' }), 'x').subtypes, undefined, 'TCGdex does not say whether this Energy is basic')
+})
+
+test('leftovers from the websites TCGdex read are removed', () => {
+  const convert = (more: Partial<DexCard>) => convertJapanese(dexCard(more), 'x')
+  const text = (ja: string) => convert({ attacks: [{ name: { ja: 'ワザ' }, effect: { ja } }] }).attacks![0]!.text
+  assert.equal(text('{D}と[P]と[炎]、{Y}[N]、[相手]と{X}'), '[悪]と[超]と[炎]、[妖][竜]、[相手]と{X}', 'energy is written one way, and nothing else in brackets changes')
+  const card = convert({ attacks: [{ name: { ja: 'ヒット&amp;アウェー' } }], abilities: [{ type: 'Ability', name: { ja: 'A&amp;lt;' }, effect: { ja: '{W}' } }] })
+  assert.deepEqual([card.attacks![0]!.name, card.abilities![0]], ['ヒット&アウェー', { name: 'A&lt;', text: '[水]', type: 'Ability' }])
+  const rules = (ja: string) => convert({ category: 'Trainer', effect: { ja } }).rules
+  assert.deepEqual([rules('&copy;Pokémon/Nintendo/Creatures/GAME FREAK'), rules('{R}を1枚引く。')], [undefined, ['[炎]を1枚引く。']])
+  assert.deepEqual([convert({ evolveFrom: { ja: 'nullV' } }).evolvesFrom, convert({ evolveFrom: { ja: 'リザード' } }).evolvesFrom], [undefined, 'リザード'])
+  const empty = convert({ illustrator: '', description: { ja: '' }, resistances: [{ type: 'Colorless' }] })
+  assert.deepEqual(['artist', 'flavorText', 'resistances'].filter((field) => field in empty), [])
 })
 
 test('the label at the end of a Japanese name wins over a wrong one from TCGdex', () => {
@@ -138,6 +151,12 @@ test('Japanese cards have the same addresses with /ja in front', async () => {
   assert.deepEqual(page, { data: [{ number: '139' }, { number: '138' }], page: 2, pageSize: 2, count: 2, totalCount: 141 })
   for (const path of ['/ja', '/ja/v2', '/ja/v1/cards', '/ja/health', '/ja/v2/cards/SV3_ja-66/prices', '/ja/v2/cards/none', '/fr/v2/cards']) assert.equal((await get(path)).status, 404, path)
   assert.equal((await get('/ja/v2/cards', createApp(() => english))).status, 404, 'when they are turned off')
+})
+
+test('no Japanese card has website code, "null", a second spelling of energy or an empty field', () => {
+  const wrong = (pattern: RegExp) => japanese.cards.filter((card) => pattern.test(JSON.stringify(card))).map((card) => card.id)
+  for (const pattern of [/&\w+;/, /"null/, /\{[A-Z]\}|\[[A-Z]\]/, /"(artist|flavorText|evolvesFrom|rarity|value)":""/]) assert.deepEqual(wrong(pattern), [], String(pattern))
+  assert.ok(wrong(/\[炎\]/).length > 0)
 })
 
 test('a Japanese word is found inside a longer name', async () => {

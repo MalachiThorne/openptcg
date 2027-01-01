@@ -12,6 +12,7 @@ export function link(card: DexCard, set: DexSet): PriceLink {
   const tp = pick('tcgplayer'), cm = pick('cardmarket')
   if (typeof tp === 'number') result.tp = tp
   if (typeof cm === 'number') result.cm = cm
-  if (variants.some((v) => v.type === 'reverse')) result.reverse = 1
+  // Older files say { normal: true, reverse: true } instead of giving a list.
+  if (Array.isArray(card.variants) ? variants.some((v) => v.type === 'reverse') : card.variants?.reverse) result.reverse = 1
   return result
 }

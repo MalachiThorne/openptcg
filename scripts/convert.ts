@@ -52,8 +52,15 @@ const times = (value: string) => value.replace(/^x/i, '×')
 /** How the cards of a language are read. `weakness` and `resistance` are used where TCGdex gives no value. */
 type Style = { language: Language; clean: (text: string) => string; weakness: string; resistance: string }
 const ENGLISH: Style = { language: 'en', clean: spell, weakness: '×2', resistance: '-30' }
-/** The text stays exactly as it is, and nothing is assumed. */
-const JAPANESE: Style = { language: 'ja', clean: (text) => text, weakness: '', resistance: '' }
+/** What TCGdex's Japanese texts use most for energy, such as [炎]. Some cards have {R} or [R] instead. */
+const KANJI: Record<string, string> = { G: '草', R: '炎', W: '水', L: '雷', P: '超', F: '闘', D: '悪', M: '鋼', Y: '妖', N: '竜', C: '無' }
+const HTML: Record<string, string> = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"' }
+const unweb = (text: string) => text.replace(/&(?:amp|lt|gt|quot);/g, (code) => HTML[code]!).replace(/\{([A-Z])\}|\[([A-Z])\]/g, (all, curly?: string, square?: string) => { const sign = KANJI[curly ?? square ?? '']; return sign ? `[${sign}]` : all })
+/** Apart from leftovers of the websites it came from, the text stays as it is, and nothing is assumed. */
+const JAPANESE: Style = { language: 'ja', clean: unweb, weakness: '', resistance: '' }
+
+/** TCGdex has a "j" and a few "None" among the marks. */
+const mark = (text = '') => /^[a-z]$/i.exec(text)?.[0].toUpperCase()
 
 /** Everything that is read the same way in every language. */
 function shared(card: DexCard, { language, clean, weakness, resistance }: Style): Partial<RawCard> {
@@ -71,14 +78,14 @@ function shared(card: DexCard, { language, clean, weakness, resistance }: Style)
     retreatCost: retreat ? Array<string>(retreat).fill('Colorless') : undefined,
     convertedRetreatCost: retreat || undefined,
     artist: card.illustrator, rarity: card.rarity && card.rarity !== 'None' ? titleCase(card.rarity) : undefined,
-    flavorText: card.description?.[language], nationalPokedexNumbers: pokemon ? card.dexId?.filter(Number.isInteger) : undefined, regulationMark: card.regulationMark,
+    flavorText: card.description?.[language], nationalPokedexNumbers: pokemon ? card.dexId?.filter(Number.isInteger) : undefined, regulationMark: mark(card.regulationMark),
   }
 }
 
 /** The fields in the usual order, without the empty ones. */
 const tidy = (card: Partial<RawCard>) => Object.fromEntries(ORDER.flatMap((key) => {
   const value = key === 'set' ? undefined : card[key]
-  return value === undefined || (Array.isArray(value) && value.length === 0) ? [] : [[key, value]]
+  return value === undefined || value === '' || (Array.isArray(value) && value.length === 0) ? [] : [[key, value]]
 })) as RawCard
 
 export function convertCard(card: DexCard, set: DexSet, setId: string, species: Species, prints: Prints = new Map()): RawCard {
@@ -132,9 +139,12 @@ export function convertJapanese(card: DexCard, setId: string, image?: string): R
   // Wide signs and the letter x, which would keep "120+", "20×" and "-30" from being found.
   const plain = (value = '') => value.normalize('NFKC').replace(/[−₋]/g, '-').replace(/x$/, '×')
   return tidy({
-    ...base, id: `${setId}-${base.number}`, subtypes: japaneseSubtypes(card), rules: card.effect?.ja ? [card.effect.ja] : [],
-    attacks: base.attacks?.map((attack) => ({ ...attack, damage: plain(attack.damage) })),
-    resistances: base.resistances?.map((resistance) => ({ ...resistance, value: plain(resistance.value) })),
+    ...base, id: `${setId}-${base.number}`, subtypes: japaneseSubtypes(card), rules: card.effect?.ja && !/^(?:&copy;|©)/.test(card.effect.ja) ? [unweb(card.effect.ja)] : [],
+    // "nullV" on a few VSTAR cards.
+    evolvesFrom: base.evolvesFrom?.startsWith('null') ? undefined : base.evolvesFrom,
+    attacks: base.attacks?.map((attack) => ({ ...attack, name: unweb(attack.name), damage: plain(attack.damage) })),
+    abilities: base.abilities?.map((ability) => ({ ...ability, name: unweb(ability.name) })),
+    resistances: base.resistances?.map((resistance) => ({ ...resistance, value: plain(resistance.value) })).filter((resistance) => resistance.value),
     images: image ? { small: `${image}/low.png`, large: `${image}/high.png` } : {},
   })
 }
