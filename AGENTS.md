@@ -20,6 +20,7 @@ npm test
 npm run e2e
 ```
 
+- Meet [`docs/standards.md`](docs/standards.md). If you changed how requests are answered, run `npm run load` too.
 - Write the failing test first. For a new address or field, describe it in `docs/openapi.yaml`, or `npm run e2e` fails.
 - Fix a card in `corrections/`. Never edit `imported/` or `mapping/` by hand.
 - Follow the rules of the sites the data comes from. tcgcsv.com allows one request at a time, 100 ms apart, and one archive every 5 seconds.

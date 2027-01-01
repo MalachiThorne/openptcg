@@ -1,8 +1,9 @@
 /** The HTTP API as a plain Request -> Response function. The network work is in server.ts. */
-import { compile, filterWithinLimit, parseQuery, QueryError, valuesAt } from './query.ts'
+import { parseQuery, QueryError, valuesAt } from './query.ts'
 import type { History } from './history.ts'
+import { find } from './lookup.ts'
 import { isStale, shopUrl } from './prices.ts'
-import { compare, digits, type Store } from './store.ts'
+import { comparable, compareReady, digits, type Store } from './store.ts'
 import { handleV1 } from './v1.ts'
 
 const MESSAGES: Record<number, string> = {
@@ -33,43 +34,47 @@ function positive(text: string | null, fallback: number): number {
   return Number(text)
 }
 
-function sorter(orderBy: string): (a: object, b: object) => number {
+function sorted<T extends object>(items: readonly T[], orderBy: string): readonly T[] {
   const keys = orderBy.split(',').map((key) => key.trim()).filter(Boolean).map((key) => ({ path: key.replace(/^[-+]/, '').split('.'), sign: key.startsWith('-') ? -1 : 1 }))
   if (keys.length > MAX_SORT_FIELDS) throw new QueryError(`Sort by at most ${MAX_SORT_FIELDS} fields`)
-  const cache = new Map<object, unknown[]>()
-  const read = (item: object) => {
-    let found = cache.get(item)
-    if (!found) cache.set(item, (found = keys.map((key) => { const value = valuesAt(item, key.path)[0]; return key.path[0] === 'number' && value !== undefined ? digits(value) : value })))
-    return found
-  }
-  return (a, b) => {
-    const left = read(a), right = read(b)
-    for (const [i, key] of keys.entries()) {
-      const x = left[i], y = right[i]
+  const read = (item: T) => keys.map(({ path }) => {
+    const value = valuesAt(item, path)[0]
+    return value === undefined ? undefined : path[0] === 'number' ? digits(value) : comparable(value)
+  })
+  const rows = items.map((item) => ({ item, values: read(item) }))
+  rows.sort((a, b) => {
+    for (let i = 0; i < keys.length; i++) {
+      const x = a.values[i], y = b.values[i]
       if (x === undefined && y === undefined) continue
       if (x === undefined) return 1
       if (y === undefined) return -1
-      const order = compare(x, y)
-      if (order !== 0) return order * key.sign
+      const order = compareReady(x, y)
+      if (order !== 0) return order * keys[i]!.sign
     }
     return 0
-  }
+  })
+  return rows.map(({ item }) => item)
+}
+
+/** Made when it is first needed, because a visitor can write a field a thousand levels deep that no card has. */
+function lazily(make: () => (item: object) => object): (item: object) => object {
+  let made: ((item: object) => object) | undefined
+  return (item) => (made ??= make())(item)
 }
 
 /** Keeps only the requested fields. "set.name" keeps that one field inside set. */
-function project(item: object, fields: string[]): object {
-  const out: Record<string, unknown> = {}
-  const source = item as Record<string, unknown>
-  for (const [head, group] of Map.groupBy(fields, (field) => field.split('.', 1)[0]!)) {
-    const value = source[head]
-    if (value === undefined) continue
-    if (group.includes(head)) { out[head] = value; continue }
-    const below = group.map((field) => field.slice(head.length + 1))
-    const inner = (v: unknown): unknown => (Array.isArray(v) ? v.map(inner) : v && typeof v === 'object' ? project(v, below) : undefined)
-    const narrowed = inner(value)
-    if (narrowed !== undefined) out[head] = narrowed
+function projector(fields: string[]): (item: object) => object {
+  const parts = [...Map.groupBy(fields, (field) => field.split('.', 1)[0]!)].map(([head, group]) => ({ head, below: group.includes(head) ? undefined : lazily(() => projector(group.map((field) => field.slice(head.length + 1)))) }))
+  return (item) => {
+    const out: Record<string, unknown> = {}
+    for (const { head, below } of parts) {
+      const value = (item as Record<string, unknown>)[head]
+      const inner = (v: unknown): unknown => (Array.isArray(v) ? v.map(inner) : v && typeof v === 'object' ? below!(v) : undefined)
+      const kept = below ? inner(value) : value
+      if (kept !== undefined) out[head] = kept
+    }
+    return out
   }
-  return out
 }
 
 /** The fields in `select`, or none when the whole item is wanted. */
@@ -81,18 +86,18 @@ function search(items: readonly object[], params: URLSearchParams): Response {
   const orderBy = params.get('orderBy')
   const page = positive(params.get('page'), 1)
   const pageSize = Math.min(positive(params.get('pageSize'), MAX_PAGE_SIZE), MAX_PAGE_SIZE)
-  let found = q ? filterWithinLimit(items, compile(parseQuery(q))) : items
-  if (orderBy) found = [...found].sort(sorter(orderBy))
+  let found = q ? find(items, parseQuery(q)) : items
+  if (orderBy) found = sorted(found, orderBy)
   let data = found.slice((page - 1) * pageSize, page * pageSize)
   const fields = selected(params)
-  if (fields.length) data = data.map((item) => project(item, fields))
+  if (fields.length) data = data.map(projector(fields))
   return json({ data, page, pageSize, count: data.length, totalCount: found.length })
 }
 
 function one(item: object | undefined, params: URLSearchParams): Response {
   if (!item) return failure(404)
   const fields = selected(params)
-  return json({ data: fields.length ? project(item, fields) : item })
+  return json({ data: fields.length ? projector(fields)(item) : item })
 }
 
 /** The prices of one card over the last days, for a chart. */
