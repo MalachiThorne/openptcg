@@ -1,7 +1,7 @@
 #cloud-config
 # What a new Ubuntu server does on its first start. create.sh fills in DOMAIN_HERE and SKIP_LIMIT_KEY_HERE.
 package_update: true
-packages: [docker.io, docker-compose-v2]
+packages: [docker.io, docker-compose-v2, unattended-upgrades]
 # Room for the few moments that need more memory, such as downloading the cards.
 swap: { filename: /swap.img, size: 2G }
 write_files:
@@ -85,7 +85,28 @@ write_files:
       OnUnitInactiveSec=60
       [Install]
       WantedBy=timers.target
+  # The web server faces the internet, so its security fixes must arrive. Once a day, because Docker Hub limits how often anybody may ask.
+  - path: /etc/systemd/system/openptcg-web.service
+    content: |
+      [Unit]
+      Description=Download the newest Caddy 2, which openptcg.service then starts
+      Wants=network-online.target docker.service
+      After=network-online.target docker.service
+      [Service]
+      Type=oneshot
+      WorkingDirectory=/opt/openptcg
+      ExecStart=docker compose pull --quiet web
+  - path: /etc/systemd/system/openptcg-web.timer
+    content: |
+      [Unit]
+      Description=Look for a new version of Caddy every day
+      [Timer]
+      OnCalendar=daily
+      RandomizedDelaySec=6h
+      Persistent=true
+      [Install]
+      WantedBy=timers.target
 runcmd:
   - systemctl daemon-reload
-  - systemctl enable --now openptcg.timer
+  - systemctl enable --now openptcg.timer openptcg-web.timer
   - systemctl start --no-block openptcg.service

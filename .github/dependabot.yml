@@ -1,0 +1,7 @@
+# The actions our checks use are named by their exact version, so that nobody can change one unseen. Once a month, one pull request raises them.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups: { actions: { patterns: ["*"] } }

@@ -20,9 +20,9 @@ To approve each release yourself, open **Settings → Environments → productio
 
 ## Know when it is down
 
-Every 5 minutes, GitHub looks at the live address from the outside (`.github/workflows/watch.yml`). When it does not answer, has lost cards, or has prices older than 3 days for over a minute, an issue labelled `live-problem` is opened and mentions you, so GitHub notifies you. It closes by itself once all is well.
+GitHub looks at the live address from the outside (`.github/workflows/watch.yml`). It is asked to do so every 5 minutes, but it often waits for hours: on the first night it looked twice in 12 hours. When it does not answer, has lost cards, or has prices older than 3 days for over a minute, an issue labelled `live-problem` is opened and mentions you, so GitHub notifies you. It closes by itself once all is well.
 
-GitHub sometimes starts these checks late, and pauses them after 60 days without a change to the repository. If minutes matter to you, use a monitoring service as well.
+So do not count on hearing of a problem quickly. GitHub also pauses these checks after 60 days without a change to the repository. For a public server, let a monitoring service ask `/health` every few minutes as well.
 
 For charts of speed, use and memory, and emails about them, see [`monitoring/`](monitoring/README.md).
 
