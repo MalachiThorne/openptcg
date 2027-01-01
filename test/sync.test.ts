@@ -54,6 +54,38 @@ test('a picture from another host replaces both sizes, and only for cards we hav
   }
 })
 
+test('sets and cards whose picture is missing at TCGdex use one from another host', async () => {
+  const store = await loadStore('original')
+  const missing = JSON.parse(await readFile(new URL('../corrections/mfb.json', import.meta.url), 'utf8').catch(() => '{}')) as object
+  assert.equal(Object.keys(missing).length, 32)
+  assert.ok(store.cards.filter((c) => c.set.id === 'mfb' && Number(c.number) <= 32).every((c) => c.images.small!.startsWith('https://tcgplayer-cdn.tcgplayer.com/product/')))
+  for (const id of ['miscp', 'mcd23', 'mcd24', 'mee']) assert.deepEqual(store.setById.get(id)!.images, { symbol: `https://images.scrydex.com/pokemon/${id}-symbol/symbol`, logo: `https://images.scrydex.com/pokemon/${id}-logo/logo` })
+  assert.deepEqual(store.setById.get('mep')!.images, { symbol: 'https://assets.tcgdex.net/en/me/mep/symbol.png', logo: 'https://images.scrydex.com/pokemon/mep-logo/logo' }, 'the symbol at TCGdex works')
+})
+
+test("every English card and set has the picture fields, because the official Python SDK cannot read one without them", async () => {
+  const store = await loadStore('original')
+  assert.deepEqual(store.cards.filter((c) => !c.images.small || !c.images.large).map((c) => c.id), [])
+  assert.deepEqual(store.sets.filter((set) => !set.images.symbol || !set.images.logo).map((set) => set.id), [])
+})
+
+test('the picture check covers sets, and looks at the picture a correction chose', async (t) => {
+  const images = (host: string) => ({ small: `https://${host}/small`, large: `https://${host}/large` })
+  const set = (id: string, logo: string) => ({ id, name: id, series: 'X', total: 1, legalities: {}, releaseDate: '2020/01/01', updatedAt: '', images: { symbol: 'https://works/symbol', logo } })
+  const project = await copyProject(t, {
+    sets: [set('good', 'https://works/logo'), set('bad', 'https://gone/logo'), set('none', 'https://images.scrydex.com/pokemon/none-logo/logo')],
+    cards: { good: [{ ...card('good-1', 'A'), images: images('gone') }, { ...card('good-2', 'B'), images: images('gone') }] },
+  })
+  await mkdir(join(project, 'corrections'))
+  await writeFile(join(project, 'corrections/good.json'), JSON.stringify({ 'good-1': { images: images('works') } }))
+  await writeFile(join(project, 'mapping/pictures.json'), '{}')
+  const web = `globalThis.fetch = async (url) => new Response(null, url.startsWith('https://works/') ? { status: 200 } : url.includes('scrydex') && !url.endsWith('symbol') ? { status: 200, headers: { etag: url.endsWith('logo') ? 'no-logo' : 'no-card' } } : { status: 404 })`
+  const run = spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(web)}`, 'scripts/pictures.ts', '--all'], { cwd: project, encoding: 'utf8' })
+  assert.equal(run.status, 0, run.stderr)
+  assert.match(run.stdout, /1 have no picture anywhere:\n\n- `good`: 2\n/)
+  assert.match(run.stdout, /2 of 3 sets lack a symbol or logo:\n\n- `bad`: logo\n- `none`: logo\n/)
+})
+
 test('imported cards are complete, linked and allowed where they should be', async () => {
   const { datasets } = await loadCards(['imported/'])
   const imported = datasets.slice(1).flatMap((data) => Object.values(data.cards).flat())
