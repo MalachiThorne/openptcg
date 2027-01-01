@@ -338,6 +338,7 @@ test('a network that keeps copies gets nothing that belongs to one visitor, and 
   const refused = await ask('/v2/types')
   assert.deepEqual([refused.status, refused.keep, refused.left], [429, 'no-store', '0'])
   assert.equal((await ask('/health')).keep, 'no-store')
+  assert.equal((await server.get('/health')).headers.get('x-content-type-options'), 'nosniff', 'browsers must not guess that an answer is a page')
   const ours = await ask('/v2/types', { 'X-Skip-Limit-Key': key })
   assert.deepEqual([ours.status, ours.keep], [200, 'no-store'])
   assert.equal((await server.get('/v2/types', { method: 'POST' })).headers.get('cache-control'), 'no-store')
