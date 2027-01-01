@@ -68,14 +68,20 @@ const STALE_AFTER = 3 * 24 * 60 * 60 * 1000
 /** Both shops publish every day, so prices older than three days mean that something is wrong. */
 export const isStale = (updatedAt: string | null | undefined) => !updatedAt || Date.now() - Date.parse(`${updatedAt.replaceAll('/', '-')}T00:00:00Z`) > STALE_AFTER
 
+/** Cardmarket's file says 0.02 for some cards worth hundreds of euros. Such a trend is far below the lowest offer and both averages. A card that really costs 2 cents is not. */
+export function brokenTrend(row: CmRow, foil: '' | '-holo'): boolean {
+  const trend = number(row[`trend${foil}`]) ?? 0, low = number(row[`low${foil}`]) ?? 0
+  return trend > 0 && low >= 0.1 && [low, row[`avg7${foil}`], row[`avg30${foil}`]].every((other) => trend <= (number(other) ?? 0) / 5)
+}
+
 /** The original API sent 0.0 for values Cardmarket did not have, and apps rely on numbers being there. */
 function cardmarketPrices(row: CmRow, reverse: boolean): Record<string, number> {
   const normal = (key: string) => number(row[key]) ?? 0
   const foil = (key: string) => (reverse ? number(row[`${key}-holo`]) ?? 0 : 0)
   return {
-    averageSellPrice: normal('avg'), lowPrice: normal('low'), trendPrice: normal('trend'),
+    averageSellPrice: normal('avg'), lowPrice: normal('low'), trendPrice: normal(brokenTrend(row, '') ? 'avg7' : 'trend'),
     germanProLow: 0, suggestedPrice: 0,
-    reverseHoloSell: foil('avg'), reverseHoloLow: foil('low'), reverseHoloTrend: foil('trend'),
+    reverseHoloSell: foil('avg'), reverseHoloLow: foil('low'), reverseHoloTrend: foil(brokenTrend(row, '-holo') ? 'avg7' : 'trend'),
     lowPriceExPlus: normal('low'),
     avg1: normal('avg1'), avg7: normal('avg7'), avg30: normal('avg30'),
     reverseHoloAvg1: foil('avg1'), reverseHoloAvg7: foil('avg7'), reverseHoloAvg30: foil('avg30'),

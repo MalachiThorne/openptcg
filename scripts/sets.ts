@@ -17,14 +17,18 @@ export const SKIP_TCGDEX: Record<string, string> = {
   xya: 'the alternate prints are part of their own sets here, such as xy4-24a',
 }
 
-/** Our name and series for new sets, where TCGdex's differ from the original API's style. */
-export const SET_FACTS: Record<string, { name?: string; series?: string; tournament?: false }> = {
-  mep: { name: 'Mega Evolution Black Star Promos' },
-  mee: { name: 'Mega Evolution Energies' },
-  mcd23: { series: 'Other' },
-  mcd24: { series: 'Other' },
+type SetPicture = 'symbol' | 'logo'
+/** Scrydex sends a "no picture" logo for a set it lacks, so look at the picture before you use it. */
+export const scrydexSet = (id: string): Record<SetPicture, string> => ({ symbol: `https://images.scrydex.com/pokemon/${id}-symbol/symbol`, logo: `https://images.scrydex.com/pokemon/${id}-logo/logo` })
+
+/** Our name and series for new sets, where TCGdex's differ from the original API's style. `scrydex` names the pictures that TCGdex lacks and Scrydex has. */
+export const SET_FACTS: Record<string, { name?: string; series?: string; tournament?: false; scrydex?: SetPicture[] }> = {
+  mep: { name: 'Mega Evolution Black Star Promos', scrydex: ['logo'] },
+  mee: { name: 'Mega Evolution Energies', scrydex: ['symbol', 'logo'] },
+  mcd23: { series: 'Other', scrydex: ['symbol', 'logo'] },
+  mcd24: { series: 'Other', scrydex: ['symbol', 'logo'] },
   mfb: { series: 'Other', tournament: false },
-  miscp: { series: 'Other', tournament: false },
+  miscp: { series: 'Other', tournament: false, scrydex: ['symbol', 'logo'] },
   ex5pt5: { series: 'EX' },
 }
 

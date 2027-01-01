@@ -90,6 +90,7 @@ See the [search guide](docs/search.md) for examples of words, phrases, wildcards
 - `NOT` works like `-`. The original ignored it.
 - `legalities`, `printedTotal` and attack `damage` are always present. The original data leaves them out of a few recent cards.
 - Cardmarket's public price guide has no separate "EX or better" price, so `lowPriceExPlus` repeats `lowPrice`. `germanProLow` and `suggestedPrice` are always 0, as they were in the responses we recorded.
+- Cardmarket's price guide has a broken trend for some cards, such as 0.02 for a card whose lowest offer is 199.90. When the trend is at most a fifth of the lowest offer and of both averages, `trendPrice` and `reverseHoloTrend` show the 7-day average instead, and the price history leaves that day out.
 - The request limit is off until you set `RATE_LIMIT`. Set it on any public server.
 - `orderBy` takes at most 10 fields.
 - One search can look up [about 500 cards by ID](docs/search.md#look-up-many-cards). A longer one gets a 431 that says so.
@@ -111,7 +112,7 @@ https://your-server/v2/cards?q=name:charizard   →   https://your-server/ja/v2/
 There are 11,537 cards in 100 sets, from TCGdex, nearly all from December 2016 on. What to know:
 
 - **IDs end their set in `_ja`**, such as `SV3_ja` and `SV3_ja-66`. English and Japanese sets share codes for different cards, such as `sv3`, so this lets an app keep both in one list. Capitals matter in an address, but not in a search.
-- **Names and texts are Japanese.** Types, subtypes, supertypes and rarities are the English words, so filters such as `types:fire` work.
+- **Names and texts are Japanese.** Types, subtypes, supertypes and rarities are the English words, so filters such as `types:fire` work. Energy inside a text is always written like `[炎]`.
 - **What TCGdex lacks is left out, never guessed.** 7,527 cards have no picture (`images` is `{}`), 2,936 no rarity, 15 Pokémon no attacks and 1 no HP. Mega Evolution cards are mostly not marked `MEGA`.
 - **No prices, and `legalities` is always `{}`.** Japan has its own rotation, which our source does not give.
 - **Most sets before December 2016 are missing.** For 26 sets from 1996 to 2006, 2,184 cards, TCGdex has a machine translation of the English card: its Venusaur is called 金星, the planet Venus. We leave those out. They come in by themselves once TCGdex has the real text. It names 79 more sets without any cards. Its Sword & Shield promos have no Japanese set name, so they are left out too.
@@ -158,7 +159,7 @@ Past prices belong to TCGplayer and Cardmarket. Check their terms before you pub
 - **New sets and promos (`imported/`), picture links, and artists, Pokédex numbers and flavor text the source leaves out:** TCGdex, MIT licensed. See `NOTICE`. `npm run fill-gaps -- <TCGdex clone>` fills the gaps again.
 - **Japanese cards (`imported/ja/`):** TCGdex, MIT licensed. Pictures are links to TCGdex, only for cards it has one of.
 - **Six sets TCGdex lacks, and the attacks and text missing from its trainer kits:** TCGplayer's product list, through [tcgcsv.com](https://tcgcsv.com). Each file in `imported/` names its sources under `source`. The shop's text was checked against the pictures of the cards, and differences are fixed in `corrections/`. This data belongs to TCGplayer, so check its terms before you use it commercially. To leave it out, delete the files whose `source` mentions TCGplayer.
-- **Pictures:** links to the hosts the source data uses, which are the Pokémon TCG API's own and Scrydex, or to TCGdex or TCGplayer. This project stores no pictures. `npm run check-pictures -- --all` finds broken links and other hosts. On 2026-12-30, 173 of 21,673 cards had no picture anywhere, nearly all from trainer kits.
+- **Pictures:** links to the hosts the source data uses, which are the Pokémon TCG API's own and Scrydex, or to TCGdex or TCGplayer. This project stores no pictures. `npm run check-pictures -- --all` finds broken links and other hosts. On 2027-01-01, 173 of 21,673 cards had no picture anywhere, nearly all from trainer kits, and 20 of 206 sets had no logo, 19 of them no symbol either. Their links lead nowhere, so show your own placeholder when a picture does not load. The links are not left out, because the original API's Python SDK stops with an error when one is missing.
 - **Corrections:** made by hand, in `corrections/`. These win over everything else.
 - **Price links:** `npm run mapping -- <TCGdex clone>` takes TCGdex's suggestions and checks each one against the shops' product lists.
 - **Prices:** [tcgcsv.com](https://tcgcsv.com) for TCGplayer and Cardmarket's public price guide. Each server downloads its own copy. Check both sites' terms before you use prices commercially.

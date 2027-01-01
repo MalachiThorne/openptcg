@@ -37,6 +37,16 @@ export async function tcgplayerProducts(cache: string): Promise<{ products: TcgP
   return { products, groups: new Map(list.map((group) => [group.groupId, group.name])), released: new Map(list.map((group) => [group.groupId, group.publishedOn.slice(0, 10)])) }
 }
 
+/** The products in these groups that TCGplayer also lists as a reverse holo. */
+export async function tcgplayerReverse(cache: string, groups: Iterable<number>): Promise<Set<number>> {
+  const reverse = new Set<number>()
+  for (const group of groups) {
+    const rows = (await cached<{ results: { productId: number; subTypeName: string }[] }>(cache, `tp_${group}_prices.json`, `${TCGCSV}/${group}/prices`)).results
+    for (const row of rows) if (row.subTypeName === 'Reverse Holofoil') reverse.add(row.productId)
+  }
+  return reverse
+}
+
 export async function cardmarketProducts(cache: string): Promise<CmProduct[]> {
   const list = (await cached<{ products: { idProduct: number; idExpansion: number; name: string }[] }>(cache, 'cm_products.json', CARDMARKET)).products
   return list.map((row) => {

@@ -16,7 +16,7 @@
    "updatedAt": "2025/09/26 00:00:00",
    "images": {
     "symbol": "https://assets.tcgdex.net/en/me/mep/symbol.png",
-    "logo": "https://assets.tcgdex.net/en/me/mep/logo.png"
+    "logo": "https://images.scrydex.com/pokemon/mep-logo/logo"
    }
   }
  ],
@@ -2827,7 +2827,7 @@
      "unlimited": "Legal",
      "expanded": "Legal"
     },
-    "regulationMark": "j",
+    "regulationMark": "J",
     "images": {
      "small": "https://assets.tcgdex.net/en/me/mep/051/low.png",
      "large": "https://assets.tcgdex.net/en/me/mep/051/high.png"

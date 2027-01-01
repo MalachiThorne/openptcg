@@ -45,6 +45,14 @@ test('Standard follows the 2026 rotation', () => {
   assert.ok(store.cards.every((card) => card.legalities!.standard === undefined || card.legalities!.standard === 'Legal'))
 })
 
+test('a Supporter is the same card whoever is in the picture, and a small mark counts', () => {
+  for (const id of ['sv2-172', 'sv2-248', 'sv2-265']) assert.equal(standard(id), 'Legal', "Boss's Orders (Ghetsis), printed again as me1-114")
+  assert.equal(standard('mep-51'), 'Legal')
+  assert.equal(standard('sv1-189'), undefined, "Professor's Research has no newer print")
+  for (const id of ['clb-19', 'clc-19', 'clv-19']) assert.equal(standard(id), undefined, 'the Classic decks are for play at home')
+  assert.deepEqual([...new Set(store.cards.flatMap((card) => card.regulationMark ?? []))].sort(), ['D', 'E', 'F', 'G', 'H', 'I', 'J'])
+})
+
 test('cards checked against their picture stay right', () => {
   const card = (id: string) => store.cardById.get(id)!
   assert.equal(card('me55c-69').supertype, 'Pokémon')
