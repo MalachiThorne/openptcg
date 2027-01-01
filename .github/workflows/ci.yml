@@ -14,6 +14,9 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm run typecheck
+      # A change to docs/openapi.yaml must not break an app that works today.
+      - if: github.event_name == 'pull_request'
+        run: npm run contract
       - run: npm run data
       # The web server of deploy/oracle, for the tests of who may say where a visitor comes from.
       - run: docker cp "$(docker create caddy:2-alpine)":/usr/bin/caddy "$RUNNER_TEMP/caddy"

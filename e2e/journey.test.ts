@@ -4,6 +4,7 @@ import { test } from 'node:test'
 import { everything, get, json, search } from './client.ts'
 
 const cards = await everything('/v2/cards'), sets = await everything('/v2/sets')
+const japanese = (await json('/health')).japanese ? { cards: await everything('/ja/v2/cards'), sets: await everything('/ja/v2/sets') } : undefined
 const bySet = Map.groupBy(cards, (card) => card.set.id)
 
 test('paging through brings every card exactly once', async () => {
@@ -21,6 +22,13 @@ test('every set has the cards it says it has, and every card the set it is in', 
     assert.equal(inside.length, set.total, `${set.id} says ${set.total}`)
     for (const card of inside) assert.deepEqual(card.set, set)
   }
+})
+
+test('every Japanese card is in the set it says, and none has the ID of an English one', { skip: !japanese && 'this server has no Japanese cards' }, () => {
+  assert.ok(japanese!.cards.length > 11_000)
+  for (const set of japanese!.sets) assert.equal(japanese!.cards.filter((card) => card.set.id === set.id).length, set.total, set.id)
+  const known = new Set([...cards, ...sets].map((item) => item.id))
+  assert.deepEqual([...japanese!.cards, ...japanese!.sets].filter((item) => known.has(item.id)), [], 'an app may keep both in one list')
 })
 
 test('searching for a set gives the same cards as the full list', async () => {

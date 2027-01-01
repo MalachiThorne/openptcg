@@ -52,7 +52,7 @@ The server does not start when it cannot understand a setting, and says which on
 
 Using an SDK? See [`docs/sdks`](docs/sdks) for how to point it at your server.
 
-Use the [OpenAPI specification](docs/openapi.yaml) to explore the v2 endpoints or generate a client for your server.
+The [OpenAPI description](docs/openapi.yaml) has every address, parameter, field and header, with examples. Use it to look around or to generate a client. Our tests compare every answer with it.
 
 ### Request limit
 
