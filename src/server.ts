@@ -99,7 +99,8 @@ const server = createServer(async (incoming, outgoing) => {
   const client = clientOf(incoming)
   const url = request && new URL(request.url)
   const ourTest = skipsLimit(incoming)
-  const limited = url?.pathname !== '/health' && !ourTest
+  // Before a page may send an API key, the browser asks with OPTIONS. Refusing that would hide the real answer from the page.
+  const limited = url?.pathname !== '/health' && incoming.method !== 'OPTIONS' && !ourTest
   /** Our own tests are left out, or every release would look like a busy hour. */
   const count = (status: number, nothingFound = false) => {
     if (ourTest) return
@@ -115,7 +116,7 @@ const server = createServer(async (incoming, outgoing) => {
     }
     let started = performance.now()
     const response = wait > 0 ? tooMany(wait) : request ? app(request) : failure(400)
-    limiter.spend(client, performance.now() - started)
+    if (limited) limiter.spend(client, performance.now() - started)
     let body: Buffer = Buffer.from(await response.arrayBuffer())
     // Other visitors may have been served during that wait, so it is not counted.
     started = performance.now()
@@ -126,7 +127,7 @@ const server = createServer(async (incoming, outgoing) => {
       headers.etag = etagOf(body)
     }
     const unchanged = headers.etag !== undefined && alreadyHas(incoming.headers['if-none-match'], headers.etag)
-    limiter.spend(client, performance.now() - started)
+    if (limited) limiter.spend(client, performance.now() - started)
     addLimit(headers)
     if (unchanged) {
       delete headers['content-type']

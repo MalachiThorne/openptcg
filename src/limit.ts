@@ -83,4 +83,4 @@ export function createLimiter(perMinute: number, busyMs: number, now: () => numb
   }
 }
 
-export const tooMany = (seconds: number) => failure(429, { 'Retry-After': String(seconds) })
+export const tooMany = (seconds: number) => failure(429, { 'Retry-After': String(seconds), 'Access-Control-Expose-Headers': 'Retry-After' })

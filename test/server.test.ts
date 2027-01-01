@@ -269,7 +269,7 @@ const LIMIT_HEADERS = ['ratelimit-limit', 'ratelimit-remaining', 'ratelimit-rese
 test('every limited answer says how many requests are left', async (t) => {
   const server = await start(t, { PRICES: 'off', RATE_LIMIT: '4', MAX_VISITOR_MS: '0' })
   const names = 'RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset'
-  const check = (response: Response, status: number, remaining: string, exposed = names) => {
+  const check = (response: Response, status: number, remaining: string, exposed = status === 429 ? `Retry-After, ${names}` : names) => {
     assert.equal(response.status, status)
     assert.deepEqual(['ratelimit-limit', 'ratelimit-remaining', 'access-control-expose-headers'].map((name) => response.headers.get(name)), ['4', remaining, exposed])
     const reset = Number(response.headers.get('ratelimit-reset'))
@@ -284,6 +284,17 @@ test('every limited answer says how many requests are left', async (t) => {
   const health = await server.get('/health')
   assert.equal(health.status, 200)
   assert.deepEqual(LIMIT_HEADERS.map((name) => health.headers.get(name)), [null, null, null, null])
+})
+
+test("a browser's question before the real request costs nothing and is always answered", async (t) => {
+  const server = await start(t, { PRICES: 'off', RATE_LIMIT: '1' })
+  const ask = () => server.get('/v2/types', { method: 'OPTIONS', headers: { Origin: 'https://app.example', 'Access-Control-Request-Method': 'GET', 'Access-Control-Request-Headers': 'x-api-key' } })
+  const send = () => server.get('/v2/types', { headers: { Origin: 'https://app.example', 'X-Api-Key': 'x' } })
+  assert.deepEqual([(await ask()).status, (await send()).status], [204, 200])
+  const again = await ask(), refused = await send()
+  assert.deepEqual([again.status, again.headers.get('access-control-allow-headers'), refused.status], [204, 'x-api-key', 429])
+  assert.ok(Number(refused.headers.get('retry-after')) > 0)
+  assert.match(refused.headers.get('access-control-expose-headers')!, /\bRetry-After\b/)
 })
 
 test('only the right key skips the limit', async (t) => {

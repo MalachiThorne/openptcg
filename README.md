@@ -54,7 +54,7 @@ Use the [OpenAPI specification](docs/openapi.yaml) to explore the v2 endpoints o
 
 ### Request limit
 
-With `RATE_LIMIT` on, every answer except `/health` has three headers, so an app can slow down before it gets a 429. Web pages can read them too.
+With `RATE_LIMIT` on, every answer except `/health` has three headers, so an app can slow down before it gets a 429. Web pages can read them, and the `Retry-After` of a 429, too. The question a browser asks first (an `OPTIONS` request) is not counted and has none of them.
 
 | Header | What it says |
 |---|---|
