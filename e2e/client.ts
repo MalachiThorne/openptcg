@@ -6,7 +6,7 @@ import { checkRules } from './rules.ts'
 if (!process.env.E2E_URL) throw new Error('Start these tests with: npm run e2e')
 export const address = process.env.E2E_URL.replace(/\/$/, '')
 /** A public server has a web server in front, which adds headers of its own. */
-const inFront = !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(new URL(address).hostname)
+export const inFront = !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(new URL(address).hostname)
 
 const key = process.env.SKIP_LIMIT_KEY
 if (key) {

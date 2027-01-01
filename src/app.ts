@@ -85,6 +85,8 @@ function search(items: readonly object[], params: URLSearchParams): Response {
   const q = asked === '*' || asked === '*:*' ? undefined : asked
   const orderBy = params.get('orderBy')
   const page = positive(params.get('page'), 1)
+  // JSON has no way to write a number that is this far off, and would send null.
+  if (!Number.isSafeInteger(page)) throw new QueryError('There is no such page')
   const pageSize = Math.min(positive(params.get('pageSize'), MAX_PAGE_SIZE), MAX_PAGE_SIZE)
   let found = q ? find(items, parseQuery(q)) : items
   if (orderBy) found = sorted(found, orderBy)
@@ -138,7 +140,7 @@ export function createApp(getStore: () => Store, history?: History, japanese?: S
       const store = getStore()
       const url = new URL(request.url)
       const [version, resource, id, extra, ...rest] = url.pathname.split('/').filter(Boolean).map(decodeURIComponent)
-      if (version === 'health') return health(store, history !== undefined, japanese)
+      if (version === 'health') return resource === undefined ? health(store, history !== undefined, japanese) : failure(404)
       if (history && version === 'v2' && resource === 'cards' && extra === 'prices' && rest.length === 0) return pastPrices(store, history, id!, url.searchParams)
       // The same addresses as /v2 with the language in front, such as /ja/v2/cards/SV3_ja-6.
       if (version === 'ja') return japanese && resource === 'v2' && rest.length === 0 ? handleV2(japanese, id, extra, url.searchParams) : failure(404)

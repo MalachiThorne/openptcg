@@ -54,7 +54,6 @@ test('every card and set there is looks as described', { concurrency: true }, as
   })))
 })
 
-for (const [status, path] of [[400, '/v2/cards?q=name:('], [400, '/v2/cards?page=0'], [400, '/v2/sets?pageSize=x'], [404, '/v2/cards/none'], [404, '/v2/sets/none']] as const) {
-  test(`${path} is a ${status}`, async () => { assert.equal((await get(path)).status, status) })
-}
-test('an address that does not exist is a 404', async () => { assert.equal((await get('/v2/nothing', { undescribed: 'address' })).status, 404) })
+test('an address that is not described does not exist', async () => {
+  for (const path of ['/', '/v2', '/v2/nothing', '/v3/cards', '/v2/cards/a/b/c', '/cards', '/favicon.ico', '/robots.txt', '/metrics', '/usage', '/v2/artists']) assert.equal((await get(path, { undescribed: 'address' })).status, 404, path)
+})

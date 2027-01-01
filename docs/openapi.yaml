@@ -556,6 +556,8 @@ paths:
           $ref: '#/components/responses/NotModified'
         '400':
           $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NoJapanese'
         '429':
           $ref: '#/components/responses/TooManyRequests'
         '431':
@@ -687,6 +689,8 @@ paths:
           $ref: '#/components/responses/NotModified'
         '400':
           $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NoJapanese'
         '429':
           $ref: '#/components/responses/TooManyRequests'
         '431':
@@ -765,6 +769,8 @@ paths:
                     - Water
         '304':
           $ref: '#/components/responses/NotModified'
+        '404':
+          $ref: '#/components/responses/NoJapanese'
         '429':
           $ref: '#/components/responses/TooManyRequests'
   /ja/v2/subtypes:
@@ -790,6 +796,8 @@ paths:
                     - EX
         '304':
           $ref: '#/components/responses/NotModified'
+        '404':
+          $ref: '#/components/responses/NoJapanese'
         '429':
           $ref: '#/components/responses/TooManyRequests'
   /ja/v2/supertypes:
@@ -814,6 +822,8 @@ paths:
                     - Trainer
         '304':
           $ref: '#/components/responses/NotModified'
+        '404':
+          $ref: '#/components/responses/NoJapanese'
         '429':
           $ref: '#/components/responses/TooManyRequests'
   /ja/v2/rarities:
@@ -839,6 +849,8 @@ paths:
                     - Black White Rare
         '304':
           $ref: '#/components/responses/NotModified'
+        '404':
+          $ref: '#/components/responses/NoJapanese'
         '429':
           $ref: '#/components/responses/TooManyRequests'
   /v1/cards:
@@ -1680,6 +1692,13 @@ components:
                 error:
                   message: Bad Request. Your request is either malformed, or is missing one or more required fields.
                   code: 400
+    NoJapanese:
+      description: This server has no Japanese cards. /health says so too.
+      headers: *error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
     NotFound:
       description: Nothing has this ID.
       headers: *error
