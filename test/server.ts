@@ -1,0 +1,72 @@
+/** Starts the real server on a free port with its own data folder, for tests that talk to it over HTTP. Every answer is compared with docs/openapi.yaml and the rules for all answers. */
+import { spawn } from 'node:child_process'
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import type { TestContext } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { checkContract, type Undescribed } from '../e2e/contract.ts'
+import { checkRules } from '../e2e/rules.ts'
+
+export const root = fileURLToPath(new URL('..', import.meta.url))
+const fixture = (name: string) => new URL(`fixtures/${name}.mjs`, import.meta.url).href
+export const today = new Date().toISOString().slice(0, 10).replaceAll('-', '/')
+const links = JSON.parse(await readFile(join(root, 'mapping/links.json'), 'utf8')) as Record<string, { tp?: number; cm?: number }>
+/** The card that the made-up shops have a price for. */
+export const CARD = 'sv3-125'
+const cardmarket = JSON.stringify([{ idProduct: links[CARD]!.cm, avg: 7, low: 1, trend: 5 }])
+export const old = { low: 9, mid: 9, high: 9, market: 9, directLow: null }
+/** A prices.json from an earlier day. */
+export const saved = JSON.stringify({
+  tcgplayer: { updatedAt: '2026/12/01', products: { [links[CARD]!.tp!]: { holofoil: old } } },
+  cardmarket: { updatedAt: '2026/12/01', products: { [links[CARD]!.cm!]: { idProduct: links[CARD]!.cm, avg: 9, trend: 9 } } },
+})
+
+export type Ask = RequestInit & {
+  /** What is asked for on purpose although docs/openapi.yaml does not have it. */
+  undescribed?: Undescribed
+  /** For an answer that is wrong on purpose, such as a 500. */
+  unchecked?: boolean
+}
+/** What the server uses, after it has thrown away what it no longer needs. */
+export type Usage = { memory: number; open: number }
+
+/** `dir` continues with the files of an earlier server. */
+export async function start(t: Pick<TestContext, 'after'>, env: Record<string, string>, savedPrices?: string, savedHistory?: string | Buffer, dir?: string) {
+  const folder = dir ?? await mkdtemp(join(tmpdir(), 'openptcg-'))
+  if (savedPrices !== undefined) await writeFile(join(folder, 'prices.json'), savedPrices)
+  if (savedHistory !== undefined) await writeFile(join(folder, 'history.db'), savedHistory)
+  const child = spawn(process.execPath, ['--expose-gc', '--import', fixture('fake-shops'), '--import', fixture('control'), 'src/server.ts'], {
+    cwd: root, stdio: ['ignore', 'pipe', 'pipe', 'ipc'], env: { ...process.env, PORT: '0', PUBLIC_URL: 'https://cards.example', PRICES_DIR: folder, FAKE_CARDMARKET: cardmarket, ...env },
+  })
+  let log = ''
+  for (const stream of [child.stdout!, child.stderr!]) stream.on('data', (chunk) => { log += chunk })
+  const exited = new Promise<number | null>((resolve) => child.on('exit', resolve))
+  t.after(async () => { child.kill('SIGKILL'); await exited; await rm(folder, { recursive: true, force: true }) })
+  const until = async (pattern: RegExp) => {
+    for (let i = 0; i < 300; i++) {
+      const found = pattern.exec(log)
+      if (found) return found
+      if (child.exitCode !== null) break
+      await new Promise((resolve) => setTimeout(resolve, 50))
+    }
+    throw new Error(`No ${pattern} in the server log:\n${log}`)
+  }
+  const port = Number((await until(/on port (\d+)/))[1])
+  const get = async (path: string, { undescribed, unchecked, ...init }: Ask = {}) => {
+    const response = await fetch(`http://localhost:${port}${path}`, { redirect: 'manual', ...init })
+    if (unchecked) return response
+    const headers = new Headers(init.headers), asked = { method: init.method ?? 'GET', path, headers }
+    const answer = { status: response.status, headers: response.headers, text: await response.clone().text() }
+    checkRules(asked, answer, { ours: env.SKIP_LIMIT_KEY !== undefined && env.SKIP_LIMIT_KEY !== '' && headers.get('x-skip-limit-key') === env.SKIP_LIMIT_KEY })
+    checkContract(asked, answer, { undescribed })
+    return response
+  }
+  return {
+    child, exited, log: () => log, port, until, get, dir: folder,
+    card: async () => ((await (await get(`/v2/cards/${CARD}`)).json()) as any).data,
+    /** What `docker stop` and Ctrl+C do. Windows cannot send this signal, so the server gets it from inside. */
+    stop: () => child.send('stop'),
+    usage: () => new Promise<Usage>((resolve) => { child.once('message', (usage) => resolve(usage as Usage)); child.send('usage') }),
+  }
+}

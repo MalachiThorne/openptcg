@@ -83,7 +83,10 @@ function clientOf(incoming: IncomingMessage): string {
  */
 const MAX_WAITING = 20
 const connections = new WeakMap<Duplex, { waiting: number; last: Promise<unknown> }>()
+/** Browsers open connections before they have anything to ask. */
+const unused = new Set<Socket>()
 async function takeTurn(socket: Socket, outgoing: ServerResponse): Promise<boolean> {
+  unused.delete(socket)
   const line = connections.get(socket) ?? { waiting: 0, last: Promise.resolve() }
   connections.set(socket, line)
   if (line.waiting >= MAX_WAITING) { socket.destroy(); return false }
@@ -209,6 +212,7 @@ server.on('clientError', async (error: NodeJS.ErrnoException, socket) => {
 // Stops holding answers for visitors who do not read them. Progress starts the time again, so a slow line still gets everything.
 // The system reports progress only once its own buffer is partly empty, which can take a slow line a minute.
 server.timeout = numberSetting('MAX_STALL_MS', 120_000)
+server.on('connection', (socket) => { unused.add(socket); socket.once('close', () => unused.delete(socket)) })
 server.listen(port, () => {
   const address = server.address()
   if (japanese) console.log(`Serving ${japanese.cards.length} Japanese cards at /ja/v2`)
@@ -241,6 +245,8 @@ for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.on(signal, () => {
     const saved = days?.save()
     server.close(async () => { await saved; process.exit(0) })
+    // Node waits for these too. A moment later, because a request may already be on its way.
+    setTimeout(() => { for (const socket of unused) socket.destroy() }, 500).unref()
     setTimeout(() => process.exit(0), 5000).unref()
   })
 }
