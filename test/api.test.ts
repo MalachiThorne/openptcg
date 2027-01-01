@@ -21,6 +21,7 @@ applyPrices(store, {
 }, 'https://cards.example')
 const app = createApp(() => store)
 const get = async (path: string, init?: RequestInit) => { const r = app(new Request(`http://x${path}`, init)); return { status: r.status, headers: r.headers, body: r.status === 204 || r.status === 302 ? null : await r.json() } }
+const jaApp = createApp(() => store, undefined, store)
 const ids = async (q: string, rest = '') => (await get(`/v2/cards?q=${encodeURIComponent(q)}${rest}`)).body.data?.map((c: { id: string }) => c.id)
 
 test('accents and case do not matter in searches', async () => {
@@ -86,4 +87,22 @@ test('v1 keeps its own shape', async () => {
   assert.deepEqual(many.body.cards.map((c: { id: string }) => c.id), ['b-TG1', 'a-2'])
   assert.equal(many.headers.get('total-count'), '2')
   assert.equal((await get('/v1/cards/none')).status, 404)
+})
+test('select keeps every field asked for, inside lists and two levels deep', async () => {
+  const attacks = [{ name: 'Slap', damage: '' }], images = { symbol: 's', logo: 'l' }
+  const holofoil = { low: 1, market: 2.5 }
+  for (const [id, fields, wanted] of [
+    ['b-TG1', ['attacks.name', 'attacks.damage'], { attacks }],
+    ['b-TG1', ['set.images.symbol', 'set.images.logo'], { set: { images } }],
+    ['b-TG1', ['set.name', 'set.images.logo', 'id'], { set: { name: 'B', images: { logo: 'l' } }, id: 'b-TG1' }],
+    ['a-2', ['tcgplayer.prices.holofoil.low', 'tcgplayer.prices.holofoil.market'], { tcgplayer: { prices: { holofoil } } }],
+    ['b-TG1', ['set', 'set.name'], { set: store.setById.get('b') }],
+    ['b-TG1', ['nothing.at.all', 'id.more', 'name'], { name: 'Mr. Mime' }],
+  ] as const) {
+    for (const select of [fields.join(','), fields.toReversed().join(',')]) {
+      assert.deepEqual((await get(`/v2/cards/${id}?select=${select}`)).body.data, wanted, select)
+      assert.deepEqual((await get(`/v2/cards?q=id:${id}&select=${select}`)).body.data, [wanted], select)
+      assert.deepEqual(((await jaApp(new Request(`http://x/ja/v2/cards/${id}?select=${select}`)).json()) as any).data, wanted, select)
+    }
+  }
 })

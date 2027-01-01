@@ -58,16 +58,14 @@ function sorter(orderBy: string): (a: object, b: object) => number {
 function project(item: object, fields: string[]): object {
   const out: Record<string, unknown> = {}
   const source = item as Record<string, unknown>
-  for (const field of fields) {
-    const [head, ...rest] = field.split('.')
-    const value = source[head!]
+  for (const [head, group] of Map.groupBy(fields, (field) => field.split('.', 1)[0]!)) {
+    const value = source[head]
     if (value === undefined) continue
-    if (rest.length === 0) { out[head!] = value; continue }
-    const inner = (v: unknown): unknown => (Array.isArray(v) ? v.map(inner) : v && typeof v === 'object' ? project(v, [rest.join('.')]) : undefined)
+    if (group.includes(head)) { out[head] = value; continue }
+    const below = group.map((field) => field.slice(head.length + 1))
+    const inner = (v: unknown): unknown => (Array.isArray(v) ? v.map(inner) : v && typeof v === 'object' ? project(v, below) : undefined)
     const narrowed = inner(value)
-    if (narrowed === undefined) continue
-    const existing = out[head!]
-    out[head!] = existing && !Array.isArray(existing) && typeof existing === 'object' ? { ...existing, ...(narrowed as object) } : narrowed
+    if (narrowed !== undefined) out[head] = narrowed
   }
   return out
 }
