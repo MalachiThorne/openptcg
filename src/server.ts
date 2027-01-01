@@ -99,7 +99,8 @@ const server = createServer(async (incoming, outgoing) => {
   const client = clientOf(incoming)
   const url = request && new URL(request.url)
   const ourTest = skipsLimit(incoming)
-  const limited = url?.pathname !== '/health' && !ourTest
+  // A preflight does no search and has no body, so it is answered even when the limit is used up.
+  const limited = url?.pathname !== '/health' && request?.method !== 'OPTIONS' && !ourTest
   /** Our own tests are left out, or every release would look like a busy hour. */
   const count = (status: number, nothingFound = false) => {
     if (ourTest) return

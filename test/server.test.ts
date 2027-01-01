@@ -212,6 +212,20 @@ test('the request limit is per visitor and never blocks health checks', async (t
 
 const LIMIT_HEADERS = ['ratelimit-limit', 'ratelimit-remaining', 'ratelimit-reset', 'access-control-expose-headers']
 
+test('a browser preflight costs nothing and a 429 says how long to wait', async (t) => {
+  const server = await start(t, { PRICES: 'off', RATE_LIMIT: '1' })
+  const preflight = () => server.get('/v2/types', { method: 'OPTIONS', headers: { 'Access-Control-Request-Headers': 'X-Api-Key' } })
+  assert.equal((await preflight()).status, 204)
+  assert.equal((await server.get('/v2/types')).status, 200)
+  const again = await preflight()
+  assert.equal(again.status, 204)
+  assert.equal(again.headers.get('access-control-allow-origin'), '*')
+  const refused = await server.get('/v2/types')
+  assert.equal(refused.status, 429)
+  assert.ok(Number(refused.headers.get('retry-after')) > 0)
+  assert.match(refused.headers.get('access-control-expose-headers') ?? '', /Retry-After/)
+})
+
 test('every limited answer says how many requests are left', async (t) => {
   const server = await start(t, { PRICES: 'off', RATE_LIMIT: '4', MAX_VISITOR_MS: '0' })
   const names = 'RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset'
@@ -226,7 +240,7 @@ test('every limited answer says how many requests are left', async (t) => {
   check(await server.get('/v2/types', { headers: { 'If-None-Match': first.headers.get('etag')! } }), 304, '2')
   check(await server.get('/v1/cards?pageSize=1'), 200, '1', `Page-Size, Count, Total-Count, ${names}`)
   check(await server.get('/v2/cards/none'), 404, '0')
-  for (let i = 0; i < 2; i++) check(await server.get('/v2/types'), 429, '0')
+  for (let i = 0; i < 2; i++) check(await server.get('/v2/types'), 429, '0', `Retry-After, ${names}`)
   const health = await server.get('/health')
   assert.equal(health.status, 200)
   assert.deepEqual(LIMIT_HEADERS.map((name) => health.headers.get(name)), [null, null, null, null])
