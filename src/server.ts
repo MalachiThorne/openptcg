@@ -109,6 +109,10 @@ const server = createServer(async (incoming, outgoing) => {
   const addLimit = (headers: Record<string, string>) => (limited ? Object.assign(headers, limiter.headers(client, headers['access-control-expose-headers'])) : headers)
   try {
     const wait = limited ? limiter.wait(client) : 0
+    if (limited && wait === 0) {
+      limiter.hold(client)
+      outgoing.once('close', () => limiter.release(client))
+    }
     let started = performance.now()
     const response = wait > 0 ? tooMany(wait) : request ? app(request) : failure(400)
     limiter.spend(client, performance.now() - started)
@@ -149,6 +153,9 @@ const server = createServer(async (incoming, outgoing) => {
     count(500)
   }
 })
+// Stops holding answers for visitors who do not read them. Progress starts the time again, so a slow line still gets everything.
+// The system reports progress only once its own buffer is partly empty, which can take a slow line a minute.
+server.timeout = numberSetting('MAX_STALL_MS', 120_000)
 server.listen(port, () => {
   const address = server.address()
   if (japanese) console.log(`Serving ${japanese.cards.length} Japanese cards at /ja/v2`)

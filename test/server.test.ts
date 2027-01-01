@@ -180,6 +180,60 @@ test('many requests at once on one connection are answered in turn, or the conne
   assert.equal((await server.get('/v2/types')).status, 200)
 })
 
+test('answers that nobody reads are dropped, and a slow reader still gets all of them', { timeout: 20_000 }, async (t) => {
+  const server = await start(t, { PRICES: 'off', MAX_STALL_MS: '2000' })
+  // So much that the system's own buffers cannot hold it, which one answer would fit in.
+  const count = 20, path = '/v1/cards?pageSize=1000&page=8'
+  const ask = () => {
+    const socket = connect(server.port, '127.0.0.1', () => socket.write(`GET ${path} HTTP/1.1\r\nHost: a\r\n\r\n`.repeat(count - 1) + `GET ${path} HTTP/1.1\r\nHost: a\r\nConnection: close\r\n\r\n`))
+    const visitor = { socket, size: 0, closed: new Promise((resolve) => socket.on('close', resolve)) }
+    socket.on('data', (chunk) => { visitor.size += chunk.length }).on('error', () => {}).pause()
+    return visitor
+  }
+  const whole = count * Number((await server.get(path, { method: 'HEAD', headers: { 'Accept-Encoding': 'identity' } })).headers.get('content-length'))
+  const unread = ask(), slow = ask(), started = performance.now()
+  const reading = setInterval(() => { if (slow.size < whole * (performance.now() - started) / 4000) slow.socket.resume(); else slow.socket.pause() }, 10)
+  await slow.closed
+  clearInterval(reading)
+  assert.ok(slow.size > whole, `${slow.size} of ${whole}`)
+  assert.ok(performance.now() - started > 3000, 'this took longer than a visitor may stand still')
+  // Node needs up to two intervals to be sure that nothing moves.
+  await new Promise((resolve) => setTimeout(resolve, 6000 - (performance.now() - started)))
+  unread.socket.resume()
+  await unread.closed
+  assert.ok(unread.size < whole, `${unread.size} of ${whole}`)
+})
+
+test('answers that are still on their way count until they are taken', async (t) => {
+  // Minutes pass fifty times as fast, and one answer never finishes.
+  const slip = "import('node:http').then(({ServerResponse:{prototype:p}})=>{const{end}=p;p.end=function(...a){return/unread/.test(this.req.url)?this:end.apply(this,a)}});const now=Date.now;Date.now=()=>now()*50"
+  const server = await start(t, { PRICES: 'off', RATE_LIMIT: '1', CLIENT_IP_HEADER: 'X-Forwarded-For', NODE_OPTIONS: `--import=data:text/javascript,${encodeURIComponent(slip)}` })
+  const from = async (ip: string) => (await server.get('/v2/types', { headers: { 'X-Forwarded-For': ip } })).status
+  const pause = () => new Promise((resolve) => setTimeout(resolve, 1300))
+  const socket = connect(server.port, '127.0.0.1', () => socket.write('GET /v2/types?unread HTTP/1.1\r\nHost: a\r\nX-Forwarded-For: 203.0.113.1\r\n\r\n'))
+  await pause()
+  assert.deepEqual([await from('203.0.113.1'), await from('203.0.113.2')], [429, 200])
+  socket.destroy()
+  await pause()
+  assert.equal(await from('203.0.113.1'), 200)
+})
+
+test('one visitor cannot collect unread answers from minute to minute', () => {
+  let time = 0
+  const limiter = createLimiter(2, 0, () => time)
+  const ask = (ip: string) => { const wait = limiter.wait(ip); if (wait === 0) limiter.hold(ip); return wait }
+  assert.deepEqual([ask('203.0.113.1'), ask('203.0.113.1')], [0, 0])
+  time = 60_000
+  assert.equal(ask('203.0.113.1'), 60)
+  assert.equal(ask('203.0.113.2'), 0, 'others are still served')
+  limiter.release('203.0.113.1')
+  assert.equal(ask('203.0.113.1'), 0)
+  assert.equal(ask('2001:db8:1:2::1'), 0)
+  const many = createLimiter(1000, 0, () => time)
+  for (let i = 0; i < 100; i++) { assert.equal(many.wait('203.0.113.1'), 0); many.hold('203.0.113.1') }
+  assert.ok(many.wait('203.0.113.1') > 0)
+})
+
 test('one heavy search cannot hold up other visitors', async (t) => {
   const server = await start(t, { PRICES: 'off' })
   const many = (term: string) => encodeURIComponent(Array.from({ length: 300 }, () => term).join(' OR '))
