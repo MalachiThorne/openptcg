@@ -2,6 +2,7 @@
  * Puts the dashboard and the alerts into Grafana. Running it again updates them.
  * Usage: node deploy/monitoring/apply.ts
  * Needs: GRAFANA_URL, GRAFANA_TOKEN (a service account token with the role Admin) and ALERT_EMAIL.
+ * ALERTS_PAUSED=1 keeps the alerts quiet, for example while there is no server yet.
  */
 const need = (name: string): string => { const value = process.env[name]?.trim(); if (!value) throw new Error(`${name} is not set`); return value }
 const address = need('GRAFANA_URL').replace(/\/$/, ''), token = need('GRAFANA_TOKEN'), email = need('ALERT_EMAIL')
@@ -33,7 +34,6 @@ const speed = (share: number, by = '') => `histogram_quantile(${share}, sum by (
 const memory = '1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes'
 const processor = '1 - avg(rate(node_cpu_seconds_total{mode="idle"}[5m]))'
 const disk = '1 - node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}'
-const failed = `sum(rate(openptcg_requests_total{${PEOPLE},status=~"5.."}[5m]))`
 const age = 'time() - openptcg_prices_date_timestamp_seconds'
 
 type Query = [expr: string, legend?: string]
@@ -99,24 +99,20 @@ const dashboard = {
 
 // ---------- What is reported
 
-type Alert = { uid: string; title: string; expr: string; above?: number; below?: number; for: string; text: string; silent?: 'Alerting' | 'OK' }
+// Only what needs somebody soon gets an email. Everything else is on the dashboard.
+
+type Alert = { uid: string; title: string; expr: string; below: number; for: string; text: string; silent?: 'Alerting' | 'OK' }
 const ALERTS: Alert[] = [
-  { uid: 'openptcg-down', title: 'The API is down', expr: 'up{job="openptcg"}', below: 1, for: '2m', silent: 'Alerting', text: 'The API, or the whole server, has not answered for 2 minutes.' },
-  { uid: 'openptcg-errors', title: 'Requests fail', expr: `${failed} / sum(rate(openptcg_requests_total{${PEOPLE}}[5m]))`, above: 0.01, for: '5m', text: 'More than 1% of the requests end in a server error. The reason is in the log: sudo docker logs openptcg-api-1' },
-  { uid: 'openptcg-slow', title: 'The API is slow', expr: speed(0.95), above: 0.5, for: '10m', text: 'For 10 minutes, one in 20 answers took longer than half a second.' },
-  // The date of a price has no time of day, so 3 full days have passed once it is 4 days ago.
-  { uid: 'openptcg-prices', title: 'Prices are old', expr: `max(${age})`, above: 4 * DAY, for: '1h', text: 'A shop has sent no new prices for more than 3 days.' },
-  { uid: 'openptcg-disk', title: 'The disk is almost full', expr: `max(${disk})`, above: 0.8, for: '15m', text: 'More than 80% of the disk is in use.' },
-  { uid: 'openptcg-memory', title: 'Memory is almost full', expr: memory, above: 0.9, for: '15m', text: 'More than 90% of the memory is in use.' },
+  { uid: 'openptcg-down', title: 'The API is down', expr: 'up{job="openptcg"}', below: 1, for: '5m', silent: 'Alerting', text: 'The API, or the whole server, has not answered for 5 minutes.' },
   { uid: 'openptcg-idle', title: 'The server looks idle to Oracle', expr: `avg_over_time((${memory})[1d:10m])`, below: 0.22, for: '1h', text: 'Memory use is close to 20%. Under that for 7 days, with a quiet processor and network, Oracle may take the free server back.' },
 ]
 const rules = ALERTS.map((alert) => ({
-  uid: alert.uid, title: alert.title, condition: 'B', for: alert.for, orgID: 1, folderUID: FOLDER, ruleGroup: 'openptcg',
+  uid: alert.uid, title: alert.title, condition: 'B', isPaused: process.env.ALERTS_PAUSED === '1', for: alert.for, orgID: 1, folderUID: FOLDER, ruleGroup: 'openptcg',
   // No numbers means the server is gone, which the first alert reports. One message is enough.
-  noDataState: alert.silent ?? 'OK', execErrState: 'Error', annotations: { summary: alert.text, __dashboardUid__: 'openptcg', __panelId__: '2' }, labels: { service: 'openptcg' },
+  noDataState: alert.silent ?? 'OK', execErrState: 'OK', annotations: { summary: alert.text, __dashboardUid__: 'openptcg', __panelId__: '2' }, labels: { service: 'openptcg' },
   data: [
     { refId: 'A', relativeTimeRange: { from: 600, to: 0 }, datasourceUid: source.uid, model: { refId: 'A', expr: alert.expr, instant: true, range: false } },
-    { refId: 'B', relativeTimeRange: { from: 0, to: 0 }, datasourceUid: '__expr__', model: { refId: 'B', type: 'threshold', expression: 'A', conditions: [{ evaluator: alert.above === undefined ? { type: 'lt', params: [alert.below] } : { type: 'gt', params: [alert.above] } }] } },
+    { refId: 'B', relativeTimeRange: { from: 0, to: 0 }, datasourceUid: '__expr__', model: { refId: 'B', type: 'threshold', expression: 'A', conditions: [{ evaluator: { type: 'lt', params: [alert.below] } }] } },
   ],
 }))
 
@@ -124,11 +120,11 @@ const folders: { uid: string }[] = await call('GET', '/api/folders?limit=1000')
 if (!folders.some((folder) => folder.uid === FOLDER)) await call('POST', '/api/folders', { uid: FOLDER, title: 'openptcg' })
 await call('POST', '/api/dashboards/db', { dashboard, folderUid: FOLDER, overwrite: true })
 
-const CONTACT = { uid: 'openptcg-email', name: 'openptcg email', type: 'email', settings: { addresses: email, singleEmail: true } }
+const CONTACT = { uid: 'openptcg-email', name: 'openptcg email', type: 'email', settings: { addresses: email, singleEmail: true }, disableResolveMessage: true }
 const contacts: { uid: string }[] = await call('GET', '/api/v1/provisioning/contact-points')
 if (contacts.some((contact) => contact.uid === CONTACT.uid)) await call('PUT', `/api/v1/provisioning/contact-points/${CONTACT.uid}`, CONTACT)
 else await call('POST', '/api/v1/provisioning/contact-points', CONTACT)
 await call('PUT', `/api/v1/provisioning/folder/${FOLDER}/rule-groups/openptcg`, {
-  title: 'openptcg', folderUid: FOLDER, interval: 60, rules: rules.map((rule) => ({ ...rule, notification_settings: { receiver: CONTACT.name, repeat_interval: '1d' } })),
+  title: 'openptcg', folderUid: FOLDER, interval: 60, rules: rules.map((rule) => ({ ...rule, notification_settings: { receiver: CONTACT.name, repeat_interval: '1w' } })),
 })
 console.log(`Ready: ${address}/d/openptcg with ${panels.length - ROWS.length} charts and ${rules.length} alerts.`)
