@@ -214,19 +214,26 @@ test('answers that nobody reads are dropped, and a slow reader still gets all of
   const ask = () => {
     const socket = connect(server.port, '127.0.0.1', () => socket.write(`GET ${path} HTTP/1.1\r\nHost: a\r\n\r\n`.repeat(count - 1) + `GET ${path} HTTP/1.1\r\nHost: a\r\nConnection: close\r\n\r\n`))
     const visitor = { socket, size: 0, closed: new Promise((resolve) => socket.on('close', resolve)) }
-    socket.on('data', (chunk) => { visitor.size += chunk.length }).on('error', () => {}).pause()
+    socket.on('error', () => {})
     return visitor
   }
   const whole = count * Number((await server.get(path, { method: 'HEAD', headers: { 'Accept-Encoding': 'identity' } })).headers.get('content-length'))
   const unread = ask(), slow = ask(), started = performance.now()
-  const reading = setInterval(() => { if (slow.size < whole * (performance.now() - started) / 4000) slow.socket.resume(); else slow.socket.pause() }, 10)
+  // Small bites, like a slow line. Reading whatever is there would take most of it at once and then stand still.
+  const reading = setInterval(() => {
+    while (slow.size < whole * (performance.now() - started) / 4000) {
+      const bite: Buffer | null = slow.socket.read()
+      if (!bite) break
+      slow.size += bite.length
+    }
+  }, 10)
   await slow.closed
   clearInterval(reading)
   assert.ok(slow.size > whole, `${slow.size} of ${whole}`)
   assert.ok(performance.now() - started > 3000, 'this took longer than a visitor may stand still')
   // Node needs up to two intervals to be sure that nothing moves.
   await new Promise((resolve) => setTimeout(resolve, 6000 - (performance.now() - started)))
-  unread.socket.resume()
+  unread.socket.on('data', (chunk) => { unread.size += chunk.length })
   await unread.closed
   assert.ok(unread.size < whole, `${unread.size} of ${whole}`)
 })
@@ -494,4 +501,24 @@ test('a stop request finishes the answer in progress and exits cleanly', { skip:
   server.child.kill('SIGTERM')
   assert.equal(await inProgress, 250)
   assert.equal(await server.exited, 0)
+})
+
+test('a finished answer is sent again, in the form each visitor takes, and never outlives the prices', async (t) => {
+  const server = await start(t, { FAKE_SHOPS: 'good', RATE_LIMIT: '20' }, saved)
+  const path = `/v2/cards?q=set.id:sv3`
+  const ask = async (encoding: string, headers: Record<string, string> = {}) => {
+    const answer = await server.get(path, { headers: { 'Accept-Encoding': encoding, ...headers } })
+    return { status: answer.status, zipped: answer.headers.get('content-encoding'), left: Number(answer.headers.get('ratelimit-remaining')), etag: answer.headers.get('etag')!, text: await answer.text() }
+  }
+  await server.until(/Prices updated/)
+  const first = await ask('gzip'), again = await ask('gzip'), plain = await ask('identity'), plainAgain = await ask('identity')
+  assert.equal(JSON.parse(first.text).data.find((card: { id: string }) => card.id === CARD).tcgplayer.updatedAt, today)
+  assert.deepEqual([first, again, plain, plainAgain].map(({ zipped }) => zipped), ['gzip', 'gzip', null, null])
+  assert.deepEqual([again.text, plain.text, plainAgain.text], [first.text, first.text, first.text])
+  assert.deepEqual([first, again, plain, plainAgain].map(({ left }) => left), [19, 18, 17, 16], 'every answer counts for the limit')
+  const unchanged = await ask('gzip', { 'If-None-Match': first.etag })
+  assert.deepEqual([unchanged.status, unchanged.text, unchanged.zipped], [304, '', null])
+  const head = await server.get(path, { method: 'HEAD', headers: { 'Accept-Encoding': 'identity' } })
+  assert.equal(Number(head.headers.get('content-length')), Buffer.byteLength(first.text))
+  assert.equal(await head.text(), '')
 })

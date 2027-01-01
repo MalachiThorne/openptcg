@@ -106,6 +106,9 @@ test('select keeps every field asked for, inside lists and two levels deep', asy
     }
   }
 })
+test('a field written thousands of levels deep is only one that no card has', async () => {
+  assert.deepEqual((await get(`/v2/cards/b-TG1?select=name,nothing${'.a'.repeat(6000)},set${'.a'.repeat(6000)}`)).body.data, { name: 'Mr. Mime', set: {} })
+})
 test('open ranges, dates and comparisons find what was meant, or are refused', async () => {
   const dated = (id: string, releaseDate: string, updatedAt: string) => ({ ...set(id, releaseDate), updatedAt })
   const few = buildStore([{

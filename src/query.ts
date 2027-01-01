@@ -42,9 +42,9 @@ export function fold(text: string): string {
 }
 /** Japanese has no spaces, so a word also ends where the script changes: ロケット団のミュウツーex is ロケット, 団, の, ミュウツー and ex. */
 const WORDS = /[\p{sc=Katakana}ー]+|\p{sc=Hiragana}+|\p{sc=Han}+|[[\p{L}\p{N}']--[\p{sc=Katakana}\p{sc=Hiragana}\p{sc=Han}ー]]+/gv
-const wordsOf = (folded: string): string[] => folded.match(WORDS) ?? []
+export const wordsOf = (folded: string): string[] => folded.match(WORDS) ?? []
 const wordCache = new Map<string, string[]>()
-function wordsOfCard(folded: string): string[] {
+export function wordsOfCard(folded: string): string[] {
   let words = wordCache.get(folded)
   if (!words) {
     if (wordCache.size > 200_000) wordCache.clear()
@@ -181,6 +181,15 @@ export function valuesAt(source: unknown, path: string[], depth = 0): unknown[] 
   return typeof source === 'object' && Object.hasOwn(source, name) ? valuesAt((source as Record<string, unknown>)[name], path, depth + 1) : []
 }
 
+/** Whether any value that `valuesAt` would give passes the test. Stops at the first and makes no lists, because a search does this for thousands of cards. */
+function anyAt(source: unknown, path: string[], test: (value: unknown) => boolean, depth = 0): boolean {
+  if (source === undefined || source === null) return false
+  if (Array.isArray(source)) return source.some((item) => anyAt(item, path, test, depth))
+  if (depth === path.length) return typeof source === 'object' ? Object.values(source).some((value) => anyAt(value, path, test, depth)) : test(source)
+  const name = path[depth]!
+  return typeof source === 'object' && Object.hasOwn(source, name) && anyAt((source as Record<string, unknown>)[name], path, test, depth + 1)
+}
+
 /** Matches * and ? in linear-ish time. A regular expression here would let one crafted search stall the server. */
 function glob(pattern: string, text: string): boolean {
   let p = 0, t = 0, star = -1, resume = 0
@@ -212,14 +221,17 @@ function matcher(match: Match): (value: unknown) => boolean {
     const { from, to } = match
     if (from.value === null && to.value === null) return () => true
     const numeric = [from.value, to.value].every((v) => v === null || (v !== '' && Number.isFinite(Number(v))))
-    const read = (v: unknown) => (numeric ? (typeof v === 'number' ? v : /^\d+(\.\d+)?$/.test(String(v)) ? Number(v) : null) : fold(String(v)))
     const low = from.value === null ? null : numeric ? Number(from.value) : from.value
     const high = to.value === null ? null : numeric ? Number(to.value) : to.value
+    const within = (v: string | number) => (low === null || v > low || (from.inclusive && v === low)) && (high === null || v < high || (to.inclusive && v === high))
     return (raw) => {
+      if (numeric) {
+        // The slow check of how a number is written comes last, because few cards get that far.
+        const v = Number(raw)
+        if (!Number.isNaN(v)) return within(v) && (typeof raw === 'number' || /^\d+(\.\d+)?$/.test(String(raw)))
+      }
       if (isDate(raw)) return dateFits(raw, from, to)
-      const v = read(raw)
-      if (v === null) return false
-      return (low === null || v > low || (from.inclusive && v === low)) && (high === null || v < high || (to.inclusive && v === high))
+      return !numeric && within(fold(String(raw)))
     }
   }
   const { text } = match
@@ -244,12 +256,16 @@ function matcher(match: Match): (value: unknown) => boolean {
   }
 }
 
+type Test = (value: unknown) => boolean
+/** Makes the check whether a field of an item has a value that passes the test. */
+type Has<T> = (field: string, test: Test) => (item: T) => boolean
+
 /**
  * Apps look up whole decks with "id:a OR id:b OR ...". Grouping the parts by their first word means
  * each card is tried against the few parts that could match it, not against the whole list.
  */
-function anyOfWords(parts: Query[]): ((item: object) => boolean) | undefined {
-  const byFirstWord = new Map<string, ((value: unknown) => boolean)[]>()
+function anyOfWords<T>(parts: Query[], has: Has<T>): ((item: T) => boolean) | undefined {
+  const byFirstWord = new Map<string, Test[]>()
   let field: string | undefined
   for (const part of parts) {
     if (part.kind !== 'field' || part.match.kind !== 'words' || /[*?]/.test(part.match.text) || part.field !== (field ??= part.field)) return undefined
@@ -259,18 +275,21 @@ function anyOfWords(parts: Query[]): ((item: object) => boolean) | undefined {
     if (group) group.push(matcher(part.match))
     else byFirstWord.set(word, [matcher(part.match)])
   }
-  const path = field!.split('.')
-  return (item) => valuesAt(item, path).some((value) => wordsOfCard(fold(String(value))).some((word) => byFirstWord.get(word)?.some((test) => test(value))))
+  return has(field!, (value) => wordsOfCard(fold(String(value))).some((word) => byFirstWord.get(word)?.some((test) => test(value))))
 }
 
-export function compile(query: Query): (item: object) => boolean {
-  if (query.kind === 'not') { const part = compile(query.part); return (item) => !part(item) }
-  if (query.kind === 'field') {
-    const path = query.field.split('.')
-    const test = matcher(query.match)
-    return (item) => valuesAt(item, path).some(test)
+/** Checks items themselves, or whatever stands for them: then `known` reads the fields it has at hand, and `itemOf` finds the item for the others. */
+export function compile<T = object>(query: Query, known?: (...field: Parameters<Has<T>>) => ReturnType<Has<T>> | undefined, itemOf: (item: T) => unknown = (item) => item): (item: T) => boolean {
+  const has: Has<T> = (field, test) => {
+    const path = field.split('.')
+    return known?.(field, test) ?? ((item) => anyAt(itemOf(item), path, test))
   }
-  const parts = query.parts.map(compile)
-  if (query.kind === 'and') return (item) => parts.every((p) => p(item))
-  return anyOfWords(query.parts) ?? ((item) => parts.some((p) => p(item)))
+  const of = (part: Query): ((item: T) => boolean) => {
+    if (part.kind === 'not') { const inner = of(part.part); return (item) => !inner(item) }
+    if (part.kind === 'field') return has(part.field, matcher(part.match))
+    const parts = part.parts.map(of)
+    if (part.kind === 'and') return (item) => parts.every((fits) => fits(item))
+    return anyOfWords(part.parts, has) ?? ((item) => parts.some((fits) => fits(item)))
+  }
+  return of(query)
 }

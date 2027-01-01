@@ -39,6 +39,7 @@ docker run -p 3000:3000 -v openptcg-data:/app/data -v openptcg-prices:/app/price
 | `SKIP_LIMIT_KEY` | none | A secret of at least 32 characters. Requests that send it in the header `X-Skip-Limit-Key` are not limited. For your own tests of a public server: keep it out of apps |
 | `METRICS_PORT` | none | A second port with [numbers about use, speed and prices](#numbers-about-use). Keep it private |
 | `METRICS_HOST` | `127.0.0.1` | Who can reach that port. By default only programs on the same computer. The Docker image uses `0.0.0.0`, so there the port is as open as you publish it, such as `-p 127.0.0.1:9464:9464` |
+| `ANSWER_MEMORY_MB` | `64` | Memory for finished answers, which are sent again until the prices change. That is what lets a small server stand a rush. `0` makes every answer anew |
 | `MAX_SEARCH_MS` | `1000` | A search that runs longer gets a 400, so that one search cannot hold up everybody else. `0` turns this limit off |
 | `DATA_SOURCE` | GitHub | Another address to download the card data from, such as your own copy of the source repository |
 | `PRICES_DIR` | `data` | Where the last prices are kept, so a restart has prices straight away |

@@ -90,10 +90,10 @@ function embed(raw: RawCard, set: CardSet, image: string | undefined): Card {
 
 const collator = new Intl.Collator('en', { numeric: true })
 /** Orders numbers by value and text without regard to case or accents. Missing values are handled by the caller. */
-export function compare(a: unknown, b: unknown): number {
-  if (typeof a === 'number' && typeof b === 'number') return a - b
-  return collator.compare(fold(String(a)), fold(String(b)))
-}
+export const compare = (a: unknown, b: unknown): number => compareReady(comparable(a), comparable(b))
+/** A long list is sorted faster when each value is made ready once, not for every comparison. */
+export const comparable = (value: unknown): number | string => (typeof value === 'number' ? value : fold(String(value)))
+export const compareReady = (a: number | string, b: number | string): number => (typeof a === 'number' && typeof b === 'number' ? a - b : collator.compare(String(a), String(b)))
 
 /** "TG04", "4" and "H4" all sort as 4, as they did in the original API. */
 export const digits = (cardNumber: unknown): number => Number(/\d+/.exec(String(cardNumber))?.[0] ?? Number.MAX_SAFE_INTEGER)

@@ -62,7 +62,13 @@ export function percentile(times: readonly number[], share: number): number | nu
 export type Metrics = ReturnType<typeof createMetrics>
 /** Counts what happens. Visitors' addresses are never kept: only a scrambled form, in memory, with a secret that is thrown away every day. */
 export function createMetrics(version: string, now: () => Date = () => new Date()) {
-  const today = () => now().toISOString().slice(0, 10)
+  /** Asked for every request, so the text is made once a day. */
+  let date = '', dayNumber = -1
+  const today = () => {
+    const time = now(), number = Math.floor(time.getTime() / 86_400_000)
+    if (number !== dayNumber) { dayNumber = number; date = time.toISOString().slice(0, 10) }
+    return date
+  }
   const total = nothing()
   const pulls: Record<string, { ok: number; failed: number; seconds: number; lastOk?: number }> = {}
   const freshDay = (): Day => ({ date: today(), ...nothing(), visitors: 0, nothingFound: {} })
@@ -87,9 +93,10 @@ export function createMetrics(version: string, now: () => Date = () => new Date(
       add(total, route, visit)
       if (route === 'health') return
       add(day, route, visit)
+      const text = visit.search?.trim().slice(0, 200)
+      if (!text && visitors.size >= MAX_VISITORS) return
       const person = createHmac('sha256', secret).update(visit.client).digest('base64url').slice(0, 12)
       if (visitors.size < MAX_VISITORS) visitors.add(person)
-      const text = visit.search?.trim().slice(0, 200)
       if (!text || (!texts.has(text) && texts.size >= MAX_TEXTS)) return
       const search = texts.get(text) ?? { count: 0, people: new Set() }
       search.count++

@@ -6,6 +6,7 @@ import type { Socket } from 'node:net'
 import type { Duplex } from 'node:stream'
 import { promisify } from 'node:util'
 import { gzip } from 'node:zlib'
+import { canKeep, createAnswers, type Answer } from './answers.ts'
 import { createApp, failure } from './app.ts'
 import { downloadPrices, nextLook, savedPrices, savePrices } from './collect.ts'
 import { openHistory, type History } from './history.ts'
@@ -56,6 +57,7 @@ async function refreshPrices(): Promise<boolean> {
   if (updated === 0) return false
   prices = fresh
   applyPrices(store, prices, publicUrl)
+  answers.clear()
   await savePrices(prices)
   // A full disk must not stop the prices themselves.
   await history?.saveToday(prices).catch((error) => console.error('Price history was not saved:', error))
@@ -103,66 +105,86 @@ function read(incoming: IncomingMessage): Request | undefined {
 }
 
 const compress = promisify(gzip)
+const answers = createAnswers(numberSetting('ANSWER_MEMORY_MB', 64) * 1024 * 1024)
+
+/** Makes the answer to a request. Only the work done here counts as the visitor's time. */
+async function make(incoming: IncomingMessage, zipped: boolean, spend: (ms: number) => void): Promise<Answer> {
+  let started = performance.now()
+  const request = read(incoming)
+  const response = request ? app(request) : failure(400)
+  spend(performance.now() - started)
+  let body: Buffer = Buffer.from(await response.arrayBuffer())
+  // Other visitors may have been served during that wait, so it is not counted.
+  started = performance.now()
+  const headers = Object.fromEntries(response.headers)
+  headers.vary = 'Accept-Encoding'
+  if (response.status === 200 && headers['cache-control'] !== 'no-store') headers.etag = etagOf(body)
+  spend(performance.now() - started)
+  const url = request && new URL(request.url)
+  // Only the empty answer is this short.
+  const nothingFound = response.status === 200 && body.length < 200 && body.includes('"totalCount":0')
+  if (zipped && body.length > 1024) {
+    body = await compress(body)
+    headers['content-encoding'] = 'gzip'
+  }
+  return { status: response.status, body, headers, path: url?.pathname ?? '', search: nothingFound ? url?.searchParams.get('q') ?? null : null }
+}
+
 const server = createServer(async (incoming, outgoing) => {
   if (!(await takeTurn(incoming.socket, outgoing))) return
   const arrived = performance.now()
-  const request = read(incoming)
   const client = clientOf(incoming)
-  const url = request && new URL(request.url)
+  const address = incoming.url ?? '/'
   const ourTest = skipsLimit(incoming)
   // Before a page may send an API key, the browser asks with OPTIONS. Refusing that would hide the real answer from the page.
-  const limited = url?.pathname !== '/health' && incoming.method !== 'OPTIONS' && !ourTest
+  const limited = !/^\/health\/*(?:\?|$)/.test(address) && incoming.method !== 'OPTIONS' && !ourTest
   /** Our own tests are left out, or every release would look like a busy hour. */
-  const count = (status: number, nothingFound = false) => {
+  const count = (status: number, { path, search }: Pick<Answer, 'path' | 'search'> = { path: '', search: null }) => {
     if (ourTest) return
     const ms = performance.now() - arrived
-    metrics?.visit({ path: url?.pathname ?? '', status, ms, client, search: nothingFound ? url?.searchParams.get('q') : null, stopped: status === 400 && ms >= MAX_SEARCH_MS })
+    metrics?.visit({ path, status, ms, client, search, stopped: status === 400 && ms >= MAX_SEARCH_MS })
   }
   const addLimit = (headers: Record<string, string>) => (limited ? Object.assign(headers, limiter.headers(client, headers['access-control-expose-headers'])) : headers)
   try {
     const wait = limited ? limiter.wait(client) : 0
-    if (limited && wait === 0) {
+    if (wait > 0) {
+      const response = tooMany(wait)
+      const body = Buffer.from(await response.arrayBuffer())
+      outgoing.writeHead(429, addLimit({ ...Object.fromEntries(response.headers), vary: 'Accept-Encoding', 'content-length': String(body.length) })).end(incoming.method === 'HEAD' ? undefined : body)
+      count(429, { path: address.split('?', 1)[0]!, search: null })
+      return
+    }
+    if (limited) {
       limiter.hold(client)
       outgoing.once('close', () => limiter.release(client))
     }
-    let started = performance.now()
-    const response = wait > 0 ? tooMany(wait) : request ? app(request) : failure(400)
-    if (limited) limiter.spend(client, performance.now() - started)
-    let body: Buffer = Buffer.from(await response.arrayBuffer())
-    // Other visitors may have been served during that wait, so it is not counted.
-    started = performance.now()
-    const headers = Object.fromEntries(response.headers)
-    headers.vary = 'Accept-Encoding'
-    const gzipped = body.length > 1024 && acceptsGzip(String(incoming.headers['accept-encoding'] ?? ''))
-    if (response.status === 200 && headers['cache-control'] !== 'no-store') {
-      headers.etag = etagOf(body)
+    const zipped = acceptsGzip(String(incoming.headers['accept-encoding'] ?? ''))
+    const key = canKeep(incoming.method, address) ? `${zipped ? 'gzip' : 'plain'} ${address}` : undefined
+    let answer = key && answers.get(key)
+    if (!answer) {
+      const begun = answers.version()
+      answer = await make(incoming, zipped, limited ? (ms) => limiter.spend(client, ms) : () => {})
+      if (key && answer.status === 200) answers.keep(key, answer, begun)
     }
-    const unchanged = headers.etag !== undefined && alreadyHas(incoming.headers['if-none-match'], headers.etag)
-    if (limited) limiter.spend(client, performance.now() - started)
-    addLimit(headers)
-    if (unchanged) {
+    const headers = addLimit({ ...answer.headers })
+    if (headers.etag !== undefined && alreadyHas(incoming.headers['if-none-match'], headers.etag)) {
       delete headers['content-type']
+      delete headers['content-encoding']
       outgoing.writeHead(304, headers).end()
-      count(304)
+      count(304, answer)
       return
     }
-    // Only the empty answer is this short.
-    const nothingFound = response.status === 200 && body.length < 200 && body.includes('"totalCount":0')
-    if (gzipped) {
-      body = await compress(body)
-      headers['content-encoding'] = 'gzip'
-    }
-    if (response.status !== 204) headers['content-length'] = String(body.length)
-    outgoing.writeHead(response.status, headers)
-    outgoing.end(incoming.method === 'HEAD' ? undefined : body)
-    count(response.status, nothingFound)
+    if (answer.status !== 204) headers['content-length'] = String(answer.body.length)
+    outgoing.writeHead(answer.status, headers)
+    outgoing.end(incoming.method === 'HEAD' ? undefined : answer.body)
+    count(answer.status, answer)
   } catch (error) {
     console.error(error)
     // Too late for another answer, so the visitor sees the connection close.
     if (outgoing.headersSent) { outgoing.destroy(); return }
     const response = failure(500)
     outgoing.writeHead(500, addLimit(Object.fromEntries(response.headers))).end(await response.text())
-    count(500)
+    count(500, { path: address.split('?', 1)[0]!, search: null })
   }
 })
 const refused = new WeakSet<Duplex>()
