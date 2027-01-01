@@ -6,12 +6,13 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { pathToFileURL } from 'node:url'
-import { convertJapanese } from '../scripts/convert.ts'
+import { convertJapanese, fillFromPrints } from '../scripts/convert.ts'
 import { replaceFiles } from '../scripts/folder.ts'
 import { japaneseId, japaneseSet, machineTranslated } from '../scripts/sync-japanese.ts'
 import type { DexCard, DexSet } from '../scripts/tcgdex.ts'
 import { createApp } from '../src/app.ts'
 import { loadJapanese, loadStore } from '../src/load.ts'
+import type { RawCard } from '../src/types.ts'
 import { copyProject } from './project.ts'
 
 const dexCard = (more: Partial<DexCard> = {}): DexCard => ({ number: '006', name: 'リザードンex', category: 'Pokemon', stage: 'Stage2', hp: 330, types: ['Darkness'], ...more })
@@ -119,6 +120,20 @@ test('the script reads the cards that have a Japanese name, and leaves the Engli
   assert.equal(saved.cards.SV3_ja[0].name, 'ナゾノクサ')
 })
 
+test('a card learns what it evolves from, and its Pokédex number, when every other print of that name agrees', () => {
+  const print = (name: string, more: Partial<RawCard> = {}): RawCard => ({ id: 'x-1', name, number: '1', supertype: 'Pokémon', subtypes: ['Stage 1'], images: {}, ...more })
+  const filled = (...cards: RawCard[]) => { const { evolvesFrom, nationalPokedexNumbers } = fillFromPrints(cards)[0]!; return [evolvesFrom, nationalPokedexNumbers] }
+  const known = print('ピジョン', { evolvesFrom: 'ポッポ', nationalPokedexNumbers: [17] })
+  assert.deepEqual(filled(print('ピジョン'), known, known), ['ポッポ', [17]])
+  const other = print('ピジョン', { evolvesFrom: 'ピジョット', nationalPokedexNumbers: [18] })
+  for (const prints of [[known, other], [known, other, other], [known, other, known]]) assert.deepEqual(filled(print('ピジョン'), ...prints), [undefined, undefined], 'two answers')
+  assert.deepEqual(filled(print('ピジョンex'), known), [undefined, undefined], 'another name')
+  assert.deepEqual(filled(print('ピジョン', { evolvesFrom: 'イーブイ', nationalPokedexNumbers: [1] }), known), ['イーブイ', [1]], 'what is there stays')
+  assert.deepEqual(filled(print('ピジョン', { subtypes: ['Basic'] }), known), [undefined, [17]], 'the Prism Star Lunala is Basic, while others evolve')
+  assert.deepEqual(filled(print('ピジョン', { supertype: 'Trainer', subtypes: ['Item'] }), known), [undefined, undefined])
+  assert.deepEqual(filled(print('アーケン'), print('アーケン', { evolvesFrom: '古びたはねの化石', nationalPokedexNumbers: [566] })), [undefined, [566]], 'each series has its own fossil cards')
+})
+
 const english = await loadStore('original'), japanese = await loadJapanese()
 const app = createApp(() => english, undefined, japanese)
 const get = async (path: string, from = app) => { const answer = from(new Request(`http://x${path}`)); return { status: answer.status, body: await answer.json() as any } }
@@ -157,6 +172,15 @@ test('no Japanese card has website code, "null", a second spelling of energy or 
   const wrong = (pattern: RegExp) => japanese.cards.filter((card) => pattern.test(JSON.stringify(card))).map((card) => card.id)
   for (const pattern of [/&\w+;/, /"null/, /\{[A-Z]\}|\[[A-Z]\]/, /"(artist|flavorText|evolvesFrom|rarity|value)":""/]) assert.deepEqual(wrong(pattern), [], String(pattern))
   assert.ok(wrong(/\[炎\]/).length > 0)
+})
+
+test('facts from other prints are on the cards', () => {
+  const card = (id: string) => japanese.cardById.get(id)!
+  for (const [id, from] of [['S4a_ja-295', 'コアルヒー'], ['S12_ja-54', 'イワンコ'], ['SV3_ja-88', 'ポッポ']] as const) assert.equal(card(id).evolvesFrom, from, id)
+  for (const [id, number] of [['S9_ja-14', 6], ['SV2D_ja-49', 1003]] as const) assert.deepEqual(card(id).nationalPokedexNumbers, [number], id)
+  for (const id of ['SV8a_ja-5', 'S9a_ja-3', 'S4a_ja-71', 'SM5M_ja-34', 'SV2D_ja-31']) assert.equal(card(id).evolvesFrom, undefined, `${id}: other prints do not agree`)
+  for (const id of ['SM5M_ja-32', 'SM5S_ja-43']) assert.equal(card(id).evolvesFrom, undefined, `${id} is Basic`)
+  assert.equal(card('SM5S_ja-38').evolvesFrom, undefined, 'evolves from the fossil card of its own series')
 })
 
 test('a Japanese word is found inside a longer name', async () => {

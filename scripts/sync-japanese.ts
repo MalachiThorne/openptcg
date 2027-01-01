@@ -5,7 +5,7 @@
  */
 import { fileURLToPath } from 'node:url'
 import type { CardSet, RawCard } from '../src/types.ts'
-import { convertJapanese } from './convert.ts'
+import { convertJapanese, evolves, fillFromPrints } from './convert.ts'
 import { replaceFiles } from './folder.ts'
 import { cached } from './shops.ts'
 import { loadTcgdex, type DexSet } from './tcgdex.ts'
@@ -60,8 +60,11 @@ if (import.meta.main) {
   const cache = process.argv[3] ?? fileURLToPath(new URL('../data/shops', import.meta.url))
   const [found, pictures] = await Promise.all([loadTcgdex(clone, 'ja'), cached<Pictures>(cache, 'tcgdex_pictures.json', `${HOST}/datas.json`)])
   const filled = found.filter((dex) => dex.cards.length).map((dex) => japaneseSet(dex, pictures))
-  const translated = filled.filter(({ cards }) => machineTranslated(cards)), sets = filled.filter((one) => !translated.includes(one))
-  if (!sets.length) throw new Error('TCGdex has no Japanese cards where they used to be')
+  const translated = filled.filter(({ cards }) => machineTranslated(cards)), real = filled.filter((one) => !translated.includes(one))
+  if (!real.length) throw new Error('TCGdex has no Japanese cards where they used to be')
+  // After the translated sets are gone, so that no name or number comes from one.
+  const complete = new Map(fillFromPrints(real.flatMap((one) => one.cards)).map((card) => [card.id, card]))
+  const sets = real.map(({ set, cards }) => ({ set, cards: cards.map((card) => complete.get(card.id)!) }))
   await replaceFiles(new URL('../imported/ja/', import.meta.url), new Map(sets.map(({ set, cards }) => [`${set.id}.json`, fileText(set, cards)])))
 
   const cards = sets.flatMap((one) => one.cards), pokemon = cards.filter((card) => card.supertype === 'Pokémon')
@@ -70,6 +73,7 @@ if (import.meta.main) {
   if (translated.length) console.log(`- Left out, because a machine translated them from English: ${translated.map(({ set }) => set.id).join(', ')} (${translated.flatMap((one) => one.cards).length} cards)`)
   console.log(`- Without a picture: ${without(cards, (card) => card.images.small)}`)
   console.log(`- Without a rarity: ${without(cards, (card) => card.rarity)}`)
+  console.log(`- Evolved Pokémon without the one they evolve from: ${without(pokemon.filter(evolves), (card) => card.evolvesFrom)}, and Pokémon without a Pokédex number: ${without(pokemon, (card) => card.nationalPokedexNumbers)}`)
   console.log(`- Pokémon without HP: ${without(pokemon, (card) => card.hp)} of ${pokemon.length}`)
   console.log(`- Pokémon without attacks: ${without(pokemon, (card) => card.attacks)}, and ${without(pokemon, (card) => card.attacks || card.abilities)} of them without an ability too`)
   const short = sets.filter(({ set }) => set.total < set.printedTotal!)

@@ -113,7 +113,7 @@ There are 11,537 cards in 100 sets, from TCGdex, nearly all from December 2016 o
 
 - **IDs end their set in `_ja`**, such as `SV3_ja` and `SV3_ja-66`. English and Japanese sets share codes for different cards, such as `sv3`, so this lets an app keep both in one list. Capitals matter in an address, but not in a search.
 - **Names and texts are Japanese.** Types, subtypes, supertypes and rarities are the English words, so filters such as `types:fire` work. Energy inside a text is always written like `[炎]`.
-- **What TCGdex lacks is left out, never guessed.** 7,527 cards have no picture (`images` is `{}`), 2,936 no rarity, 15 Pokémon no attacks and 1 no HP. Mega Evolution cards are mostly not marked `MEGA`.
+- **What TCGdex lacks is left out, never guessed.** Two fields can come from another Japanese card with exactly the same name, when all of those agree: `evolvesFrom` (620 cards) and `nationalPokedexNumbers` (199). 169 evolved Pokémon still do not say what they evolve from. For 17 of them other prints do not settle it: they disagree, or name a fossil card, which differs by series. 7,527 cards have no picture (`images` is `{}`), 2,936 no rarity, 15 Pokémon no attacks and 1 no HP. Mega Evolution cards are mostly not marked `MEGA`.
 - **No prices, and `legalities` is always `{}`.** Japan has its own rotation, which our source does not give.
 - **Most sets before December 2016 are missing.** For 26 sets from 1996 to 2006, 2,184 cards, TCGdex has a machine translation of the English card: its Venusaur is called 金星, the planet Venus. We leave those out. They come in by themselves once TCGdex has the real text. It names 79 more sets without any cards. Its Sword & Shield promos have no Japanese set name, so they are left out too.
 
