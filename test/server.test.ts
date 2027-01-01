@@ -3,12 +3,13 @@ import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { connect } from 'node:net'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
+import { networkInterfaces, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { acceptsGzip } from '../src/http.ts'
 import { addressOf, createLimiter } from '../src/limit.ts'
+import { nextLook } from '../src/collect.ts'
 import { acceptPrices } from '../src/prices.ts'
 import { addressSetting, choiceSetting, numberSetting, secretSetting } from '../src/settings.ts'
 
@@ -45,7 +46,7 @@ async function start(t: TestContext, env: Record<string, string>, savedPrices?: 
   }
   const port = (await until(/on port (\d+)/))[1]
   const get = (path: string, init?: RequestInit) => fetch(`http://localhost:${port}${path}`, { redirect: 'manual', ...init })
-  return { child, exited, port: Number(port), until, get, dir, card: async () => ((await (await get(`/v2/cards/${CARD}`)).json()) as any).data }
+  return { child, exited, log: () => log, port: Number(port), until, get, dir, card: async () => ((await (await get(`/v2/cards/${CARD}`)).json()) as any).data }
 }
 
 test('a fresh start loads prices, saves them and reports them as current', async (t) => {
@@ -81,6 +82,21 @@ test('a restart does not download again what is already saved', async (t) => {
   const card = await server.card()
   assert.deepEqual(card.tcgplayer.prices.holofoil, old)
   assert.equal(card.cardmarket.prices.averageSellPrice, 7)
+})
+
+test('prices are looked for every 6 hours, and an hour after a problem', () => {
+  const hour = 60 * 60 * 1000
+  assert.deepEqual([nextLook(true), nextLook(false)], [6 * hour, hour])
+})
+
+test('the server keeps looking for prices, and downloads nothing from TCGplayer while its date is the same', async (t) => {
+  const server = await start(t, { FAKE_SHOPS: 'good', FAKE_HOURS: 'on' })
+  await server.until(/(Waited 6 h[^]*){3}/)
+  const asked = (name: string) => server.log().split(`Asked for ${name}\n`).length - 1
+  assert.ok(asked('last-updated.txt') >= 3)
+  assert.deepEqual([asked('groups'), asked('prices')], [1, 1])
+  const down = await start(t, { FAKE_SHOPS: 'down', FAKE_HOURS: 'on' })
+  await down.until(/(Waited 1 h[^]*){2}/)
 })
 
 test('one shop changing its format does not stop the other', async (t) => {
@@ -339,6 +355,18 @@ test('numbers about use are on a port of their own, without our own tests', asyn
   assert.deepEqual(((await (await fetch(`http://localhost:${port}/usage`)).json()) as any).nothingFound, { 'name:pikablu': 3 })
   assert.equal((await server.get('/metrics')).status, 404)
   assert.equal((await server.get('/usage')).status, 404)
+})
+
+test('the numbers about use can only be read on the same computer, unless METRICS_HOST says otherwise', async (t) => {
+  const outside = Object.values(networkInterfaces()).flat().find((address) => address?.family === 'IPv4' && !address.internal)?.address
+  if (!outside) { t.skip('needs a network'); return }
+  const reach = async (env: Record<string, string>) => {
+    const server = await start(t, { PRICES: 'off', METRICS_PORT: '0', ...env })
+    const port = (await server.until(/Metrics on port (\d+)/))[1]
+    assert.equal((await fetch(`http://127.0.0.1:${port}/metrics`)).status, 200)
+    return fetch(`http://${outside}:${port}/metrics`, { signal: AbortSignal.timeout(3000) }).then(({ status }) => status, () => 'closed')
+  }
+  assert.deepEqual(await Promise.all([reach({}), reach({ METRICS_HOST: '0.0.0.0' })]), ['closed', 200])
 })
 
 test('without a request limit no answer mentions one', async (t) => {

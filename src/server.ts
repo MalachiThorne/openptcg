@@ -7,7 +7,7 @@ import type { Duplex } from 'node:stream'
 import { promisify } from 'node:util'
 import { gzip } from 'node:zlib'
 import { createApp, failure } from './app.ts'
-import { downloadPrices, savedPrices, savePrices } from './collect.ts'
+import { downloadPrices, nextLook, savedPrices, savePrices } from './collect.ts'
 import { openHistory, type History } from './history.ts'
 import { acceptsGzip, alreadyHas, etagOf } from './http.ts'
 import { addressOf, createLimiter, tooMany } from './limit.ts'
@@ -20,11 +20,11 @@ import { addressSetting, choiceSetting, numberSetting, pricesDir, secretSetting 
 const port = numberSetting('PORT', 3000)
 const publicUrl = addressSetting('PUBLIC_URL', `http://localhost:${port}`)
 const images = choiceSetting('IMAGE_SOURCE', ['original', 'tcgdex'], 'original')
-const refreshDaily = choiceSetting('PRICES', ['on', 'off'], 'on') === 'on'
+const refreshRegularly = choiceSetting('PRICES', ['on', 'off'], 'on') === 'on'
 const keepHistory = choiceSetting('HISTORY', ['on', 'off'], 'off') === 'on'
 const serveJapanese = choiceSetting('JAPANESE', ['on', 'off'], 'on') === 'on'
 const metricsPort = process.env.METRICS_PORT?.trim() ? numberSetting('METRICS_PORT', 0) : undefined
-const HOUR = 60 * 60 * 1000
+const metricsHost = process.env.METRICS_HOST?.trim() || '127.0.0.1'
 
 const store = await loadStore(images)
 const japanese = serveJapanese ? await loadJapanese() : undefined
@@ -190,24 +190,24 @@ server.listen(port, () => {
 })
 
 if (metrics && days) {
-  // A port of its own, so that the numbers stay private as long as nobody opens it to the internet.
+  // A port of its own that only this computer can reach, so that the numbers stay private.
   const inside = createServer((incoming, outgoing) => {
     if (incoming.url === '/usage') { outgoing.setHeader('Content-Type', 'application/json').end(JSON.stringify(metrics.today())); return }
     if (incoming.url !== '/metrics') { outgoing.writeHead(404).end(); return }
     const shop = (shopPrices: { updatedAt: string; products: object } | undefined) => ({ updatedAt: shopPrices?.updatedAt, count: Object.keys(shopPrices?.products ?? {}).length })
     outgoing.setHeader('Content-Type', 'text/plain; version=0.0.4').end(metrics.text({ tcgplayer: shop(prices.tcgplayer), cardmarket: shop(prices.cardmarket) }))
   })
-  inside.listen(metricsPort, () => {
+  inside.listen(metricsPort, metricsHost, () => {
     const address = inside.address()
     console.log(`Metrics on port ${typeof address === 'object' ? address?.port : metricsPort}`)
   })
   setInterval(() => void days.save(), 5 * 60 * 1000).unref()
 }
 
-if (refreshDaily) {
+if (refreshRegularly) {
   const refresh = async (): Promise<void> => {
     const complete = await refreshPrices().catch((error) => { console.error('Price refresh failed:', error); return false })
-    setTimeout(refresh, complete ? 24 * HOUR : HOUR).unref()
+    setTimeout(refresh, nextLook(complete)).unref()
   }
   void refresh()
 }

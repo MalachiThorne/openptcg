@@ -13,6 +13,9 @@ export const savedPrices = (): Promise<Prices> => readFile(priceFile, 'utf8').th
   return {}
 })
 
+/** Milliseconds until the next look. The shops publish once a day at changing times, so looking once a day can miss a day. After a problem it is an hour. */
+export const nextLook = (complete: boolean): number => (complete ? 6 : 1) * 60 * 60 * 1000
+
 export type Download = { prices: Prices; updated: number; ok: { tcgplayer: boolean; cardmarket: boolean } }
 /**
  * Each shop is independent: if one fails, the other still updates and the old prices stay.

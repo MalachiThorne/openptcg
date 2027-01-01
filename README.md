@@ -30,7 +30,7 @@ docker run -p 3000:3000 -v openptcg-data:/app/data -v openptcg-prices:/app/price
 |---|---|---|
 | `PORT` | `3000` | Port to listen on |
 | `PUBLIC_URL` | `http://localhost:PORT` | Your public address, with `https://` or `http://`. Used in price links, so set it when you host this |
-| `PRICES` | `on` | `off` stops the daily price download |
+| `PRICES` | `on` | `off` stops the price downloads. Otherwise the server looks for new prices every 6 hours |
 | `IMAGE_SOURCE` | `original` | `tcgdex` serves card image links from TCGdex, in case the original image host closes. TCGdex has no picture for some older and promo cards. Those keep the picture from another host, where we know one |
 | `RATE_LIMIT` | `0` | Requests allowed per minute from one address. `0` means no limit. Over that, the answer is a 429 with `Retry-After`. Every answer except `/health` then [says how much is left](#request-limit) |
 | `CLIENT_IP_HEADER` | none | The header your proxy puts the visitor's address in, such as `X-Forwarded-For` or `CF-Connecting-IP`. Set it when you use `RATE_LIMIT` behind a proxy, and only then, because visitors can fake it otherwise |
@@ -38,6 +38,7 @@ docker run -p 3000:3000 -v openptcg-data:/app/data -v openptcg-prices:/app/price
 | `MAX_STALL_MS` | `120000` | Milliseconds. A connection that takes no data for this long, or up to twice as long, is closed, so that answers nobody reads do not fill the memory. A slow one that keeps reading gets everything. With `RATE_LIMIT` on, one address may also have no more unfinished answers at once than requests per minute, and at most 100. `0` turns the time off |
 | `SKIP_LIMIT_KEY` | none | A secret of at least 32 characters. Requests that send it in the header `X-Skip-Limit-Key` are not limited. For your own tests of a public server: keep it out of apps |
 | `METRICS_PORT` | none | A second port with [numbers about use, speed and prices](#numbers-about-use). Keep it private |
+| `METRICS_HOST` | `127.0.0.1` | Who can reach that port. By default only programs on the same computer. The Docker image uses `0.0.0.0`, so there the port is as open as you publish it, such as `-p 127.0.0.1:9464:9464` |
 | `MAX_SEARCH_MS` | `1000` | A search that runs longer gets a 400, so that one search cannot hold up everybody else. `0` turns this limit off |
 | `DATA_SOURCE` | GitHub | Another address to download the card data from, such as your own copy of the source repository |
 | `PRICES_DIR` | `data` | Where the last prices are kept, so a restart has prices straight away |
@@ -66,7 +67,7 @@ An answer that comes from a cache, such as the browser's, can show older numbers
 
 ### Numbers about use
 
-With `METRICS_PORT` set, that port has two pages. They are for you, so do not open the port to the internet.
+With `METRICS_PORT` set, that port has two pages. They are for you, so only the same computer can open them. With Docker, publish the port as `127.0.0.1:9464:9464` for the same effect.
 
 - `/metrics`: requests, response times, price downloads and memory, for Prometheus or Grafana.
 - `/usage`: today's totals. A file for each day, with p50, p95 and p99, is kept in the folder `usage` in `PRICES_DIR`.
