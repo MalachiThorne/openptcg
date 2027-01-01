@@ -2,6 +2,9 @@
 
 Thank you for helping. Many fixes need no programming at all, only a card and a careful eye.
 
+Please read the [security policy](SECURITY.md) before reporting a vulnerability
+and the [code of conduct](CODE_OF_CONDUCT.md) before participating.
+
 Pick something from the [starter issues](https://github.com/MalachiThorne/openptcg/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) and leave a comment saying you are on it, so two people don't do the same work. For a mistake you found yourself, just open a pull request.
 
 ## Fix a card, in your browser
