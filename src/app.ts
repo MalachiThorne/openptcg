@@ -9,7 +9,9 @@ const MESSAGES: Record<number, string> = {
   400: 'Bad Request. Your request is either malformed, or is missing one or more required fields.',
   404: 'The requested resource was not found.',
   405: 'Method not allowed.',
+  408: 'The request took too long to arrive.',
   429: 'Too many requests. Please slow down.',
+  431: 'The request is too long. Split a long search into several shorter ones.',
   500: 'Something went wrong on our end.',
 }
 const CORS = { 'Access-Control-Allow-Origin': '*' }

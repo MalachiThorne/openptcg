@@ -30,13 +30,15 @@ docker run -p 3000:3000 -v openptcg-data:/app/data -v openptcg-prices:/app/price
 |---|---|---|
 | `PORT` | `3000` | Port to listen on |
 | `PUBLIC_URL` | `http://localhost:PORT` | Your public address, with `https://` or `http://`. Used in price links, so set it when you host this |
-| `PRICES` | `on` | `off` stops the daily price download |
+| `PRICES` | `on` | `off` stops the price downloads. Otherwise the server looks for new prices every 6 hours |
 | `IMAGE_SOURCE` | `original` | `tcgdex` serves card image links from TCGdex, in case the original image host closes. TCGdex has no picture for some older and promo cards. Those keep the picture from another host, where we know one |
 | `RATE_LIMIT` | `0` | Requests allowed per minute from one address. `0` means no limit. Over that, the answer is a 429 with `Retry-After`. Every answer except `/health` then [says how much is left](#request-limit) |
 | `CLIENT_IP_HEADER` | none | The header your proxy puts the visitor's address in, such as `X-Forwarded-For` or `CF-Connecting-IP`. Set it when you use `RATE_LIMIT` behind a proxy, and only then, because visitors can fake it otherwise |
 | `MAX_VISITOR_MS` | `5000` | With `RATE_LIMIT` on, how much of the server's time one address may use per minute, so that a few slow searches cannot hold up everybody else. An ordinary name search takes about 10, and downloading every card about 1000. `0` turns this limit off |
+| `MAX_STALL_MS` | `120000` | Milliseconds. A connection that takes no data for this long, or up to twice as long, is closed, so that answers nobody reads do not fill the memory. A slow one that keeps reading gets everything. With `RATE_LIMIT` on, one address may also have no more unfinished answers at once than requests per minute, and at most 100. `0` turns the time off |
 | `SKIP_LIMIT_KEY` | none | A secret of at least 32 characters. Requests that send it in the header `X-Skip-Limit-Key` are not limited. For your own tests of a public server: keep it out of apps |
 | `METRICS_PORT` | none | A second port with [numbers about use, speed and prices](#numbers-about-use). Keep it private |
+| `METRICS_HOST` | `127.0.0.1` | Who can reach that port. By default only programs on the same computer. The Docker image uses `0.0.0.0`, so there the port is as open as you publish it, such as `-p 127.0.0.1:9464:9464` |
 | `MAX_SEARCH_MS` | `1000` | A search that runs longer gets a 400, so that one search cannot hold up everybody else. `0` turns this limit off |
 | `DATA_SOURCE` | GitHub | Another address to download the card data from, such as your own copy of the source repository |
 | `PRICES_DIR` | `data` | Where the last prices are kept, so a restart has prices straight away |
@@ -53,7 +55,7 @@ Use the [OpenAPI specification](docs/openapi.yaml) to explore the v2 endpoints o
 
 ### Request limit
 
-With `RATE_LIMIT` on, every answer except `/health` has three headers, so an app can slow down before it gets a 429. Web pages can read them too.
+With `RATE_LIMIT` on, every answer except `/health` has three headers, so an app can slow down before it gets a 429. Web pages can read them, and the `Retry-After` of a 429, too. The question a browser asks first (an `OPTIONS` request) is not counted and has none of them.
 
 | Header | What it says |
 |---|---|
@@ -65,7 +67,7 @@ An answer that comes from a cache, such as the browser's, can show older numbers
 
 ### Numbers about use
 
-With `METRICS_PORT` set, that port has two pages. They are for you, so do not open the port to the internet.
+With `METRICS_PORT` set, that port has two pages. They are for you, so only the same computer can open them. With Docker, publish the port as `127.0.0.1:9464:9464` for the same effect.
 
 - `/metrics`: requests, response times, price downloads and memory, for Prometheus or Grafana.
 - `/usage`: today's totals. A file for each day, with p50, p95 and p99, is kept in the folder `usage` in `PRICES_DIR`.
@@ -89,6 +91,7 @@ See the [search guide](docs/search.md) for examples of words, phrases, wildcards
 - Cardmarket's public price guide has no separate "EX or better" price, so `lowPriceExPlus` repeats `lowPrice`. `germanProLow` and `suggestedPrice` are always 0, as they were in the responses we recorded.
 - The request limit is off until you set `RATE_LIMIT`. Set it on any public server.
 - `orderBy` takes at most 10 fields.
+- One search can look up [about 500 cards by ID](docs/search.md#look-up-many-cards). A longer one gets a 431 that says so.
 - `legalities.standard` follows the current rotation (marks H, I and J). The original stopped at 2024 and never marked its newest cards. The list is one line in `src/legality.ts`. The Expanded ban list is still the original's.
 - A set's `total` counts every card in it. The original was a few cards short for six sets.
 - Prices belong to the ordinary print of each card. The original sometimes used a rarer print, such as the shadowless Base Set. Every link agrees with the shop's own list on name and number, or name and attacks. A card that cannot be told apart from another print has no price: about 1 in 68 at TCGplayer. At Cardmarket it is about 1 in 29, half of them in 14 small sets, nearly all trainer kits, that have no price link there at all.
@@ -134,6 +137,8 @@ To set how a set is named or to leave one out, edit `scripts/sets.ts`. To fix a 
 ## Price history
 
 With `HISTORY=on`, the server keeps one price per card and day: TCGplayer's market price and Cardmarket's trend. `/v2/cards/sv3-125/prices?days=90` returns them for a chart. The original API had nothing like this.
+
+If `history.db` is damaged or stays busy, the server says so in its log and runs without a history, and `/health` says `"history": false`. It never deletes or replaces the file, because most of it can often be saved.
 
 The history starts on the day you turn it on. `npm run backfill-prices` adds TCGplayer's prices since February 8, 2024, from [tcgcsv.com's archive](https://tcgcsv.com/docs#usage-guidelines). That is about 3 GB from a site one person pays for, so run it once, keep the files, and only if you need the past. It needs 7-Zip and about 9 hours.
 

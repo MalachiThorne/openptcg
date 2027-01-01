@@ -86,6 +86,14 @@ test('prices that stopped changing make the job fail', async (t) => {
   assert.match(log, /TCGplayer's newest prices are from .*Cardmarket's newest prices are from/)
 })
 
+test('a damaged history makes the job fail, and the file stays as it is', async (t) => {
+  const dir = await folder(t), damaged = 'not a history '.repeat(500)
+  await writeFile(join(dir, 'history.db'), damaged)
+  const { code, log } = await collect(dir, { FAKE_SHOPS: 'good' })
+  assert.equal(code, 1, log)
+  assert.equal(await readFile(join(dir, 'history.db'), 'utf8'), damaged)
+})
+
 test('a server and the job can save at the same moment', async (t) => {
   const dir = await folder(t), file = join(dir, 'history.db')
   openHistory(file).close()

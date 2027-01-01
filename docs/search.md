@@ -56,6 +56,13 @@ match. Use parentheses to group alternatives before applying another filter.
 | Exclusion with a word | `name:pikachu NOT set.id:base1` | The same as `-set.id:base1`. |
 | Parentheses | `(name:pikachu OR name:raichu) set.id:base1` | Either name, limited to the Base Set. |
 
+## Look up many cards
+
+One search can name up to 500 cards: `id:base1-4 OR id:sv3-125 OR ...`. Split a
+longer list into several searches, and set `pageSize=250` and read every page,
+because a page has at most 250 cards. An address and its headers may have 16 KB
+together. Anything longer gets a 431 whose message says so.
+
 ## Sort and select fields
 
 `orderBy` takes a comma-separated list of fields. Ascending order is the

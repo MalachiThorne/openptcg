@@ -27,13 +27,29 @@ const tcgplayerPrices = (products: NonNullable<Prices['tcgplayer']>['products'])
 const cardmarketPrices = (products: NonNullable<Prices['cardmarket']>['products']): Price[] =>
   Object.entries(products).flatMap(([product, row]) => [['trendPrice', row.trend], ['reverseHoloTrend', row['trend-holo']]].flatMap(([kind, price]) => (typeof kind === 'string' && typeof price === 'number' && price > 0 ? [{ product: Number(product), kind, price }] : [])))
 
+/** Extended codes keep the plain one, which is 5 for "busy", in their last byte. */
+const isBusy = (error: unknown) => error instanceof Error && 'errcode' in error && (Number(error.errcode) & 0xff) === 5
+/** SQLite waits for a busy file, except in a few steps of opening it. Those fail at once, so they are tried again. */
+function open(file: string): DatabaseSync {
+  const giveUp = Date.now() + 10_000
+  for (;;) {
+    const db = new DatabaseSync(file)
+    try { prepare(db); return db } catch (error) {
+      db.close()
+      if (!isBusy(error) || Date.now() > giveUp) throw error
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20)
+    }
+  }
+}
+const prepare = (db: DatabaseSync) => db.exec(`PRAGMA busy_timeout = 5000; PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL;
+  CREATE TABLE IF NOT EXISTS price (product INTEGER, shop INTEGER, kind TEXT, month INTEGER, cents BLOB NOT NULL, PRIMARY KEY (product, shop, kind, month)) WITHOUT ROWID;
+  CREATE TABLE IF NOT EXISTS saved (shop INTEGER, date TEXT, PRIMARY KEY (shop, date)) WITHOUT ROWID;
+  CREATE TABLE IF NOT EXISTS lost (shop INTEGER, date TEXT, PRIMARY KEY (shop, date)) WITHOUT ROWID;`)
+
 export type History = ReturnType<typeof openHistory>
+/** Throws when the file is damaged, and leaves it as it is. */
 export function openHistory(file: string) {
-  const db = new DatabaseSync(file)
-  db.exec(`PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA busy_timeout = 5000;
-    CREATE TABLE IF NOT EXISTS price (product INTEGER, shop INTEGER, kind TEXT, month INTEGER, cents BLOB NOT NULL, PRIMARY KEY (product, shop, kind, month)) WITHOUT ROWID;
-    CREATE TABLE IF NOT EXISTS saved (shop INTEGER, date TEXT, PRIMARY KEY (shop, date)) WITHOUT ROWID;
-    CREATE TABLE IF NOT EXISTS lost (shop INTEGER, date TEXT, PRIMARY KEY (shop, date)) WITHOUT ROWID;`)
+  const db = open(file)
   const find = db.prepare('SELECT cents FROM price WHERE product = ? AND shop = ? AND kind = ? AND month = ?')
   const put = db.prepare('INSERT OR REPLACE INTO price VALUES (?, ?, ?, ?, ?)')
   const range = db.prepare('SELECT kind, month, cents FROM price WHERE product = ? AND shop = ? AND month BETWEEN ? AND ? ORDER BY kind, month')

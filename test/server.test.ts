@@ -3,12 +3,13 @@ import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { connect } from 'node:net'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
+import { networkInterfaces, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { acceptsGzip } from '../src/http.ts'
 import { addressOf, createLimiter } from '../src/limit.ts'
+import { nextLook } from '../src/collect.ts'
 import { acceptPrices } from '../src/prices.ts'
 import { addressSetting, choiceSetting, numberSetting, secretSetting } from '../src/settings.ts'
 
@@ -24,9 +25,10 @@ const saved = JSON.stringify({
   cardmarket: { updatedAt: '2026/12/01', products: { [links[CARD]!.cm!]: { idProduct: links[CARD]!.cm, avg: 9, trend: 9 } } },
 })
 
-async function start(t: TestContext, env: Record<string, string>, savedPrices?: string) {
+async function start(t: TestContext, env: Record<string, string>, savedPrices?: string, savedHistory?: string) {
   const dir = await mkdtemp(join(tmpdir(), 'openptcg-'))
   if (savedPrices !== undefined) await writeFile(join(dir, 'prices.json'), savedPrices)
+  if (savedHistory !== undefined) await writeFile(join(dir, 'history.db'), savedHistory)
   const child = spawn(process.execPath, ['--import', fake, 'src/server.ts'], { cwd: root, env: { ...process.env, PORT: '0', PUBLIC_URL: 'https://cards.example', PRICES_DIR: dir, FAKE_CARDMARKET: cardmarket, ...env } })
   let log = ''
   child.stdout.on('data', (chunk) => { log += chunk })
@@ -44,7 +46,7 @@ async function start(t: TestContext, env: Record<string, string>, savedPrices?: 
   }
   const port = (await until(/on port (\d+)/))[1]
   const get = (path: string, init?: RequestInit) => fetch(`http://localhost:${port}${path}`, { redirect: 'manual', ...init })
-  return { child, exited, port: Number(port), until, get, dir, card: async () => ((await (await get(`/v2/cards/${CARD}`)).json()) as any).data }
+  return { child, exited, log: () => log, port: Number(port), until, get, dir, card: async () => ((await (await get(`/v2/cards/${CARD}`)).json()) as any).data }
 }
 
 test('a fresh start loads prices, saves them and reports them as current', async (t) => {
@@ -82,6 +84,21 @@ test('a restart does not download again what is already saved', async (t) => {
   assert.equal(card.cardmarket.prices.averageSellPrice, 7)
 })
 
+test('prices are looked for every 6 hours, and an hour after a problem', () => {
+  const hour = 60 * 60 * 1000
+  assert.deepEqual([nextLook(true), nextLook(false)], [6 * hour, hour])
+})
+
+test('the server keeps looking for prices, and downloads nothing from TCGplayer while its date is the same', async (t) => {
+  const server = await start(t, { FAKE_SHOPS: 'good', FAKE_HOURS: 'on' })
+  await server.until(/(Waited 6 h[^]*){3}/)
+  const asked = (name: string) => server.log().split(`Asked for ${name}\n`).length - 1
+  assert.ok(asked('last-updated.txt') >= 3)
+  assert.deepEqual([asked('groups'), asked('prices')], [1, 1])
+  const down = await start(t, { FAKE_SHOPS: 'down', FAKE_HOURS: 'on' })
+  await down.until(/(Waited 1 h[^]*){2}/)
+})
+
 test('one shop changing its format does not stop the other', async (t) => {
   const server = await start(t, { FAKE_SHOPS: 'changed' }, saved)
   await server.until(/Prices updated/)
@@ -97,6 +114,16 @@ for (const damaged of ['{"tcgplayer":{"upd', 'null', '{"tcgplayer":{}}', '{"card
     assert.equal((await server.card()).tcgplayer.prices.holofoil.market, 2.5)
   })
 }
+
+test('a damaged history does not stop the server, and the file stays as it is', async (t) => {
+  const damaged = 'not a history '.repeat(500)
+  const server = await start(t, { FAKE_SHOPS: 'good', HISTORY: 'on' }, undefined, damaged)
+  await server.until(/Price history is off.*history\.db/)
+  await server.until(/Prices updated/)
+  assert.equal((await server.card()).tcgplayer.prices.holofoil.market, 2.5)
+  assert.equal(((await (await server.get('/health')).json()) as any).history, false)
+  assert.equal(await readFile(join(server.dir, 'history.db'), 'utf8'), damaged)
+})
 
 test('nonsense values and dates from a shop are not passed on', async (t) => {
   const server = await start(t, { FAKE_SHOPS: 'nonsense' }, saved)
@@ -180,6 +207,60 @@ test('many requests at once on one connection are answered in turn, or the conne
   assert.equal((await server.get('/v2/types')).status, 200)
 })
 
+test('answers that nobody reads are dropped, and a slow reader still gets all of them', { timeout: 20_000 }, async (t) => {
+  const server = await start(t, { PRICES: 'off', MAX_STALL_MS: '2000' })
+  // So much that the system's own buffers cannot hold it, which one answer would fit in.
+  const count = 20, path = '/v1/cards?pageSize=1000&page=8'
+  const ask = () => {
+    const socket = connect(server.port, '127.0.0.1', () => socket.write(`GET ${path} HTTP/1.1\r\nHost: a\r\n\r\n`.repeat(count - 1) + `GET ${path} HTTP/1.1\r\nHost: a\r\nConnection: close\r\n\r\n`))
+    const visitor = { socket, size: 0, closed: new Promise((resolve) => socket.on('close', resolve)) }
+    socket.on('data', (chunk) => { visitor.size += chunk.length }).on('error', () => {}).pause()
+    return visitor
+  }
+  const whole = count * Number((await server.get(path, { method: 'HEAD', headers: { 'Accept-Encoding': 'identity' } })).headers.get('content-length'))
+  const unread = ask(), slow = ask(), started = performance.now()
+  const reading = setInterval(() => { if (slow.size < whole * (performance.now() - started) / 4000) slow.socket.resume(); else slow.socket.pause() }, 10)
+  await slow.closed
+  clearInterval(reading)
+  assert.ok(slow.size > whole, `${slow.size} of ${whole}`)
+  assert.ok(performance.now() - started > 3000, 'this took longer than a visitor may stand still')
+  // Node needs up to two intervals to be sure that nothing moves.
+  await new Promise((resolve) => setTimeout(resolve, 6000 - (performance.now() - started)))
+  unread.socket.resume()
+  await unread.closed
+  assert.ok(unread.size < whole, `${unread.size} of ${whole}`)
+})
+
+test('answers that are still on their way count until they are taken', async (t) => {
+  // Minutes pass fifty times as fast, and one answer never finishes.
+  const slip = "import('node:http').then(({ServerResponse:{prototype:p}})=>{const{end}=p;p.end=function(...a){return/unread/.test(this.req.url)?this:end.apply(this,a)}});const now=Date.now;Date.now=()=>now()*50"
+  const server = await start(t, { PRICES: 'off', RATE_LIMIT: '1', CLIENT_IP_HEADER: 'X-Forwarded-For', NODE_OPTIONS: `--import=data:text/javascript,${encodeURIComponent(slip)}` })
+  const from = async (ip: string) => (await server.get('/v2/types', { headers: { 'X-Forwarded-For': ip } })).status
+  const pause = () => new Promise((resolve) => setTimeout(resolve, 1300))
+  const socket = connect(server.port, '127.0.0.1', () => socket.write('GET /v2/types?unread HTTP/1.1\r\nHost: a\r\nX-Forwarded-For: 203.0.113.1\r\n\r\n'))
+  await pause()
+  assert.deepEqual([await from('203.0.113.1'), await from('203.0.113.2')], [429, 200])
+  socket.destroy()
+  await pause()
+  assert.equal(await from('203.0.113.1'), 200)
+})
+
+test('one visitor cannot collect unread answers from minute to minute', () => {
+  let time = 0
+  const limiter = createLimiter(2, 0, () => time)
+  const ask = (ip: string) => { const wait = limiter.wait(ip); if (wait === 0) limiter.hold(ip); return wait }
+  assert.deepEqual([ask('203.0.113.1'), ask('203.0.113.1')], [0, 0])
+  time = 60_000
+  assert.equal(ask('203.0.113.1'), 60)
+  assert.equal(ask('203.0.113.2'), 0, 'others are still served')
+  limiter.release('203.0.113.1')
+  assert.equal(ask('203.0.113.1'), 0)
+  assert.equal(ask('2001:db8:1:2::1'), 0)
+  const many = createLimiter(1000, 0, () => time)
+  for (let i = 0; i < 100; i++) { assert.equal(many.wait('203.0.113.1'), 0); many.hold('203.0.113.1') }
+  assert.ok(many.wait('203.0.113.1') > 0)
+})
+
 test('one heavy search cannot hold up other visitors', async (t) => {
   const server = await start(t, { PRICES: 'off' })
   const many = (term: string) => encodeURIComponent(Array.from({ length: 300 }, () => term).join(' OR '))
@@ -215,7 +296,7 @@ const LIMIT_HEADERS = ['ratelimit-limit', 'ratelimit-remaining', 'ratelimit-rese
 test('every limited answer says how many requests are left', async (t) => {
   const server = await start(t, { PRICES: 'off', RATE_LIMIT: '4', MAX_VISITOR_MS: '0' })
   const names = 'RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset'
-  const check = (response: Response, status: number, remaining: string, exposed = names) => {
+  const check = (response: Response, status: number, remaining: string, exposed = status === 429 ? `Retry-After, ${names}` : names) => {
     assert.equal(response.status, status)
     assert.deepEqual(['ratelimit-limit', 'ratelimit-remaining', 'access-control-expose-headers'].map((name) => response.headers.get(name)), ['4', remaining, exposed])
     const reset = Number(response.headers.get('ratelimit-reset'))
@@ -230,6 +311,17 @@ test('every limited answer says how many requests are left', async (t) => {
   const health = await server.get('/health')
   assert.equal(health.status, 200)
   assert.deepEqual(LIMIT_HEADERS.map((name) => health.headers.get(name)), [null, null, null, null])
+})
+
+test("a browser's question before the real request costs nothing and is always answered", async (t) => {
+  const server = await start(t, { PRICES: 'off', RATE_LIMIT: '1' })
+  const ask = () => server.get('/v2/types', { method: 'OPTIONS', headers: { Origin: 'https://app.example', 'Access-Control-Request-Method': 'GET', 'Access-Control-Request-Headers': 'x-api-key' } })
+  const send = () => server.get('/v2/types', { headers: { Origin: 'https://app.example', 'X-Api-Key': 'x' } })
+  assert.deepEqual([(await ask()).status, (await send()).status], [204, 200])
+  const again = await ask(), refused = await send()
+  assert.deepEqual([again.status, again.headers.get('access-control-allow-headers'), refused.status], [204, 'x-api-key', 429])
+  assert.ok(Number(refused.headers.get('retry-after')) > 0)
+  assert.match(refused.headers.get('access-control-expose-headers')!, /\bRetry-After\b/)
 })
 
 test('only the right key skips the limit', async (t) => {
@@ -263,6 +355,18 @@ test('numbers about use are on a port of their own, without our own tests', asyn
   assert.deepEqual(((await (await fetch(`http://localhost:${port}/usage`)).json()) as any).nothingFound, { 'name:pikablu': 3 })
   assert.equal((await server.get('/metrics')).status, 404)
   assert.equal((await server.get('/usage')).status, 404)
+})
+
+test('the numbers about use can only be read on the same computer, unless METRICS_HOST says otherwise', async (t) => {
+  const outside = Object.values(networkInterfaces()).flat().find((address) => address?.family === 'IPv4' && !address.internal)?.address
+  if (!outside) { t.skip('needs a network'); return }
+  const reach = async (env: Record<string, string>) => {
+    const server = await start(t, { PRICES: 'off', METRICS_PORT: '0', ...env })
+    const port = (await server.until(/Metrics on port (\d+)/))[1]
+    assert.equal((await fetch(`http://127.0.0.1:${port}/metrics`)).status, 200)
+    return fetch(`http://${outside}:${port}/metrics`, { signal: AbortSignal.timeout(3000) }).then(({ status }) => status, () => 'closed')
+  }
+  assert.deepEqual(await Promise.all([reach({}), reach({ METRICS_HOST: '0.0.0.0' })]), ['closed', 200])
 })
 
 test('without a request limit no answer mentions one', async (t) => {
@@ -315,6 +419,25 @@ test('an address that cannot be read is a 400 like any other', async (t) => {
   assert.match(answer, /access-control-allow-origin: \*/i)
   assert.match(answer, /"code":400/)
   assert.match(await raw(server.port, 'TRACE /v2/types'), /^HTTP\/1\.1 400 /)
+})
+
+test('a search that is too long gets an answer a web page can read', async (t) => {
+  const server = await start(t, { PRICES: 'off' })
+  const search = (count: number) => `/v2/cards?pageSize=1&q=${encodeURIComponent(Array.from({ length: count }, () => 'id:swsh12pt5gg-GG01').join(' OR '))}`
+  assert.equal((await server.get(search(500))).status, 200, 'as many as docs/search.md promises')
+  for (const count of [700, 5000, 50_000]) {
+    const refused = await server.get(search(count))
+    assert.equal(refused.status, 431, String(count))
+    assert.equal(refused.headers.get('access-control-allow-origin'), '*')
+    assert.match(refused.headers.get('content-type')!, /application\/json/)
+    const { error } = await refused.json() as any
+    assert.equal(error.code, 431)
+    assert.match(error.message, /too long/)
+  }
+  const both = await raw(server.port, `GET /v2/types HTTP/1.1\r\nHost: a\r\n\r\nGET /${'x'.repeat(20_000)}`)
+  assert.match(both, /^HTTP\/1\.1 200 .*HTTP\/1\.1 431 /s, 'the answer before it is still sent, and sent first')
+  assert.match(await raw(server.port, 'nonsense'), /^HTTP\/1\.1 400 .*access-control-allow-origin: \*.*"code":400/is)
+  assert.equal((await server.get('/v2/types')).status, 200)
 })
 
 test('a mistake in our own code is a 500 and is logged', async (t) => {

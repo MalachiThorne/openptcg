@@ -1,13 +1,14 @@
-import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
+import { createServer, STATUS_CODES, type IncomingMessage, type ServerResponse } from 'node:http'
 import { createHash, timingSafeEqual } from 'node:crypto'
 import { mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import type { Socket } from 'node:net'
+import type { Duplex } from 'node:stream'
 import { promisify } from 'node:util'
 import { gzip } from 'node:zlib'
 import { createApp, failure } from './app.ts'
-import { downloadPrices, savedPrices, savePrices } from './collect.ts'
-import { openHistory } from './history.ts'
+import { downloadPrices, nextLook, savedPrices, savePrices } from './collect.ts'
+import { openHistory, type History } from './history.ts'
 import { acceptsGzip, alreadyHas, etagOf } from './http.ts'
 import { addressOf, createLimiter, tooMany } from './limit.ts'
 import { loadJapanese, loadStore } from './load.ts'
@@ -19,19 +20,29 @@ import { addressSetting, choiceSetting, numberSetting, pricesDir, secretSetting 
 const port = numberSetting('PORT', 3000)
 const publicUrl = addressSetting('PUBLIC_URL', `http://localhost:${port}`)
 const images = choiceSetting('IMAGE_SOURCE', ['original', 'tcgdex'], 'original')
-const refreshDaily = choiceSetting('PRICES', ['on', 'off'], 'on') === 'on'
+const refreshRegularly = choiceSetting('PRICES', ['on', 'off'], 'on') === 'on'
 const keepHistory = choiceSetting('HISTORY', ['on', 'off'], 'off') === 'on'
 const serveJapanese = choiceSetting('JAPANESE', ['on', 'off'], 'on') === 'on'
 const metricsPort = process.env.METRICS_PORT?.trim() ? numberSetting('METRICS_PORT', 0) : undefined
-const HOUR = 60 * 60 * 1000
+const metricsHost = process.env.METRICS_HOST?.trim() || '127.0.0.1'
 
 const store = await loadStore(images)
 const japanese = serveJapanese ? await loadJapanese() : undefined
 let prices = await savedPrices()
 applyPrices(store, prices, publicUrl)
 
-if (keepHistory) await mkdir(pricesDir, { recursive: true })
-const history = keepHistory ? openHistory(fileURLToPath(new URL('history.db', pricesDir))) : undefined
+/** A chart is less important than the cards, so without a usable file the server runs without a history. */
+async function startHistory(): Promise<History | undefined> {
+  const file = fileURLToPath(new URL('history.db', pricesDir))
+  try {
+    await mkdir(pricesDir, { recursive: true })
+    return openHistory(file)
+  } catch (error) {
+    console.error(`Price history is off, because ${file} could not be opened. Nothing in it was changed. Repair or move it, then restart:`, error)
+    return undefined
+  }
+}
+const history = keepHistory ? await startHistory() : undefined
 
 const metrics = metricsPort === undefined ? undefined : createMetrics(process.env.VERSION || 'dev')
 const days = metrics && keepDays(metrics, new URL('usage/', pricesDir))
@@ -69,7 +80,7 @@ function clientOf(incoming: IncomingMessage): string {
  * and never reads the answers makes the server hold all of them in memory.
  */
 const MAX_WAITING = 20
-const connections = new WeakMap<Socket, { waiting: number; last: Promise<unknown> }>()
+const connections = new WeakMap<Duplex, { waiting: number; last: Promise<unknown> }>()
 async function takeTurn(socket: Socket, outgoing: ServerResponse): Promise<boolean> {
   const line = connections.get(socket) ?? { waiting: 0, last: Promise.resolve() }
   connections.set(socket, line)
@@ -99,7 +110,8 @@ const server = createServer(async (incoming, outgoing) => {
   const client = clientOf(incoming)
   const url = request && new URL(request.url)
   const ourTest = skipsLimit(incoming)
-  const limited = url?.pathname !== '/health' && !ourTest
+  // Before a page may send an API key, the browser asks with OPTIONS. Refusing that would hide the real answer from the page.
+  const limited = url?.pathname !== '/health' && incoming.method !== 'OPTIONS' && !ourTest
   /** Our own tests are left out, or every release would look like a busy hour. */
   const count = (status: number, nothingFound = false) => {
     if (ourTest) return
@@ -109,9 +121,13 @@ const server = createServer(async (incoming, outgoing) => {
   const addLimit = (headers: Record<string, string>) => (limited ? Object.assign(headers, limiter.headers(client, headers['access-control-expose-headers'])) : headers)
   try {
     const wait = limited ? limiter.wait(client) : 0
+    if (limited && wait === 0) {
+      limiter.hold(client)
+      outgoing.once('close', () => limiter.release(client))
+    }
     let started = performance.now()
     const response = wait > 0 ? tooMany(wait) : request ? app(request) : failure(400)
-    limiter.spend(client, performance.now() - started)
+    if (limited) limiter.spend(client, performance.now() - started)
     let body: Buffer = Buffer.from(await response.arrayBuffer())
     // Other visitors may have been served during that wait, so it is not counted.
     started = performance.now()
@@ -122,7 +138,7 @@ const server = createServer(async (incoming, outgoing) => {
       headers.etag = etagOf(body)
     }
     const unchanged = headers.etag !== undefined && alreadyHas(incoming.headers['if-none-match'], headers.etag)
-    limiter.spend(client, performance.now() - started)
+    if (limited) limiter.spend(client, performance.now() - started)
     addLimit(headers)
     if (unchanged) {
       delete headers['content-type']
@@ -149,6 +165,24 @@ const server = createServer(async (incoming, outgoing) => {
     count(500)
   }
 })
+const refused = new WeakSet<Duplex>()
+/** Node refuses some requests before they reach us, such as an address of more than 16 KB, and by itself says nothing a web page can read. */
+server.on('clientError', async (error: NodeJS.ErrnoException, socket) => {
+  // Node reports the rest of the same request again.
+  if (refused.has(socket)) return
+  refused.add(socket)
+  await connections.get(socket)?.last
+  if (!socket.writable) { socket.destroy(); return }
+  const response = failure(error.code === 'HPE_HEADER_OVERFLOW' ? 431 : error.code === 'ERR_HTTP_REQUEST_TIMEOUT' ? 408 : 400, { Connection: 'close' })
+  const body = await response.text()
+  const headers = [...response.headers, ['content-length', Buffer.byteLength(body)]].map(([name, value]) => `${name}: ${value}\r\n`).join('')
+  socket.end(`HTTP/1.1 ${response.status} ${STATUS_CODES[response.status]}\r\n${headers}\r\n${body}`)
+  // Closing while the visitor still sends would throw the answer away.
+  setTimeout(() => socket.destroy(), 1000).unref()
+})
+// Stops holding answers for visitors who do not read them. Progress starts the time again, so a slow line still gets everything.
+// The system reports progress only once its own buffer is partly empty, which can take a slow line a minute.
+server.timeout = numberSetting('MAX_STALL_MS', 120_000)
 server.listen(port, () => {
   const address = server.address()
   if (japanese) console.log(`Serving ${japanese.cards.length} Japanese cards at /ja/v2`)
@@ -156,24 +190,24 @@ server.listen(port, () => {
 })
 
 if (metrics && days) {
-  // A port of its own, so that the numbers stay private as long as nobody opens it to the internet.
+  // A port of its own that only this computer can reach, so that the numbers stay private.
   const inside = createServer((incoming, outgoing) => {
     if (incoming.url === '/usage') { outgoing.setHeader('Content-Type', 'application/json').end(JSON.stringify(metrics.today())); return }
     if (incoming.url !== '/metrics') { outgoing.writeHead(404).end(); return }
     const shop = (shopPrices: { updatedAt: string; products: object } | undefined) => ({ updatedAt: shopPrices?.updatedAt, count: Object.keys(shopPrices?.products ?? {}).length })
     outgoing.setHeader('Content-Type', 'text/plain; version=0.0.4').end(metrics.text({ tcgplayer: shop(prices.tcgplayer), cardmarket: shop(prices.cardmarket) }))
   })
-  inside.listen(metricsPort, () => {
+  inside.listen(metricsPort, metricsHost, () => {
     const address = inside.address()
     console.log(`Metrics on port ${typeof address === 'object' ? address?.port : metricsPort}`)
   })
   setInterval(() => void days.save(), 5 * 60 * 1000).unref()
 }
 
-if (refreshDaily) {
+if (refreshRegularly) {
   const refresh = async (): Promise<void> => {
     const complete = await refreshPrices().catch((error) => { console.error('Price refresh failed:', error); return false })
-    setTimeout(refresh, complete ? 24 * HOUR : HOUR).unref()
+    setTimeout(refresh, nextLook(complete)).unref()
   }
   void refresh()
 }

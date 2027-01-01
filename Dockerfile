@@ -18,7 +18,8 @@ LABEL org.opencontainers.image.source=https://github.com/MalachiThorne/openptcg 
 WORKDIR /app
 COPY --from=files --chown=node:node /app ./
 USER node
-ENV PORT=3000 PRICES_DIR=/app/prices VERSION=$VERSION
+# METRICS_HOST lets a published port reach the numbers about use. Without -p or ports they stay inside Docker.
+ENV PORT=3000 PRICES_DIR=/app/prices METRICS_HOST=0.0.0.0 VERSION=$VERSION
 EXPOSE 3000
 HEALTHCHECK --start-period=60s CMD wget -qO- "http://localhost:$PORT/health" || exit 1
 CMD ["node", "scripts/start.ts"]

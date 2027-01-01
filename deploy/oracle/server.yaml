@@ -47,6 +47,16 @@ write_files:
       volumes: { data: {}, prices: {}, certificates: {} }
   - path: /opt/openptcg/Caddyfile
     content: |
+      {
+        servers {
+          timeouts {
+            # Stops holding answers for visitors who do not read them. Both start again with every bit of progress, unlike "write".
+            write_idle 2m
+            # A short answer waits in the system's buffers and looks finished to Caddy, so it is closed as an idle connection.
+            idle 1m
+          }
+        }
+      }
       # Caddy gets the https certificate by itself once the domain points here.
       DOMAIN_HERE {
         reverse_proxy api:3000

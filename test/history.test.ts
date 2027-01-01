@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
-import { mkdtemp, rm } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
+import { Worker } from 'node:worker_threads'
 import { createApp } from '../src/app.ts'
 import { openHistory } from '../src/history.ts'
 import { loadStore } from '../src/load.ts'
@@ -14,7 +15,7 @@ const ago = (days: number) => new Date(Date.now() - days * 24 * 60 * 60 * 1000).
 async function open(t: TestContext) {
   const folder = await mkdtemp(join(tmpdir(), 'openptcg-'))
   const file = join(folder, 'history.db'), history = openHistory(file)
-  t.after(async () => { history.close(); await rm(folder, { recursive: true, force: true }) })
+  t.after(async () => { try { history.close() } catch { /* the test closed it */ } await rm(folder, { recursive: true, force: true }) })
   return { history, file }
 }
 
@@ -37,6 +38,30 @@ test('saving a day again, or another day of the month, keeps the rest', async (t
   assert.deepEqual(again.read('tcgplayer', 1, '2026/12/01', '2026/12/31').normal, [{ date: '2026/12/01', price: 5 }, { date: '2026/12/02', price: 7 }])
   assert.deepEqual([again.has('tcgplayer', '2026/12/02'), again.has('tcgplayer', '2026/12/03'), again.has('cardmarket', '2026/12/02')], [true, false, false])
   again.close()
+})
+
+test('two programs can open the history at the same moment, many times over', async (t) => {
+  const folder = await mkdtemp(join(tmpdir(), 'openptcg-')), file = join(folder, 'history.db')
+  t.after(() => rm(folder, { recursive: true, force: true }))
+  const code = `import { workerData } from 'node:worker_threads'
+    const { openHistory } = await import(workerData.module)
+    for (let i = 0; i < 300; i++) openHistory(workerData.file).close()`
+  await Promise.all([1, 2].map(() => new Promise<void>((resolve, reject) => {
+    new Worker(new URL(`data:text/javascript,${encodeURIComponent(code)}`), { workerData: { module: new URL('../src/history.ts', import.meta.url).href, file } }).on('error', reject).on('exit', () => resolve())
+  })))
+})
+
+test('a damaged file is refused, let go of and left as it is', async (t) => {
+  const { history, file } = await open(t)
+  await history.save('tcgplayer', new Map([['2026/12/01', Array.from({ length: 1000 }, (_, product) => ({ product, kind: 'normal', price: 5 }))]]))
+  history.close()
+  const whole = await readFile(file)
+  for (const damaged of [Buffer.from('not a history '.repeat(500)), whole.subarray(0, whole.length / 2)]) {
+    await writeFile(file, damaged)
+    assert.throws(() => openHistory(file), /not a database|malformed/)
+    assert.deepEqual(await readFile(file), damaged)
+  }
+  await rm(file)
 })
 
 test('the API gives the last days of a card, in both currencies', async (t) => {
