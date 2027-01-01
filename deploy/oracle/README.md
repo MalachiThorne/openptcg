@@ -25,6 +25,27 @@ bash deploy/oracle/create.sh api.example.com ~/.ssh/openptcg.pub
 
 The server runs the image tagged `live` and looks for a new one every minute, so it needs no deploy hook. It starts with the first release: do step 4 of [Set up a host](../README.md#set-up-a-host), then run **Actions → Release**.
 
+## Change a setting
+
+The server reads `server.yaml` once, on its very first start. **Merging a change to that file does not change a server that already runs.** Change both, so that the next server gets it too:
+
+1. Sign in: `ssh -i ~/.ssh/openptcg ubuntu@<address>`
+2. Edit the setting: `sudo nano /opt/openptcg/compose.yaml`, or `Caddyfile` beside it for the web server.
+3. Use it: `sudo systemctl start openptcg`. After a change to `Caddyfile`, run `sudo docker restart openptcg-web-1` instead.
+4. Check it. For the request limit, `curl -sI https://<your domain>/v2/types | grep -i ratelimit-limit` shows the new number.
+
+To see what changed since the server was made, run `git log --oneline -- deploy/oracle/server.yaml` and compare the dates.
+
+## What updates itself, and what does not
+
+| By itself | By you |
+|---|---|
+| The API, within a minute of a release | Settings, as above |
+| Caddy, the web server, once a day | The monitor: raise its number in `compose.yaml` when [a new version](https://github.com/grafana/alloy/releases) fixes a security problem |
+| Ubuntu's security fixes | A restart when Ubuntu asks for one: `ls /var/run/reboot-required`, then `sudo reboot` |
+| The https certificate | The keys for Grafana, before they run out |
+| Cards and prices | The marks allowed in Standard, in `src/legality.ts`, about once a year, usually in April |
+
 ## Will Oracle take the server back?
 
 Oracle may take back a free server that is idle. It [counts as idle](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) when, over 7 days, processor, network **and** memory all stay under 20%. That is why the script asks for 2 GB and not the free 12: the API alone uses about 350 MB, and 20% of 2 GB is about 410 MB. In a test, everything together used about 445 MB before counting Ubuntu's own core. With 12 GB it would look idle. After a day, check **Memory utilization** on the server's page at Oracle. If it is close to 20%, create the server with `MEMORY=1` instead.
