@@ -148,3 +148,28 @@ export function convertJapanese(card: DexCard, setId: string, image?: string): R
     images: image ? { small: `${image}/low.png`, large: `${image}/high.png` } : {},
   })
 }
+
+/** Whether the card evolves from another Pokémon. A Basic print never does, such as the Prism Star Lunala, even when others of its name do. */
+export const evolves = (card: RawCard): boolean => card.subtypes?.some((subtype) => /^(?:Stage [12]|BREAK|MEGA|VMAX|VSTAR)$/.test(subtype)) ?? false
+/** Each series has its own fossil cards, so the one that another print evolves from may be from another series. */
+const FOSSIL = /化石|コハク/
+
+/** Fills what a Pokémon evolves from, and its Pokédex number, from cards with exactly the same name. Only when all of them agree, and never over a value that is there. */
+export function fillFromPrints(cards: RawCard[]): RawCard[] {
+  /** The one value that every print of a name has, or undefined. */
+  const agreed = <T>(pick: (card: RawCard) => T | undefined) => {
+    const found = new Map<string, Map<string, T>>()
+    for (const card of cards) {
+      const value = card.supertype === 'Pokémon' ? pick(card) : undefined
+      if (value === undefined) continue
+      found.set(card.name, (found.get(card.name) ?? new Map<string, T>()).set(JSON.stringify(value), value))
+    }
+    return (card: RawCard) => { const values = [...found.get(card.name)?.values() ?? []]; return values.length === 1 ? values[0] : undefined }
+  }
+  const from = agreed((card) => card.evolvesFrom), numbers = agreed((card) => card.nationalPokedexNumbers)
+  return cards.map((card) => {
+    if (card.supertype !== 'Pokémon') return card
+    const source = evolves(card) ? from(card) : undefined
+    return tidy({ ...card, evolvesFrom: card.evolvesFrom ?? (source && !FOSSIL.test(source) ? source : undefined), nationalPokedexNumbers: card.nationalPokedexNumbers ?? numbers(card) })
+  })
+}
