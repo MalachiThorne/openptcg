@@ -40,11 +40,13 @@ You need Node 24 or newer.
 ```bash
 npm install
 npm run data        # downloads the card data once
-npm test            # about 15 seconds, no network needed
-npm run e2e         # a few seconds: uses a real server the way an app does
-npm run typecheck
 npm start           # http://localhost:3000/v2/cards
+npm test            # about 20 seconds, no network needed
+npm run e2e         # a few seconds: uses a real server the way an app does
+npm run check       # before you open a pull request: everything GitHub checks that is possible here
 ```
+
+[How this API is tested](docs/testing.md) explains what each kind of test is for, and how to add one.
 
 | Where | What |
 |---|---|
@@ -57,7 +59,8 @@ npm start           # http://localhost:3000/v2/cards
 | `src/legality.ts` | The Standard rotation |
 | `src/server.ts`, `src/http.ts`, `src/limit.ts` | The Node server, caching and request limits |
 | `scripts/` | Tools that prepare data. `npm start` and the Docker image run only `start.ts` and `fetch-data.ts`, which download the cards |
-| `e2e/` | End-to-end tests, for a server started here or, with `npm run e2e -- <address>`, any other. They check every answer against `docs/openapi.yaml`, so describe a new field there |
+| `e2e/` | End-to-end tests, for a server started here or, with `npm run e2e -- <address>`, any other. There is a file for each resource. Every answer is compared with `docs/openapi.yaml`, so describe a new field there first |
+| `test/` | Tests of single parts, and of a real server in trouble |
 | `deploy/` | How a version goes live |
 | `corrections/` | Card fixes made by hand |
 | `mapping/`, `imported/` | Written by scripts. Japanese cards are in `imported/ja/`; `corrections/` does not reach them yet, so fix those at [TCGdex](https://github.com/tcgdex/cards-database). Don't edit these files: a correction does the same and is never overwritten |
@@ -66,7 +69,8 @@ A few rules keep this useful as a replacement:
 
 - **Match the original API.** Apps switch by changing one address, so IDs, field names and response shapes stay the same. If something has to differ, add it to "What is different" in the README.
 - **No runtime dependencies.** If you think one is needed, open an issue first.
-- **Test what you change.** Add a test that fails without your change.
+- **Test what you change.** Add a test that fails without your change. [Which ones a new address needs](docs/testing.md#add-a-test).
+- **Never break an app.** `npm run contract` fails when an address, parameter or field is gone, renamed or no longer promised.
 - **Keep to the [minimum standards](docs/standards.md)** for speed, correctness and good manners. `npm run load` tests the speed.
 - **One thing per pull request.** Small ones get merged faster.
 
