@@ -20,8 +20,16 @@ curl --get 'http://localhost:3000/v2/cards' --data-urlencode 'q=name:pikachu'
 | Inclusive range | `hp:[60 TO 120]` | HP from 60 through 120, including both endpoints. |
 | Exclusive range | `hp:{60 TO 120}` | HP strictly between 60 and 120. |
 | Open-ended range | `hp:[120 TO *]` | HP of 120 or higher. |
+| Comparison | `hp:>=120` | The same. `>`, `<` and `<=` work too. |
+| Date range | `set.releaseDate:[2020 TO 2021/06/30]` | Sets from the start of 2020 through June 30, 2021. Write a year, `2020/08` or `2020/08/14`. |
+| Date and time | `set.updatedAt:["2020/08/14 09:35:00" TO *]` | Sets changed at that moment or later. Values with a space need quotes. |
+| Any value | `rarity:[* TO *]` | Cards that have a rarity, the same as `rarity:*`. |
 | Nested field | `set.id:base1` | Cards whose set has the ID `base1`. |
 | Nested array field | `attacks.name:thunderbolt` | Cards with at least one matching attack name. |
+
+A range between numbers finds only plain numbers: `number:[1 TO 10]` leaves out
+`TG04`, and `attacks.damage:[100 TO *]` leaves out `20×`. A date range that
+cannot be read, such as `[2020/1/1 TO *]`, is refused with a 400.
 
 ## Search in Japanese
 
