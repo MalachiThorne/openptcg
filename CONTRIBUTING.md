@@ -64,6 +64,7 @@ A few rules keep this useful as a replacement:
 - **Match the original API.** Apps switch by changing one address, so IDs, field names and response shapes stay the same. If something has to differ, add it to "What is different" in the README.
 - **No runtime dependencies.** If you think one is needed, open an issue first.
 - **Test what you change.** Add a test that fails without your change.
+- **Keep to the [minimum standards](docs/standards.md)** for speed, correctness and good manners. `npm run load` tests the speed.
 - **One thing per pull request.** Small ones get merged faster.
 
 For anything big, open an issue before you start, so you don't build something that won't be merged.

@@ -1,0 +1,64 @@
+# Minimum standards
+
+What this API has to meet before it is released, and keep meeting afterwards. A standard that is not met yet says so, with the issue about it. Change a limit only in a pull request that says why.
+
+## Speed: one million people in five minutes
+
+```bash
+npm run load
+```
+
+This starts a server and sends it 3,334 new visitors a second for five minutes, after ten seconds in which the crowd grows. Each has an address of their own. Most ask for popular cards and sets, some for searches nobody made before, and a few for cards that do not exist. It needs [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/), and Linux with at least 8 processor cores: two are for the server, as on the small server it is meant for, and the others for the visitors.
+
+| | Limit |
+|---|---|
+| 95 of 100 answers (p95) | under 100 ms |
+| 99 of 100 answers (p99), all together and for each kind of request | under 250 ms |
+| Right answers | over 99.9% |
+| Visitors the server kept waiting so long that the test could not send them | under 0.1% |
+| Memory of the server | under 1 GB |
+
+**When:** run it in full before a release that changes how requests are answered, and write the result into the pull request. Every pull request runs a small one, 200,000 people's pace for 30 seconds, with the same limits.
+
+**What we measured** is in [the table below](#results).
+
+**What it does not show.** The visitors are on the same computer, so the internet and the encryption of HTTPS are missing. Encryption costs more than the answer itself: with Caddy on the same two cores, the limit was about 400,000 visitors in five minutes, each with a new connection. For a million over HTTPS, put a network that keeps answers close to visitors, such as Cloudflare, in front. A server that just started, or just got new prices, has no answers ready: if the full rush hits it in that same second, people wait two to three seconds until it has caught up.
+
+Only ever test a server of your own. A test like this against somebody else's is an attack.
+
+## Always
+
+| | Standard | Checked by |
+|---|---|---|
+| **Same as the original** | No ID, field name or shape of `/v2` and `/v1` changes | Recorded answers in `npm test`; the official Python SDK in CI |
+| **Described** | Every address and field is in `docs/openapi.yaml` | `npm run e2e`. Some are still missing: [#63](https://github.com/MalachiThorne/openptcg/issues/63) |
+| **Tested** | A change comes with a test that fails without it. All tests pass | CI |
+| **Fair** | A public server has `RATE_LIMIT` on. A 429 says when to come back, and no visitor can slow down the others | `npm test` |
+| **Up** | 99.5% of each month, which is at most 3.6 hours down | The check from outside. It runs too rarely to prove this: [#51](https://github.com/MalachiThorne/openptcg/issues/51) |
+| **Back quickly** | A release that does not work is put back within 10 minutes | The release itself |
+| **Fresh prices** | Looked for every 6 hours, never older than 3 days | The check from outside |
+| **Right prices** | No price rather than another card's price. Broken numbers from a shop are not passed on | `npm test`, and reports |
+| **Complete** | New sets within a week of their release | The weekly card update |
+
+## Good manners
+
+- **Sources:** we follow the rules of every site the data comes from, ask slowly, say who we are, and name them in the README. If one asks us to stop, we stop.
+- **Rights:** card texts, names and pictures are not ours. We store no pictures, and say that this is not an official project.
+- **Visitors:** no address is ever stored, no account is needed, and nothing about them is sold or passed on.
+- **Security:** nothing that runs in production comes from a package. Secrets are never in the repository. A security problem is reported in private and answered within a week ([#58](https://github.com/MalachiThorne/openptcg/issues/58)).
+- **Contributors:** a first answer to an issue or pull request within a week.
+
+## Before a release
+
+1. CI is green.
+2. The full load test passed since the last change to how requests are answered.
+3. No open issue says that prices or cards are wrong for more than 1 in 100 cards.
+4. The version before can be put back.
+
+## Results
+
+On an ordinary desktop (its cores are faster than those of the free Oracle server, where this has not been measured):
+
+| Date | People in 5 minutes | p50 | p95 | p99 | Wrong | Not sent |
+|---|---|---|---|---|---|---|
+| 2027-01-01 | 1,016,829 | 0.3 ms | 4.8 ms | 39 ms | 0 | 10 |

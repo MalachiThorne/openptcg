@@ -5,11 +5,12 @@
  * Needs k6 (https://k6.io) on the PATH, or its place in the variable K6. Only for a server of your own: never aim it at anybody else's.
  */
 import { execFileSync, spawn } from 'node:child_process'
-import { cp, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { availableParallelism, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+const MOST_MEMORY_MB = 1000
 const root = fileURLToPath(new URL('..', import.meta.url))
 const settings = process.argv.slice(2)
 const wrong = settings.find((setting) => !/^(USERS|SECONDS|ONLY)=\w+$/.test(setting))
@@ -38,6 +39,10 @@ try {
   const [runner, options] = on(`2-${cores - 1}`, k6, ['run', '--quiet', ...[`API=${api}`, `POOL=${join(folder, 'pool.json')}`, `OUT=${join(folder, 'result.json')}`, ...settings].flatMap((setting) => ['-e', setting]), 'load/rush.js'])
   const rush = spawn(runner, options, { cwd: root, stdio: 'inherit' })
   process.exitCode = await new Promise<number>((resolve) => rush.once('exit', (code) => resolve(code ?? 1)))
+  // Only Linux keeps this number.
+  const most = Number(/VmHWM:\s+(\d+)/.exec(await readFile(`/proc/${server.pid}/status`, 'utf8').catch(() => ''))?.[1]) / 1024
+  if (most) console.log(`The server used at most ${most.toFixed(0)} MB of memory`)
+  if (most > MOST_MEMORY_MB) { console.log(`FAILED: more than ${MOST_MEMORY_MB} MB of memory`); process.exitCode = 1 }
 } finally {
   server.kill()
   await closed

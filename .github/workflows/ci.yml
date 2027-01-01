@@ -17,6 +17,22 @@ jobs:
       - run: npm run data
       - run: npm test
       - run: npm run e2e
+  # A short rush with the limits of docs/standards.md. The full one, a million people in five minutes, is `npm run load`.
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { K6_VERSION: v2.4.0, K6_SHA256: 5a5ecf23529ccf93135bc7e5b0c1cd5126ecf5f2672e22eed1556a0ab74abb87 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: |
+          curl -fsSL --retry 3 -o k6.tar.gz "https://github.com/grafana/k6/releases/download/$K6_VERSION/k6-$K6_VERSION-linux-amd64.tar.gz"
+          echo "$K6_SHA256  k6.tar.gz" | sha256sum --check
+          mkdir "$RUNNER_TEMP/k6" && tar -xzf k6.tar.gz --strip-components=1 -C "$RUNNER_TEMP/k6"
+          echo "$RUNNER_TEMP/k6" >> "$GITHUB_PATH"
+      - run: npm run data
+      - run: npm run load -- USERS=200000 SECONDS=30
   docker:
     runs-on: ubuntu-latest
     timeout-minutes: 10
