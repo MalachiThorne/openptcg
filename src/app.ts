@@ -23,7 +23,7 @@ const MAX_SORT_FIELDS = 10
 export function json(body: unknown, status = 200, headers: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': status === 200 ? 'public, max-age=300' : 'no-cache', ...CORS, ...headers },
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': status === 200 ? 'public, max-age=300' : 'no-store', ...CORS, ...headers },
   })
 }
 export const failure = (status: number, headers: Record<string, string> = {}) => json({ error: { message: MESSAGES[status], code: status } }, status, headers)

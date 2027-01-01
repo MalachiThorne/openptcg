@@ -320,6 +320,29 @@ test('every limited answer says how many requests are left', async (t) => {
   assert.deepEqual(LIMIT_HEADERS.map((name) => health.headers.get(name)), [null, null, null, null])
 })
 
+test('a network that keeps copies gets nothing that belongs to one visitor, and keeps only good answers', async (t) => {
+  const key = 'k'.repeat(32)
+  const server = await start(t, { PRICES: 'off', RATE_LIMIT: '4', MAX_VISITOR_MS: '0', SKIP_LIMIT_KEY: key })
+  const ask = async (path: string, more: Record<string, string> = {}) => {
+    const answer = await server.get(path, { headers: { 'CDN-Loop': 'cloudflare', ...more } })
+    return { status: answer.status, keep: answer.headers.get('cache-control'), left: answer.headers.get('ratelimit-remaining'), etag: answer.headers.get('etag')!, exposed: answer.headers.get('access-control-expose-headers'), vary: answer.headers.get('vary') }
+  }
+  const good = await ask('/v2/types')
+  assert.deepEqual([good.status, good.keep, good.left, good.exposed, good.vary], [200, 'public, max-age=300', null, null, 'Accept-Encoding'])
+  // What the network learns here is added to its copy.
+  const unchanged = await ask('/v2/types', { 'If-None-Match': good.etag })
+  assert.deepEqual([unchanged.status, unchanged.keep, unchanged.left], [304, 'public, max-age=300', null])
+  // These go to one visitor only, so they may say how much that visitor has left.
+  const missing = await ask('/v2/cards/none'), bad = await ask('/v2/cards?q=(')
+  assert.deepEqual([missing.status, missing.keep, missing.left, bad.status, bad.keep, bad.left], [404, 'no-store', '1', 400, 'no-store', '0'])
+  const refused = await ask('/v2/types')
+  assert.deepEqual([refused.status, refused.keep, refused.left], [429, 'no-store', '0'])
+  assert.equal((await ask('/health')).keep, 'no-store')
+  const ours = await ask('/v2/types', { 'X-Skip-Limit-Key': key })
+  assert.deepEqual([ours.status, ours.keep], [200, 'no-store'])
+  assert.equal((await server.get('/v2/types', { method: 'POST' })).headers.get('cache-control'), 'no-store')
+})
+
 test("a browser's question before the real request costs nothing and is always answered", async (t) => {
   const server = await start(t, { PRICES: 'off', RATE_LIMIT: '1' })
   const ask = () => server.get('/v2/types', { method: 'OPTIONS', headers: { Origin: 'https://app.example', 'Access-Control-Request-Method': 'GET', 'Access-Control-Request-Headers': 'x-api-key' } })

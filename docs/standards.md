@@ -18,11 +18,21 @@ This starts a server and sends it 3,334 new visitors a second for five minutes, 
 | Visitors the server kept waiting so long that the test could not send them | under 0.1% |
 | Memory of the server | under 1 GB |
 
-**When:** run it in full before a release that changes how requests are answered, and write the result into the pull request. Every pull request runs a small one, 200,000 people's pace for 30 seconds, with the same limits.
+The same rush over HTTPS, with the web server and settings of [`deploy/oracle`](../deploy/oracle/server.yaml) on the same two cores. It also needs [Caddy](https://caddyserver.com/docs/install) and `npm ci`:
+
+| | Who comes | What has to pass |
+|---|---|---|
+| `npm run load -- --cloudflare` | A million people through Cloudflare. It answers from copies that are under 5 minutes old, and passes the rest on over at most 500 connections that stay open. The test works out what the rest is: about 80,000 requests | All the limits above |
+| `npm run load -- --https USERS=400000` | 400,000 people without Cloudflare, and every one makes a new encrypted connection | All the limits above |
+| `npm run load -- --cloudflare COPIES=off` | The worst case: Cloudflare has a copy of nothing | No limit. To compare changes |
+
+The time counts from the start of the connection to the last byte. The memory is that of both programs together.
+
+**When:** run the first and `--cloudflare` in full before a release that changes how requests are answered, and write the results into the pull request. Every pull request runs a small one without HTTPS, 200,000 people's pace for 30 seconds, with the same limits. Let nothing else work on the computer meanwhile: a build next to it made the same run fail.
 
 **What we measured** is in [the table below](#results).
 
-**What it does not show.** The visitors are on the same computer, so the internet and the encryption of HTTPS are missing. Encryption costs more than the answer itself: with Caddy on the same two cores, the limit was about 400,000 visitors in five minutes, each with a new connection. For a million over HTTPS, put a network that keeps answers close to visitors, such as Cloudflare, in front. A server that just started, or just got new prices, has no answers ready: if the full rush hits it in that same second, people wait two to three seconds until it has caught up.
+**What it does not show.** The visitors are on the same computer, so the internet is missing, and so are Docker's network and Cloudflare itself. Encryption costs more than the answer: making a new connection for everybody takes the web server about 1 ms each, and no setting we tried changed that much. So a million people in five minutes need a network in front that keeps answers close to visitors. [How to put Cloudflare in front](../deploy/README.md#put-cloudflare-in-front) is prepared, but not switched on. A server that just started, or just got new prices, has no answers ready: if the full rush hits it in that same second, people wait two to three seconds until it has caught up.
 
 Only ever test a server of your own. A test like this against somebody else's is an attack.
 
@@ -57,8 +67,21 @@ Only ever test a server of your own. A test like this against somebody else's is
 
 ## Results
 
-On an ordinary desktop (its cores are faster than those of the free Oracle server, where this has not been measured):
+On an ordinary laptop (AMD Ryzen 7 7735HS, Linux in WSL 2). The server had two of its 16 threads, which share one core. They are faster than those of the free Oracle server, where this has not been measured. "Busy" is the share of one thread, so both programs together can reach 200%.
 
-| Date | People in 5 minutes | p50 | p95 | p99 | Wrong | Not sent |
-|---|---|---|---|---|---|---|
-| 2027-01-01 | 1,016,829 | 0.3 ms | 4.8 ms | 39 ms | 0 | 10 |
+Five minutes:
+
+| Date | People in 5 minutes | Requests that reached us | p50 | p95 | p99 | Wrong | Not sent | API busy | Caddy busy |
+|---|---|---|---|---|---|---|---|---|---|
+| 2027-01-01 | 1 million, plain HTTP | 1,016,829 | 0.3 ms | 4.8 ms | 39 ms | 0 | 10 | | |
+| 2027-01-01 | 1 million, `--cloudflare` | 80,603 | 1.7 ms | 5.4 ms | 46 ms | 0 | 0 | 36% | 17% |
+
+The same pace for 45 seconds, where the slow start weighs more:
+
+| Date | People in 5 minutes | p50 | p95 | p99 | Wrong | Not sent | API busy | Caddy busy | |
+|---|---|---|---|---|---|---|---|---|---|
+| 2027-01-01 | 1 million, plain HTTP | 0.3 ms | 6.7 ms | 33 ms | 0 | 0 | 79% | | passed |
+| 2027-01-01 | 400,000, `--https` | 3.6 ms | 64 ms | 146 ms | 0 | 0 | 42% | 106% | passed |
+| 2027-01-01 | 500,000, `--https` | 9.0 ms | 132 ms | 237 ms | 0 | 78 | 46% | 122% | failed |
+| 2027-01-01 | 800,000, `--cloudflare COPIES=off` | 1.0 ms | 23 ms | 85 ms | 0 | 227 | 62% | 78% | failed, only for what was not sent |
+| 2027-01-01 | 1 million, `--cloudflare COPIES=off` | 2.3 ms | 68 ms | 142 ms | 0 | 611 | 70% | 87% | failed |

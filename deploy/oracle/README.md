@@ -36,6 +36,24 @@ The server reads `server.yaml` once, on its very first start. **Merging a change
 
 To see what changed since the server was made, run `git log --oneline -- deploy/oracle/server.yaml` and compare the dates.
 
+### Bring an older server up to date
+
+This writes everything from the newest `server.yaml`, except `compose.yaml`, which holds your own settings. If you changed the `Caddyfile`, keep a copy and make your change again.
+
+```bash
+curl -fsS https://raw.githubusercontent.com/MalachiThorne/openptcg/main/deploy/oracle/server.yaml -o server.yaml
+sudo python3 -c '
+import yaml
+for file in yaml.safe_load(open("server.yaml"))["write_files"]:
+    if not file["path"].endswith("compose.yaml"): open(file["path"], "w").write(file["content"].replace("DOMAIN_HERE", "<your domain>"))'
+grep -q ./cloudflare: /opt/openptcg/compose.yaml || sudo sed -i 's#\./Caddyfile:/etc/caddy/Caddyfile:ro,#& ./cloudflare:/etc/caddy/cloudflare:ro,#' /opt/openptcg/compose.yaml
+sudo systemctl daemon-reload
+sudo systemctl enable --now openptcg-cloudflare.timer
+sudo systemctl start openptcg
+```
+
+The https address is away for a few seconds while the web server starts again.
+
 ## What updates itself, and what does not
 
 | By itself | By you |
@@ -43,7 +61,7 @@ To see what changed since the server was made, run `git log --oneline -- deploy/
 | The API, within a minute of a release | Settings, as above |
 | Caddy, the web server, once a day | The monitor: raise its number in `compose.yaml` when [a new version](https://github.com/grafana/alloy/releases) fixes a security problem |
 | Ubuntu's security fixes | A restart when Ubuntu asks for one: `ls /var/run/reboot-required`, then `sudo reboot` |
-| The https certificate | The keys for Grafana, before they run out |
+| The https certificate, and Cloudflare's addresses if you [put it in front](../README.md#put-cloudflare-in-front) | The keys for Grafana, before they run out |
 | Cards and prices | The marks allowed in Standard, in `src/legality.ts`, about once a year, usually in April |
 
 ## Will Oracle take the server back?
