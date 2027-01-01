@@ -74,6 +74,15 @@ const patterns = Object.keys(api.paths).map((path) => ({ path, pattern: new RegE
 /** The described address a path belongs to, such as /v2/cards/{id}. */
 export const describedAs = (pathname: string) => patterns.find(({ pattern }) => pattern.test(pathname))?.path
 
+/** Every described address. */
+export const paths = Object.keys(api.paths)
+/** An address written with the examples of its parameters, such as /v2/cards/sv3-125. */
+export const exampleOf = (path: string) => path.replace(/\{(\w+)\}/g, (_, name: string) => {
+  const example = api.paths[path]!.get.parameters?.map((parameter) => resolved(parameter)).find((parameter) => parameter.name === name)?.example
+  assert.ok(example !== undefined, `${path}: the parameter ${name} has no example`)
+  return encodeURIComponent(example)
+})
+
 /** Whether a value written in an address or a header is what the schema says. */
 const fits = (text: string, { type, enum: allowed, minimum, maximum }: Schema) =>
   (type !== 'integer' || (/^\d+$/.test(text) && Number(text) >= (minimum ?? 0) && Number(text) <= (maximum ?? Infinity))) && (!allowed || allowed.includes(text))

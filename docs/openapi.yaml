@@ -1064,7 +1064,7 @@ paths:
                       - type: Water
                         value: ×2
         '304':
-          $ref: '#/components/responses/NotModified'
+          $ref: '#/components/responses/NotModifiedV1List'
         '400':
           $ref: '#/components/responses/BadRequest'
         '429':
@@ -1243,7 +1243,7 @@ paths:
                       logoUrl: https://images.pokemontcg.io/base1/logo.png
                       updatedAt: 10/10/2022 15:12:00
         '304':
-          $ref: '#/components/responses/NotModified'
+          $ref: '#/components/responses/NotModifiedV1List'
         '400':
           $ref: '#/components/responses/BadRequest'
         '429':
@@ -1657,6 +1657,9 @@ components:
     NotModified:
       description: The representation is unchanged when If-None-Match matches its ETag.
       headers: *good
+    NotModifiedV1List:
+      description: As NotModified, and it still says how many there are.
+      headers: *goodV1List
     BadRequest:
       description: The search, page or sort fields cannot be understood, or the search takes too long.
       headers: *error

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { everything, get, json } from './client.ts'
-import { api, resolved, type Example } from './contract.ts'
+import { api, exampleOf, paths, resolved, type Example } from './contract.ts'
 
 const health = await json('/health')
 /** Why this server cannot answer, if it cannot. */
@@ -34,17 +34,15 @@ for (const [summary, { status, example, skip }] of examples) {
   })
 }
 
-for (const [path, { get: { parameters = [] } }] of Object.entries(api.paths)) {
-  const all = parameters.map((parameter) => resolved(parameter)).map((parameter) => ({ ...parameter, example: encodeURIComponent(String(parameter.example)) }))
-  const address = path.replace(/\{(\w+)\}/g, (_, name: string) => all.find((parameter) => parameter.name === name)!.example)
-  const asked = [address, ...all.filter((parameter) => parameter.in === 'query').map(({ name, example }) => `${address}?${name}=${example}`)]
-  if (!all.length) continue
+for (const path of paths) {
+  const optional = (api.paths[path]!.get.parameters ?? []).map((parameter) => resolved(parameter)).filter((parameter) => parameter.in === 'query')
+  if (!optional.length) continue
   test(`${path} takes each of its parameters as in the example`, { skip: missing(path) }, async () => {
-    for (const parameter of all) assert.notEqual(parameter.example, 'undefined', `${parameter.name} has no example`)
-    for (const one of asked) {
-      const { status, headers } = await get(one)
-      assert.ok(status === 200 || status === 302, `${status} from ${one}`)
-      if (headers.has('total-count')) assert.ok(Number(headers.get('total-count')) > 0, `${one} finds nothing`)
+    for (const { name, example } of optional) {
+      assert.ok(example !== undefined, `${name} has no example`)
+      const asked = `${exampleOf(path)}?${name}=${encodeURIComponent(example)}`, { status, headers } = await get(asked)
+      assert.equal(status, 200, asked)
+      if (headers.has('total-count')) assert.ok(Number(headers.get('total-count')) > 0, `${asked} finds nothing`)
     }
   })
 }
