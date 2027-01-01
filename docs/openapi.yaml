@@ -584,17 +584,17 @@ components:
         type: string
   headers:
     RateLimit-Limit:
-      description: Requests allowed per minute. Only sent when rate limiting is enabled.
+      description: Requests allowed per minute. Only sent when rate limiting is enabled, and not with a good answer that a shared cache may keep.
       schema:
         type: integer
         minimum: 1
     RateLimit-Remaining:
-      description: Requests left right now. Also 0 when the server time allowed per minute is used up. Only sent when rate limiting is enabled.
+      description: Requests left right now. Also 0 when the server time allowed per minute is used up. Only sent when rate limiting is enabled, and not with a good answer that a shared cache may keep.
       schema:
         type: integer
         minimum: 0
     RateLimit-Reset:
-      description: Seconds until the full number of requests is available again. Only sent when rate limiting is enabled.
+      description: Seconds until the full number of requests is available again. Only sent when rate limiting is enabled, and not with a good answer that a shared cache may keep.
       schema:
         type: integer
         minimum: 0

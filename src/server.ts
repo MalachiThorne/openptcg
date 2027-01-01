@@ -144,7 +144,15 @@ const server = createServer(async (incoming, outgoing) => {
     const ms = performance.now() - arrived
     metrics?.visit({ path, status, ms, client, search, stopped: status === 400 && ms >= MAX_SEARCH_MS })
   }
-  const addLimit = (headers: Record<string, string>) => (limited ? Object.assign(headers, limiter.headers(client, headers['access-control-expose-headers'])) : headers)
+  // A network in front that keeps copies, such as Cloudflare, names itself in this header (RFC 8586). Anybody may send it, and only misses out on the numbers.
+  const throughCopies = incoming.headers['cdn-loop'] !== undefined
+  const addLimit = (headers: Record<string, string>) => {
+    // Otherwise the tests of a new version would leave copies behind for everybody.
+    if (ourTest) headers['cache-control'] = 'no-store'
+    // A copy goes to many visitors, and how much one of them has left is nobody else's business.
+    const copied = throughCopies && headers['cache-control'] !== 'no-store'
+    return limited && !copied ? Object.assign(headers, limiter.headers(client, headers['access-control-expose-headers'])) : headers
+  }
   try {
     const wait = limited ? limiter.wait(client) : 0
     if (wait > 0) {
