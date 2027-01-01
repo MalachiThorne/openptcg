@@ -84,22 +84,35 @@ export function parseQuery(input: string): Query {
     }
     return text || fail()
   }
+  /** One end of a range, or null for "*". */
+  function end(): string | null {
+    space()
+    if (input[at] === '"') return foldInput(quoted())
+    const text = bare()
+    return text === '*' ? null : foldInput(text)
+  }
   function range(): Match {
-    const from = input[at] === '['
-    at++
-    const end = input.slice(at).search(/[\]}]/)
-    if (end < 0) fail()
-    const parts = /^\s*(\S+)\s+TO\s+(\S+)\s*$/.exec(input.slice(at, at + end))
-    if (!parts) fail()
-    at += end
-    const to = input[at++] === ']'
-    const value = (text: string) => (text === '*' ? null : foldInput(text.replace(/^"|"$/g, '')))
-    return { kind: 'range', from: { value: value(parts[1]!), inclusive: from }, to: { value: value(parts[2]!), inclusive: to } }
+    const from = { inclusive: input[at++] === '[', value: end() }
+    const between = /^\s+TO\s/.exec(input.slice(at)) ?? fail()
+    at += between[0].length
+    const value = end()
+    space()
+    if (input[at] !== ']' && input[at] !== '}') fail()
+    return { kind: 'range', from, to: { value, inclusive: input[at++] === ']' } }
+  }
+  /** ">=300" is a range with one end. */
+  function comparison(): Match {
+    const above = input[at++] === '>'
+    const inclusive = input[at] === '='
+    if (inclusive) at++
+    const bound = { value: end(), inclusive }, open = { value: null, inclusive: true }
+    return { kind: 'range', from: above ? bound : open, to: above ? open : bound }
   }
   function value(field: string, exact: boolean): Query {
     const c = input[at]
     if (c === '(') return group(field)
     if (c === '[' || c === '{') return { kind: 'field', field, match: range() }
+    if (c === '>' || c === '<') return { kind: 'field', field, match: comparison() }
     const text = foldInput(c === '"' ? quoted() : bare())
     return { kind: 'field', field, match: { kind: exact ? 'exact' : 'words', text } }
   }
@@ -181,14 +194,29 @@ function glob(pattern: string, text: string): boolean {
   return p === pattern.length
 }
 
+const isDate = (value: unknown): value is string => typeof value === 'string' && /^\d{4}\/\d\d\/\d\d/.test(value)
+/** An end that is compared with dates, written the way cards have them: "2020", "2020/08/14" or "2020/08/14 09:35:00". */
+function dateEnd(text: string): string {
+  if (!/^\d{4}([/-]\d\d([/-]\d\d([ t]\d\d:\d\d(:\d\d)?)?)?)?$/.test(text)) throw new QueryError('Write a date like 2020/12/31')
+  return text.replaceAll('-', '/').replace('t', ' ')
+}
+/** Only as much of the date is compared as the end has, so all of 2020 counts as "2020". */
+function dateFits(date: string, from: Bound, to: Bound): boolean {
+  const low = from.value === null ? null : dateEnd(from.value), high = to.value === null ? null : dateEnd(to.value)
+  const start = date.slice(0, low?.length), stop = date.slice(0, high?.length)
+  return (low === null || start > low || (from.inclusive && start === low)) && (high === null || stop < high || (to.inclusive && stop === high))
+}
+
 function matcher(match: Match): (value: unknown) => boolean {
   if (match.kind === 'range') {
     const { from, to } = match
+    if (from.value === null && to.value === null) return () => true
     const numeric = [from.value, to.value].every((v) => v === null || (v !== '' && Number.isFinite(Number(v))))
     const read = (v: unknown) => (numeric ? (typeof v === 'number' ? v : /^\d+(\.\d+)?$/.test(String(v)) ? Number(v) : null) : fold(String(v)))
     const low = from.value === null ? null : numeric ? Number(from.value) : from.value
     const high = to.value === null ? null : numeric ? Number(to.value) : to.value
     return (raw) => {
+      if (isDate(raw)) return dateFits(raw, from, to)
       const v = read(raw)
       if (v === null) return false
       return (low === null || v > low || (from.inclusive && v === low)) && (high === null || v < high || (to.inclusive && v === high))

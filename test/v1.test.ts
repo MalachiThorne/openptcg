@@ -4,11 +4,13 @@ import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { createApp } from '../src/app.ts'
 import { loadStore } from '../src/load.ts'
+import type { Card } from '../src/types.ts'
 
 type V1Card = { id: string; subtype?: string; setCode: string; number: string; hp?: string }
 type Recorded = { name: string; path: string; status: number; error?: unknown; body?: unknown; count?: number; cards?: V1Card[]; codes?: string[]; key?: string; fields?: string[] }
 const recorded = JSON.parse(await readFile(new URL('fixtures/original-v1.json', import.meta.url), 'utf8')) as Recorded[]
-const app = createApp(await loadStore('original').then((store) => () => store))
+const store = await loadStore('original')
+const app = createApp(() => store)
 const get = (path: string) => app(new Request(`http://localhost${path}`))
 
 for (const expected of recorded) {
@@ -37,4 +39,20 @@ test('v1 dates put the month first', async () => {
   const { set } = await get('/v1/sets/base1').json()
   assert.equal(set.releaseDate, '01/09/1999')
   assert.match(set.updatedAt, /^\d\d\/\d\d\/\d{4} \d\d:\d\d:\d\d$/)
+})
+
+test('v1 filters look at every attack and every energy of a card', async () => {
+  const total = (query: string) => Number(get(`/v1/cards?${query}&pageSize=1`).headers.get('total-count'))
+  const count = (keep: (card: Card) => boolean) => store.cards.filter(keep).length
+  const damages = (card: Card) => (card.attacks ?? []).flatMap(({ damage }) => (/^\d+$/.test(damage ?? '') ? [Number(damage)] : []))
+  assert.equal(total('attackDamage=gt100'), count((card) => damages(card).some((damage) => damage > 100)))
+  assert.equal(total('attackDamage=lte10'), count((card) => damages(card).some((damage) => damage <= 10)), 'an attack without damage has none to compare')
+  assert.equal(total('retreatCost=Colorless'), count((card) => card.retreatCost?.includes('Colorless') ?? false))
+  const found = async (query: string) => ((await get(`/v1/cards?${query}`).json()).cards as V1Card[]).map(({ id }) => id)
+  const two = store.cards.find((card) => damages(card).length === 2 && damages(card)[0]! < 100 && damages(card)[1]! > 100)!
+  assert.deepEqual(await found(`id=${two.id}&attackDamage=gt100`), [two.id])
+  assert.deepEqual(await found(`id=${two.id}&attackDamage=lt100`), [two.id])
+  assert.deepEqual(await found('id=base1-4&retreatCost=colorless'), ['base1-4'])
+  assert.deepEqual(await found('id=base1-4&retreatCost=fire'), [])
+  assert.deepEqual(await found('id=base1-4&hp=gte120&convertedRetreatCost=gt2'), ['base1-4'])
 })

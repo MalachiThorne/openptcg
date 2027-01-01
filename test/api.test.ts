@@ -21,6 +21,7 @@ applyPrices(store, {
 }, 'https://cards.example')
 const app = createApp(() => store)
 const get = async (path: string, init?: RequestInit) => { const r = app(new Request(`http://x${path}`, init)); return { status: r.status, headers: r.headers, body: r.status === 204 || r.status === 302 ? null : await r.json() } }
+const jaApp = createApp(() => store, undefined, store)
 const ids = async (q: string, rest = '') => (await get(`/v2/cards?q=${encodeURIComponent(q)}${rest}`)).body.data?.map((c: { id: string }) => c.id)
 
 test('accents and case do not matter in searches', async () => {
@@ -86,4 +87,46 @@ test('v1 keeps its own shape', async () => {
   assert.deepEqual(many.body.cards.map((c: { id: string }) => c.id), ['b-TG1', 'a-2'])
   assert.equal(many.headers.get('total-count'), '2')
   assert.equal((await get('/v1/cards/none')).status, 404)
+})
+test('select keeps every field asked for, inside lists and two levels deep', async () => {
+  const attacks = [{ name: 'Slap', damage: '' }], images = { symbol: 's', logo: 'l' }
+  const holofoil = { low: 1, market: 2.5 }
+  for (const [id, fields, wanted] of [
+    ['b-TG1', ['attacks.name', 'attacks.damage'], { attacks }],
+    ['b-TG1', ['set.images.symbol', 'set.images.logo'], { set: { images } }],
+    ['b-TG1', ['set.name', 'set.images.logo', 'id'], { set: { name: 'B', images: { logo: 'l' } }, id: 'b-TG1' }],
+    ['a-2', ['tcgplayer.prices.holofoil.low', 'tcgplayer.prices.holofoil.market'], { tcgplayer: { prices: { holofoil } } }],
+    ['b-TG1', ['set', 'set.name'], { set: store.setById.get('b') }],
+    ['b-TG1', ['nothing.at.all', 'id.more', 'name'], { name: 'Mr. Mime' }],
+  ] as const) {
+    for (const select of [fields.join(','), fields.toReversed().join(',')]) {
+      assert.deepEqual((await get(`/v2/cards/${id}?select=${select}`)).body.data, wanted, select)
+      assert.deepEqual((await get(`/v2/cards?q=id:${id}&select=${select}`)).body.data, [wanted], select)
+      assert.deepEqual(((await jaApp(new Request(`http://x/ja/v2/cards/${id}?select=${select}`)).json()) as any).data, wanted, select)
+    }
+  }
+})
+test('open ranges, dates and comparisons find what was meant, or are refused', async () => {
+  const dated = (id: string, releaseDate: string, updatedAt: string) => ({ ...set(id, releaseDate), updatedAt })
+  const few = buildStore([{
+    sets: [dated('old', '2019/12/31', '2019/12/31 10:00:00'), dated('new', '2020/08/14', '2020/08/14 09:35:00'), dated('newer', '2021/03/01', '2021/03/01 08:00:00')],
+    cards: {
+      old: [card('old-1', 'Abra', { hp: '60', rarity: 'Common', attacks: [{ name: 'Hit', convertedEnergyCost: 0, damage: '20×' }] })],
+      new: [card('new-2', 'Mew', { hp: '300', rarity: 'Rare', attacks: [{ name: 'Hit', convertedEnergyCost: 0, damage: '100' }] })],
+      newer: [card('newer-TG04', 'Zubat', { hp: '340' })],
+    },
+  }], {})
+  const ranges = createApp(() => few)
+  const ask = async (q: string) => { const response = ranges(new Request(`http://x/v2/cards?q=${encodeURIComponent(q)}`)); return response.status === 200 ? ((await response.json()) as any).data.map((c: { name: string }) => c.name).sort().join(' ') : response.status }
+  for (const [q, wanted] of [
+    ['rarity:[* TO *]', 'Abra Mew'], ['name:[* TO *]', 'Abra Mew Zubat'], ['number:[* TO *]', 'Abra Mew Zubat'], ['nothing:[* TO *]', ''],
+    ['set.releaseDate:[2020 TO *]', 'Mew Zubat'], ['set.releaseDate:[* TO 2020]', 'Abra Mew'], ['set.releaseDate:{2020 TO *}', 'Zubat'], ['set.releaseDate:[2020/08 TO 2020/12/31]', 'Mew'],
+    ['set.releaseDate:[2020-08-14 TO 2020-08-14]', 'Mew'], ['set.releaseDate:>2020/08/14', 'Zubat'],
+    ['set.updatedAt:["2020/08/14 09:35:00" TO *]', 'Mew Zubat'], ['set.updatedAt:{"2020/08/14 09:35:00" TO *}', 'Zubat'], ['set.updatedAt:[2020/08/14 TO 2020/08/14]', 'Mew'],
+    ['hp:>=300', 'Mew Zubat'], ['hp:>300', 'Zubat'], ['hp:<=300', 'Abra Mew'], ['hp:<300', 'Abra'], ['hp:> 300', 'Zubat'], ['hp:(>60 <340)', 'Mew'], ['-hp:>=300', 'Abra'], ['hp:["60" TO "300"]', 'Abra Mew'],
+    ['name:>=mew', 'Mew Zubat'], ['name:["a" TO m]', 'Abra'],
+    ['number:[1 TO 10]', 'Abra Mew'], ['number:[1 TO *]', 'Abra Mew'], ['attacks.damage:[100 TO *]', 'Mew'], ['attacks.damage:>=10', 'Mew'],
+    ['set.releaseDate:[2020/1/1 TO *]', 400], ['set.releaseDate:[5 TO *]', 400], ['set.releaseDate:>=yesterday', 400],
+    ['hp:>=', 400], ['hp:>=[1 TO 2]', 400], ['hp:["60 TO 70]', 400], ['hp:["60"TO 70]', 400], ['hp:[60 TO 70', 400], ['hp:[60 70]', 400], ['hp:[60 TO 70 80]', 400], ['hp:[ TO 70]', 400],
+  ] as const) assert.equal(await ask(q), wanted, q)
 })
