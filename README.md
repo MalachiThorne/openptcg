@@ -128,7 +128,7 @@ npm run update-cards
 
 1. **Find:** compares our cards with [TCGdex](https://github.com/tcgdex/cards-database) and converts the ones we lack into this API's format, in `imported/`. A few sets that TCGdex lacks, listed in `SHOP_SETS` in `scripts/sets.ts`, are read from TCGplayer's product list.
 2. **Check:** leaves out cards without HP, attacks or text, and new sets with too many holes. A set shown as complete when it is not would mislead apps.
-3. **Link:** matches each card with the shops' own product lists, and fills in missing artists, Pokédex numbers and rarities.
+3. **Link:** matches each card with the shops' own product lists, and fills in missing artists, Pokédex numbers, flavor texts and rarities.
 4. **Japanese:** writes TCGdex's Japanese cards to `imported/ja/` and counts what they lack.
 5. **Report:** lists what was left out, and what TCGplayer sells that we still lack.
 
@@ -157,6 +157,7 @@ Past prices belong to TCGplayer and Cardmarket. Check their terms before you pub
 - **Cards:** [PokemonTCG/pokemon-tcg-data](https://github.com/PokemonTCG/pokemon-tcg-data), downloaded at a fixed version. That repository has no license file, so this project does not include a copy.
 - **35 promo cards** missing from that repository (`extra/recovered.json`), saved from the original API.
 - **New sets and promos (`imported/`), picture links, and artists, Pokédex numbers and flavor text the source leaves out:** TCGdex, MIT licensed. See `NOTICE`. `npm run fill-gaps -- <TCGdex clone>` fills the gaps again.
+- **Flavor text from another print:** when TCGdex lacks it too, 322 Pokémon without a rule box have the text of another print of the same card: same name, HP, attacks and everything else that matters in play. Only when all such prints agree. A promo can have a text of its own, so a wrong one is possible. `OWN_TEXT` in `scripts/fill-gaps.ts` lists the three we found. Most cards of nine sets since 2024 still have none: [#71](https://github.com/MalachiThorne/openptcg/issues/71).
 - **Rarities the source data leaves out**, 509 of them: TCGplayer's word for the product, when it is Common, Uncommon, Rare, Promo or Holo Rare (`Rare Holo` here). A rarity we have is never replaced. Where a card has no rarity sign, as on most promos and trainer kits, the word is the shop's own. 35 cards still have none, because we know no TCGplayer product for them.
 - **Japanese cards (`imported/ja/`):** TCGdex, MIT licensed. Pictures are links to TCGdex, only for cards it has one of.
 - **Six sets TCGdex lacks, and the attacks and text missing from its trainer kits:** TCGplayer's product list, through [tcgcsv.com](https://tcgcsv.com). Each file in `imported/` names its sources under `source`. The shop's text was checked against the pictures of the cards, and differences are fixed in `corrections/`. This data belongs to TCGplayer, so check its terms before you use it commercially. To leave it out, delete the files whose `source` mentions TCGplayer, and each `rarity` in `mapping/facts.json`.

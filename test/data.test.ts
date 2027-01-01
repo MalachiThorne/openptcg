@@ -72,3 +72,11 @@ test('nearly every card has a rarity', () => {
   assert.ok(store.cards.filter((card) => card.set.id === 'mcd22').every((card) => card.rarity === 'Promo'))
   assert.equal(store.cardById.get('dv1-21')!.rarity, 'Rare Holo')
 })
+
+test('the text at the bottom of a card is the printed one', () => {
+  // Read from the pictures. Each has another print with the same text.
+  const expected = { 'sv6pt5-50': /^Its genetic code is irregular\./, 'sv7-113': /^It can evolve into a variety of forms\./, 'sv8pt5-71': /^It has a habit of biting at Clauncher/, 'sv10-200': /^Feared and loathed by many/, 'me1-58': /^The horns on its head/, 'mep-93': /^When it is angered/, 'clv-16': /^It is not satisfied unless/ }
+  for (const [id, text] of Object.entries(expected)) assert.match(store.cardById.get(id)!.flavorText ?? '', text, id)
+  // These three differ from their other prints: two have a text of their own, and one has none.
+  for (const id of ['svp-191', 'svp-192', 'clc-15']) assert.equal(store.cardById.get(id)!.flavorText, undefined, id)
+})

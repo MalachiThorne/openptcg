@@ -32,3 +32,15 @@ test("a missing rarity comes from the card's TCGplayer product, and one we have 
     'x-1': { rarity: 'Common' }, 'x-2': { rarity: 'Uncommon' }, 'x-3': { rarity: 'Rare' }, 'x-4': { rarity: 'Promo' }, 'x-5': { rarity: 'Rare Holo' }, 'x-9': { rarity: 'Common' },
   }, 'a word that can mean several of our rarities is not used, and a card without a product gets none')
 })
+
+test('the text at the bottom comes from another print of the same card, when all of them agree', async (t) => {
+  const attacks = [{ name: 'Psyshot', cost: ['Psychic'], convertedEnergyCost: 1, damage: '30', text: "It's gone." }]
+  const text = "It's rare.", print = (n: number, more: Partial<RawCard> = {}) => card(n, { attacks, rarity: 'Common', ...more })
+  const same: Partial<RawCard>[] = [{}, { attacks: [{ ...attacks[0]!, text: 'It’s gone.' }] }]
+  const other: Partial<RawCard>[] = [{ hp: '70' }, { name: 'Mew ex' }, { types: ['Psychic'] }, { attacks: [{ ...attacks[0]!, damage: '40' }] }, { attacks: [{ ...attacks[0]!, text: 'Something else.' }] }, { abilities: [{ name: 'A', text: 'B', type: 'Ability' }] }, { rules: ['A rule'] }, { supertype: 'Trainer' }]
+  const cards = [...same, ...other].map((more, i) => print(i + 1, more))
+  const filled = Object.fromEntries(same.map((_, i) => [`x-${i + 1}`, { flavorText: text }]))
+  assert.deepEqual(await fill(t, { cards: [...cards, print(20, { flavorText: text }), print(21, { flavorText: 'It’s rare.' })] }), filled, 'the two kinds of apostrophe are the same')
+  assert.deepEqual(await fill(t, { cards: [...cards, print(20, { flavorText: text }), print(21, { flavorText: 'Another text.' })] }), {}, 'two answers')
+  assert.deepEqual(await fill(t, { cards: [...cards, print(20, { flavorText: 'Wrong.' })], corrections: { 'x-20': { flavorText: text } } }), filled, 'a text that a person corrected')
+})
