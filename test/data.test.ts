@@ -65,3 +65,10 @@ test('cards checked against their picture stay right', () => {
 test("a set's total covers every card in it", () => {
   for (const set of store.sets) assert.ok(store.cards.filter((card) => card.set.id === set.id).length <= set.total, set.id)
 })
+
+test('nearly every card has a rarity', () => {
+  const without = store.cards.filter((card) => !card.rarity).map((card) => card.id)
+  assert.ok(without.length <= 35, without.join())
+  assert.ok(store.cards.filter((card) => card.set.id === 'mcd22').every((card) => card.rarity === 'Promo'))
+  assert.equal(store.cardById.get('dv1-21')!.rarity, 'Rare Holo')
+})

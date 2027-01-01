@@ -128,7 +128,7 @@ npm run update-cards
 
 1. **Find:** compares our cards with [TCGdex](https://github.com/tcgdex/cards-database) and converts the ones we lack into this API's format, in `imported/`. A few sets that TCGdex lacks, listed in `SHOP_SETS` in `scripts/sets.ts`, are read from TCGplayer's product list.
 2. **Check:** leaves out cards without HP, attacks or text, and new sets with too many holes. A set shown as complete when it is not would mislead apps.
-3. **Link:** matches each card with the shops' own product lists, and fills in missing artists and Pokédex numbers.
+3. **Link:** matches each card with the shops' own product lists, and fills in missing artists, Pokédex numbers and rarities.
 4. **Japanese:** writes TCGdex's Japanese cards to `imported/ja/` and counts what they lack.
 5. **Report:** lists what was left out, and what TCGplayer sells that we still lack.
 
@@ -157,8 +157,9 @@ Past prices belong to TCGplayer and Cardmarket. Check their terms before you pub
 - **Cards:** [PokemonTCG/pokemon-tcg-data](https://github.com/PokemonTCG/pokemon-tcg-data), downloaded at a fixed version. That repository has no license file, so this project does not include a copy.
 - **35 promo cards** missing from that repository (`extra/recovered.json`), saved from the original API.
 - **New sets and promos (`imported/`), picture links, and artists, Pokédex numbers and flavor text the source leaves out:** TCGdex, MIT licensed. See `NOTICE`. `npm run fill-gaps -- <TCGdex clone>` fills the gaps again.
+- **Rarities the source data leaves out**, 509 of them: TCGplayer's word for the product, when it is Common, Uncommon, Rare, Promo or Holo Rare (`Rare Holo` here). A rarity we have is never replaced. Where a card has no rarity sign, as on most promos and trainer kits, the word is the shop's own. 35 cards still have none, because we know no TCGplayer product for them.
 - **Japanese cards (`imported/ja/`):** TCGdex, MIT licensed. Pictures are links to TCGdex, only for cards it has one of.
-- **Six sets TCGdex lacks, and the attacks and text missing from its trainer kits:** TCGplayer's product list, through [tcgcsv.com](https://tcgcsv.com). Each file in `imported/` names its sources under `source`. The shop's text was checked against the pictures of the cards, and differences are fixed in `corrections/`. This data belongs to TCGplayer, so check its terms before you use it commercially. To leave it out, delete the files whose `source` mentions TCGplayer.
+- **Six sets TCGdex lacks, and the attacks and text missing from its trainer kits:** TCGplayer's product list, through [tcgcsv.com](https://tcgcsv.com). Each file in `imported/` names its sources under `source`. The shop's text was checked against the pictures of the cards, and differences are fixed in `corrections/`. This data belongs to TCGplayer, so check its terms before you use it commercially. To leave it out, delete the files whose `source` mentions TCGplayer, and each `rarity` in `mapping/facts.json`.
 - **Pictures:** links to the hosts the source data uses, which are the Pokémon TCG API's own and Scrydex, or to TCGdex or TCGplayer. This project stores no pictures. `npm run check-pictures -- --all` finds broken links and other hosts. On 2027-01-01, 173 of 21,673 cards had no picture anywhere, nearly all from trainer kits, and 20 of 206 sets had no logo, 19 of them no symbol either. Their links lead nowhere, so show your own placeholder when a picture does not load. The links are not left out, because the original API's Python SDK stops with an error when one is missing.
 - **Corrections:** made by hand, in `corrections/`. These win over everything else.
 - **Price links:** `npm run mapping -- <TCGdex clone>` takes TCGdex's suggestions and checks each one against the shops' product lists.

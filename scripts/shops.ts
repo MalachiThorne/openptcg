@@ -21,8 +21,10 @@ const SPECIAL = /prerelease|staff|stamp|cosmos|pattern|ball\b|jumbo|league|winne
 
 export const tcgplayerGroup = async (cache: string, group: number) => (await cached<{ results: ShopRow[] }>(cache, `tp_${group}.json`, `${TCGCSV}/${group}/products`)).results
 
+const tcgplayerGroups = async (cache: string) => (await cached<{ results: { groupId: number; name: string; publishedOn: string }[] }>(cache, 'groups.json', `${TCGCSV}/groups`)).results
+
 export async function tcgplayerProducts(cache: string): Promise<{ products: TcgProduct[]; groups: Map<number, string>; released: Map<number, string> }> {
-  const list = (await cached<{ results: { groupId: number; name: string; publishedOn: string }[] }>(cache, 'groups.json', `${TCGCSV}/groups`)).results
+  const list = await tcgplayerGroups(cache)
   const products: TcgProduct[] = []
   for (const group of list) {
     const rows = await tcgplayerGroup(cache, group.groupId)
@@ -35,6 +37,18 @@ export async function tcgplayerProducts(cache: string): Promise<{ products: TcgP
     }
   }
   return { products, groups: new Map(list.map((group) => [group.groupId, group.name])), released: new Map(list.map((group) => [group.groupId, group.publishedOn.slice(0, 10)])) }
+}
+
+/** The rarity that TCGplayer gives each product, in its own words. */
+export async function tcgplayerRarities(cache: string): Promise<Map<number, string>> {
+  const rarities = new Map<number, string>()
+  for (const group of await tcgplayerGroups(cache)) {
+    for (const row of await tcgplayerGroup(cache, group.groupId)) {
+      const rarity = row.extendedData.find((data) => data.name === 'Rarity')?.value
+      if (rarity) rarities.set(row.productId, rarity)
+    }
+  }
+  return rarities
 }
 
 /** The products in these groups that TCGplayer also lists as a reverse holo. */
