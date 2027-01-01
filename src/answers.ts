@@ -14,9 +14,11 @@ export function createAnswers(maxBytes: number) {
   /** Least recently used first, because a Map keeps the order in which entries were added. */
   const kept = new Map<string, Answer>()
   const sizeOf = (key: string, answer: Answer) => answer.body.length + key.length * 2 + OVERHEAD
+  /** What is being made at this moment. */
+  const underway = new Map<string, Promise<Answer>>()
   let bytes = 0
   let version = 0
-  return {
+  const answers = {
     get(key: string): Answer | undefined {
       const answer = kept.get(key)
       if (answer) { kept.delete(key); kept.set(key, answer) }
@@ -38,7 +40,24 @@ export function createAnswers(maxBytes: number) {
         bytes -= sizeOf(oldest, old)
       }
     },
-    clear(): void { kept.clear(); bytes = 0; version++ },
+    /** The kept answer, or a new one. When many visitors ask for the same thing at once, it is made once for all of them. */
+    async getOrMake(key: string, make: () => Promise<Answer>): Promise<Answer> {
+      const ready = answers.get(key) ?? underway.get(key)
+      if (ready) return ready
+      const begun = version
+      const making = make()
+      underway.set(key, making)
+      try {
+        const answer = await making
+        if (answer.status === 200) answers.keep(key, answer, begun)
+        return answer
+      } finally {
+        if (underway.get(key) === making) underway.delete(key)
+      }
+    },
+    /** For new prices. An answer underway still has the old ones, so nobody who asks from now on gets it. */
+    clear(): void { kept.clear(); underway.clear(); bytes = 0; version++ },
     bytes: () => bytes,
   }
+  return answers
 }

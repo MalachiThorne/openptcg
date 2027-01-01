@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { createAnswers } from '../src/answers.ts'
+import { createAnswers, type Answer } from '../src/answers.ts'
 
 const answer = (size: number) => ({ status: 200, body: Buffer.alloc(size), headers: {}, path: '', search: null })
 
@@ -32,4 +32,28 @@ test('an answer begun before the prices changed is not kept after it', () => {
   assert.equal(answers.get('/early'), undefined)
   assert.equal(answers.get('/late'), undefined)
   assert.equal(answers.bytes(), 0)
+})
+
+test('people who ask for the same thing at once share one answer', async () => {
+  const answers = createAnswers(100_000)
+  const made: ((made: Answer) => void)[] = []
+  const make = () => new Promise<Answer>((resolve) => { made.push(resolve) })
+  const first = answers.getOrMake('a', make), second = answers.getOrMake('a', make), other = answers.getOrMake('b', make)
+  assert.equal(made.length, 2)
+
+  answers.clear()
+  const afterNewPrices = answers.getOrMake('a', make)
+  assert.equal(made.length, 3, 'an answer with the old prices is not given to somebody who asks after the change')
+  made[0]!(answer(10)); made[1]!(answer(20)); made[2]!(answer(30))
+  assert.deepEqual((await Promise.all([first, second, other, afterNewPrices])).map(({ body }) => body.length), [10, 10, 20, 30])
+  assert.equal(answers.get('a')?.body.length, 30)
+  assert.equal(answers.get('b'), undefined)
+})
+
+test('an answer that fails is tried again by the next person', async () => {
+  const answers = createAnswers(100_000)
+  await assert.rejects(answers.getOrMake('a', async () => { throw new Error('broken') }), /broken/)
+  assert.equal((await answers.getOrMake('a', async () => answer(10))).body.length, 10)
+  await answers.getOrMake('missing', async () => ({ ...answer(10), status: 404 }))
+  assert.equal(answers.get('missing'), undefined)
 })

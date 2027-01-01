@@ -160,12 +160,8 @@ const server = createServer(async (incoming, outgoing) => {
     }
     const zipped = acceptsGzip(String(incoming.headers['accept-encoding'] ?? ''))
     const key = canKeep(incoming.method, address) ? `${zipped ? 'gzip' : 'plain'} ${address}` : undefined
-    let answer = key && answers.get(key)
-    if (!answer) {
-      const begun = answers.version()
-      answer = await make(incoming, zipped, limited ? (ms) => limiter.spend(client, ms) : () => {})
-      if (key && answer.status === 200) answers.keep(key, answer, begun)
-    }
+    const makeIt = () => make(incoming, zipped, limited ? (ms) => limiter.spend(client, ms) : () => {})
+    const answer = key ? await answers.getOrMake(key, makeIt) : await makeIt()
     const headers = addLimit({ ...answer.headers })
     if (headers.etag !== undefined && alreadyHas(incoming.headers['if-none-match'], headers.etag)) {
       delete headers['content-type']
