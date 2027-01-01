@@ -50,6 +50,14 @@ test('people who ask for the same thing at once share one answer', async () => {
   assert.equal(answers.get('b'), undefined)
 })
 
+test('past prices are never kept, however their address is written', async () => {
+  const answers = createAnswers(100_000)
+  for (const path of ['/v2/cards/a-1/prices', '/v2/cards/a-1/%70rices', '/v2/cards/a-1/prices/']) {
+    await answers.getOrMake(path, async () => ({ ...answer(10), path }))
+    assert.equal(answers.get(path), undefined, path)
+  }
+})
+
 test('an answer that fails is tried again by the next person', async () => {
   const answers = createAnswers(100_000)
   await assert.rejects(answers.getOrMake('a', async () => { throw new Error('broken') }), /broken/)

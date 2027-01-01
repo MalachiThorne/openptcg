@@ -1,4 +1,7 @@
 // Loaded into the server with --import: stands in for the two price downloads, so tests never use the network.
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+
 const mode = process.env.FAKE_SHOPS
 const reply = (body) => new Response(typeof body === 'string' ? body : JSON.stringify(body))
 globalThis.setTimeout = ((real) => (run, ms, ...rest) => real(run, ms >= 1500 && ms <= 6000 && (mode === 'down' || mode === 'cardmarket-down') ? 1 : ms, ...rest))(globalThis.setTimeout)
@@ -10,7 +13,10 @@ const tcgplayer = { productId: 509879, subTypeName: 'Holofoil', lowPrice: mode =
 /** The same list, but the shop calls its main price something else. */
 const renamed = (row) => Object.fromEntries(Object.entries(row).map(([key, value]) => [key.replace(/^(marketPrice|avg)$/, 'new_$1'), value]))
 const now = new Date(Date.now() - (mode === 'old' ? 10 : 0) * 24 * 60 * 60 * 1000).toISOString()
+/** With FAKE_CLOSED, the shops answer once a file called "open" stands next to the prices. */
+const opened = async () => { while (process.env.FAKE_CLOSED === 'on' && !existsSync(join(process.env.PRICES_DIR, 'open'))) await new Promise((resolve) => setTimeout(resolve, 20)) }
 globalThis.fetch = async (input) => {
+  await opened()
   const url = String(input)
   if (fast) console.log(`Asked for ${url.split('/').at(-1)}`)
   if (mode === 'down') throw new Error('network down')

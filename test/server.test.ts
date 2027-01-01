@@ -504,18 +504,21 @@ test('a stop request finishes the answer in progress and exits cleanly', { skip:
 })
 
 test('a finished answer is sent again, in the form each visitor takes, and never outlives the prices', async (t) => {
-  const server = await start(t, { FAKE_SHOPS: 'good', RATE_LIMIT: '20' }, saved)
-  const path = `/v2/cards?q=set.id:sv3`
+  const server = await start(t, { FAKE_SHOPS: 'good', FAKE_CLOSED: 'on', RATE_LIMIT: '20' }, saved)
+  const path = '/v2/cards?q=set.id:sv3'
   const ask = async (encoding: string, headers: Record<string, string> = {}) => {
     const answer = await server.get(path, { headers: { 'Accept-Encoding': encoding, ...headers } })
     return { status: answer.status, zipped: answer.headers.get('content-encoding'), left: Number(answer.headers.get('ratelimit-remaining')), etag: answer.headers.get('etag')!, text: await answer.text() }
   }
+  const updatedAt = ({ text }: { text: string }) => JSON.parse(text).data.find((card: { id: string }) => card.id === CARD).tcgplayer.updatedAt
+  assert.equal(updatedAt(await ask('gzip')), '2026/12/01')
+  await writeFile(join(server.dir, 'open'), '')
   await server.until(/Prices updated/)
   const first = await ask('gzip'), again = await ask('gzip'), plain = await ask('identity'), plainAgain = await ask('identity')
-  assert.equal(JSON.parse(first.text).data.find((card: { id: string }) => card.id === CARD).tcgplayer.updatedAt, today)
+  assert.equal(updatedAt(first), today)
   assert.deepEqual([first, again, plain, plainAgain].map(({ zipped }) => zipped), ['gzip', 'gzip', null, null])
   assert.deepEqual([again.text, plain.text, plainAgain.text], [first.text, first.text, first.text])
-  assert.deepEqual([first, again, plain, plainAgain].map(({ left }) => left), [19, 18, 17, 16], 'every answer counts for the limit')
+  assert.deepEqual([first, again, plain, plainAgain].map(({ left }) => left), [18, 17, 16, 15], 'every answer counts for the limit')
   const unchanged = await ask('gzip', { 'If-None-Match': first.etag })
   assert.deepEqual([unchanged.status, unchanged.text, unchanged.zipped], [304, '', null])
   const head = await server.get(path, { method: 'HEAD', headers: { 'Accept-Encoding': 'identity' } })

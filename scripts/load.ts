@@ -41,7 +41,8 @@ try {
   process.exitCode = await new Promise<number>((resolve) => rush.once('exit', (code) => resolve(code ?? 1)))
   // Only Linux keeps this number.
   const most = Number(/VmHWM:\s+(\d+)/.exec(await readFile(`/proc/${server.pid}/status`, 'utf8').catch(() => ''))?.[1]) / 1024
-  if (most) console.log(`The server used at most ${most.toFixed(0)} MB of memory`)
+  console.log(!most ? 'The memory of the server was not checked. Only Linux says how much it used' : `The server used at most ${most.toFixed(0)} MB of memory`)
+  if (!pinned) console.log('The server was not held to two processor cores. That takes Linux with at least 4')
   if (most > MOST_MEMORY_MB) { console.log(`FAILED: more than ${MOST_MEMORY_MB} MB of memory`); process.exitCode = 1 }
 } finally {
   server.kill()

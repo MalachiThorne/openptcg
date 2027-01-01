@@ -7,13 +7,16 @@ const LARGEST = 1 / 16
 /** Roughly what an entry takes besides its body: the address, the headers and the map itself. */
 const OVERHEAD = 1000
 
-/** Lists and cards stay the same until the prices change. The past prices of a card also change at midnight. */
+/** Lists and cards stay the same until the prices change. The past prices of a card also change at midnight, so they are never kept. */
 export const canKeep = (method: string | undefined, address: string) => (method === 'GET' || method === 'HEAD') && /^\/(?:ja\/)?v[12]\//.test(address) && !/\/prices\/*(?:\?|$)/.test(address)
+
+/** The same address can be written in other ways, such as `/%70rices`, which only shows once it was read. */
+const isPastPrices = ({ path }: Answer) => /\/prices\/*$/.test(decodeURIComponent(path))
 
 export function createAnswers(maxBytes: number) {
   /** Least recently used first, because a Map keeps the order in which entries were added. */
   const kept = new Map<string, Answer>()
-  const sizeOf = (key: string, answer: Answer) => answer.body.length + key.length * 2 + OVERHEAD
+  const sizeOf = (key: string, answer: Answer) => answer.body.length + (key.length + answer.path.length + (answer.search?.length ?? 0)) * 2 + OVERHEAD
   /** What is being made at this moment. */
   const underway = new Map<string, Promise<Answer>>()
   let bytes = 0
@@ -49,7 +52,7 @@ export function createAnswers(maxBytes: number) {
       underway.set(key, making)
       try {
         const answer = await making
-        if (answer.status === 200) answers.keep(key, answer, begun)
+        if (answer.status === 200 && !isPastPrices(answer)) answers.keep(key, answer, begun)
         return answer
       } finally {
         if (underway.get(key) === making) underway.delete(key)

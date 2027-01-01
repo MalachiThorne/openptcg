@@ -143,7 +143,7 @@ test('open ranges, dates and comparisons find what was meant, or are refused', a
     ['hp:>=300', 'Mew Zubat'], ['hp:>300', 'Zubat'], ['hp:<=300', 'Abra Mew'], ['hp:<300', 'Abra'], ['hp:> 300', 'Zubat'], ['hp:(>60 <340)', 'Mew'], ['-hp:>=300', 'Abra'], ['hp:["60" TO "300"]', 'Abra Mew'],
     ['name:>=mew', 'Mew Zubat'], ['name:["a" TO m]', 'Abra'],
     ['number:[1 TO 10]', 'Abra Mew'], ['number:[1 TO *]', 'Abra Mew'], ['attacks.damage:[100 TO *]', 'Mew'], ['attacks.damage:>=10', 'Mew'],
-    ['set.releaseDate:[2020/1/1 TO *]', 400], ['set.releaseDate:[5 TO *]', 400], ['set.releaseDate:>=yesterday', 400],
+    ['set.releaseDate:[2020/1/1 TO *]', 400], ['set.releaseDate:[5 TO *]', 400], ['set.releaseDate:>=yesterday', 400], ['name:nobodyatall set.releaseDate:[abc TO *]', 400],
     ['hp:>=', 400], ['hp:>=[1 TO 2]', 400], ['hp:["60 TO 70]', 400], ['hp:["60"TO 70]', 400], ['hp:[60 TO 70', 400], ['hp:[60 70]', 400], ['hp:[60 TO 70 80]', 400], ['hp:[ TO 70]', 400],
   ] as const) assert.equal(await ask(q), wanted, q)
 })

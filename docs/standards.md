@@ -8,13 +8,13 @@ What this API has to meet before it is released, and keep meeting afterwards. A 
 npm run load
 ```
 
-This starts a server and sends it 3,334 new visitors a second for five minutes, after ten seconds in which the crowd grows. Each has an address of their own. Most ask for popular cards and sets, some for searches nobody made before, and a few for cards that do not exist. It needs [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/), and Linux with at least 8 processor cores: two are for the server, as on the small server it is meant for, and the others for the visitors.
+This starts a server and sends it 3,334 new visitors a second for five minutes, after ten seconds in which the crowd grows. Each has an address of their own. They share at most 2,500 connections, as behind a proxy. Most ask for popular cards and sets, some for searches nobody made before, and a few for cards that do not exist. It needs [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/), and Linux with at least 8 processor cores: two are for the server, as on the small server it is meant for, and the others for the visitors. On another system it runs without that limit and does not check the memory, and says so.
 
 | | Limit |
 |---|---|
 | 95 of 100 answers (p95) | under 100 ms |
 | 99 of 100 answers (p99), all together and for each kind of request | under 250 ms |
-| Right answers | over 99.9% |
+| Right answers: the expected status, and not empty. What is in them is the work of the other tests | over 99.9% |
 | Visitors the server kept waiting so long that the test could not send them | under 0.1% |
 | Memory of the server | under 1 GB |
 

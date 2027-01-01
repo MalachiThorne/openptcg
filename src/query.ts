@@ -91,7 +91,7 @@ export function parseQuery(input: string): Query {
     const text = bare()
     return text === '*' ? null : foldInput(text)
   }
-  function range(): Match {
+  function range(): Extract<Match, { kind: 'range' }> {
     const from = { inclusive: input[at++] === '[', value: end() }
     const between = /^\s+TO\s/.exec(input.slice(at)) ?? fail()
     at += between[0].length
@@ -101,18 +101,23 @@ export function parseQuery(input: string): Query {
     return { kind: 'range', from, to: { value, inclusive: input[at++] === ']' } }
   }
   /** ">=300" is a range with one end. */
-  function comparison(): Match {
+  function comparison(): Extract<Match, { kind: 'range' }> {
     const above = input[at++] === '>'
     const inclusive = input[at] === '='
     if (inclusive) at++
     const bound = { value: end(), inclusive }, open = { value: null, inclusive: true }
     return { kind: 'range', from: above ? bound : open, to: above ? open : bound }
   }
+  /** A badly written date is refused here, so that the answer does not depend on which cards the search gets to. */
+  function checked(field: string, match: Extract<Match, { kind: 'range' }>): Match {
+    if (/(?:^|\.)(?:releasedate|updatedat)$/i.test(field)) for (const { value } of [match.from, match.to]) if (value !== null) dateEnd(value)
+    return match
+  }
   function value(field: string, exact: boolean): Query {
     const c = input[at]
     if (c === '(') return group(field)
-    if (c === '[' || c === '{') return { kind: 'field', field, match: range() }
-    if (c === '>' || c === '<') return { kind: 'field', field, match: comparison() }
+    if (c === '[' || c === '{') return { kind: 'field', field, match: checked(field, range()) }
+    if (c === '>' || c === '<') return { kind: 'field', field, match: checked(field, comparison()) }
     const text = foldInput(c === '"' ? quoted() : bare())
     return { kind: 'field', field, match: { kind: exact ? 'exact' : 'words', text } }
   }
