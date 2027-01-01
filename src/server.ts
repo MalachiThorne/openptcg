@@ -85,6 +85,7 @@ const MAX_WAITING = 20
 const connections = new WeakMap<Duplex, { waiting: number; last: Promise<unknown> }>()
 /** Browsers open connections before they have anything to ask. */
 const unused = new Set<Socket>()
+let stopping = false
 async function takeTurn(socket: Socket, outgoing: ServerResponse): Promise<boolean> {
   unused.delete(socket)
   const line = connections.get(socket) ?? { waiting: 0, last: Promise.resolve() }
@@ -135,6 +136,9 @@ async function make(incoming: IncomingMessage, zipped: boolean, spend: (ms: numb
 
 const server = createServer(async (incoming, outgoing) => {
   if (!(await takeTurn(incoming.socket, outgoing))) return
+  // Otherwise somebody who keeps asking on the same connection would hold a stop up until it cuts everybody off.
+  if (stopping) outgoing.setHeader('Connection', 'close')
+  outgoing.once('close', () => { if (stopping) server.closeIdleConnections() })
   const arrived = performance.now()
   const client = clientOf(incoming)
   const address = incoming.url ?? '/'
@@ -243,6 +247,7 @@ if (refreshRegularly) {
 }
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.on(signal, () => {
+    stopping = true
     const saved = days?.save()
     server.close(async () => { await saved; process.exit(0) })
     // Node waits for these too. A moment later, because a request may already be on its way.

@@ -22,9 +22,10 @@ async function open(t: TestContext) {
 test('prices come back in order, across months, and only for the days asked for', async (t) => {
   const { history } = await open(t)
   const price = (amount: number) => [{ product: 1, kind: 'holofoil', price: amount }]
-  await history.save('tcgplayer', new Map([['2026/02/01', price(3)], ['2025/12/31', price(1)], ['2026/01/31', price(2.35)]]))
-  assert.deepEqual(history.read('tcgplayer', 1, '2025/12/31', '2026/02/28'), { holofoil: [{ date: '2025/12/31', price: 1 }, { date: '2026/01/31', price: 2.35 }, { date: '2026/02/01', price: 3 }] })
+  await history.save('tcgplayer', new Map([['2026/02/01', price(3)], ['2025/12/31', price(1.15)], ['2026/01/31', price(2.35)]]))
+  assert.deepEqual(history.read('tcgplayer', 1, '2025/12/31', '2026/02/28'), { holofoil: [{ date: '2025/12/31', price: 1.15 }, { date: '2026/01/31', price: 2.35 }, { date: '2026/02/01', price: 3 }] })
   assert.deepEqual(history.read('tcgplayer', 1, '2026/01/01', '2026/01/31'), { holofoil: [{ date: '2026/01/31', price: 2.35 }] })
+  assert.deepEqual(history.read('tcgplayer', 1, '2025/12/31', '2026/01/30'), { holofoil: [{ date: '2025/12/31', price: 1.15 }] })
   assert.deepEqual(history.read('cardmarket', 1, '2025/12/31', '2026/02/28'), {})
   assert.deepEqual(history.read('tcgplayer', 2, '2025/12/31', '2026/02/28'), {})
 })

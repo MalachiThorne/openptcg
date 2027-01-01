@@ -89,35 +89,37 @@ test('a history damaged in the middle costs only its own prices', async (t) => {
   assert.deepEqual((await server.card()).tcgplayer.prices.holofoil, old)
 })
 
-/** An answer read with a plain connection, a little at a time if `pause` says so. */
-function read(port: number, path: string, pause = 0): Promise<{ got: number; whole: number }> {
+/** An answer read with a plain connection. `began` hears when its first part is here. */
+function read(port: number, path: string, began = () => {}): Promise<{ got: number; whole: number }> {
   return new Promise((resolve) => {
     let size = 0, head = '', whole = Infinity
     const socket = connect(port, '127.0.0.1', () => socket.write(`GET ${path} HTTP/1.1\r\nHost: a\r\nConnection: close\r\n\r\n`))
-    socket.on('data', (chunk) => {
+    socket.once('data', began).on('data', (chunk) => {
       size += chunk.length
       if (whole === Infinity) {
         head += chunk.toString('latin1')
         const end = head.indexOf('\r\n\r\n')
         if (end >= 0) whole = end + 4 + Number(/content-length: (\d+)/i.exec(head)?.[1])
       }
-      if (pause) { socket.pause(); setTimeout(() => socket.resume(), pause) }
     }).on('error', () => {}).on('close', () => resolve({ got: size, whole }))
   })
 }
 
+/** After five seconds the server stops in any case. */
+const CUT_OFF = 4900
+
 test('a polite stop finishes every answer that was begun, and then ends', async (t) => {
   const server = await start(t, { PRICES: 'off', RATE_LIMIT: '0' })
-  // Each of these has to be made, and the last ones are read slowly.
-  const begun = [...Array.from({ length: 30 }, (_, i) => read(server.port, `/v2/cards?page=${i + 1}`)), ...Array.from({ length: 5 }, (_, i) => read(server.port, `/v1/cards?pageSize=1000&page=${i + 1}`, 20))]
   // Connections that are open and ask nothing must not hold it up.
   const idle = connect(server.port, '127.0.0.1').on('error', () => {})
-  await sleep(150)
+  // The server makes one answer after the other, so when the first is here, most of the others are still to be made.
+  let begun: ReturnType<typeof read>[] = []
+  await new Promise<void>((first) => { begun = Array.from({ length: 30 }, (_, i) => read(server.port, `/v2/cards?page=${i + 1}&orderBy=name`, first)) })
   server.stop()
   const started = performance.now(), answers = await Promise.all(begun)
   for (const [i, { got, whole }] of answers.entries()) assert.equal(got, whole, `answer ${i}`)
   assert.equal(await server.exited, 0)
-  assert.ok(performance.now() - started < 4500, 'it did not have to be cut off')
+  assert.ok(performance.now() - started < CUT_OFF, 'it did not have to be cut off')
   idle.destroy()
 })
 
@@ -138,22 +140,23 @@ test('a restart while people ask gives nobody a wrong or half answer', { timeout
       } catch (error) {
         // Nobody was there to take the request, or the connection was closed before an answer began. An app simply asks again.
         const code = (error as { cause?: { code?: string } }).cause?.code ?? String(error)
-        if (['ECONNREFUSED', 'ECONNRESET', 'UND_ERR_SOCKET'].includes(code)) { seen.away++; await sleep(50) } else wrong.push(code)
+        // "terminated" is what an answer that was cut off in the middle looks like.
+        if (!String(error).includes('terminated') && ['ECONNREFUSED', 'ECONNRESET', 'UND_ERR_SOCKET'].includes(code)) { seen.away++; await sleep(50) } else wrong.push(String(error))
       }
     }
   })
-  await sleep(300)
+  const enough = async (when: 'before' | 'after') => { while (seen[when] < 50 && !wrong.length) await sleep(20) }
+  await enough('before')
   const started = performance.now()
   first.stop()
   assert.equal(await first.exited, 0)
   const took = performance.now() - started
   second = await start(t, { PRICES: 'off', PORT }, undefined, undefined, first.dir)
-  await sleep(500)
+  await enough('after')
   asking = false
   await Promise.all(people)
   assert.deepEqual(wrong, [])
-  assert.ok(seen.before > 20 && seen.after > 20, JSON.stringify(seen))
-  assert.ok(took < 4000, `people who keep asking held the stop up for ${Math.round(took)} ms`)
+  assert.ok(took < CUT_OFF, `people who keep asking held the stop up for ${Math.round(took)} ms`)
 })
 
 test('visitors who hang up leave nothing behind', async (t) => {

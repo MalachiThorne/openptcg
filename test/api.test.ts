@@ -65,8 +65,16 @@ test('prices use the original shape and link to the shop', async () => {
   assert.equal(data.cardmarket.prices.reverseHoloSell, 9)
   assert.equal((await get('/v2/cards/a-10')).body.data.cardmarket.prices.reverseHoloSell, 0)
   assert.equal((await get('/prices/tcgplayer/a-2')).headers.get('location'), 'https://www.tcgplayer.com/product/1')
+  assert.equal((await get('/prices/cardmarket/a-2')).headers.get('location'), 'https://www.cardmarket.com/en/Pokemon/Products?idProduct=2')
   assert.equal((await get('/prices/tcgplayer/a-10')).status, 404)
   assert.deepEqual(await ids('tcgplayer.prices.holofoil.market:[2 TO 3]'), ['a-2'])
+})
+test('a price goes away when the shop no longer has the product', () => {
+  const changing = buildStore([base], { 'a-2': { tp: 1, cm: 2 } }), price = { low: 1, mid: 1, high: 1, market: 1, directLow: null }, updatedAt = '2027/03/02'
+  applyPrices(changing, { tcgplayer: { updatedAt, products: { 1: { normal: price } } }, cardmarket: { updatedAt, products: { 2: { idProduct: 2, avg: 1 } } } }, '')
+  assert.ok(changing.cardById.get('a-2')!.tcgplayer && changing.cardById.get('a-2')!.cardmarket)
+  applyPrices(changing, { tcgplayer: { updatedAt, products: {} }, cardmarket: { updatedAt, products: {} } }, '')
+  assert.deepEqual([changing.cardById.get('a-2')!.tcgplayer, changing.cardById.get('a-2')!.cardmarket], [undefined, undefined])
 })
 test("a Cardmarket trend that the card's other prices rule out is not shown", () => {
   const few = buildStore([base], { 'a-2': { cm: 1, reverse: 1 }, 'a-10': { cm: 2, reverse: 1 }, 'b-TG1': { cm: 3, reverse: 1 } })
@@ -92,6 +100,11 @@ test('later datasets correct earlier ones without losing cards', () => {
   const layered = buildStore([base, { sets: [], cards: { a: [card('a-2', 'Fixed')] } }], {})
   assert.equal(layered.cardById.get('a-2')?.name, 'Fixed')
   assert.equal(layered.cards.length, 3)
+})
+test('a correction by hand wins over what a script found', () => {
+  const corrected = buildStore([base], {}, 'original', [{ 'a-2': { artist: 'Script', rarity: 'Rare' } }, { 'a-2': { artist: 'Hand' } }])
+  const { artist, rarity } = corrected.cardById.get('a-2')!
+  assert.deepEqual([artist, rarity], ['Hand', 'Rare'])
 })
 test('v1 keeps its own shape', async () => {
   const one = await get('/v1/cards/a-2')
