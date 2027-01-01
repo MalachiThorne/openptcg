@@ -30,21 +30,27 @@ const toV1Set = (set: CardSet) => ({
   releaseDate: v1Date(set.releaseDate), symbolUrl: set.images.symbol, logoUrl: set.images.logo, updatedAt: v1Date(set.updatedAt),
 })
 
+/** A list, such as the damage of every attack, fits when one of its entries does. */
+const entries = (value: unknown): unknown[] => (Array.isArray(value) ? value : [value])
+
 /** "a|b" means either, "a,b" means both. Numbers take gt, gte, lt and lte prefixes. */
 function matches(value: unknown, wanted: string): boolean {
   const single = (text: string) => {
     const bound = /^(gte|gt|lte|lt)(\d+)$/.exec(text)
     if (bound) {
-      const have = Number(value), limit = Number(bound[2])
-      if (value === undefined || !Number.isFinite(have)) return false
-      return bound[1] === 'gte' ? have >= limit : bound[1] === 'gt' ? have > limit : bound[1] === 'lte' ? have <= limit : have < limit
+      const limit = Number(bound[2])
+      return entries(value).some((entry) => {
+        const have = Number(entry)
+        if (entry === undefined || entry === '' || !Number.isFinite(have)) return false
+        return bound[1] === 'gte' ? have >= limit : bound[1] === 'gt' ? have > limit : bound[1] === 'lte' ? have <= limit : have < limit
+      })
     }
     return Array.isArray(value) ? value.some((v) => fold(String(v)).includes(foldInput(text))) : value !== undefined && fold(String(value)).includes(foldInput(text))
   }
   return wanted.includes('|') ? wanted.split('|').some(single) : wanted.split(',').every(single)
 }
 const WHOLE_VALUE = new Set(['id', 'code', 'setCode', 'number', 'supertype', 'subtype', 'rarity', 'nationalPokedexNumber', 'hp', 'retreatCost', 'convertedRetreatCost', 'ptcgoCode', 'standardLegal', 'expandedLegal'])
-const equals = (value: unknown, wanted: string) => wanted.split(/[|,]/).some((text) => (/^(gt|lt)e?\d+$/.test(text) ? matches(value, text) : fold(String(value ?? '')) === foldInput(text)))
+const equals = (value: unknown, wanted: string) => wanted.split(/[|,]/).some((text) => (/^(gt|lt)e?\d+$/.test(text) ? matches(value, text) : entries(value).some((entry) => fold(String(entry ?? '')) === foldInput(text))))
 
 /** Friendly parameter names that point at something other than a top-level field. */
 const SPECIAL: Record<string, (card: V1Card) => unknown> = {
