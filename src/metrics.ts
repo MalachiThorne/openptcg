@@ -1,4 +1,4 @@
-import { createHmac, randomBytes } from 'node:crypto'
+import { hash, randomBytes } from 'node:crypto'
 import { mkdir, readFile } from 'node:fs/promises'
 import { monitorEventLoopDelay } from 'node:perf_hooks'
 import { writeWhole } from './collect.ts'
@@ -72,7 +72,7 @@ export function createMetrics(version: string, now: () => Date = () => new Date(
   const total = nothing()
   const pulls: Record<string, { ok: number; failed: number; seconds: number; lastOk?: number }> = {}
   const freshDay = (): Day => ({ date: today(), ...nothing(), visitors: 0, nothingFound: {} })
-  let day = freshDay(), visitors = new Set<string>(), secret = randomBytes(32), texts = new Map<string, Search>()
+  let day = freshDay(), visitors = new Set<string>(), secret = randomBytes(32).toString('base64'), texts = new Map<string, Search>()
   const finished: Day[] = []
   const snapshot = (): Day => ({
     ...day, visitors: Math.max(day.visitors, visitors.size),
@@ -82,7 +82,7 @@ export function createMetrics(version: string, now: () => Date = () => new Date(
   const turnDay = () => {
     if (day.date === today()) return
     finished.push(snapshot())
-    day = freshDay(); visitors = new Set(); secret = randomBytes(32); texts = new Map()
+    day = freshDay(); visitors = new Set(); secret = randomBytes(32).toString('base64'); texts = new Map()
   }
   const lag = monitorEventLoopDelay({ resolution: 20 })
   lag.enable()
@@ -95,7 +95,7 @@ export function createMetrics(version: string, now: () => Date = () => new Date(
       add(day, route, visit)
       const text = visit.search?.trim().slice(0, 200)
       if (!text && visitors.size >= MAX_VISITORS) return
-      const person = createHmac('sha256', secret).update(visit.client).digest('base64url').slice(0, 12)
+      const person = hash('sha256', secret + visit.client, 'base64url').slice(0, 12)
       if (visitors.size < MAX_VISITORS) visitors.add(person)
       if (!text || (!texts.has(text) && texts.size >= MAX_TEXTS)) return
       const search = texts.get(text) ?? { count: 0, people: new Set() }

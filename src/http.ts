@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto'
+import { hash } from 'node:crypto'
 
 /** "gzip;q=0" means the client refuses gzip. */
 export function acceptsGzip(header: string | undefined): boolean {
@@ -9,7 +9,7 @@ export function acceptsGzip(header: string | undefined): boolean {
 }
 
 /** Weak, because the compressed and the plain answer share it. */
-export const etagOf = (body: Buffer) => `W/"${createHash('sha1').update(body).digest('base64url')}"`
+export const etagOf = (body: Buffer) => `W/"${hash('sha1', body, 'base64url')}"`
 
 /** Whether the client already has this answer. */
 export const alreadyHas = (ifNoneMatch: string | undefined, etag: string) =>
