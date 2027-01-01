@@ -28,12 +28,14 @@ async function seenThrough(t: TestContext, cloudflare: string[]) {
   const front = await startFront({ api: `http://127.0.0.1:${(api.address() as AddressInfo).port}`, folder, cloudflare })
   t.after(async () => { await front.stop(); api.close() })
   const ask = (headers: Record<string, string>) => new Promise<Record<string, string>>((resolve, reject) => {
-    request(front.address, { headers, rejectUnauthorized: false }, (answer) => {
+    request(front.address, { headers, rejectUnauthorized: false, agent: false }, (answer) => {
       let text = ''
-      answer.on('data', (chunk) => { text += chunk }).on('end', () => resolve(JSON.parse(text)))
+      answer.on('data', (chunk) => { text += chunk }).on('end', () => { try { resolve(JSON.parse(text)) } catch (error) { reject(error) } })
     }).on('error', reject).end()
   })
-  return { ask, key: front.key }
+  let log = ''
+  front.process.stderr!.on('data', (chunk) => { log += chunk })
+  return { ask, key: front.key, log: () => log, stopApi: () => new Promise((resolve) => { api.close(resolve); api.closeAllConnections() }) }
 }
 const HERE = /^(127\.0\.0\.1|::1)$/, VISITOR = '203.0.113.9'
 
@@ -55,6 +57,17 @@ test('the key does not help anybody who is not at Cloudflare', { skip: withoutCa
 test('without Cloudflare in front, nobody can choose their address', { skip: withoutCaddy }, async (t) => {
   const { ask, key } = await seenThrough(t, [])
   for (const sent of [key, '']) assert.match((await ask({ 'CF-Connecting-IP': VISITOR, 'X-Cloudflare-Key': sent, 'X-Forwarded-For': VISITOR }))['x-forwarded-for']!, HERE)
+})
+
+test('secrets stay out of the log, also when the API is away', { skip: withoutCaddy }, async (t) => {
+  const { ask, key, log, stopApi } = await seenThrough(t, [])
+  await stopApi()
+  const secret = 's'.repeat(32)
+  // The web server's own error page is empty and not JSON.
+  await ask({ 'X-Cloudflare-Key': key, 'X-Skip-Limit-Key': secret, 'X-Ordinary': 'seen' }).catch(() => undefined)
+  for (let i = 0; i < 50 && !log().includes('X-Ordinary'); i++) await new Promise((resolve) => setTimeout(resolve, 100))
+  assert.match(log(), /X-Ordinary/, 'the request is in the log')
+  assert.ok(!log().includes(key) && !log().includes(secret))
 })
 
 const V4 = ['173.245.48.0/20', '103.21.244.0/22', '104.16.0.0/13'], V6 = ['2400:cb00::/32', '2a06:98c0::/29']
@@ -116,5 +129,21 @@ test('without the key Cloudflare is not in front, and removing the key switches 
   await rm(join(other.folder, 'cloudflare.key'))
   assert.equal(other.run().status, 0)
   assert.deepEqual([await other.written(), await other.reloads()], [undefined, 2])
+  for (const change of ['removed', 'new']) {
+    const late = await serverWith(t, KEY)
+    assert.equal(late.run().status, 0)
+    if (change === 'removed') await rm(join(late.folder, 'cloudflare.key'))
+    else await writeFile(join(late.folder, 'cloudflare.changed'), '')
+    if (change === 'removed') {
+      const refused = late.run({ REFUSED: 'yes' })
+      assert.notEqual(refused.status, 0)
+      assert.match(refused.stdout, /STILL TRUSTED/)
+    }
+    const before = await late.reloads()
+    assert.equal(late.run().status, 0)
+    assert.equal(await late.reloads(), before + 1, 'what the web server did not take over is given to it again')
+    assert.equal(late.run().status, 0)
+    assert.equal(await late.reloads(), before + 1, 'and only once')
+  }
   for (const key of ['short', 'a'.repeat(40) + ' x']) assert.notEqual((await serverWith(t, key)).run().status, 0, 'a key that is easy to guess or would break the file')
 })

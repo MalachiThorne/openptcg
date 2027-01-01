@@ -56,6 +56,16 @@ write_files:
             idle 1m
           }
         }
+        # Caddy writes down the headers of a request that went wrong. These two are secrets.
+        log default {
+          format filter {
+            wrap json
+            fields {
+              request>headers>X-Cloudflare-Key delete
+              request>headers>X-Skip-Limit-Key delete
+            }
+          }
+        }
       }
       # Only used once Cloudflare is in front, see deploy/README.md. Then cloudflare.sh writes a file that gives this the key and Cloudflare's addresses.
       # Both must be right. The addresses alone prove nothing, because any customer of Cloudflare can send requests from them, with any CF-Connecting-IP.
@@ -90,9 +100,15 @@ write_files:
       set -euo pipefail
       umask 077
       cd "$(dirname "${BASH_SOURCE[0]}")"
-      use() { docker compose exec -T web caddy reload --config /etc/caddy/Caddyfile; }
+      # cloudflare.changed stays until the web server has taken a change over, so that a run that fails or is stopped halfway is made up for by the next.
+      use() { docker compose exec -T web caddy reload --config /etc/caddy/Caddyfile && rm -f cloudflare.changed; }
       if [ ! -e cloudflare.key ]; then
-        if [ -e cloudflare/visitors ]; then rm cloudflare/visitors; use; echo 'Cloudflare is no longer trusted.'; fi
+        if [ -e cloudflare/visitors ] || [ -e cloudflare.changed ]; then
+          touch cloudflare.changed
+          rm -f cloudflare/visitors
+          use || { echo 'CLOUDFLARE IS STILL TRUSTED, because the web server did not take the change over. Run this again, or restart it: docker compose restart web'; exit 1; }
+          echo 'Cloudflare is no longer trusted.'
+        fi
         exit 0
       fi
       key="$(<cloudflare.key)"
@@ -106,8 +122,9 @@ write_files:
       new="$(echo import visitors_from_cloudflare "$key" $four $six)"
       mkdir -p cloudflare
       old="$(cat cloudflare/visitors 2>/dev/null || true)"
-      [ "$new" != "$old" ] || exit 0
+      [ "$new" != "$old" ] || [ -e cloudflare.changed ] || exit 0
       # Files in the folder "cloudflare" are read by Caddy, so a half-written one must not be there.
+      touch cloudflare.changed
       echo "$new" > cloudflare.new
       mv cloudflare.new cloudflare/visitors
       if ! use; then
