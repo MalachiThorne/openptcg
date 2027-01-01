@@ -8,7 +8,7 @@ import { promisify } from 'node:util'
 import { gzip } from 'node:zlib'
 import { createApp, failure } from './app.ts'
 import { downloadPrices, savedPrices, savePrices } from './collect.ts'
-import { openHistory } from './history.ts'
+import { openHistory, type History } from './history.ts'
 import { acceptsGzip, alreadyHas, etagOf } from './http.ts'
 import { addressOf, createLimiter, tooMany } from './limit.ts'
 import { loadJapanese, loadStore } from './load.ts'
@@ -31,8 +31,18 @@ const japanese = serveJapanese ? await loadJapanese() : undefined
 let prices = await savedPrices()
 applyPrices(store, prices, publicUrl)
 
-if (keepHistory) await mkdir(pricesDir, { recursive: true })
-const history = keepHistory ? openHistory(fileURLToPath(new URL('history.db', pricesDir))) : undefined
+/** A chart is less important than the cards, so without a usable file the server runs without a history. */
+async function startHistory(): Promise<History | undefined> {
+  const file = fileURLToPath(new URL('history.db', pricesDir))
+  try {
+    await mkdir(pricesDir, { recursive: true })
+    return openHistory(file)
+  } catch (error) {
+    console.error(`Price history is off, because ${file} could not be opened. Nothing in it was changed. Repair or move it, then restart:`, error)
+    return undefined
+  }
+}
+const history = keepHistory ? await startHistory() : undefined
 
 const metrics = metricsPort === undefined ? undefined : createMetrics(process.env.VERSION || 'dev')
 const days = metrics && keepDays(metrics, new URL('usage/', pricesDir))

@@ -24,9 +24,10 @@ const saved = JSON.stringify({
   cardmarket: { updatedAt: '2026/12/01', products: { [links[CARD]!.cm!]: { idProduct: links[CARD]!.cm, avg: 9, trend: 9 } } },
 })
 
-async function start(t: TestContext, env: Record<string, string>, savedPrices?: string) {
+async function start(t: TestContext, env: Record<string, string>, savedPrices?: string, savedHistory?: string) {
   const dir = await mkdtemp(join(tmpdir(), 'openptcg-'))
   if (savedPrices !== undefined) await writeFile(join(dir, 'prices.json'), savedPrices)
+  if (savedHistory !== undefined) await writeFile(join(dir, 'history.db'), savedHistory)
   const child = spawn(process.execPath, ['--import', fake, 'src/server.ts'], { cwd: root, env: { ...process.env, PORT: '0', PUBLIC_URL: 'https://cards.example', PRICES_DIR: dir, FAKE_CARDMARKET: cardmarket, ...env } })
   let log = ''
   child.stdout.on('data', (chunk) => { log += chunk })
@@ -97,6 +98,16 @@ for (const damaged of ['{"tcgplayer":{"upd', 'null', '{"tcgplayer":{}}', '{"card
     assert.equal((await server.card()).tcgplayer.prices.holofoil.market, 2.5)
   })
 }
+
+test('a damaged history does not stop the server, and the file stays as it is', async (t) => {
+  const damaged = 'not a history '.repeat(500)
+  const server = await start(t, { FAKE_SHOPS: 'good', HISTORY: 'on' }, undefined, damaged)
+  await server.until(/Price history is off.*history\.db/)
+  await server.until(/Prices updated/)
+  assert.equal((await server.card()).tcgplayer.prices.holofoil.market, 2.5)
+  assert.equal(((await (await server.get('/health')).json()) as any).history, false)
+  assert.equal(await readFile(join(server.dir, 'history.db'), 'utf8'), damaged)
+})
 
 test('nonsense values and dates from a shop are not passed on', async (t) => {
   const server = await start(t, { FAKE_SHOPS: 'nonsense' }, saved)
