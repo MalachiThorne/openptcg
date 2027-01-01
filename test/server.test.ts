@@ -382,6 +382,25 @@ test('an address that cannot be read is a 400 like any other', async (t) => {
   assert.match(await raw(server.port, 'TRACE /v2/types'), /^HTTP\/1\.1 400 /)
 })
 
+test('a search that is too long gets an answer a web page can read', async (t) => {
+  const server = await start(t, { PRICES: 'off' })
+  const search = (count: number) => `/v2/cards?pageSize=1&q=${encodeURIComponent(Array.from({ length: count }, () => 'id:swsh12pt5gg-GG01').join(' OR '))}`
+  assert.equal((await server.get(search(500))).status, 200, 'as many as docs/search.md promises')
+  for (const count of [700, 5000, 50_000]) {
+    const refused = await server.get(search(count))
+    assert.equal(refused.status, 431, String(count))
+    assert.equal(refused.headers.get('access-control-allow-origin'), '*')
+    assert.match(refused.headers.get('content-type')!, /application\/json/)
+    const { error } = await refused.json() as any
+    assert.equal(error.code, 431)
+    assert.match(error.message, /too long/)
+  }
+  const both = await raw(server.port, `GET /v2/types HTTP/1.1\r\nHost: a\r\n\r\nGET /${'x'.repeat(20_000)}`)
+  assert.match(both, /^HTTP\/1\.1 200 .*HTTP\/1\.1 431 /s, 'the answer before it is still sent, and sent first')
+  assert.match(await raw(server.port, 'nonsense'), /^HTTP\/1\.1 400 .*access-control-allow-origin: \*.*"code":400/is)
+  assert.equal((await server.get('/v2/types')).status, 200)
+})
+
 test('a mistake in our own code is a 500 and is logged', async (t) => {
   const slip = 'Response.prototype.arrayBuffer=()=>{throw(new(TypeError)("our_slip"))}'
   const server = await start(t, { PRICES: 'off', NODE_OPTIONS: `--import=data:text/javascript,${encodeURIComponent(slip)}` })

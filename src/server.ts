@@ -1,8 +1,9 @@
-import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
+import { createServer, STATUS_CODES, type IncomingMessage, type ServerResponse } from 'node:http'
 import { createHash, timingSafeEqual } from 'node:crypto'
 import { mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import type { Socket } from 'node:net'
+import type { Duplex } from 'node:stream'
 import { promisify } from 'node:util'
 import { gzip } from 'node:zlib'
 import { createApp, failure } from './app.ts'
@@ -69,7 +70,7 @@ function clientOf(incoming: IncomingMessage): string {
  * and never reads the answers makes the server hold all of them in memory.
  */
 const MAX_WAITING = 20
-const connections = new WeakMap<Socket, { waiting: number; last: Promise<unknown> }>()
+const connections = new WeakMap<Duplex, { waiting: number; last: Promise<unknown> }>()
 async function takeTurn(socket: Socket, outgoing: ServerResponse): Promise<boolean> {
   const line = connections.get(socket) ?? { waiting: 0, last: Promise.resolve() }
   connections.set(socket, line)
@@ -153,6 +154,21 @@ const server = createServer(async (incoming, outgoing) => {
     outgoing.writeHead(500, addLimit(Object.fromEntries(response.headers))).end(await response.text())
     count(500)
   }
+})
+const refused = new WeakSet<Duplex>()
+/** Node refuses some requests before they reach us, such as an address of more than 16 KB, and by itself says nothing a web page can read. */
+server.on('clientError', async (error: NodeJS.ErrnoException, socket) => {
+  // Node reports the rest of the same request again.
+  if (refused.has(socket)) return
+  refused.add(socket)
+  await connections.get(socket)?.last
+  if (!socket.writable) { socket.destroy(); return }
+  const response = failure(error.code === 'HPE_HEADER_OVERFLOW' ? 431 : error.code === 'ERR_HTTP_REQUEST_TIMEOUT' ? 408 : 400, { Connection: 'close' })
+  const body = await response.text()
+  const headers = [...response.headers, ['content-length', Buffer.byteLength(body)]].map(([name, value]) => `${name}: ${value}\r\n`).join('')
+  socket.end(`HTTP/1.1 ${response.status} ${STATUS_CODES[response.status]}\r\n${headers}\r\n${body}`)
+  // Closing while the visitor still sends would throw the answer away.
+  setTimeout(() => socket.destroy(), 1000).unref()
 })
 // Stops holding answers for visitors who do not read them. Progress starts the time again, so a slow line still gets everything.
 // The system reports progress only once its own buffer is partly empty, which can take a slow line a minute.
