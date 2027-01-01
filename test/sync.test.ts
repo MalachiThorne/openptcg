@@ -33,6 +33,11 @@ test('incomplete cards are refused', () => {
   assert.equal(convert({ category: 'Energy', energyType: 'Normal' }), undefined)
 })
 
+test('a regulation mark is a capital letter or nothing', () => {
+  const mark = (regulationMark?: string) => convertCard(dexCard('1', 'A', { regulationMark }), dexSet([]), 'new', new Map()).regulationMark
+  assert.deepEqual([mark('j'), mark('J'), mark('None'), mark()], ['J', 'J', undefined, undefined])
+})
+
 test('only cards we have under no number and no name are missing', () => {
   const dex = dexSet([dexCard('001', 'A'), dexCard('002', 'B'), dexCard('CC3', 'C'), dexCard('004', 'D')])
   assert.deepEqual(missingCards(dex, [card('x-1', 'A'), card('x-2', 'B spelled otherwise'), card('x-99', 'C')], new Set()).map((c) => c.name), ['D'])

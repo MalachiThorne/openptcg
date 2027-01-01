@@ -55,6 +55,9 @@ const ENGLISH: Style = { language: 'en', clean: spell, weakness: '×2', resistan
 /** The text stays exactly as it is, and nothing is assumed. */
 const JAPANESE: Style = { language: 'ja', clean: (text) => text, weakness: '', resistance: '' }
 
+/** TCGdex has a "j" and a few "None" among the marks. */
+const mark = (text = '') => /^[a-z]$/i.exec(text)?.[0].toUpperCase()
+
 /** Everything that is read the same way in every language. */
 function shared(card: DexCard, { language, clean, weakness, resistance }: Style): Partial<RawCard> {
   const pokemon = card.category === 'Pokemon'
@@ -71,7 +74,7 @@ function shared(card: DexCard, { language, clean, weakness, resistance }: Style)
     retreatCost: retreat ? Array<string>(retreat).fill('Colorless') : undefined,
     convertedRetreatCost: retreat || undefined,
     artist: card.illustrator, rarity: card.rarity && card.rarity !== 'None' ? titleCase(card.rarity) : undefined,
-    flavorText: card.description?.[language], nationalPokedexNumbers: pokemon ? card.dexId?.filter(Number.isInteger) : undefined, regulationMark: card.regulationMark,
+    flavorText: card.description?.[language], nationalPokedexNumbers: pokemon ? card.dexId?.filter(Number.isInteger) : undefined, regulationMark: mark(card.regulationMark),
   }
 }
 

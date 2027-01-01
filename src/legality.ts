@@ -11,9 +11,11 @@ export const HOME_PLAY = new Set(['clv', 'clc', 'clb', 'mfb'])
 
 const marked = (card: RawCard) => STANDARD_MARKS.includes(card.regulationMark ?? '')
 const basicEnergy = (card: RawCard) => card.supertype === 'Energy' && (card.subtypes ?? []).includes('Basic') && !card.name.includes('Fairy')
+/** "Boss's Orders (Ghetsis)" and "Boss's Orders" are one card: the name in brackets says who is in the picture. */
+const trainerName = (card: RawCard) => ((card.subtypes ?? []).includes('Supporter') ? card.name.replace(/ \([^)]*\)$/, '') : card.name)
 /** An older print may be played when the same card has been printed again: by name for Trainers and Energy, by full text for Pokémon. */
 const sameCard = (card: RawCard) =>
-  card.supertype === 'Pokémon' ? JSON.stringify([card.name, card.hp, card.abilities?.map((a) => [a.name, a.text]), card.attacks?.map((a) => [a.name, a.cost ?? [], a.damage ?? '', a.text ?? ''])]) : card.name
+  card.supertype === 'Pokémon' ? JSON.stringify([card.name, card.hp, card.abilities?.map((a) => [a.name, a.text]), card.attacks?.map((a) => [a.name, a.cost ?? [], a.damage ?? '', a.text ?? ''])]) : trainerName(card)
 
 export type Format = { card: (card: RawCard) => boolean; set: (cards: RawCard[]) => boolean }
 /** For Japanese cards: Japan has its own rotation, and our source does not say what it allows. */
