@@ -68,6 +68,20 @@ test('prices use the original shape and link to the shop', async () => {
   assert.equal((await get('/prices/tcgplayer/a-10')).status, 404)
   assert.deepEqual(await ids('tcgplayer.prices.holofoil.market:[2 TO 3]'), ['a-2'])
 })
+test("a Cardmarket trend that the card's other prices rule out is not shown", () => {
+  const few = buildStore([base], { 'a-2': { cm: 1, reverse: 1 }, 'a-10': { cm: 2, reverse: 1 }, 'b-TG1': { cm: 3, reverse: 1 } })
+  applyPrices(few, { cardmarket: { updatedAt: '2027/01/01', products: {
+    // ecard2-150 Nidoking and the reverse holo of ecard3-66 on 2027/01/01.
+    1: { idProduct: 1, trend: 0.02, low: 199.9, avg7: 334.84, avg30: 835.77, 'trend-holo': 0.02, 'low-holo': 8.99, 'avg7-holo': 47.18, 'avg30-holo': 52.53 },
+    2: { idProduct: 2, trend: 0.02, low: 0.02, avg7: 0.03, avg30: 5, 'trend-holo': 0.02, 'low-holo': 0.02, 'avg7-holo': 0.03, 'avg30-holo': 0.04 },
+    // Without the averages nothing rules the trend out, and there is nothing to show in its place.
+    3: { idProduct: 3, trend: 0.02, low: 9, avg7: null, avg30: null, 'trend-holo': 2, 'low-holo': 3, 'avg7-holo': 9, 'avg30-holo': 20 },
+  } } }, '')
+  const trends = (id: string) => { const { trendPrice, reverseHoloTrend } = few.cardById.get(id)!.cardmarket!.prices; return [trendPrice, reverseHoloTrend] }
+  assert.deepEqual(trends('a-2'), [334.84, 47.18])
+  assert.deepEqual(trends('a-10'), [0.02, 0.02], 'a card that really costs 2 cents')
+  assert.deepEqual(trends('b-TG1'), [0.02, 2])
+})
 test('browsers can call it from any site, with an API key header', async () => {
   const preflight = await get('/v2/cards', { method: 'OPTIONS', headers: { 'Access-Control-Request-Headers': 'x-api-key' } })
   assert.equal(preflight.status, 204)

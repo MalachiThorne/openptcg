@@ -89,6 +89,7 @@ See the [search guide](docs/search.md) for examples of words, phrases, wildcards
 - `NOT` works like `-`. The original ignored it.
 - `legalities`, `printedTotal` and attack `damage` are always present. The original data leaves them out of a few recent cards.
 - Cardmarket's public price guide has no separate "EX or better" price, so `lowPriceExPlus` repeats `lowPrice`. `germanProLow` and `suggestedPrice` are always 0, as they were in the responses we recorded.
+- Cardmarket's price guide has a broken trend for some cards, such as 0.02 for a card whose lowest offer is 199.90. When the trend is at most a fifth of the lowest offer and of both averages, `trendPrice` and `reverseHoloTrend` show the 7-day average instead, and the price history leaves that day out.
 - The request limit is off until you set `RATE_LIMIT`. Set it on any public server.
 - `orderBy` takes at most 10 fields.
 - One search can look up [about 500 cards by ID](docs/search.md#look-up-many-cards). A longer one gets a 431 that says so.

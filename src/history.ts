@@ -4,7 +4,7 @@
  */
 import { DatabaseSync } from 'node:sqlite'
 import { setImmediate as nextTurn } from 'node:timers/promises'
-import type { Prices } from './prices.ts'
+import { brokenTrend, type Prices } from './prices.ts'
 
 export type Shop = 'tcgplayer' | 'cardmarket'
 export type Price = { product: number; kind: string; price: number }
@@ -23,9 +23,9 @@ function split(date: string): { month: number; day: number } {
 /** What cards sell for at TCGplayer, for each version of the card. */
 const tcgplayerPrices = (products: NonNullable<Prices['tcgplayer']>['products']): Price[] =>
   Object.entries(products).flatMap(([product, kinds]) => Object.entries(kinds).flatMap(([kind, { market }]) => (market ? [{ product: Number(product), kind, price: market }] : [])))
-/** Cardmarket's trend, under the names the API uses for today's prices. */
+/** Cardmarket's trend, under the names the API uses for today's prices. A broken one is left out, because a gap in a chart is better than a wrong price. */
 const cardmarketPrices = (products: NonNullable<Prices['cardmarket']>['products']): Price[] =>
-  Object.entries(products).flatMap(([product, row]) => [['trendPrice', row.trend], ['reverseHoloTrend', row['trend-holo']]].flatMap(([kind, price]) => (typeof kind === 'string' && typeof price === 'number' && price > 0 ? [{ product: Number(product), kind, price }] : [])))
+  Object.entries(products).flatMap(([product, row]) => [['trendPrice', !brokenTrend(row, '') && row.trend], ['reverseHoloTrend', !brokenTrend(row, '-holo') && row['trend-holo']]].flatMap(([kind, price]) => (typeof kind === 'string' && typeof price === 'number' && price > 0 ? [{ product: Number(product), kind, price }] : [])))
 
 /** Extended codes keep the plain one, which is 5 for "busy", in their last byte. */
 const isBusy = (error: unknown) => error instanceof Error && 'errcode' in error && (Number(error.errcode) & 0xff) === 5
