@@ -12,7 +12,13 @@ COPY imported ./imported
 COPY corrections ./corrections
 RUN mkdir data prices && if [ "$CARD_DATA" = now ]; then node scripts/fetch-data.ts; fi
 
-FROM node:24-alpine
+FROM node:24-alpine AS node
+
+# Only Node itself. Its usual image also brings npm and yarn, which the server never uses, and their security holes with them.
+FROM alpine:3.25
+COPY --from=node /usr/local/bin/node /usr/local/bin/
+COPY --from=node /usr/lib/libstdc++.so.6 /usr/lib/libgcc_s.so.1 /usr/lib/
+COPY --from=node /etc/passwd /etc/group /etc/
 ARG VERSION=dev
 LABEL org.opencontainers.image.source=https://github.com/MalachiThorne/openptcg org.opencontainers.image.licenses=MIT
 WORKDIR /app
