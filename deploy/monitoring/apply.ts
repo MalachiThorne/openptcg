@@ -109,7 +109,7 @@ const ALERTS: Alert[] = [
 const rules = ALERTS.map((alert) => ({
   uid: alert.uid, title: alert.title, condition: 'B', isPaused: process.env.ALERTS_PAUSED === '1', for: alert.for, orgID: 1, folderUID: FOLDER, ruleGroup: 'openptcg',
   // No numbers means the server is gone, which the first alert reports. One message is enough.
-  noDataState: alert.silent ?? 'OK', execErrState: 'Error', annotations: { summary: alert.text, __dashboardUid__: 'openptcg', __panelId__: '2' }, labels: { service: 'openptcg' },
+  noDataState: alert.silent ?? 'OK', execErrState: 'OK', annotations: { summary: alert.text, __dashboardUid__: 'openptcg', __panelId__: '2' }, labels: { service: 'openptcg' },
   data: [
     { refId: 'A', relativeTimeRange: { from: 600, to: 0 }, datasourceUid: source.uid, model: { refId: 'A', expr: alert.expr, instant: true, range: false } },
     { refId: 'B', relativeTimeRange: { from: 0, to: 0 }, datasourceUid: '__expr__', model: { refId: 'B', type: 'threshold', expression: 'A', conditions: [{ evaluator: { type: 'lt', params: [alert.below] } }] } },
