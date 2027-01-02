@@ -88,7 +88,7 @@ for (const name of chosen) {
   else left.push(`LEFT OUT ${name}: ${reason}. GitHub checks it.`)
 }
 const started = performance.now()
-if (todo.some((name) => name !== 'docker' && name !== 'go')) await ensureData()
+if (todo.some((name) => name !== 'docker')) await ensureData()
 let fine = !(await Promise.all(todo.filter((name) => !PARTS[name]!.alone).map(run))).includes(false)
 // After a failure there is no need to wait for these.
 for (const name of todo.filter((name) => PARTS[name]!.alone)) fine &&= await run(name)
