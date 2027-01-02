@@ -31,6 +31,7 @@ Go refuses circles by itself. `net/http`'s requests and connections stay in `ser
 | `cards.TCGplayerProduct`, `cards.CardmarketProduct` | Product numbers, one type for each shop | Giving one shop's number to the other |
 | `cards.Catalog` | All cards and sets of one language, never changed after loading | Half-finished data |
 | `search.Query` | A search that was read. Only `Parse` makes one | Running a search that was not checked |
+| `search.Page` | The number and size of a page. Only `ReadPage` makes one | A page 0, or one with more than 250 cards |
 | `limit.Visitor` | One IPv4 address or one IPv6 network. Only `VisitorOf` makes it | Trusting the first `X-Forwarded-For`, or counting one home many times |
 | `answers.Answer` | Status, headers and content, complete before the first byte leaves | Half an answer with status 200 |
 | `tcgdex.Source` | One file of TCGdex, read and checked. Only `Parse` makes one | Using text of others that was not checked, or running it |
@@ -43,6 +44,8 @@ Go refuses circles by itself. `net/http`'s requests and connections stay in `ser
 The parts of a `cards.Catalog` come from functions and not from fields, for the same reason: `Cards()` and `Sets()` give a list that can only be read, `CardAt` and `SetAt` the place of an ID in it, and `Link` and `Links` what the shops call a card. This concerns `prices`, `search`, `api` and the card tools. `prices.Refresher` therefore gets the links as something to `range` over. `LoadEnglish` and `LoadJapanese` get `openptcg.Files()`, the folders that `data.go` puts into the program, or a folder on disk for the card tools.
 
 `search.NewLists` and `search.Find` take a `cards.List` and not a catalog, because people search sets as well as cards. So there are four word lists: cards and sets, in English and in Japanese. This concerns `api`, which keeps the two of a language together in `api.Lists`, and `cmd/openptcg`, which makes them once at the start.
+
+`search.ReadPage` and `search.ReadChosen` read `page`, `pageSize` and `select` once, and what they give is used for every card on a page. So no card is cut with a page size that nobody checked, and the text of `select` is not read 250 times. This concerns `api`.
 
 ## Two designs, and the choice
 
