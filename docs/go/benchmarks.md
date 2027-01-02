@@ -1,6 +1,54 @@
 # Measurements
 
-**All numbers are preliminary.** Other programs were busy on the same PC. They show the order of size, not the truth to the percent. Before Go is judged, both versions are measured on the same quiet day with the same scripts.
+## Go beside TypeScript, after phase 3
+
+**Go does clearly less work for each request. It does not need less memory unless it gets a limit.** With these numbers the owner decided on January 2, 2027 to go on with Go.
+
+- **Measured:** January 2, 2027, by somebody who did not write the Go version. Five rounds in turn on a quiet PC, one core for the server, Linux in WSL2, AMD Ryzen 7 7735HS, Node 24.24.0, Go 1.27.5
+- **Without** prices, limits and kept answers on both sides, because Go had none of them yet
+- **Table:** the middle value, and the lowest and highest in brackets. Work is the processor time for one answer. Where the ranges meet, there is no difference
+
+| Work for one answer, in ms | TypeScript | Go |
+|---|---|---|
+| card | 0.181 (0.180-0.213) | 0.061 (0.059-0.076) |
+| name | 0.353 (0.304-0.357) | 0.187 (0.160-0.198) |
+| word | 0.366 (0.323-0.366) | 0.207 (0.198-0.228) |
+| set | 0.756 (0.638-0.801) | 0.629 (0.604-0.666), no difference |
+| sets | 1.81 (1.80-1.96) | 0.93 (0.89-0.94) |
+| page of 250 cards | 7.18 (7.07-7.69) | 4.21 (3.99-4.40) |
+| list | 0.106 (0.103-0.111) | 0.049 (0.046-0.049) |
+| rare | 0.894 (0.855-1.012) | 0.529 (0.508-0.553) |
+| japanese | 0.330 (0.297-0.338) | 0.196 (0.186-0.214) |
+| missing | 0.093 (0.090-0.110) | 0.048 (0.047-0.048) |
+| whole set, all fields | 5.27 (5.24-5.32) | 2.63 (2.61-2.66) |
+| version 1 card | 0.196 (0.179-0.203) | 0.064 (0.062-0.070) |
+| version 1 search | 16.1 (15.8-18.5) | 5.9 (5.7-6.0) |
+| slow search | 59.3 (57.9-65.9) | 41.2 (40.8-43.7) |
+| **usual mix** | **0.732 (0.703-0.738)** | **0.455 (0.427-0.491)** |
+
+| | TypeScript | Go |
+|---|---|---|
+| First answer after | 1.10 s | 1.34 s |
+| Memory at rest | 190 MB (185-191) | 207 MB (193-242), no difference |
+| Memory after use | 555 MB (462-580) | 293 MB (286-299) |
+| Most memory | 699 MB (524-731) | 340 MB (328-360) |
+
+**With prices, limits, counters and kept answers** the lead stays in work and goes in memory. For this, Go had a rough version of these parts that was thrown away afterwards, so the real ones can differ:
+
+| | TypeScript | Go |
+|---|---|---|
+| Usual mix, work for one answer | 0.175 ms (0.170-0.177) | 0.100 ms (0.097-0.103) |
+| Memory at rest | 220 MB | 323 MB |
+| Memory after the mix | 433 MB | 432 MB |
+| Memory with `GOMEMLIMIT` at 300 MB | | 300 to 307 MB, and then 0.115 to 0.118 ms of work |
+
+Go spends about a quarter of the usual mix on tidying up memory. So a limit buys memory with work: 130 MB less for 15 to 18% more. The 700 MB planned in [decision 11](decisions.md#11-memory-in-go) are too high to show any of it.
+
+**What this does not say:** how long a visitor waits, what happens in a rush, on two cores, or on the slower ARM cores of the real machine. That is [issue 31](https://github.com/malachithorne/openptcg/issues/121), with the finished parts.
+
+## The first numbers, for TypeScript
+
+**Everything from here on is preliminary.** Other programs were busy on the same PC. The numbers show the order of size, not the truth to the percent. Do not compare them with those above: the questions, the settings and the day were others.
 
 - **Measured:** January 1, 2027, the TypeScript version on Node 24.24.0, with all English and Japanese cards
 - **Computer:** a laptop with 16 threads, Linux in WSL2 with 7.5 GB. The server on the real machine has slower ARM cores
@@ -130,10 +178,22 @@ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /tmp/both/openptcg ./cmd/openp
 Then in Linux, on a quiet PC, with that folder:
 
 ```
-bash docs/go/experiments/bench/both.sh /tmp/both        # five rounds in turn, about 8 minutes
+bash docs/go/experiments/bench/both.sh /tmp/both         # five rounds in turn, about 8 minutes
+bash docs/go/experiments/bench/both.sh /tmp/both 1 0.05  # only to see that it runs, half a minute. Its numbers say nothing
 ```
 
-It starts `node src/server.ts` and `./openptcg` one after the other, each alone on core 0, with these settings. Each is there because Go cannot do a part yet:
+It starts `node src/server.ts` and `./openptcg` one after the other, each alone on core 0, and ends with a table. The first version of this script was not fair, and was corrected for the numbers above:
+
+| Now | Before, and why that was wrong |
+|---|---|
+| Both get the same fixed list of questions | Each picked its own by chance, so one could get the larger sets |
+| A fixed number of questions, about a second of work for each kind | Two seconds of time. Go's garbage collection ran once in them or not at all, and the numbers jumped up to twofold |
+| All questions are asked once before anything counts | Twenty of each kind. Node had not compiled its code by then |
+| The program that asks stays off the server's physical core, both halves of it | It could run on the other half, and slowed the server down |
+| Processor time in nanoseconds, over all threads | In steps of 10 ms |
+| A fingerprint of the content for each kind, which has to be the same | Only the size |
+
+The settings are the same for both. Each is there because Go cannot do a part yet:
 
 | Setting | Why |
 |---|---|
@@ -142,7 +202,7 @@ It starts `node src/server.ts` and `./openptcg` one after the other, each alone 
 | `ANSWER_MEMORY_MB=0`, and each address is used once | Go keeps no answers, and makes one for each who asks. TypeScript makes one for all who ask at the same moment |
 | `MAX_SEARCH_MS=10000` | A search that waits for the core must not become a quick 400 |
 
-Everything else is as usual: both languages, gzip, ETags. Run `npm run compare -- <TypeScript> <Go> --without-prices` first: only `/prices` and what belongs to [#108](https://github.com/malachithorne/openptcg/issues/108) may differ. `bad` has to be 0 in every line, and `kb` nearly the same for both in the lines that always ask for the same, such as "whole set" and "slow search": Go's gzip makes up to 8% more. The other lines pick cards and sets by chance.
+Everything else is as usual: both languages, gzip, ETags. Run `npm run compare -- <TypeScript> <Go> --without-prices` first: only `/prices` and what belongs to [#108](https://github.com/malachithorne/openptcg/issues/108) may differ. The last line of the output says whether all answers were right and the content the same on both sides. If not, the script fails.
 
 **What it does not show:** the work that limits, prices, kept answers and metrics will cost in Go, the slower ARM cores of the real machine, and more than one core. Go's memory is without the 64 MB for kept answers and without the limit of decision 11.
 
