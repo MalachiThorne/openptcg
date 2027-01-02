@@ -168,7 +168,7 @@ Each was tried in both languages on one computer, with Node 24.24.0 and Go 1.27.
 | `Connection: keep-alive` and `Keep-Alive: timeout=5` | Go does not send them | **Different, and nobody can notice:** in HTTP/1.1 open connections are the rule. The port keeps idle ones longer than 5 s, which is kinder to Caddy |
 | No `Host` header | Today an empty 400 | **Different, and better:** a 400 in our own form |
 | Too long an address | Today 431 above 16 KB for address and headers together. Go counts 4 KB more than it is told | **Different, and this is how:** `MaxHeaderBytes` 12 KB, and the layer writes our own 431. 15 KB passed and 17 KB was refused, as today. The exact limit can differ by a few bytes |
-| A repeated `X-Forwarded-For` | Node joins them and we take the last. Go's `Header.Get` gives **the first, which the visitor can choose** | **Different and dangerous. This is how:** join all, take the last. Needs its own test |
+| A repeated `X-Forwarded-For` | Node joins them and we take the last. Go's `Header.Get` gives **the first, which the visitor can choose** | **Different and dangerous. This is how:** join all, take the last. `npm run compare` cannot see it, because the limits are off there. [#110](https://github.com/malachithorne/openptcg/issues/110) brings a test that asks over HTTP, and a Go test beside the code |
 | Visitors who read slowly | Go's `WriteTimeout` also cuts off a slow visitor who does keep reading. Tried on Linux | **Different, and this is how:** send 64 KB at a time and set the limit again before each. Then a slow visitor got everything, and one who read nothing was cut off |
 | Polite stop | One browser connection that had asked nothing held Go's `Shutdown` up for 5.3 to 5.9 s. We stop after 5. And **somebody who had connected before the stop and asked 0.2 s after it got no answer**: once `Shutdown` has begun, Go reads the question and hangs up (`net/http/server.go:2084` in Go 1.27.5) | **Different, and this is how:** take nobody new in, wait half a second, close connections that never asked, and only then call `Shutdown`. Tried three times on Linux: about 1 s, and [everybody got an answer](experiments/out/stop.txt) |
 
@@ -217,9 +217,9 @@ A phase is over when its check passes on `main`. The next one does not start bef
 
 | Phase | Playbook | The check |
 |---|---|---|
-| 1 | feature | `npm run judge -- "node src/server.ts"` passes with the recorded answers. `npm run compare` finds nothing between two equal servers, and finds all ten faults that are put in |
+| 1 | feature | `npm run judge -- "node src/server.ts"` passes with the recorded answers. `npm run compare` finds nothing between two equal servers, and `npm run compare-mistakes` finds every mistake that is put in |
 | 2 | refactoring | The fingerprint of all 306 sets and 33,210 cards is the same from both versions. Memory below 150 MB |
-| 3 | refactoring | `npm run e2e` and `npm run compare` without prices: no difference in 100,000 questions. **Then measure, and decide whether to go on** |
+| 3 | refactoring | `npm run e2e` and `npm run compare` with `--without-prices`: no difference in 100,000 questions. **Then measure, and decide whether to go on** |
 | 4 | refactoring, and feature for the work slots | `test/server`, `limits` and `reliability` with `SERVER_COMMAND`, and `npm run endurance`, on Linux |
 | 5 | refactoring | `npm run judge -- "./openptcg"` passes completely. Each version starts with the files of the other |
 | 6 | shipping, and refactoring for the last issue | The list ["Before the switch"](cutover.md#before-the-switch), then ["When may the old version go?"](cutover.md#when-may-the-old-version-go) |

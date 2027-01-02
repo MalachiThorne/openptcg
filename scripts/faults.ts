@@ -5,11 +5,11 @@
  * A fault that slips through means that a test is missing. Add one, or give the fault a `harmless` with the reason.
  * To add a fault, write what it does, and a piece of code that is in the file exactly once.
  */
-import { execFileSync, spawn, spawnSync } from 'node:child_process'
-import { cp, mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from 'node:fs/promises'
-import { availableParallelism, freemem, tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { spawn, spawnSync } from 'node:child_process'
+import { readdir, readFile, writeFile } from 'node:fs/promises'
+import { availableParallelism, freemem } from 'node:os'
+import { join } from 'node:path'
+import { copyProject, removeCopy, root } from './copy-project.ts'
 
 type Fault = { file: string; what: string; find: string; put: string; harmless?: string }
 const inFile = (name: string, faults: [what: string, find: string, put: string, harmless?: string][]): Fault[] =>
@@ -168,7 +168,6 @@ const FAULTS: Fault[] = [
   ]),
 ]
 
-const root = fileURLToPath(new URL('..', import.meta.url))
 /** These are about the scripts and the way to the live server, which have no faults here. */
 const OTHERS = /^(contract|corrections|deploy|fill-gaps|front|mapping|oracle|shops|start|sync|tcgdex|tcgplayer|update|watch)\./
 /** Asked first, because they most likely notice. The order only saves time: in the end every test has its say. */
@@ -186,19 +185,6 @@ if (!chosen.length) throw new Error(`No fault has "${wanted}" in its description
 const sources = new Map(await Promise.all([...new Set(FAULTS.map(({ file }) => file))].map(async (file) => [file, (await readFile(join(root, file), 'utf8')).replaceAll('\r\n', '\n')] as const)))
 const lost = chosen.filter(({ file, find }) => sources.get(file)!.split(find).length !== 2)
 if (lost.length) throw new Error(`The code has changed, so these faults need a new place, where "find" is there exactly once:\n${lost.map(({ file, what }) => `${file}: ${what}`).join('\n')}`)
-
-/** Everything git knows or would know, and the cards. */
-async function copyProject(): Promise<string> {
-  const folder = await mkdtemp(join(tmpdir(), 'openptcg-faults-'))
-  const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], { cwd: root, encoding: 'utf8', maxBuffer: 50 * 1024 * 1024 }).split('\0').filter(Boolean)
-  for (const name of [...files, 'data/base.json']) {
-    await mkdir(dirname(join(folder, name)), { recursive: true })
-    // A file that was deleted but not committed is still in the list.
-    await cp(join(root, name), join(folder, name)).catch((error: NodeJS.ErrnoException) => { if (error.code !== 'ENOENT') throw error })
-  }
-  await symlink(join(root, 'node_modules'), join(folder, 'node_modules'), 'junction')
-  return folder
-}
 
 const LONGEST = 240_000
 /** Runs tests until the first one fails. Returns what noticed the fault, or undefined when all passed. */
@@ -248,7 +234,7 @@ await Promise.all(Array.from({ length: side }, async () => {
       console.log(`${by !== undefined ? 'noticed ' : harmless ? 'harmless' : 'MISSED  '} ${file.slice(4, -3)}: ${what}${by !== undefined ? `  <- ${by}` : harmless ? `, because ${harmless}` : ''}`)
     }
   } finally {
-    await rm(folder, { recursive: true, force: true, maxRetries: 5 })
+    await removeCopy(folder)
   }
 }))
 const took = `${Math.round((performance.now() - started) / 1000)} s`
