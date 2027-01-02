@@ -9,7 +9,8 @@ import (
 	"testing/synctest"
 )
 
-func sized(n int) Answer { return Answer{Status: 200, Body: make([]byte, n)} }
+// sized stands in a larger piece of memory, as an answer does that was just written.
+func sized(n int) Answer { return Answer{Status: 200, Body: make([]byte, n, 4*n)} }
 
 // asker asks a store, and says whether the answer had to be made.
 func asker(s *Store) func(target string, size int) (made bool) {

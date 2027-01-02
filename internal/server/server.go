@@ -213,7 +213,6 @@ func (s *Server) finished(r *http.Request) answers.Answer {
 	if etag != "" && len(known) > 0 && alreadyHas(strings.Join(known, ","), etag) {
 		// A map of its own, because an answer never changes.
 		header := maps.Clone(a.Header)
-		header.Del("Content-Type")
 		header.Del("Content-Encoding")
 		return answers.Answer{Status: http.StatusNotModified, Header: header}
 	}

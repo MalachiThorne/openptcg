@@ -176,6 +176,22 @@ func TestWhatGoesWrongIsNotKept(t *testing.T) {
 	}
 }
 
+// A kept answer belongs to those who read. Everybody else needs their own.
+func TestKeptAnswersAreForReaders(t *testing.T) {
+	t.Parallel()
+	address, _, _ := start(t, answerer(func(_ context.Context, _ api.Cards, q api.Question) answers.Answer {
+		return content(map[string]int{"GET": 200, "HEAD": 200, "POST": 405, "OPTIONS": 204}[q.Method], "public, max-age=300", "")
+	}))
+	for _, c := range []struct {
+		method string
+		status int
+	}{{"GET", 200}, {"HEAD", 200}, {"POST", 405}, {"OPTIONS", 204}, {"GET", 200}} {
+		if got, _ := get(t, c.method, "http://"+address+"/v2/cards", nil); got.StatusCode != c.status {
+			t.Errorf("%s: %d, not %d", c.method, got.StatusCode, c.status)
+		}
+	}
+}
+
 func TestWhichAnswersAreKept(t *testing.T) {
 	t.Parallel()
 	made := 0
@@ -240,7 +256,7 @@ func inUse() int64 {
 
 // What kept answers take, as Go counts it. Not parallel, so no other test is measured with it.
 func TestMemoryOfKeptAnswers(t *testing.T) {
-	const most = 64 << 20
+	const most = 16 << 20
 	for _, c := range []struct {
 		name          string
 		content, more int // bytes, and how much longer the address is than usual
