@@ -4,6 +4,7 @@
  * GitHub also runs the tests with -race and builds for every platform, see .github/workflows/ci.yml.
  */
 import { execFile } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -30,10 +31,26 @@ export function libraryProblems(ours: GoMod, approved: string, sqlite: GoMod | u
   ]
 }
 
+/** Where Go may be told which libraries to use: our own go.mod, and those of the trial programs in the plan, which nobody ships. */
+const MODULES = /^(go\.mod|docs\/go\/experiments\/(.+\/)?go\.mod)$/
+/** `import "C"` in all the ways it can be written, on a line of its own or within a list. */
+const IMPORTS_C = /^[ \t]*(?:import\b[^"`\n]*|\/\*.*\*\/[ \t]*|_[ \t]+)?["`]C["`][ \t;)]*(?:\/[/*].*)?$/m
+
+/** Ways to get code into the program that go.mod does not show. `files` are the names of all files, and `read` gives the text of one. */
+export function hiddenCode(files: readonly string[], read: (file: string) => string): string[] {
+  const named = (file: string, name: string) => file.split('/').at(-1) === name
+  return [
+    ...files.filter((file) => named(file, 'go.work')).map((file) => `${file} can put another library in the place of an approved one. Delete it: this project is one module.`),
+    ...files.filter((file) => named(file, 'go.mod') && !MODULES.test(file)).map((file) => `${file} is a second module, whose libraries nobody checks. Delete it: this project is one module.`),
+    ...[...new Set(files.flatMap((file) => /^(?:.+\/)?vendor(?=\/)/.exec(file)?.[0] ?? []))].map((folder) => `${folder}/ has copies of libraries, and nobody can see whether they were changed. Delete the folder: Go downloads libraries by itself and checks them against go.sum.`),
+    ...files.filter((file) => file.endsWith('.go') && IMPORTS_C.test(read(file))).map((file) => `${file} imports "C". The program is built without a C compiler, so write it in Go.`),
+  ]
+}
+
 const root = fileURLToPath(new URL('..', import.meta.url)), go = process.env.GO || 'go'
 /** What a program said, and whether it was content. */
 const run = (program: string, args: string[], env: Record<string, string> = {}) => new Promise<{ fine: boolean; out: string; said: string }>((done) => {
-  execFile(program, args, { cwd: root, env: { ...process.env, ...env }, maxBuffer: 50 * 1024 * 1024 }, (error, out, problems) => done({ fine: !error, out, said: (out + problems).trim() || (error?.message ?? '') }))
+  execFile(program, args, { cwd: root, env: { ...process.env, GOWORK: 'off', ...env }, maxBuffer: 50 * 1024 * 1024 }, (error, out, problems) => done({ fine: !error, out, said: (out + problems).trim() || (error?.message ?? '') }))
 })
 /** For what has to work before anything can be checked. */
 async function read(args: string[]): Promise<string> {
@@ -42,9 +59,16 @@ async function read(args: string[]): Promise<string> {
   return out.trim()
 }
 
+/** Everything git knows or would know. */
+async function allFiles(): Promise<string[]> {
+  const { fine, out, said } = await run('git', ['ls-files', '-co', '--exclude-standard', '--deduplicate', '-z'])
+  if (!fine) throw new Error(`git does not say which files there are: ${said}`)
+  // A file that was deleted but not committed is still in the list.
+  return out.split('\0').filter((file) => file && existsSync(join(root, file)))
+}
 async function format(): Promise<string> {
   // The trial programs of the plan are modules of their own.
-  const files = (await run('git', ['ls-files', '-co', '--exclude-standard', '--deduplicate', '*.go', ':!docs'])).out.split('\n').filter(Boolean)
+  const files = (await allFiles()).filter((file) => file.endsWith('.go') && !file.startsWith('docs/'))
   const { fine, said } = await run(join(await read(['env', 'GOROOT']), 'bin', 'gofmt'), ['-l', ...files])
   return fine && said ? `These files are not in Go's usual format. Repair them with "go fmt ./...":\n${said}` : fine ? '' : said
 }
@@ -52,7 +76,10 @@ async function libraries(): Promise<string> {
   const ours = JSON.parse(await read(['mod', 'edit', '-json'])) as GoMod
   const sqlite = ours.Require?.find(({ Path }) => Path === 'modernc.org/sqlite')
   const its = sqlite && (JSON.parse(await read(['mod', 'download', '-json', `${sqlite.Path}@${sqlite.Version}`])) as { GoMod: string }).GoMod
-  return libraryProblems(ours, await readFile(join(root, 'docs/go/libraries.txt'), 'utf8'), its === undefined ? undefined : JSON.parse(await read(['mod', 'edit', '-json', its]))).join('\n')
+  return [
+    ...libraryProblems(ours, await readFile(join(root, 'docs/go/libraries.txt'), 'utf8'), its === undefined ? undefined : JSON.parse(await read(['mod', 'edit', '-json', its]))),
+    ...hiddenCode(await allFiles(), (file) => readFileSync(join(root, file), 'utf8')),
+  ].join('\n')
 }
 const passes = async (args: string[], env?: Record<string, string>) => { const { fine, said } = await run(go, args, env); return fine ? '' : said }
 

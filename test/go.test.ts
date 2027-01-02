@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
-import { libraryProblems, type GoMod } from '../scripts/go.ts'
+import { hiddenCode, libraryProblems, type GoMod } from '../scripts/go.ts'
 
 const approved = await readFile(new URL('../docs/go/libraries.txt', import.meta.url), 'utf8')
 const mod = (libraries: Record<string, string>): GoMod => ({ Require: Object.entries(libraries).map(([Path, Version]) => ({ Path, Version })) })
@@ -33,4 +33,15 @@ test('a Go library cannot come in under the name of another', () => {
 test('modernc.org/libc has to be the version that modernc.org/sqlite names', () => {
   const [problem] = libraryProblems(mod({ ...all, 'modernc.org/libc': 'v1.81.0' }), approved, sqlite)
   assert.match(problem!, /has modernc\.org\/libc v1\.81\.0.*exactly v1\.80\.1/)
+})
+
+test('nothing gets into the Go program without standing in go.mod', () => {
+  const texts: Record<string, string> = {
+    'cmd/a/list.go': 'package main\n\nimport (\n\t"fmt"\n\t"C"\n)\n', 'cmd/a/alone.go': 'package main\n\n// int one;\nimport "C"\n', 'cmd/a/brackets.go': 'package main\n\nimport ("C")\n', 'cmd/a/odd.go': 'package main\n\nimport (\n\t/* hidden */ `C` // here\n)\n',
+    'cmd/a/fine.go': 'package main\n\nimport "fmt"\n\nvar letters = []string{\n\t"C",\n}\n\nconst c = "C"\n',
+  }
+  const problems = (...files: string[]) => hiddenCode(files, (file) => texts[file] ?? '')
+  assert.deepEqual(problems('go.mod', 'docs/go/experiments/go.mod', 'docs/go/experiments/tcgdex/go.mod', 'cmd/a/fine.go', 'docs/vendors.md', 'test/go.test.ts'), [])
+  for (const file of ['go.work', 'cmd/go.work', 'cmd/other/go.mod', 'docs/go/go.mod', ...Object.keys(texts).filter((name) => !name.endsWith('fine.go'))]) assert.match(problems(file).join(), new RegExp(`^${file.replaceAll('.', '\\.')} `), file)
+  assert.match(problems('vendor/modules.txt', 'vendor/example.com/x/x.go').join('\n'), /^vendor\/ has copies of libraries.*$/)
 })

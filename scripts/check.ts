@@ -29,7 +29,7 @@ const PARTS: Record<string, Part> = {
   e2e: { args: ['scripts/e2e.ts'] },
   endurance: { args: ['scripts/endurance.ts'] },
   // Nobody needs Go to correct a card.
-  go: { args: ['scripts/go.ts'], missing: () => !works(process.env.GO || 'go', 'version') && 'Go is not installed, and only the Go code needs it. Get it from https://go.dev/dl' },
+  go: { args: ['scripts/go.ts'], missing: () => !works(process.env.GO || 'go', 'version') && 'Go is missing, or too old and could not get the version in go.mod by itself. Only the Go code needs it: https://go.dev/dl' },
   docker: { args: ['scripts/image.ts'], missing: () => !works('docker', 'info') && 'Docker does not run' },
   load: {
     args: ['scripts/load.ts', 'USERS=200000', 'SECONDS=30'], alone: true,
