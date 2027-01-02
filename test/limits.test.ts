@@ -39,7 +39,7 @@ test('answers that are still on their way count until they are taken', { skip: i
 })
 
 test('one heavy search cannot hold up other visitors', async (t) => {
-  const server = await start(t, { PRICES: 'off' })
+  const server = await start(t, { PRICES: 'off', MAX_SEARCH_MS: '' })
   const many = (term: string) => encodeURIComponent(Array.from({ length: 300 }, () => term).join(' OR '))
   for (const path of [`/v2/cards?q=${many('attacks.text:*the*damage*z')}`, `/v1/cards?attackText=${Array.from({ length: 1800 }, (_, i) => `zq${i}`).join('|')}`, `/v2/cards?orderBy=${Array(800).fill('attacks.text')}`]) {
     const heavy = server.get(path)

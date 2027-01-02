@@ -49,6 +49,9 @@ async function openShops(t: Pick<TestContext, 'after'>, folder: string, env: Rec
   return `http://127.0.0.1:${(shops.address() as AddressInfo).port}`
 }
 
+/** The limit for a search counts time, and on a busy computer even a simple search can stand still for the usual second. Tests of the limit set their own, and '' is the usual one. */
+export const PATIENT = '10000'
+
 export type Ask = RequestInit & {
   /** What is asked for on purpose although docs/openapi.yaml does not have it. */
   undescribed?: Undescribed
@@ -67,7 +70,7 @@ export async function start(t: Pick<TestContext, 'after'>, env: Record<string, s
   const [program, ...args] = command ?? [process.execPath, '--expose-gc', '--import', fixture('fake-shops'), '--import', fixture('control'), 'src/server.ts']
   const child = spawn(program!, args, {
     cwd: root, stdio: command ? ['ignore', 'pipe', 'pipe'] : ['ignore', 'pipe', 'pipe', 'ipc'],
-    env: { ...process.env, PORT: '0', PUBLIC_URL: 'https://cards.example', PRICES_DIR: folder, FAKE_CARDMARKET: cardmarket, ...(shops && { TCGCSV_URL: shops, CARDMARKET_URL: `${shops}/price_guide.json` }), ...env },
+    env: { ...process.env, PORT: '0', PUBLIC_URL: 'https://cards.example', PRICES_DIR: folder, FAKE_CARDMARKET: cardmarket, MAX_SEARCH_MS: PATIENT, ...(shops && { TCGCSV_URL: shops, CARDMARKET_URL: `${shops}/price_guide.json` }), ...env },
   })
   let log = ''
   for (const stream of [child.stdout!, child.stderr!]) stream.on('data', (chunk) => { log += chunk })

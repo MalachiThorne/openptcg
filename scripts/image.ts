@@ -28,7 +28,7 @@ async function portOf(container: string): Promise<string> {
 run('docker', ['build', '-t', IMAGE, '--build-arg', 'VERSION=check', '.'])
 try {
   // Any free port, because 3000 may be taken by a server of yours.
-  run('docker', ['run', '-d', '-p', '127.0.0.1::3000', '-e', 'PRICES=off', '-v', '/app/prices', '--name', name, IMAGE], quiet)
+  run('docker', ['run', '-d', '-p', '127.0.0.1::3000', '-e', 'PRICES=off', '-e', 'MAX_SEARCH_MS=10000', '-v', '/app/prices', '--name', name, IMAGE], quiet)
   const address = `http://${await portOf(name)}`
   node('scripts/smoke.ts', address, 'check')
   node('scripts/e2e.ts', address)
