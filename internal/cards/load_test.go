@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 	"testing/fstest"
 
@@ -194,6 +195,52 @@ func TestTheUsualOrder(t *testing.T) {
 	}
 }
 
+// scripts/sync.ts writes cards without their set when extra/ describes it.
+func TestSetsOfOneDayAreInTheOrderInWhichTheyAreDescribed(t *testing.T) {
+	set := func(id string) string {
+		return `{"id":"` + id + `","name":"N","total":1,"legalities":{},"releaseDate":"2020/01/01"}`
+	}
+	card := func(id string) string {
+		return `"` + id + `":[{"id":"` + id + `-1","name":"N","supertype":"Energy","number":"1"}]`
+	}
+	c := loaded(t, file("", ""), map[string]string{
+		"imported/aaa.json": file("", card("zzz")),
+		"extra/zz.json":     file(set("yyy")+`,`+set("zzz"), card("yyy")),
+	}, config.OriginalImages)
+	for place, id := range []ID{"yyy", "zzz"} {
+		if got := idOf(c.Sets().At(place)); got != id {
+			t.Errorf("set %d is %s, not %s", place, got, id)
+		}
+		if got := idOf(c.Cards().At(place)); got != id+"-1" {
+			t.Errorf("card %d is %s, not %s-1", place, got, id)
+		}
+	}
+}
+
+// Many requests read one catalog at once. With -race, as on GitHub, this fails when reading changes anything.
+func TestManyReadOneCatalog(t *testing.T) {
+	c := loaded(t, file(setA, `"a":[`+cardA("1", `,"attacks":[{"name":"One"}]`)+`,`+cardA("2", "")+`]`), map[string]string{"mapping/links.json": `{"a-1":{"tp":1}}`}, config.OriginalImages)
+	want := strings.Join(linesOf(c), "\n")
+	var readers sync.WaitGroup
+	for range 50 {
+		readers.Go(func() {
+			for range 20 {
+				if got := strings.Join(linesOf(c), "\n"); got != want {
+					t.Errorf("one reader sees another catalog:\n%s", got)
+				}
+				at, _ := c.CardAt("a-1")
+				set, _ := c.SetAt("a")
+				priced := []jsonvalue.Value{c.Cards().At(0), c.Cards().At(1)}
+				priced[at] = priced[at].With("price", jsonvalue.Number(1))
+				if other := c.WithCards(priced); c.Link("a-1").TCGplayer != 1 || other.Cards().Len() != 2 || idOf(c.Sets().At(set)) != "a" {
+					t.Error("one reader finds other things")
+				}
+			}
+		})
+	}
+	readers.Wait()
+}
+
 // Whoever reads the error has to know in which file to look.
 func TestABrokenFileStopsTheStart(t *testing.T) {
 	base := file(setA, `"a":[`+cardA("1", "")+`]`)
@@ -226,7 +273,7 @@ func TestABrokenFileStopsTheStart(t *testing.T) {
 		"a card without a number":      {"imported/a.json", file("", `"a":[{"id":"a-9","name":"N","supertype":"Energy"}]`), `imported/a.json: card "a-9": "number"`},
 		"a set without a total":        {"imported/a.json", file(`{"id":"b","name":"B","releaseDate":"2001/01/01","legalities":{}}`, ""), `imported/a.json: set "b": "total"`},
 		"a set without legalities":     {"imported/a.json", file(`{"id":"b","name":"B","releaseDate":"2001/01/01","total":1}`, ""), `imported/a.json: set "b": "legalities"`},
-		"cards of a set nobody knows":  {"imported/a.json", file("", `"b":[{"id":"b-1","name":"N","supertype":"Energy","number":"1"}]`), `cards of set "b"`},
+		"cards of a set nobody knows":  {"imported/a.json", file("", `"b":[{"id":"b-1","name":"N","supertype":"Energy","number":"1"}]`), `imported/a.json: there are cards of set "b"`},
 		"a card that is in two sets":   {"imported/a.json", file(`{"id":"b","name":"B","releaseDate":"2001/01/01","total":1,"legalities":{}}`, `"b":[`+cardA("1", "")+`]`), `imported/a.json: card "a-1" is in set "a" and in set "b"`},
 	} {
 		if _, err := load(t, base, map[string]string{broken.file: broken.content}, config.OriginalImages); err == nil || !strings.Contains(err.Error(), broken.want) {

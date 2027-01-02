@@ -144,17 +144,22 @@ type (
 	loader struct {
 		repository fs.FS
 		reader     *jsonvalue.Reader
-		sets       []*set
-		setByID    map[ID]*set
-		cards      []*card
-		cardByID   map[ID]*card
-		links      map[ID]Link
+		// file is the name of the one that is being read.
+		file string
+		// sets are in the order in which files described them. setByID also has those that are only known by their cards so far.
+		sets     []*set
+		setByID  map[ID]*set
+		cards    []*card
+		cardByID map[ID]*card
+		links    map[ID]Link
 		// pictures says under which name TCGdex has the picture of a card.
 		pictures map[ID]string
 	}
 	// A set can be known by its cards before a file describes it. Until then its value is missing.
 	set struct {
-		id    ID
+		id ID
+		// file is the first one that named it.
+		file  string
 		value jsonvalue.Value
 		// cards are filled in once all files are read.
 		cards []jsonvalue.Value
@@ -178,6 +183,7 @@ func newLoader(repository fs.FS) *loader {
 
 // addText gives a file to add, and puts its name in front of whatever is wrong with it.
 func (l *loader) addText(name string, content []byte, add func(jsonvalue.Value) error) error {
+	l.file = name
 	// This error has the name already, and the line.
 	file, err := l.reader.Parse(name, content)
 	if err != nil {
@@ -221,8 +227,8 @@ func (l *loader) addFolder(folder string, add func(jsonvalue.Value) error) error
 func (l *loader) set(id ID) *set {
 	s, ok := l.setByID[id]
 	if !ok {
-		s = &set{id: id}
-		l.setByID[id], l.sets = s, append(l.sets, s)
+		s = &set{id: id, file: l.file}
+		l.setByID[id] = s
 	}
 	return s
 }
@@ -239,7 +245,11 @@ func (l *loader) addCards(file jsonvalue.Value) error {
 		if printed := value.Get("printedTotal"); printed.Missing() || printed.IsNull() {
 			value = value.With("printedTotal", value.Get("total"))
 		}
-		l.set(idOf(value)).value = value
+		described := l.set(idOf(value))
+		if described.value.Missing() {
+			l.sets = append(l.sets, described)
+		}
+		described.value = value
 	}
 	for setID, cards := range file.Get("cards").Members() {
 		if !isList(cards) {
@@ -374,12 +384,12 @@ var order = [...]string{"id", "name", "supertype", "subtypes", "level", "hp", "t
 // catalog puts everything together. Nothing of the loader is used afterwards.
 func (l *loader) catalog(images config.Images, allowed format) (*Catalog, error) {
 	for _, k := range l.cards {
+		if k.set.value.Missing() {
+			return nil, fmt.Errorf("%s: there are cards of set %q, but no file describes this set", k.set.file, k.set.id)
+		}
 		k.set.cards = append(k.set.cards, k.value)
 	}
 	for _, s := range l.sets {
-		if s.value.Missing() {
-			return nil, fmt.Errorf("there are cards of set %q, but no file describes this set", s.id)
-		}
 		// Apps page through a set until they reach its total, so it can never be less than the cards there are.
 		if total, _ := s.value.Get("total").Number(); total < float64(len(s.cards)) {
 			s.value = s.value.With("total", jsonvalue.Number(float64(len(s.cards))))

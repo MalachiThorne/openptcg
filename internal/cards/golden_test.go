@@ -106,6 +106,12 @@ func japanese(t testing.TB) *Catalog {
 	return c
 }
 
+// atLeast is how much there has to be to compare. Without it, two versions that load nothing, or both miss the same file, would count as equal.
+// Cards never go away, so these are nearly the numbers of 2027-01-02: 206 sets and 21,673 cards in English, 100 and 11,537 in Japanese.
+var atLeast = map[string]struct{ sets, cards int }{
+	"English original": {206, 21_600}, "English tcgdex": {206, 21_600}, "Japanese original": {100, 11_500},
+}
+
 // This is what "npm run compare -- cards" runs.
 func TestEveryCardAsNodeHasIt(t *testing.T) {
 	t.Parallel()
@@ -115,6 +121,9 @@ func TestEveryCardAsNodeHasIt(t *testing.T) {
 		"English tcgdex":    english(t, openptcg.Files(), config.TCGdexImages),
 		"Japanese original": japanese(t),
 	} {
+		if least := atLeast[name]; c.Sets().Len() < least.sets || c.Cards().Len() < least.cards {
+			t.Errorf("%s: only %d sets and %d cards, and there were at least %d and %d. Is a file missing?", name, c.Sets().Len(), c.Cards().Len(), least.sets, least.cards)
+		}
 		lines := linesOf(c)
 		found := differences(node[name], lines)
 		for _, difference := range found[:min(len(found), 5)] {
