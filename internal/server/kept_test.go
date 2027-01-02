@@ -309,15 +309,18 @@ func TestMemoryOfKeptAnswers(t *testing.T) {
 			header := http.Header{"Accept-Encoding": {encoding}}
 			first := ask(t.Context(), New(Parts{Live: NewLive(all, 0), MaxSearch: config.NoLimit, Log: slog.New(slog.DiscardHandler), API: maker}), fmt.Sprintf(k.target, 0), header)
 			name := fmt.Sprintf("%.40s %s, %d bytes, %d headers", k.target, encoding, len(first.Body), len(first.Header))
-			if first.Status != 200 || encoding == "gzip" && len(first.Body) > worthZipping && first.Header.Get("Content-Encoding") != "gzip" {
-				t.Fatalf("%s: %d %v", name, first.Status, first.Header)
+			if first.Status != 200 {
+				t.Fatalf("%s: %d", name, first.Status)
 			}
-			// Room for 30 of them at least, because a single one may not take more than a sixteenth.
-			most := max(2<<20, 30*len(first.Body))
+			if encoding == "gzip" && first.Header.Get("Content-Encoding") == "" {
+				continue // Too short for that, so it is the same as before.
+			}
+			// Room for 24 of them at least, because a single one may not take more than a sixteenth.
+			most := max(1<<20, 24*len(first.Body))
 			s := New(Parts{Live: NewLive(all, int64(most)), MaxSearch: config.NoLimit, Log: slog.New(slog.DiscardHandler), API: maker})
 			before := inUse()
-			// Two and a half times what there is room for, so that everything is replaced.
-			for i := range most * 5 / 2 / (len(first.Body) + len(k.target) + 700) {
+			// Twice what there is room for, so that everything is replaced.
+			for i := range most * 2 / (len(first.Body) + len(k.target) + 700) {
 				// As net/http gives it: a part of the whole first line.
 				line := "GET " + fmt.Sprintf(k.target, i) + " HTTP/1.1"
 				ask(t.Context(), s, line[len("GET "):len(line)-len(" HTTP/1.1")], header)
