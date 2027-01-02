@@ -192,6 +192,28 @@ func TestAllTextsOnCards(t *testing.T) {
 	t.Logf("%d texts, %d different", count, different)
 }
 
+// The short way is only right as long as it gives the same as the long one, wherever a letter stands.
+func TestTheShortWayIsTheSame(t *testing.T) {
+	t.Parallel()
+	taken := 0
+	for c := range rune(utf8.MaxRune + 1) {
+		for _, around := range [][2]string{{"", ""}, {"A", "é"}, {"か", "\u3099"}, {"ハ", "ガ"}} {
+			text := around[0] + string(c) + around[1]
+			short, ok := foldCommon(text)
+			if !ok {
+				continue
+			}
+			taken++
+			if long := foldAny(text); short != long {
+				t.Errorf("%q: %q the short way, %q the long way", text, short, long)
+			}
+		}
+	}
+	if taken < 60_000 {
+		t.Errorf("only %d texts went the short way", taken)
+	}
+}
+
 func TestTypedNumbers(t *testing.T) {
 	for _, line := range golden(t, "numbers") {
 		at := strings.LastIndexByte(line, ' ')
