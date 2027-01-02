@@ -149,6 +149,7 @@ Each was tried in both languages on one computer, with Node 24.24.0 and Go 1.27.
 | Question | Result | Verdict |
 |---|---|---|
 | Reading an address | 300,000 made-up odd addresses. Go's `net/url` reads 108,260 paths and another 5,622 questions in another way: `;`, a lone `%`, `\`, `/../`, broken UTF-8 | **Different, and this is how:** a reader of our own, about 60 lines. It gave **the same for all 300,000** |
+| The name of a computer in the address | `http://x/v2/sets` and `//x/v2/sets` are answered today, and `//` is a 400. 40,000 made-up ones: the same. Our reader does not look for a number that is no IP address (`//1.2.3.4.5/`) or a broken name with letters beyond ASCII, and refuses programs other than http and https (`ftp://x/v2/sets`) | **Different, and nobody can notice:** nobody writes those to reach this API |
 | A lone `%` in the path | Go's server answers by itself, in plain text, before our code runs | **Different, and this is how:** the layer around the connection. Tried: a web page can read the answer |
 | Letters such as `é` without escaping | Today a 400. Go accepts them | **Different, and this is how:** refuse bytes above 127 in the address, for now. An improvement for later |
 | Numbers typed by visitors | `Number("0x10")` is 16 and `Number("")` is 0. Go's `ParseFloat` refuses both, but accepts `1_000`, `inf` and `infinity`. 18 of 39 cases differ | **Different, and this is how:** `text.JSNumber` with these 39 cases as its test. Used in ranges, and in `/v1` for pages |
