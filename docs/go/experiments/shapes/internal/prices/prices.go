@@ -3,6 +3,7 @@ package prices
 
 import (
 	"context"
+	"iter"
 	"log/slog"
 	"net/http"
 	"time"
@@ -30,7 +31,7 @@ func Apply(c *cards.Catalog, s Saved, publicURL string) *cards.Catalog { panic("
 // Refresher is the only one that downloads, and it does one thing at a time.
 type Refresher struct {
 	Client  *http.Client
-	Links   map[cards.ID]cards.Link
+	Links   iter.Seq2[cards.ID, cards.Link]
 	Now     func() time.Time
 	Log     *slog.Logger
 	Publish func(Saved)

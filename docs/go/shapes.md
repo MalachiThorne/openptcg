@@ -40,6 +40,8 @@ Go refuses circles by itself. `net/http`'s requests and connections stay in `ser
 
 `Members` and `Items` of a `jsonvalue.Value` are for `range` and do not hand out a slice: whoever writes into a slice changes every card that shares it. `Parse` takes the name of the file, so that no error is without one. Both concern `cards`, `prices`, `search`, `api` and the card tools.
 
+The parts of a `cards.Catalog` come from functions and not from fields, for the same reason: `Cards()` and `Sets()` give a list that can only be read, `CardAt` and `SetAt` the place of an ID in it, and `Link` and `Links` what the shops call a card. This concerns `prices`, `search`, `api` and the card tools. `prices.Refresher` therefore gets the links as something to `range` over. `LoadEnglish` and `LoadJapanese` get `openptcg.Files()`, the folders that `data.go` puts into the program, or a folder on disk for the card tools.
+
 ## Two designs, and the choice
 
 **Design 1: carry today's over.** One store, prices written onto its cards. Finished answers in a second place, with a version number that says which are out of date. Word lists in a third, global place. Each needs a lock in Go, and the order of "new prices", "clear answers" and "begin an answer" has to be right everywhere.

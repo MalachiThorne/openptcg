@@ -151,6 +151,8 @@ type (
 		value jsonvalue.Value
 		// cards counts them.
 		cards int
+		// place is known once the sets are sorted.
+		place int
 	}
 	card struct {
 		id    ID
@@ -158,6 +160,8 @@ type (
 		set   *set
 		// pictured says that somebody chose its picture, usually because TCGdex has none.
 		pictured bool
+		// digits is worked out once, because sorting compares each card many times.
+		digits float64
 	}
 )
 
@@ -379,10 +383,13 @@ func (l *loader) catalog(images config.Images) (*Catalog, error) {
 	sorted(l.sets, func(s *set) string { return textOf(s.value, "releaseDate") }, nil)
 	c := &Catalog{cardAt: make(map[ID]int, len(l.cards)), setAt: make(map[ID]int, len(l.sets)), links: l.links}
 	for place, s := range l.sets {
-		c.sets, c.setAt[s.id] = append(c.sets, s.value), place
+		c.sets, c.setAt[s.id], s.place = append(c.sets, s.value), place, place
+	}
+	for _, k := range l.cards {
+		k.digits = digits(textOf(k.value, "number"))
 	}
 	sorted(l.cards, func(k *card) string { return textOf(k.value, "number") }, func(a, b *card) int {
-		return cmp.Or(cmp.Compare(digits(a), digits(b)), cmp.Compare(c.setAt[a.set.id], c.setAt[b.set.id]))
+		return cmp.Or(cmp.Compare(a.digits, b.digits), cmp.Compare(a.set.place, b.set.place))
 	})
 	c.cards = make([]jsonvalue.Value, len(l.cards))
 	for place, k := range l.cards {
@@ -419,8 +426,7 @@ func sorted[T any](list []T, by func(T) string, first func(a, b T) int) {
 }
 
 // digits is 4 for "TG04", "4" and "H4", so these stand together as they did in the original API. A number without digits comes last.
-func digits(k *card) float64 {
-	number := textOf(k.value, "number")
+func digits(number string) float64 {
 	from := strings.IndexFunc(number, isDigit)
 	if from < 0 {
 		return 1<<53 - 1

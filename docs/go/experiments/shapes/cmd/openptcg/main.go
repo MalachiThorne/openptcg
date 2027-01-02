@@ -60,7 +60,7 @@ func run(ctx context.Context, getenv func(string) string, log *slog.Logger) erro
 	numbers := metrics.New(cfg.Version, time.Now)
 	lists := search.NewLists(english)
 	live := server.NewLive(snapshotWith(cfg, english, lists, saved))
-	refresher := prices.Refresher{Client: http.DefaultClient, Links: english.Links, Now: time.Now, Log: log, Publish: func(p prices.Saved) {
+	refresher := prices.Refresher{Client: http.DefaultClient, Links: english.Links(), Now: time.Now, Log: log, Publish: func(p prices.Saved) {
 		live.Publish(snapshotWith(cfg, english, lists, p))
 	}}
 	srv := server.New(server.Parts{
