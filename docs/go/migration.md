@@ -42,7 +42,7 @@ The shares are an estimate from the size and difficulty of the files, not a prom
 
 1. Today's version goes live as soon as there is a server. Go follows when it is ready.
 2. Everything moves to Go, the card tools too, and the Go tools must be able to read TypeScript files. [That was tried](decisions.md#17-how-go-reads-tcgdexs-card-files-written-in-typescript): a reader of our own gives the same data as today's for all 43,427 files, needs no library, and never runs a line of them.
-3. The three libraries and the eight they bring are approved, as a fixed list with a check that stops any other.
+3. The three libraries and the nine they bring are approved, as a fixed list with a check that stops any other.
 4. The trial copy is approved: it answers a share of the real questions unseen for two weeks, and the README says so in one sentence.
 5. Odd answers of today stay odd until after the switch. Improvements come afterwards, one by one.
 
@@ -72,9 +72,9 @@ Nothing here blocks the port. They are things to know, or to repair on their own
 | `/v2/cards?select=types.x` gives `{"types":[null]}`. A list of words, asked for something inside it, gives a `null` for each | `app.ts:72` | The port does the same |
 | `/health/anything` gave 200, and a page number of 400 digits gave `"page":null` | `app.ts:31,141` | Already repaired on pull request #89: 404 and 400. The port follows the newer one |
 | `/v1/cards?pageSize=2.5` was accepted and said `Page-Size: 2.5` | `v1.ts:70` | Already repaired there too |
-| No program scans the code for security holes: GitHub's own scan is not set up, and no workflow does it | `.github/` | [Issue 02](issues.md#02-security-scan-for-the-code) turns it on for both languages |
-| `npm run load` always starts the TypeScript server | `scripts/load.ts:39` | [Issue 33](issues.md#33-load-and-endurance-for-the-go-version) |
-| The recorded answers of the original API can only judge TypeScript so far | `test/compat.test.ts`, `test/v1.test.ts` | [Issue 03](issues.md#03-let-the-recorded-answers-of-the-original-api-judge-any-server). It waits for nothing |
+| No program scans the code for security holes: GitHub's own scan is not set up, and no workflow does it | `.github/` | [Issue 02](https://github.com/malachithorne/openptcg/issues/92) turns it on for both languages |
+| `npm run load` always starts the TypeScript server | `scripts/load.ts:39` | [Issue 33](https://github.com/malachithorne/openptcg/issues/123) |
+| The recorded answers of the original API can only judge TypeScript so far | `test/compat.test.ts`, `test/v1.test.ts` | [Issue 03](https://github.com/malachithorne/openptcg/issues/93). It waits for nothing |
 
 ## The Go program
 
@@ -208,8 +208,8 @@ Each was tried in both languages on one computer, with Node 24.24.0 and Go 1.27.
 | Before any number is believed | Skill benchmark-checklist | [The rules](benchmarks.md#the-rules-for-the-final-numbers) |
 | Before the pull request | Its text has `Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast Radius`, `Verification`, at most 40 lines | Playbook opening-a-pr |
 | **Before merging** | Somebody who did not write it runs the proof, and writes PASS or FAIL under the pull request. Green checks alone are not enough | Playbook shipping |
-| Before merging [10](issues.md#10-load-cards-sets-and-corrections), [20](issues.md#20-limits-for-each-visitor), [26](issues.md#26-price-history), [32](issues.md#32-publish-and-release-two-versions), [42](issues.md#42-read-tcgdexs-card-files-which-are-written-in-typescript) and [47](issues.md#47-card-tool-links-to-the-shops) | Skill interrogate: several reviewers try to break it, and only what they can show counts | The issue itself |
-| A change to what is live | Skill blast-radius: find the one fact it is safe because of, and prove it by a run | [18](issues.md#18-our-own-answers-for-requests-that-go-refuses), [32](issues.md#32-publish-and-release-two-versions), [35](issues.md#35-send-a-share-of-the-questions-to-a-second-server), [40](issues.md#40-retire-the-typescript-server), [54](issues.md#54-the-weekly-update-runs-in-go) |
+| Before merging [10](https://github.com/malachithorne/openptcg/issues/100), [20](https://github.com/malachithorne/openptcg/issues/110), [26](https://github.com/malachithorne/openptcg/issues/116), [32](https://github.com/malachithorne/openptcg/issues/122), [42](https://github.com/malachithorne/openptcg/issues/132) and [47](https://github.com/malachithorne/openptcg/issues/137) | Skill interrogate: several reviewers try to break it, and only what they can show counts | The issue itself |
+| A change to what is live | Skill blast-radius: find the one fact it is safe because of, and prove it by a run | [18](https://github.com/malachithorne/openptcg/issues/108), [32](https://github.com/malachithorne/openptcg/issues/122), [35](https://github.com/malachithorne/openptcg/issues/125), [40](https://github.com/malachithorne/openptcg/issues/130), [54](https://github.com/malachithorne/openptcg/issues/144) |
 
 ### Each phase and its check
 
@@ -229,9 +229,9 @@ A phase is over when its check passes on `main`. The next one does not start bef
 
 | pstack says | Here | Why |
 |---|---|---|
-| migrate-callers-then-delete-legacy-apis: change all callers and delete the old in one go | Two versions stand side by side until 30 days after the switch | The principle itself is for code without outside users. Ours cannot be changed by us, and the way back needs the old version. Inside the repository it holds: [issue 55](issues.md#55-remove-the-typescript-card-tools) |
-| outcome-oriented-execution: breakage in between is acceptable | Not for a moment on `main` | The original closes on March 1. Every commit must be able to go live. What the principle is right about: temporary things need an end, so [issue 40](issues.md#40-retire-the-typescript-server) and [issue 55](issues.md#55-remove-the-typescript-card-tools) list and remove them |
-| Every pull request has a live check | Until [issue 16](issues.md#16-the-addresses-of-v2-jav2-and-health) there is no Go server to ask. The real cards and today's output take its place | The parts would otherwise wait for each other |
+| migrate-callers-then-delete-legacy-apis: change all callers and delete the old in one go | Two versions stand side by side until 30 days after the switch | The principle itself is for code without outside users. Ours cannot be changed by us, and the way back needs the old version. Inside the repository it holds: [issue 55](https://github.com/malachithorne/openptcg/issues/145) |
+| outcome-oriented-execution: breakage in between is acceptable | Not for a moment on `main` | The original closes on March 1. Every commit must be able to go live. What the principle is right about: temporary things need an end, so [issue 40](https://github.com/malachithorne/openptcg/issues/130) and [issue 55](https://github.com/malachithorne/openptcg/issues/145) list and remove them |
+| Every pull request has a live check | Until [issue 16](https://github.com/malachithorne/openptcg/issues/106) there is no Go server to ask. The real cards and today's output take its place | The parts would otherwise wait for each other |
 | tdd: only for a bug, or when asked | A golden file comes before the code in each ported part | That is the pin that the playbook refactoring asks for |
 | no-comments: delete comments | Comments that say why stay | `AGENTS.md`. Many readers do not write code |
 | Agents may merge and act outside without asking | The owner decides about releases, the trial, the switch and every message to others | `AGENTS.md`, and the switch cannot be made unseen |
@@ -241,7 +241,7 @@ A phase is over when its check passes on `main`. The next one does not start bef
 
 **In the product and the card tools: nothing.** The 15 card tools have about 1,200 lines. They become one Go program, `cardtools`, which is not part of the server. Each has an issue of its own and has to write the same files as before, byte for byte.
 
-**Corrections do not change.** The files in `corrections/` are JSON and not TypeScript. People edit them in the browser as before. The check that explains a mistake in plain words moves to Go in [issue 53](issues.md#53-check-corrections-and-cards-in-plain-words), with words at least as clear. Decisions about single sets, which stand in code today, become a JSON file as well: [issue 43](issues.md#43-decisions-about-single-sets-in-a-file-that-anybody-can-edit).
+**Corrections do not change.** The files in `corrections/` are JSON and not TypeScript. People edit them in the browser as before. The check that explains a mistake in plain words moves to Go in [issue 53](https://github.com/malachithorne/openptcg/issues/143), with words at least as clear. Decisions about single sets, which stand in code today, become a JSON file as well: [issue 43](https://github.com/malachithorne/openptcg/issues/133).
 
 **Around the product, TypeScript and JavaScript stay:** the tests that ask over HTTP, the load test, and the helper programs that start them. Moving them brings nothing, and something would be lost: they judge both versions only because they belong to neither. [Decision 19](decisions.md#19-what-stays-in-typescript-and-javascript-at-the-end) has the list.
 
@@ -257,4 +257,4 @@ A phase is over when its check passes on `main`. The next one does not start bef
 | No required service besides | `docker run` with nothing else answers |
 | Single container | The same image name, the same two folders |
 | Measured against TypeScript | The Go column in [benchmarks.md](benchmarks.md) is filled by the same scripts |
-| TypeScript stays until validation is complete | The old server is removed in [issue 40](issues.md#40-retire-the-typescript-server), at the earliest 30 days after the switch. The card tools follow in [issue 55](issues.md#55-remove-the-typescript-card-tools), after two weeks in which both versions wrote the same files |
+| TypeScript stays until validation is complete | The old server is removed in [issue 40](https://github.com/malachithorne/openptcg/issues/130), at the earliest 30 days after the switch. The card tools follow in [issue 55](https://github.com/malachithorne/openptcg/issues/145), after two weeks in which both versions wrote the same files |

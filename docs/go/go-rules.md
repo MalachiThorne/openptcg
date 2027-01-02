@@ -1,6 +1,6 @@
 # Go rules for this project
 
-pstack has a skill for TypeScript (`typescript-best-practices`) and none for Go. I looked through every file of the copy used here. So the project brings its own, as few as possible. [Issue 01](issues.md#01-go-module-rules-and-checks) puts the text below into `AGENTS.md`, together with the checks that enforce it.
+pstack has a skill for TypeScript (`typescript-best-practices`) and none for Go. I looked through every file of the copy used here. So the project brings its own, as few as possible. [Issue 01](https://github.com/malachithorne/openptcg/issues/91) puts the text below into `AGENTS.md`, together with the checks that enforce it.
 
 Everything that a tool can check is a check and not a rule to remember (pstack: encode lessons in structure).
 
@@ -19,7 +19,7 @@ Everything that a tool can check is a check and not a rule to remember (pstack: 
 > - **Interfaces** are small and belong to the package that uses them. Return real types. Never put a nil pointer into an interface.
 > - **Time in tests.** Use `testing/synctest` or a clock that is passed in. Never a real pause.
 > - **No new library** without the maintainer. The list is `docs/go/libraries.txt`.
-> - **The server knows nothing of the card tools.** `cmd/openptcg` never uses a package below `internal/cardtools`. A check holds it.
+> - **The server knows nothing of the card tools.** `cmd/openptcg` never uses a package below `internal/cardtools`. Until [#131](https://github.com/MalachiThorne/openptcg/issues/131) brings a check for it, look yourself.
 > - **Files of others are data.** They are read and never run, in any language.
 
 ## Where each rule comes from
