@@ -2,6 +2,7 @@
  * Asks two servers the same questions and lists every difference in their answers, byte by byte. This proves that the Go version answers as this one does.
  * Usage: npm run compare -- http://localhost:3001 http://localhost:3002            about 120,000 questions, in less than five minutes
  *        npm run compare -- http://localhost:3001 http://localhost:3002 orderBy    only questions with "orderBy" in them
+ *        npm run compare -- cards                                                  without servers: every card, set and shop link as both versions load them. Needs Go, and the cards of `npm run data`
  * Start both servers on this computer with the same settings, the same VERSION and a PRICES_DIR of their own, which `node scripts/compare-prices.ts <folder> <folder>` fills with the same prices for both, and also with:
  *        PUBLIC_URL=https://cards.example HISTORY=on PRICES=off RATE_LIMIT=0 MAX_VISITOR_MS=0 MAX_SEARCH_MS=10000
  *        TZ=Etc/GMT+12 before 11:00 UTC, and TZ=Etc/GMT-14 after that, also for this program. There it is another day than in UTC now, and only then does a server show that it counts days in its own time zone.
@@ -17,6 +18,7 @@
  *        downloads of prices, saving the history, and the numbers about use: test/downloads.test.ts, reliability
  *        what the server does with other settings: for IMAGE_SOURCE=tcgdex start both with it and ask for "GET /v2/cards/". JAPANESE=off is in test/server.test.ts
  */
+import { spawnSync } from 'node:child_process'
 import { lookup } from 'node:dns/promises'
 import { readFile, writeFile } from 'node:fs/promises'
 import { Agent, request } from 'node:http'
@@ -241,7 +243,19 @@ export async function checkSettings(urls: readonly [URL, URL], withoutPrices = f
 
 const show = ({ question, part, one, other }: Difference) => `${question}\n    ${part}\n      1: ${one}\n      2: ${other}`
 
-if (import.meta.main) {
+/** The test that runs with the others on every pull request, but always anew, and it says what it compared. */
+function compareCards(): void {
+  const test = 'TestEveryCardAsNodeHasIt'
+  const { status, error, stdout } = spawnSync(process.env.GO || 'go', ['test', './internal/cards', '-run', `^${test}$`, '-count=1', '-v'], { cwd: new URL('..', import.meta.url), stdio: ['ignore', 'pipe', 'inherit'], encoding: 'utf8' })
+  if (error) throw new Error(`Go does not run, and the cards of the Go version need it: https://go.dev/dl. GO can name the program when it is not on the PATH. ${error.message}`)
+  process.stdout.write(stdout)
+  // Go is also content when there is no test with this name.
+  if (status === 0 && !stdout.includes(`--- PASS: ${test} `)) throw new Error(`Nothing was compared, because ${test} did not run. It belongs in internal/cards/golden_test.go`)
+  process.exitCode = status ?? 1
+}
+
+if (import.meta.main && process.argv[2] === 'cards') compareCards()
+else if (import.meta.main) {
   const NO_PRICES = '--without-prices', [first, second, ...words] = process.argv.slice(2).filter((word) => word !== NO_PRICES), wanted = words.join(' '), withoutPrices = process.argv.includes(NO_PRICES)
   if (!first || !second) throw new Error('Usage: npm run compare -- <address> <address>. The beginning of scripts/compare.ts says how to start the two servers')
   const servers = [new URL(first), new URL(second)] as const
