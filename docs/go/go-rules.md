@@ -1,6 +1,6 @@
 # Go rules for this project
 
-pstack has a skill for TypeScript (`typescript-best-practices`) and none for Go. I looked through every file of the copy used here. So the project brings its own, as few as possible. [Issue 01](issues.md#01-go-module-rules-and-checks) puts the text below into `AGENTS.md`, together with the checks that enforce it.
+pstack has a skill for TypeScript (`typescript-best-practices`) and none for Go. I looked through every file of the copy used here. So the project brings its own, as few as possible. [Issue 01](https://github.com/malachithorne/openptcg/issues/91) puts the text below into `AGENTS.md`, together with the checks that enforce it.
 
 Everything that a tool can check is a check and not a rule to remember (pstack: encode lessons in structure).
 
