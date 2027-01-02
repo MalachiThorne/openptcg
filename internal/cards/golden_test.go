@@ -24,7 +24,7 @@ const dataDir = "../../data"
 func fromNode(t *testing.T) map[string][]string {
 	t.Helper()
 	// Go remembers that a test passed until a file changes that the test has looked at. It cannot see what Node looks at.
-	for _, folder := range []string{"src", "scripts/golden", "corrections", "extra", "imported", "imported/ja", "mapping"} {
+	for _, folder := range []string{"src", "scripts/golden", "corrections", "extra", "imported", "imported/ja", "mapping", "rules"} {
 		if _, err := os.ReadDir("../../" + folder); err != nil {
 			t.Fatal(err)
 		}

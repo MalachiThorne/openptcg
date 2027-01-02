@@ -9,8 +9,6 @@ import type { Store } from '../../src/store.ts'
 
 function* lines(name: string, { sets, cardsByNumber, links }: Store): Iterable<string> {
   yield `catalog ${name}`
-  // Issue #101 brings the Standard marks to the Go version. Until then they are left out.
-  for (const { legalities } of [...sets, ...cardsByNumber]) delete legalities!.standard
   for (const set of sets) yield `set ${JSON.stringify(set)}`
   for (const card of cardsByNumber) yield `card ${JSON.stringify(card)}`
   for (const id of Object.keys(links).sort()) yield `link ${id} ${links[id]!.tp ?? 0} ${links[id]!.cm ?? 0} ${links[id]!.reverse === 1}`

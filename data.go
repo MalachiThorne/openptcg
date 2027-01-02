@@ -9,8 +9,8 @@ import (
 
 // Every folder is named with its ending, or hidden files and notes would get in too.
 //
-//go:embed corrections/*.json extra/*.json imported/*.json imported/ja/*.json mapping/*.json
+//go:embed corrections/*.json extra/*.json imported/*.json imported/ja/*.json mapping/*.json rules/*.json
 var files embed.FS
 
-// Files has the folders corrections, extra, imported and mapping, as they were when the program was built.
+// Files has the folders corrections, extra, imported, mapping and rules, as they were when the program was built.
 func Files() fs.FS { return files }

@@ -147,7 +147,7 @@ const FAULTS: Fault[] = [
     ['without an order, cards come by their number as text', 'digits(a.number) - digits(b.number) || 0', 'compare(a.number, b.number)'],
   ]),
   ...inFile('legality', [
-    ['a regulation mark that rotated out is still legal', "['H', 'I', 'J']", "['G', 'H', 'I', 'J']"],
+    ['a regulation mark that rotated out is still legal', "STANDARD_MARKS.includes(", "[...STANDARD_MARKS, 'G'].includes("],
     ['an older print of a legal card is not legal', ' || reprinted.has(sameCard(card))', ''],
   ]),
   ...inFile('v1', [

@@ -16,7 +16,7 @@ import (
 
 // repository has every file that has to be there, and those of the test.
 func repository(files map[string]string) fs.FS {
-	all := map[string]string{"mapping/links.json": "{}", "mapping/facts.json": "{}", "mapping/pictures.json": "{}"}
+	all := map[string]string{"mapping/links.json": "{}", "mapping/facts.json": "{}", "mapping/pictures.json": "{}", "rules/standard.json": `{"marks":["H"]}`}
 	maps.Copy(all, files)
 	repository := fstest.MapFS{}
 	for name, content := range all {
@@ -213,6 +213,10 @@ func TestABrokenFileStopsTheStart(t *testing.T) {
 		"pictures":                     {"mapping/pictures.json", "{", "mapping/pictures.json"},
 		"links":                        {"mapping/links.json", `{"a-1":5}`, `mapping/links.json: the link of card "a-1" is not an object`},
 		"links that came with cards":   {"extra/a.json", `{"sets":[],"cards":{},"links":{"a-1":{"cm":-1}}}`, `extra/a.json: card "a-1": "cm"`},
+		"marks that are missing":       {"rules/standard.json", "{}", `rules/standard.json: "marks" has to be a list of capital letters`},
+		"no mark":                      {"rules/standard.json", `{"marks":[]}`, `rules/standard.json: "marks"`},
+		"a small mark":                 {"rules/standard.json", `{"marks":["H","i"]}`, `rules/standard.json: "marks"`},
+		"two marks in one":             {"rules/standard.json", `{"marks":["HI"]}`, `rules/standard.json: "marks"`},
 		"links that are a list":        {"extra/a.json", `{"sets":[],"cards":{},"links":[]}`, `extra/a.json: "links" has to be an object`},
 		"cards without sets":           {"imported/a.json", `{"cards":{}}`, `imported/a.json: it needs a list "sets"`},
 		"sets without cards":           {"imported/a.json", `{"sets":[]}`, `imported/a.json: it needs a list "sets" and an object "cards"`},
