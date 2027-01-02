@@ -58,10 +58,13 @@ const MADE_UP = [
 ]
 if (process.argv[2] === 'made-up') {
   const values = ['', ',', '|', 'x', 'a', 'undefined', 'null', 'object', 'star', 'gte0', 'lte0', 'gt10', 'lt999', 'fire', 'water', 'ability', 'attacks', 'text', 'weaknesses', 'resistances', 'ancientTrait']
+  const lines: string[] = []
   for (const card of MADE_UP) for (const name of Object.keys(CARDS)) for (const value of values) {
     const answer = handleV1({ cardsByNumber: [card] } as unknown as Store, 'cards', undefined, new URLSearchParams([[name, value]]))
-    process.stdout.write(`${JSON.stringify([card, name, value, await answer.text()])}\n`)
+    lines.push(JSON.stringify([card, name, value, await answer.text()]))
   }
+  // Not before all of it has arrived: a slow reader would lose the rest.
+  await new Promise((done) => process.stdout.write(`${lines.join('\n')}\n`, done))
   process.exit()
 }
 
