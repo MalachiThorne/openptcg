@@ -1,7 +1,7 @@
 /** What browsers, caches and older apps rely on, tried at every address of docs/openapi.yaml. What a single answer shows is checked in rules.ts, for every answer of every test. */
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { get, json } from './client.ts'
+import { get, inFront, json } from './client.ts'
 import { exampleOf, paths } from './contract.ts'
 
 const health = await json('/health')
@@ -14,6 +14,19 @@ const PASSING = /^(date|age|connection|keep-alive|transfer-encoding|ratelimit-.+
 const lasting = (response: Response) => Object.fromEntries([...response.headers].filter(([name]) => !PASSING.test(name)))
 /** Node asks for compressed answers by itself, and then hides how long they were. */
 const PLAIN = { 'Accept-Encoding': 'identity' }
+
+test('an address and headers that are too long together are a 431 everywhere', { skip: inFront && 'the web server in front may have a limit of its own' }, async () => {
+  for (const path of ADDRESSES) assert.equal((await get(path, { headers: { 'X-Long': 'x'.repeat(20_000) } })).status, 431, path)
+})
+
+test('a slash at the end of an address makes no difference', async () => {
+  for (const path of ADDRESSES.filter((path) => path !== '/health')) {
+    const url = new URL(path, 'http://localhost'), [plain, slash] = await Promise.all([get(path), get(`${url.pathname}/${url.search}`)])
+    assert.equal(slash.status, plain.status, path)
+    assert.equal(await slash.text(), await plain.text(), path)
+  }
+  assert.equal((await get('/health/')).status, 200)
+})
 
 for (const path of ADDRESSES) {
   test(`${path} keeps the rules`, async () => {

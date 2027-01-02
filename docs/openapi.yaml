@@ -8,7 +8,7 @@ info:
     For every address:
     - HEAD answers like GET, without the body. OPTIONS answers 204, for browsers. Any other method gets a 405.
     - A mistake in the server gives a 500, and a request that takes too long to arrive a 408. Both look like the other errors.
-    - An address that is not listed here gets a 404.
+    - An address that is not listed here gets a 404. A slash at the end makes no difference.
 
     Version 1 is marked as deprecated because new apps should use version 2. It stays for the apps that still need it.
 
@@ -254,6 +254,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /v2/cards/{id}/prices:
     get:
       operationId: getCardPrices
@@ -304,6 +306,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /v2/sets:
     get:
       operationId: listSets
@@ -402,6 +406,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /v2/types:
     get:
       operationId: listTypes
@@ -434,6 +440,8 @@ paths:
           $ref: '#/components/responses/NotModified'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /v2/subtypes:
     get:
       operationId: listSubtypes
@@ -459,6 +467,8 @@ paths:
           $ref: '#/components/responses/NotModified'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /v2/supertypes:
     get:
       operationId: listSupertypes
@@ -483,6 +493,8 @@ paths:
           $ref: '#/components/responses/NotModified'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /v2/rarities:
     get:
       operationId: listRarities
@@ -508,6 +520,8 @@ paths:
           $ref: '#/components/responses/NotModified'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /ja/v2/cards:
     get:
       operationId: listJapaneseCards
@@ -646,6 +660,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /ja/v2/sets:
     get:
       operationId: listJapaneseSets
@@ -739,6 +755,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /ja/v2/types:
     get:
       operationId: listJapaneseTypes
@@ -773,6 +791,8 @@ paths:
           $ref: '#/components/responses/NoJapanese'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /ja/v2/subtypes:
     get:
       operationId: listJapaneseSubtypes
@@ -800,6 +820,8 @@ paths:
           $ref: '#/components/responses/NoJapanese'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /ja/v2/supertypes:
     get:
       operationId: listJapaneseSupertypes
@@ -826,6 +848,8 @@ paths:
           $ref: '#/components/responses/NoJapanese'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /ja/v2/rarities:
     get:
       operationId: listJapaneseRarities
@@ -853,6 +877,8 @@ paths:
           $ref: '#/components/responses/NoJapanese'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /v1/cards:
     get:
       operationId: listCardsV1
@@ -1159,6 +1185,8 @@ paths:
           $ref: '#/components/responses/NotFoundV1'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /v1/sets:
     get:
       operationId: listSetsV1
@@ -1306,6 +1334,8 @@ paths:
           $ref: '#/components/responses/NotFoundV1'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /v1/types:
     get:
       operationId: listTypesV1
@@ -1346,6 +1376,8 @@ paths:
           $ref: '#/components/responses/NotModified'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /v1/subtypes:
     get:
       operationId: listSubtypesV1
@@ -1379,6 +1411,8 @@ paths:
           $ref: '#/components/responses/NotModified'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /v1/supertypes:
     get:
       operationId: listSupertypesV1
@@ -1411,6 +1445,8 @@ paths:
           $ref: '#/components/responses/NotModified'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /prices/{shop}/{id}:
     get:
       operationId: openShop
@@ -1447,6 +1483,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /health:
     get:
       operationId: getHealth
@@ -1488,6 +1526,8 @@ paths:
                       cardmarket:
                         updatedAt: 2027/01/01
                         stale: false
+        '431':
+          $ref: '#/components/responses/TooLong'
 components:
   parameters:
     CardId:

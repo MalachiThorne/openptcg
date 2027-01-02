@@ -15,11 +15,21 @@ function run(command: string, args: string[], options: SpawnSyncOptions = { stdi
 const quiet: SpawnSyncOptions = { stdio: ['ignore', 'pipe', 'inherit'] }
 const node = (...args: string[]) => run(process.execPath, args)
 
+/** Docker takes a second or two to say where a container that it has just started can be reached. */
+async function portOf(container: string): Promise<string> {
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const port = String(spawnSync('docker', ['port', container, '3000'], { encoding: 'utf8' }).stdout ?? '').split('\n')[0]!.trim()
+    if (port) return port
+    await new Promise((resolve) => setTimeout(resolve, 250))
+  }
+  throw new Error('Docker did not say within 10 seconds where the container can be reached. It may have stopped, see below')
+}
+
 run('docker', ['build', '-t', IMAGE, '--build-arg', 'VERSION=check', '.'])
 try {
   // Any free port, because 3000 may be taken by a server of yours.
   run('docker', ['run', '-d', '-p', '127.0.0.1::3000', '-e', 'PRICES=off', '-v', '/app/prices', '--name', name, IMAGE], quiet)
-  const address = `http://${run('docker', ['port', name, '3000'], quiet).split('\n')[0]}`
+  const address = `http://${await portOf(name)}`
   node('scripts/smoke.ts', address, 'check')
   node('scripts/e2e.ts', address)
   const python = ['python3', 'python'].find((command) => spawnSync(command, ['-c', 'import pokemontcgsdk']).status === 0)
@@ -36,4 +46,5 @@ try {
   throw error
 } finally {
   spawnSync('docker', ['rm', '-f', '-v', name], { stdio: 'ignore' })
+  spawnSync('docker', ['rmi', IMAGE], { stdio: 'ignore' })
 }

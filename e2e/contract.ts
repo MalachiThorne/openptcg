@@ -71,8 +71,8 @@ function validatorOf(key: string, schema: Schema, select: boolean): ValidateFunc
 }
 
 const patterns = Object.keys(api.paths).map((path) => ({ path, pattern: new RegExp(`^${path.replace(/\{\w+\}/g, '([^/]+)')}$`) }))
-/** The described address a path belongs to, such as /v2/cards/{id}. */
-export const describedAs = (pathname: string) => patterns.find(({ pattern }) => pattern.test(pathname))?.path
+/** The described address a path belongs to, such as /v2/cards/{id}. A slash at the end makes no difference. */
+export const describedAs = (pathname: string) => patterns.find(({ pattern }) => pattern.test(pathname.replace(/\/+$/, '')))?.path
 
 /** Every described address. */
 export const paths = Object.keys(api.paths)
