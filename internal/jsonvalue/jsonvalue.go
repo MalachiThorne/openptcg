@@ -131,7 +131,8 @@ func (v Value) With(key string, to Value) Value {
 	if o, ok := v.v.(*object); ok {
 		members = o.members
 	}
-	return Object(append(slices.Clip(members), Member{key, to})...)
+	// arrange leaves no room behind the members, so append makes a copy.
+	return Object(append(members, Member{key, to})...)
 }
 
 // Append writes the value behind b. A missing value writes nothing.

@@ -3,7 +3,6 @@ package jsonvalue
 import (
 	"bytes"
 	"encoding/json"
-	"errors"
 	"math"
 	"os"
 	"os/exec"
@@ -16,15 +15,18 @@ import (
 // fromNode asks scripts/golden/json.ts what JavaScript writes, one piece on each line.
 func fromNode(t testing.TB, what string) []string {
 	t.Helper()
-	t.Chdir("../..")
 	// Go remembers that a test passed until a file changes that the test has looked at. It cannot see what Node looks at.
-	for _, folder := range []string{"src", "scripts/golden", "data", "corrections", "extra", "imported", "imported/ja", "mapping"} {
-		if _, err := os.ReadDir(folder); err != nil && !errors.Is(err, os.ErrNotExist) {
+	for _, folder := range []string{"src", "scripts/golden", "corrections", "extra", "imported", "imported/ja", "mapping"} {
+		if _, err := os.ReadDir("../../" + folder); err != nil {
 			t.Fatal(err)
 		}
 	}
+	if _, err := os.Stat("../../data/base.json"); err != nil {
+		t.Fatalf("no card data yet, run \"npm run data\" first: %v", err)
+	}
 	var out, problems bytes.Buffer
 	node := exec.Command("node", "scripts/golden/json.ts", what)
+	node.Dir = "../.."
 	node.Stdout, node.Stderr = &out, &problems
 	if err := node.Run(); err != nil {
 		t.Fatalf("Node 24 has to say what is right: %v\n%s", err, problems.String())
@@ -33,6 +35,7 @@ func fromNode(t testing.TB, what string) []string {
 }
 
 func TestCardsAsNodeWritesThem(t *testing.T) {
+	t.Parallel()
 	cards := fromNode(t, "cards")
 	if len(cards) < 33_210 {
 		t.Errorf("only %d cards", len(cards))
@@ -53,6 +56,7 @@ func TestCardsAsNodeWritesThem(t *testing.T) {
 }
 
 func TestCharactersAsNodeWritesThem(t *testing.T) {
+	t.Parallel()
 	lines, at, different := fromNode(t, "characters"), 0, 0
 	for c := range rune(0x10000) {
 		if c >= 0xD800 && c <= 0xDFFF {
@@ -72,6 +76,7 @@ func TestCharactersAsNodeWritesThem(t *testing.T) {
 }
 
 func TestNumbersAsNodeWritesThem(t *testing.T) {
+	t.Parallel()
 	lines, different := fromNode(t, "numbers"), 0
 	if len(lines) != 299_922 {
 		t.Errorf("%d numbers, want 299,922", len(lines))
@@ -93,6 +98,7 @@ func TestNumbersAsNodeWritesThem(t *testing.T) {
 }
 
 func TestOddJSONAsNodeReadsIt(t *testing.T) {
+	t.Parallel()
 	lines := fromNode(t, "odd")
 	for i := 0; i+1 < len(lines); i += 2 {
 		check(t, parse(t, lines[i]), lines[i+1])

@@ -84,8 +84,9 @@ func TestNobodyCanChangeAValue(t *testing.T) {
 	check(t, l, `["a","b"]`)
 	check(t, o, `{"a":1,"b":2}`)
 
-	check(t, o.With("c", Text("new")), `{"a":1,"b":2,"c":"new"}`)
-	check(t, o.With("d", Text("other")), `{"a":1,"b":2,"d":"other"}`)
+	first, second := o.With("c", Text("new")), o.With("d", Text("other"))
+	check(t, first, `{"a":1,"b":2,"c":"new"}`)
+	check(t, second, `{"a":1,"b":2,"d":"other"}`)
 	check(t, o.With("a", l), `{"a":["a","b"],"b":2}`)
 	check(t, o.With("a", Value{}), `{"b":2}`)
 	check(t, Value{}.With("a", Null()), `{"a":null}`)
