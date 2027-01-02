@@ -24,9 +24,11 @@ if (what === 'pages') {
   const [every, place] = [Number(process.argv[3] ?? 1), Number(process.argv[4] ?? 0)]
   const app = createApp(() => english, undefined, japanese), asked = new Map<string, RegExpExecArray>()
   const get = (path: string) => app(new Request(`http://localhost${path}`))
-  for (const { kind, method, path } of await allQuestions(async (path) => (await get(path)).json())) {
+  for (const question of await allQuestions(async (path) => (await get(path)).json())) {
     // What only sorts is left out, because "fields" has all of it.
-    if (kind !== 'usual' || method !== 'GET' || !URL.canParse(path, 'http://localhost') || !/[?&](orderBy|page|pageSize|select)=/.test(path) || /\?orderBy=[^&]+&select=id&pageSize=\d+&page=\d+$/.test(path)) continue
+    if (question.kind !== 'usual' || question.method !== 'GET') continue
+    const { path } = question
+    if (!URL.canParse(path, 'http://localhost') || !/[?&](orderBy|page|pageSize|select)=/.test(path) || /\?orderBy=[^&]+&select=id&pageSize=\d+&page=\d+$/.test(path)) continue
     const parts = /^((?:\/ja)?\/v2\/(?:cards|sets))(?:\/([^/]+))?$/.exec(new URL(path, 'http://localhost').pathname)
     if (parts) asked.set(path, parts)
   }

@@ -29,7 +29,7 @@ func Sort(items cards.List, found []int, orderBy string) ([]int, error) {
 		by[i] = sortKeysOf(items, found, strings.Split(path, "."))
 		by[i].down = down
 	}
-	// What is sorted are places in found, because the ranks stand at the same places.
+	// What is sorted are places in found, because the keys stand at the same places.
 	order := make([]int, len(found))
 	for i := range order {
 		order[i] = i
