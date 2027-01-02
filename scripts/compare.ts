@@ -5,6 +5,7 @@
  * Start both servers on this computer with the same settings, the same VERSION and a PRICES_DIR of their own, which `node scripts/compare-prices.ts <folder> <folder>` fills with the same prices for both, and also with:
  *        PUBLIC_URL=https://cards.example HISTORY=on PRICES=off RATE_LIMIT=0 MAX_VISITOR_MS=0 MAX_SEARCH_MS=10000
  *        TZ=Etc/GMT+12 before 11:00 UTC, and TZ=Etc/GMT-14 after that, also for this program. There it is another day than in UTC now, and only then does a server show that it counts days in its own time zone.
+ *        Git Bash on Windows keeps TZ for itself, so set it in PowerShell there: $env:TZ='Etc/GMT+12'
  *        Go ignores TZ on Windows, so there this cannot be seen of a Go server. Its own test with a fixed clock has to hold it: issue #116.
  * As long as one of them cannot do prices yet: start both without the two files and with HISTORY=off, and add --without-prices. The result then says what was left out.
  * The first server says what there is to ask for, and scripts/compare-questions.ts makes the questions. They are the same each time. All differences go into compare.log.
@@ -245,7 +246,7 @@ if (import.meta.main) {
   if (!first || !second) throw new Error('Usage: npm run compare -- <address> <address>. The beginning of scripts/compare.ts says how to start the two servers')
   const servers = [new URL(first), new URL(second)] as const
   // A part of the questions is for finding one difference, and says nothing about the rest anyway.
-  if (!wanted && !withoutPrices && sameDayAsUtc()) throw new Error(`Here it is the same day as in UTC, so a server that counts days in its own time zone would not be noticed. Start both servers and this program with TZ=${zoneWithAnotherDay()}`)
+  if (!wanted && !withoutPrices && sameDayAsUtc()) throw new Error(`Here it is the same day as in UTC, so a server that counts days in its own time zone would not be noticed. Start both servers and this program with TZ=${zoneWithAnotherDay()}${process.platform === 'win32' ? ', from PowerShell, because Git Bash does not pass it on' : ''}`)
   await checkSettings(servers, withoutPrices)
   const started = performance.now(), seconds = () => Math.round((performance.now() - started) / 1000)
   const questions = (await allQuestions(readFrom(servers[0]))).filter(({ name }) => name.includes(wanted))
