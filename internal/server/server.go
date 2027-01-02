@@ -7,6 +7,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"log/slog"
 	"maps"
 	"net"
@@ -103,8 +104,36 @@ func (s *Server) Serve(ctx context.Context, l net.Listener) error {
 	return nil
 }
 
+// Nobody needs to send content to an API that can only be read. Who does has this much time for it, and may send this much. Then the connection ends with the answer.
+const (
+	contentTime = 500 * time.Millisecond
+	mostContent = 256 << 10
+)
+
+// skipContent reads past what came with a request, and says whether all of it arrived, so that the next question on the connection can be read.
+// net/http would do it before it sends the answer, but without a time limit: whoever announces content and sends none would hold the connection and a finished answer forever.
+func (s *Server) skipContent(w http.ResponseWriter, r *http.Request) bool {
+	if r.ContentLength == 0 {
+		return true
+	}
+	line := http.NewResponseController(w)
+	if err := line.SetReadDeadline(time.Now().Add(contentTime)); err != nil {
+		s.parts.Log.Debug("no time limit for the content of a request", "error", err)
+		return false
+	}
+	// After an error the limit stays, because net/http tries to read the rest once more.
+	if _, err := io.CopyN(io.Discard, r.Body, mostContent); !errors.Is(err, io.EOF) {
+		return false
+	}
+	return line.SetReadDeadline(time.Time{}) == nil
+}
+
 // ServeHTTP is called by net/http for each request, each in a goroutine of its own.
 func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	// Before the answer is made, so that nobody makes us keep one while we wait.
+	if !s.skipContent(w, r) {
+		w.Header().Set("Connection", "close")
+	}
 	a := s.finished(r)
 	maps.Copy(w.Header(), a.Header)
 	if a.Status != http.StatusNoContent && a.Status != http.StatusNotModified {

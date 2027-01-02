@@ -221,7 +221,7 @@ A phase is over when its check passes on `main`. The next one does not start bef
 | Phase | Playbook | The check |
 |---|---|---|
 | 1 | feature | `npm run judge -- "node src/server.ts"` passes with the recorded answers. `npm run compare` finds nothing between two equal servers, and `npm run compare-mistakes` finds every mistake that is put in |
-| 2 | refactoring | The fingerprint of all 306 sets and 33,210 cards is the same from both versions. Memory below 150 MB |
+| 2 | refactoring | The fingerprint of all 306 sets and 33,210 cards is the same from both versions. Memory below 150 MB. **That is the cards and word lists in use** (76 to 79 MB), not the process: it has 169 MB after the start and 154 MB after three quiet minutes. The rest is free room between the objects, leftovers from loading, and the program itself |
 | 3 | refactoring | `npm run e2e` and `npm run compare` with `--without-prices`: no difference in 100,000 questions. **Then measure, and decide whether to go on** |
 | 4 | refactoring, and feature for the work slots | `test/server`, `limits` and `reliability` with `SERVER_COMMAND`, and `npm run endurance`, on Linux |
 | 5 | refactoring | `npm run judge -- "./openptcg"` passes completely. Each version starts with the files of the other |
