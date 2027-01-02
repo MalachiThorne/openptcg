@@ -8,7 +8,8 @@ Types and signatures, settled before the first line of product code. They compil
 
 | Package | Uses |
 |---|---|
-| `config`, `jsonvalue`, `text`, `limit`, `history`, `metrics`, `answers`, `carddata` | none of ours |
+| `config` | `text` |
+| `jsonvalue`, `text`, `limit`, `history`, `metrics`, `answers`, `carddata` | none of ours |
 | `cards` | `config`, `jsonvalue`, `text` |
 | `prices` | `cards`, `jsonvalue`, and `text` for dates |
 | `search` | `cards`, `jsonvalue`, `text` |
