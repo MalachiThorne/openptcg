@@ -54,7 +54,7 @@ test('a page that makes no sense is taken as the first, and a size as the usual 
     assert.deepEqual([ids, size], [first.ids, 100], query)
   }
   assert.equal((await list('/v1/cards?pageSize=-5')).size, 1)
-  assert.equal((await list('/v1/cards?pageSize=1.5')).size, 1, 'no half cards')
+  for (const size of ['1.5', '0.5']) assert.equal((await list(`/v1/cards?pageSize=${size}`)).size, 1, `no half cards: ${size}`)
 })
 
 test('an unknown filter finds nothing, and an empty one is ignored', async () => {
