@@ -1,7 +1,8 @@
 /** The server and the two shops: downloads that work, fail or make no sense, and the files that keep the prices. */
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { DatabaseSync } from 'node:sqlite'
 import { test } from 'node:test'
 import { CARD, insideNode, old, saved, start, today } from './server.ts'
 
@@ -93,3 +94,15 @@ test('a first download without any price is not saved', async (t) => {
   assert.deepEqual([card.tcgplayer, card.cardmarket], [undefined, undefined])
 })
 
+
+test('a history that cannot be saved does not stop new prices, and is no reason to ask the shops again early', { skip: insideNode }, async (t) => {
+  const server = await start(t, { FAKE_SHOPS: 'good', FAKE_CLOSED: 'on', FAKE_HOURS: 'on', HISTORY: 'on' }, saved)
+  const file = new DatabaseSync(join(server.dir, 'history.db'))
+  file.exec('DROP TABLE price')
+  file.close()
+  await writeFile(join(server.dir, 'open'), '')
+  await server.until(/Price history was not saved/)
+  await server.until(/Waited 6 h/)
+  assert.doesNotMatch(server.log(), /Price refresh failed|Waited 1 h/)
+  assert.equal((await server.card()).tcgplayer.updatedAt, today)
+})

@@ -261,10 +261,11 @@ function afterLastVisitor(then: () => void, giveUp = Date.now() + 2000): void {
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.on(signal, () => {
     stopping = true
-    const saved = days?.save()
+    // Once more at the end, but not everybody gives a program that much time.
+    void days?.save()
     afterLastVisitor(() => {
       // Only stops listening. The server's own close() would also cut off answers that are on a slow line.
-      NetServer.prototype.close.call(server, async () => { await saved; process.exit(0) })
+      NetServer.prototype.close.call(server, async () => { await days?.save(); process.exit(0) })
       closeFinished()
       // Node waits for these too. A moment later, because a request may already be on its way.
       setTimeout(() => afterNextLook(() => { for (const [socket, { used }] of open) if (!used) socket.destroy() }), 500).unref()

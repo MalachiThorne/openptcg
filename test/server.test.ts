@@ -6,6 +6,11 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { CARD, insideNode, saved, start, today } from './server.ts'
 
+test('/health says which version runs', async (t) => {
+  const server = await start(t, { PRICES: 'off', VERSION: '0123456789ab' })
+  assert.equal(((await (await server.get('/health')).json()) as any).version, '0123456789ab')
+})
+
 test('Japanese cards are served unless they are turned off', async (t) => {
   const [on, off] = await Promise.all([start(t, { PRICES: 'off' }), start(t, { PRICES: 'off', JAPANESE: 'off' })])
   const health = async (server: typeof on) => (await (await server.get('/health')).json() as any).japanese

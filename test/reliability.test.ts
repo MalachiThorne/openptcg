@@ -49,11 +49,11 @@ test('a server killed while it saves prices starts again with the ones before', 
   assert.deepEqual((await second.card()).tcgplayer.prices.holofoil, old)
 })
 
-/** An answer read with a plain connection. `began` hears when its first part is here. */
-function read(port: number, path: string, began = () => {}): Promise<{ got: number; whole: number }> {
+/** An answer read with a plain connection. `began` hears when its first part is here. With `stay` the visitor leaves it to the server to close the connection. */
+function read(port: number, path: string, began = () => {}, stay = false): Promise<{ got: number; whole: number }> {
   return new Promise((resolve) => {
     let size = 0, head = '', whole = Infinity
-    const socket = connect(port, '127.0.0.1', () => socket.write(`GET ${path} HTTP/1.1\r\nHost: a\r\nAccept-Encoding: gzip\r\nConnection: close\r\n\r\n`))
+    const socket = connect(port, '127.0.0.1', () => socket.write(`GET ${path} HTTP/1.1\r\nHost: a\r\nAccept-Encoding: gzip\r\n${stay ? '' : 'Connection: close\r\n'}\r\n`))
     socket.once('data', began).on('data', (chunk) => {
       size += chunk.length
       if (whole === Infinity) {
@@ -69,7 +69,7 @@ function read(port: number, path: string, began = () => {}): Promise<{ got: numb
 const CUT_OFF = 4900
 
 test('a polite stop finishes every answer that was begun, and then ends', { skip: cannotStop }, async (t) => {
-  const server = await start(t, { PRICES: 'off', RATE_LIMIT: '0' })
+  const server = await start(t, { PRICES: 'off', RATE_LIMIT: '0', METRICS_PORT: '0' })
   // Connections that are open and ask nothing must not hold it up.
   const idle = connect(server.port, '127.0.0.1').on('error', () => {})
   // Nor may people who ask again as soon as they have an answer.
@@ -81,7 +81,7 @@ test('a polite stop finishes every answer that was begun, and then ends', { skip
   })
   // Compressing takes a while, so when the first answer is here, most of the others are still to be finished.
   let begun: ReturnType<typeof read>[] = []
-  await new Promise<void>((first) => { begun = Array.from({ length: 30 }, (_, i) => read(server.port, `/v1/cards?pageSize=1000&page=${i % 20 + 1}&supertype=${i < 20 ? '' : 'energy'}`, first)) })
+  await new Promise<void>((first) => { begun = Array.from({ length: 30 }, (_, i) => read(server.port, `/v1/cards?pageSize=1000&page=${i % 20 + 1}&supertype=${i < 20 ? '' : 'energy'}`, first, i % 3 === 0)) })
   server.stop()
   const started = performance.now(), answers = await Promise.all(begun)
   for (const [i, { got, whole }] of answers.entries()) assert.equal(got, whole, `answer ${i}`)
@@ -89,6 +89,24 @@ test('a polite stop finishes every answer that was begun, and then ends', { skip
   assert.ok(performance.now() - started < CUT_OFF, 'it did not have to be cut off')
   idle.destroy()
   for (const socket of keen) socket.destroy()
+  const [day] = await readdir(join(server.dir, 'usage'))
+  assert.ok(JSON.parse(await readFile(join(server.dir, 'usage', day!), 'utf8')).requests.v1[200] >= 30, "the day's numbers are saved")
+})
+
+test('a stop still answers somebody who has just connected, and tells them to come back on a new connection', { skip: cannotStop }, async (t) => {
+  const server = await start(t, { PRICES: 'off' })
+  const socket = connect(server.port, '127.0.0.1').on('error', () => {})
+  await new Promise((resolve) => socket.once('connect', resolve))
+  const closed = new Promise((resolve) => socket.once('close', resolve))
+  await server.get('/health')
+  server.stop()
+  // On its way while the server is already stopping.
+  await sleep(200)
+  let answer = ''
+  socket.on('data', (chunk) => { answer += chunk }).write('GET /v2/types HTTP/1.1\r\nHost: a\r\n\r\n')
+  await closed
+  assert.match(answer, /^HTTP\/1\.1 200 [^]*\r\nConnection: close\r\n/i)
+  assert.match(answer, /"Fire"/)
 })
 
 /** How many answers are in what a visitor received, and how many bytes the last one lacks. */

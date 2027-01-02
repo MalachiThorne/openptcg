@@ -69,6 +69,15 @@ test('prices use the original shape and link to the shop', async () => {
   assert.equal((await get('/prices/tcgplayer/a-10')).status, 404)
   assert.deepEqual(await ids('tcgplayer.prices.holofoil.market:[2 TO 3]'), ['a-2'])
 })
+test("each of Cardmarket's numbers ends up under its own name", () => {
+  const row = { idProduct: 2, avg: 1, low: 2, trend: 3, avg1: 4, avg7: 5, avg30: 6, 'avg-holo': 7, 'low-holo': 8, 'trend-holo': 9, 'avg1-holo': 10, 'avg7-holo': 11, 'avg30-holo': 12 }
+  const priced = buildStore([base], { 'a-2': { cm: 2, reverse: 1 } })
+  applyPrices(priced, { cardmarket: { updatedAt: '2027/03/02', products: { 2: row } } }, '')
+  assert.deepEqual(priced.cardById.get('a-2')!.cardmarket!.prices, {
+    averageSellPrice: 1, lowPrice: 2, trendPrice: 3, germanProLow: 0, suggestedPrice: 0, reverseHoloSell: 7, reverseHoloLow: 8, reverseHoloTrend: 9, lowPriceExPlus: 2,
+    avg1: 4, avg7: 5, avg30: 6, reverseHoloAvg1: 10, reverseHoloAvg7: 11, reverseHoloAvg30: 12,
+  })
+})
 test('a price goes away when the shop no longer has the product', () => {
   const changing = buildStore([base], { 'a-2': { tp: 1, cm: 2 } }), price = { low: 1, mid: 1, high: 1, market: 1, directLow: null }, updatedAt = '2027/03/02'
   applyPrices(changing, { tcgplayer: { updatedAt, products: { 1: { normal: price } } }, cardmarket: { updatedAt, products: { 2: { idProduct: 2, avg: 1 } } } }, '')

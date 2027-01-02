@@ -74,7 +74,7 @@ To be judged, a server has to
 - start with its own files in `PRICES_DIR`, and read a `prices.json` that is there;
 - print these lines, which the tests wait for: `on port 1234`, `Metrics on port 1234`, `Prices updated`, `TCGplayer price refresh failed`, `Cardmarket price refresh failed`, `Price history is off … history.db`.
 
-Seven tests look inside our Node server, to speed up its clock or break its disk, and are left out: a full disk, a read-only disk (a real read-only folder is still tried on Linux and a Mac), a stop in the middle of saving, a shop that never answers, looking again every 6 hours, unread answers that count after the minute, and a 500 for a mistake of our own. The new server needs its own tests for these.
+Eight tests look inside our Node server, to speed up its clock or break its files, and are left out: a history that cannot be saved, a full disk, a read-only disk (a real read-only folder is still tried on Linux and a Mac), a stop in the middle of saving, a shop that never answers, looking again every 6 hours, unread answers that count after the minute, and a 500 for a mistake of our own. The new server needs its own tests for these.
 
 One thing to know about Go: its web server refuses an address with a broken `%`, such as `/v2/cards/%`, before any of our code sees it, with a plain text answer that web pages cannot read. Ours answers with the usual 400, and the tests ask for that.
 
