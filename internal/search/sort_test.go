@@ -11,12 +11,12 @@ import (
 	"maps"
 	"os"
 	"slices"
-	"strings"
 	"testing"
 
 	"github.com/malachithorne/openptcg"
 	"github.com/malachithorne/openptcg/internal/cards"
 	"github.com/malachithorne/openptcg/internal/jsonvalue"
+	"github.com/malachithorne/openptcg/internal/text"
 )
 
 // priced has numbers as prices have them, which are not in the repository. scripts/golden/sorts.ts makes the same.
@@ -132,7 +132,8 @@ func answer(p place, id *string, params map[string]string) (string, error) {
 		return "", err
 	}
 	found := everyPlace(p.items)
-	if q := strings.TrimSpace(params["q"]); q != "" && q != "*" && q != "*:*" {
+	// Not strings.TrimSpace, which trims U+0085 and not U+FEFF.
+	if q := text.TrimSpace(params["q"]); q != "" && q != "*" && q != "*:*" {
 		read, err := Parse(q)
 		if err != nil {
 			return "", err
