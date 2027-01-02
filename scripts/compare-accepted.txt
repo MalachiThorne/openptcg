@@ -1,7 +1,7 @@
 # Differences between the TypeScript server, which comes first, and the Go server that are meant to be. Every other one fails `npm run compare`.
 # A line that is never needed fails it too, unless none of them is: then both servers are of the same kind.
 # One per line: the part of the answer | the question as `npm run compare` shows it | the value of the first server | the value of the second BECAUSE the reason.
-# The part is "status", "content", "the connection afterwards" or the name of a header. * stands for anything in a question or a part of a value, but never for a whole value, and not in the values of "content". "(not there)" is a missing header, "(empty)" an empty content. Example:
+# The part is "status", "content", "the connection afterwards" or the name of a header. * stands for anything in a question or a part of a value, but never for a whole value, and not in the values of "content". "\*" is a star itself, "(not there)" is a missing header, "(empty)" an empty content. Example:
 # status | raw request "HTTP/1.0" | HTTP/1.1 200 OK | HTTP/1.0 200 OK BECAUSE Go answers in the version of the question, and every app reads both
 vary | GET *é* | (not there) | Accept-Encoding BECAUSE Node refuses letters without escaping before our code runs, and nothing keeps a 400
 vary | GET *Ã* | (not there) | Accept-Encoding BECAUSE Node refuses letters without escaping before our code runs, and nothing keeps a 400
@@ -11,3 +11,37 @@ vary | raw request "an unknown method" | (not there) | Accept-Encoding BECAUSE N
 vary | raw request "a method in small letters" | (not there) | Accept-Encoding BECAUSE Node refuses invented methods before our code runs, and nothing keeps a 400
 status | raw request "HTTP/1.0" | HTTP/1.1 200 OK | HTTP/1.0 200 OK BECAUSE Go answers in the version of the question, and every program that asks in 1.0 reads it
 status | raw request "HTTP/1.0 that wants to stay" | HTTP/1.1 200 OK | HTTP/1.0 200 OK BECAUSE Go answers in the version of the question, and every program that asks in 1.0 reads it
+transfer-encoding | raw request "no Host" | chunked | (not there) BECAUSE today this 400 is empty, and in our own form a web page can read it
+access-control-allow-origin | raw request "no Host" | (not there) | \* BECAUSE today this 400 is empty, and in our own form a web page can read it
+cache-control | raw request "no Host" | (not there) | no-store BECAUSE today this 400 is empty, and in our own form a web page can read it
+content-length | raw request "no Host" | (not there) | 124 BECAUSE today this 400 is empty, and in our own form a web page can read it
+content-type | raw request "no Host" | (not there) | application/json; charset=utf-8 BECAUSE today this 400 is empty, and in our own form a web page can read it
+x-content-type-options | raw request "no Host" | (not there) | nosniff BECAUSE today this 400 is empty, and in our own form a web page can read it
+content | raw request "no Host" | (empty) | {"error":{"message":"Bad Request. Your request is either malformed, or is missing one or more required fields.","code":400}} BECAUSE today this 400 is empty, and in our own form a web page can read it
+status | raw request "CONNECT to an address of ours" | (not there) | HTTP/1.1 405 Method Not Allowed BECAUSE today the connection ends without a word, and a 405 says what is wrong
+access-control-allow-origin | raw request "CONNECT to an address of ours" | (not there) | \* BECAUSE today the connection ends without a word, and a 405 says what is wrong
+cache-control | raw request "CONNECT to an address of ours" | (not there) | no-store BECAUSE today the connection ends without a word, and a 405 says what is wrong
+content-length | raw request "CONNECT to an address of ours" | (not there) | 54 BECAUSE today the connection ends without a word, and a 405 says what is wrong
+content-type | raw request "CONNECT to an address of ours" | (not there) | application/json; charset=utf-8 BECAUSE today the connection ends without a word, and a 405 says what is wrong
+x-content-type-options | raw request "CONNECT to an address of ours" | (not there) | nosniff BECAUSE today the connection ends without a word, and a 405 says what is wrong
+vary | raw request "CONNECT to an address of ours" | (not there) | Accept-Encoding BECAUSE today the connection ends without a word, and a 405 says what is wrong
+content | raw request "CONNECT to an address of ours" | (empty) | {"error":{"message":"Method not allowed.","code":405}} BECAUSE today the connection ends without a word, and a 405 says what is wrong
+status | raw request "HTTP/2.0" | HTTP/1.1 404 Not Found | HTTP/1.1 400 Bad Request BECAUSE nobody writes HTTP/2 like this, and Caddy in front does not pass it on today either
+vary | raw request "HTTP/2.0" | Accept-Encoding | (not there) BECAUSE nobody writes HTTP/2 like this, and Caddy in front does not pass it on today either
+content-length | raw request "HTTP/2.0" | 72 | 124 BECAUSE nobody writes HTTP/2 like this, and Caddy in front does not pass it on today either
+content | raw request "HTTP/2.0" | {"error":{"message":"The requested resource was not found.","code":404}} | {"error":{"message":"Bad Request. Your request is either malformed, or is missing one or more required fields.","code":400}} BECAUSE nobody writes HTTP/2 like this, and Caddy in front does not pass it on today either
+status | raw request "HTTP/0.9" | HTTP/1.1 404 Not Found | HTTP/1.1 400 Bad Request BECAUSE no program asks in it any more, and Caddy in front does not pass it on today either
+vary | raw request "HTTP/0.9" | Accept-Encoding | (not there) BECAUSE no program asks in it any more, and Caddy in front does not pass it on today either
+content-length | raw request "HTTP/0.9" | 72 | 124 BECAUSE no program asks in it any more, and Caddy in front does not pass it on today either
+content | raw request "HTTP/0.9" | {"error":{"message":"The requested resource was not found.","code":404}} | {"error":{"message":"Bad Request. Your request is either malformed, or is missing one or more required fields.","code":400}} BECAUSE no program asks in it any more, and Caddy in front does not pass it on today either
+status | raw request "two Hosts" | HTTP/1.1 404 Not Found | HTTP/1.1 400 Bad Request BECAUSE the standard (RFC 9112, 3.2) asks for a 400, and Caddy in front does not pass it on today either
+vary | raw request "two Hosts" | Accept-Encoding | (not there) BECAUSE the standard (RFC 9112, 3.2) asks for a 400, and Caddy in front does not pass it on today either
+content-length | raw request "two Hosts" | 72 | 124 BECAUSE the standard (RFC 9112, 3.2) asks for a 400, and Caddy in front does not pass it on today either
+content | raw request "two Hosts" | {"error":{"message":"The requested resource was not found.","code":404}} | {"error":{"message":"Bad Request. Your request is either malformed, or is missing one or more required fields.","code":400}} BECAUSE the standard (RFC 9112, 3.2) asks for a 400, and Caddy in front does not pass it on today either
+status | raw request "a strange Host" | HTTP/1.1 404 Not Found | HTTP/1.1 400 Bad Request BECAUSE the standard (RFC 9112, 3.2) asks for a 400, and Caddy in front does not pass it on today either
+vary | raw request "a strange Host" | Accept-Encoding | (not there) BECAUSE the standard (RFC 9112, 3.2) asks for a 400, and Caddy in front does not pass it on today either
+content-length | raw request "a strange Host" | 72 | 124 BECAUSE the standard (RFC 9112, 3.2) asks for a 400, and Caddy in front does not pass it on today either
+content | raw request "a strange Host" | {"error":{"message":"The requested resource was not found.","code":404}} | {"error":{"message":"Bad Request. Your request is either malformed, or is missing one or more required fields.","code":400}} BECAUSE the standard (RFC 9112, 3.2) asks for a 400, and Caddy in front does not pass it on today either
+vary | raw request "a full address that is broken" | Accept-Encoding | (not there) BECAUSE Go refuses it before our code runs, and nothing keeps a 400
+transfer-encoding | raw request "expects something unknown" | chunked | (not there) BECAUSE both answer 417 without content, and only say differently that there is none
+content-length | raw request "expects something unknown" | (not there) | 0 BECAUSE both answer 417 without content, and only say differently that there is none

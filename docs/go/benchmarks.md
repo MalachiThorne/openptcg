@@ -46,6 +46,19 @@ Go spends about a quarter of the usual mix on tidying up memory. So a limit buys
 
 **What this does not say:** how long a visitor waits, what happens in a rush, on two cores, or on the slower ARM cores of the real machine. That is [issue 31](https://github.com/malachithorne/openptcg/issues/121), with the finished parts.
 
+## The layer around each connection
+
+What [`conn.go`](../../internal/server/conn.go) costs. An ordinary card as a browser asks for it, packed with gzip, without prices. Limit of [issue 108](https://github.com/malachithorne/openptcg/issues/108): 2% more work.
+
+| January 2, 2027, 12 starts with 30 turns of 3,000 requests each | Without | With | More work |
+|---|---|---|---|
+| Work for one card, mean | 77.4 µs | 78.1 µs | **0.9%** (single starts: -0.7 to 2.1%) |
+| Control: the program without it against itself | 77.0 µs | 77.5 µs | 0.6% (-1.5 to 3.6%) |
+
+So it costs about 0.7 µs, within the limit, and hardly more than the method can see. A single start proves nothing: in a shorter run before, one of four showed 3.7%. `BenchmarkLayer` has no network and a made-up answer, which makes the same cost look like 3%. Same PC and system as above, both programs on core 0 and asked in turn.
+
+Again: build the server once as it is, and once with `web.Serve(l)` instead of `web.Serve(listener{l})`. Then, in Linux: `taskset -c 2-15 node experiments/bench/pair.mjs <folder> <without> <with> 12 30`. The folder needs `data/base.json`.
+
 ## The first numbers, for TypeScript
 
 **Everything from here on is preliminary.** Other programs were busy on the same PC. The numbers show the order of size, not the truth to the percent. Do not compare them with those above: the questions, the settings and the day were others.
@@ -202,7 +215,7 @@ The settings are the same for both. Each is there because Go cannot do a part ye
 | `ANSWER_MEMORY_MB=0`, and each address is used once | Go keeps no answers, and makes one for each who asks. TypeScript makes one for all who ask at the same moment |
 | `MAX_SEARCH_MS=10000` | A search that waits for the core must not become a quick 400 |
 
-Everything else is as usual: both languages, gzip, ETags. Run `npm run compare -- <TypeScript> <Go> --without-prices` first: only `/prices` and what belongs to [#108](https://github.com/malachithorne/openptcg/issues/108) may differ. The last line of the output says whether all answers were right and the content the same on both sides. If not, the script fails.
+Everything else is as usual: both languages, gzip, ETags. Run `npm run compare -- <TypeScript> <Go> --without-prices` first: only `/prices` may differ. The last line of the output says whether all answers were right and the content the same on both sides. If not, the script fails.
 
 **What it does not show:** the work that limits, prices, kept answers and metrics will cost in Go, the slower ARM cores of the real machine, and more than one core. Go's memory is without the 64 MB for kept answers and without the limit of decision 11.
 

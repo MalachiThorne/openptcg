@@ -55,6 +55,8 @@ The parts of a `cards.Catalog` come from functions and not from fields, for the 
 
 `server` takes what makes the answers as the small interface `Answerer`, so that its tests can bring an answer that panics or takes long. It gives each search its time, `Parts.MaxSearch`, and a context that does not end when the visitor leaves.
 
+Between the network and `net/http` stands a layer of `server`, `conn.go`. It looks at the head of each request first, and refuses whatever two programs could read differently. It hides a lone `%` in an address, which `net/http` would refuse, and the handler gets the address back with `seenAddress`. It replaces the plain texts that `net/http` writes by itself. And it has the one way of ending a connection, `conn.end`, which lets the last answer arrive. All of this rests on the form of those texts, so `conn_test.go` fails when a newer Go writes one at another place.
+
 ## Two designs, and the choice
 
 **Design 1: carry today's over.** One store, prices written onto its cards. Finished answers in a second place, with a version number that says which are out of date. Word lists in a third, global place. Each needs a lock in Go, and the order of "new prices", "clear answers" and "begin an answer" has to be right everywhere.

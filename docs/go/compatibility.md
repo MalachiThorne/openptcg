@@ -113,7 +113,7 @@ Errors of `/v2` look like `{"error":{"message":"…","code":404}}`. Errors 404 o
 | 408 | The headers took over a minute | none | **no test.** Go closes the connection instead. Accepted: [decision 4](decisions.md#4-limits-and-timeouts-of-gos-web-server) |
 | 429 | Over a limit | `test/limits` | yes |
 | 431 | More than 16 KB | `test/server` | yes |
-| 500 | Our own mistake. Goes to the log | `test/server` | **no.** Needs a Go test: [issue 18](https://github.com/malachithorne/openptcg/issues/108) |
+| 500 | Our own mistake. Goes to the log | `test/server` | **no.** In Go: `TestAPanicHarmsNobodyElse` in `internal/server` |
 
 The text of a message may be read by people, so it stays word for word. [Issue 05](https://github.com/malachithorne/openptcg/issues/95) compares it.
 

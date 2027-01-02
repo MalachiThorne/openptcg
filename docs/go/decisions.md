@@ -72,13 +72,14 @@ Choices: one Go module for everything, or a module for each part.
 
 | Setting | Today | In Go |
 |---|---|---|
-| Time for the headers | Node's 60 s, then a 408 | `ReadHeaderTimeout` 60 s. Go closes without a word. **Different, and nobody can notice** who sends a proper request |
-| Address and headers | 16 KB, then our 431 | `MaxHeaderBytes` 12 KB, because Go adds 4, and our own 431 |
+| Time for the headers | Node's 60 s, then a 408 | The same, from the first byte of each request, by the layer around the connection. `ReadHeaderTimeout` is 60 s too: it ends a connection that never asks anything |
+| Address and headers | 16 KB, then our 431 | The same, counted by the layer around the connection. `MaxHeaderBytes` is above it, 64 KB, and never reached |
 | A visitor who reads nothing | `MAX_STALL_MS`, 120 s | Sent 64 KB at a time, with a new limit before each |
 | Content that a request announces | Answered at once, and closed after 6 s when it does not come | Half a second and at most 256 KB, then the answer with `Connection: close`. Go by itself reads the content before it sends the answer and has no time limit for that: a `GET` with `Content-Length: 5` and nothing after it held its connection and its finished answer for more than 260 s. Nobody has to send content here, so **nobody can notice** |
 | The whole answer | no limit | `WriteTimeout` stays 0. It would cut off slow lines. Tried |
 | Idle connections | 5 s | `IdleTimeout` 180 s, longer than [Caddy keeps its own](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy) ("Default: 2m", and our Caddyfile does not change it), because a server that closes first causes errors |
-| Requests in a row on one connection | 20 waiting, then closed | Not needed: Go reads the next one only when the last is answered |
+| Requests in a row on one connection | 20 waiting, then closed | **No limit.** Go reads the next one only when the last is answered, so they cost no memory. The layer ends a connection when more than 20 arrive in one read, only because `test/server.test.ts` asks for it. Larger requests never reach that |
+| The end of a connection | Node waits up to 1 s after a refusal | The same wherever our side ends one while more may be coming: it says that nothing more comes, and reads for up to 1 s, so that the last answer arrives. However much comes in that time, none of it is kept |
 | Connections at once | no limit | A limit of 20,000 on the public port, so that memory has an end |
 | HTTP/2 | no | no. Caddy and Cloudflare do that in front |
 | Polite stop | 5 s | The same, in four steps: nobody new, half a second of waiting, close those that never asked, `Shutdown`. `Shutdown` at once drops visitors who are about to ask, see [issue 23](https://github.com/malachithorne/openptcg/issues/113) |
