@@ -14,7 +14,7 @@
  * It cannot see what one answer does not show. These have tests of their own, which `npm run judge` runs for any server:
  *        limits for each visitor, and X-Forwarded-For sent twice, where the last address has to count: test/limits.test.ts and issue #110
  *        slow and stalled visitors, many questions in a row on one connection, the polite stop, and errors of our own: test/server.test.ts, limits, reliability
- *        a search that takes too long: test/limits.test.ts. Past prices that are still yesterday's after midnight, because the finished answer was kept: issue #109
+ *        a search that takes too long: test/limits.test.ts. Past prices that are still yesterday's after midnight, because the finished answer was kept: TestWhichAnswersAreKept in internal/server
  *        downloads of prices, saving the history, and the numbers about use: test/downloads.test.ts, reliability
  *        what the server does with other settings: for IMAGE_SOURCE=tcgdex start both with it and ask for "GET /v2/cards/". JAPANESE=off is in test/server.test.ts
  */

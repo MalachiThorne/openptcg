@@ -55,6 +55,8 @@ The parts of a `cards.Catalog` come from functions and not from fields, for the 
 
 `server` takes what makes the answers as the small interface `Answerer`, so that its tests can bring an answer that panics or takes long. It gives each search its time, `Parts.MaxSearch`, and a context that does not end when the visitor leaves.
 
+`server.NewLive` and `Live.Publish` take `api.Cards`, and the first also the room for answers in bytes. `Live` makes the snapshot itself, so nobody can publish new cards together with answers made from the old ones. This concerns `cmd/openptcg`, and `prices.Refresher`, which brings new cards. `answers.Store.GetOrMake` also hears from the function that makes the answer whether it may be kept. Only the server knows that, once it has read the address.
+
 Between the network and `net/http` stands a layer of `server`, `conn.go`. It looks at the head of each request first, and refuses whatever two programs could read differently. It hides a lone `%` in an address, which `net/http` would refuse, and the handler gets the address back with `seenAddress`. It replaces the plain texts that `net/http` writes by itself. And it has the one way of ending a connection, `conn.end`, which lets the last answer arrive. All of this rests on the form of those texts, so `conn_test.go` fails when a newer Go writes one at another place.
 
 ## Two designs, and the choice

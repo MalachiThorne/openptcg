@@ -150,13 +150,23 @@ Go keeps about twice of what it uses, unless told otherwise. All 33,210 cards of
 
 **Chosen:** `GOMEMLIMIT` is set in the image to 700 MB, and can be changed. Repeated texts are stored once. [Issue 10](https://github.com/malachithorne/openptcg/issues/100) has a limit of its own: all cards, both languages, in at most 150 MB.
 
-**Measured since:** with rough versions of the missing parts, Go needed as much as TypeScript, 432 and 433 MB. With a limit of 300 MB it stayed at 300 to 307 MB and did 15 to 18% more work. The 700 MB are too high to show that Go can do with less. They stay until the real parts [are measured](https://github.com/malachithorne/openptcg/issues/121), see [the numbers](benchmarks.md#go-beside-typescript-after-phase-3).
+**Measured since:** with rough versions of the missing parts, Go needed as much as TypeScript, 432 and 433 MB. With a limit of 300 MB it stayed at 300 to 307 MB and did 15 to 18% more work. The 700 MB are too high to show that Go can do with less. With the real store of answers, 400 MB were enough and cost no more work ([numbers](benchmarks.md#kept-answers)). **Proposal:** 400 MB, when that still holds with prices. The 700 stay until all real parts [are measured](https://github.com/malachithorne/openptcg/issues/121), see [the numbers](benchmarks.md#go-beside-typescript-after-phase-3).
 
 **What would change it:** the free server becomes the small one with 1 GB. Then the trial copy cannot run beside the live one, see [cutover](cutover.md).
 
 ## 12. The store of finished answers, and the same question asked twice at once
 
-**Chosen: our own,** about 60 lines. It belongs to the snapshot, so new prices bring a new, empty store. An answer begun before them lands in the old one and disappears with it. Today's version number and clearing are not needed. `golang.org/x/sync/singleflight` solves only a part.
+**Chosen: our own,** about 120 lines. It belongs to the snapshot, so new prices bring a new, empty store. An answer begun before them lands in the old one and disappears with it. Today's version number and clearing are not needed. `golang.org/x/sync/singleflight` solves only a part.
+
+| Question | Chosen | Why |
+|---|---|---|
+| What counts as memory? | What Go really takes: the content rounded up to the sizes that Go hands out, the address, and 800 bytes for the headers and the places in the store | A test fills a store with five kinds of answers, twice over, and asks Go what it holds: 87 to 100% of the limit. Today's version counts 1,000 bytes and two for each letter of the address |
+| What goes first? | Answers asked for **once**. Those asked for again have up to four fifths of the room | Today the one used longest ago goes, whoever asked for it. So somebody with made-up addresses pushes out everything. Here they push out only each other. **Different, and nobody can notice** but by the speed |
+| What if somebody asks for each made-up address twice? | Then they do push out the others, as today, for twice the requests | Against that only the limits for each visitor help ([#110](https://github.com/malachithorne/openptcg/issues/110)) |
+| Both forms of an answer? | Two entries, compressed and plain, as today | Nearly everybody asks for the compressed one. Keeping both together would spend three to ten times the room on a form that hardly anybody wants |
+| What do those get who wait for an answer that fails? | The same refusal, at once. It is not kept, so the next one who asks tries again | As today. If each tried for themselves, 100 visitors would make one slow search into 100 |
+
+Not counted: answers that are being made or sent at this moment. Slots ([#111](https://github.com/malachithorne/openptcg/issues/111)) and the time for slow visitors ([#112](https://github.com/malachithorne/openptcg/issues/112)) limit those. For a moment after new prices there are two stores.
 
 ## 13. Security scans
 

@@ -59,6 +59,44 @@ So it costs about 0.7 µs, within the limit, and hardly more than the method can
 
 Again: build the server once as it is, and once with `web.Serve(l)` instead of `web.Serve(listener{l})`. Then, in Linux: `taskset -c 2-15 node experiments/bench/pair.mjs <folder> <without> <with> 12 30`. The folder needs `data/base.json`.
 
+## Kept answers
+
+With the real store of finished answers ([issue 109](https://github.com/malachithorne/openptcg/issues/109)). January 2, 2027, quiet PC, five starts of each side, same PC and system as above. Still without prices and limits. The table has the middle value, and the lowest and highest in brackets.
+
+| Work for an answer that is sent again, in µs | TypeScript | Go |
+|---|---|---|
+| card | 63.7 (62.3-75.1) | 54.5 (51.5-64.6) |
+| card that the visitor has already (304) | 56.9 (55.2-69.4) | 52.1 (49.8-57.7) |
+| all sets | 59.4 (58.9-66.6) | 60.9 (59.2-64.1), no difference |
+| page of 250 cards | 66.7 (66.0-78.4) | 68.3 (67.4-78.4), no difference |
+
+**Go needs no more work than TypeScript, and hardly less.** What is left is the network, and both use the same one. The ranges of the two cards overlap a little as well, so the lead there is small. A new page costs Go 4,210 µs, a kept one 68.
+
+| Memory in MB | TypeScript | Go |
+|---|---|---|
+| At rest | 354 (352-357) | 230 (213-247) |
+| **64 MB of answers, just filled** | 513 (500-529) | **571 (557-598)** |
+| The same, after use | 534 (529-536) | 422 (419-433) |
+| Most of all | 544 (539-573) | 578 (571-601) |
+| No kept answers: at rest | 349 (320-357) | 231 (229-237) |
+| No kept answers: after the same requests | 426 (411-443) | 313 (302-321) |
+| No kept answers: after use | 423 (413-427) | 249 (241-253) |
+
+Filled means 60,000 short and 600 long answers that are all different, twice what there is room for. TypeScript's memory at rest is higher than in the first table. The wait is shorter here, 5 seconds and not 8, which is probably why: it depends on when Node last tidied up.
+
+**While it fills, Go needs more than TypeScript: 258 MB more for a store of 64.** The store is not to blame. Go's own log says what was in use after each tidying up: 88 MB before, 152 to 162 MB with the store full, so 64 to 74 MB more, and about 200 MB while eight long pages were being made. But Go tidies up only when that has doubled, and gives memory back to the system slowly. A limit changes that. One run of each, so only a hint:
+
+| Go, one run | Most memory | After use | Work for all requests |
+|---|---|---|---|
+| as it is | 602 MB | 420 MB | 24.1 s |
+| `GOMEMLIMIT=400MiB` | 415 MB | 395 MB | 24.2 s |
+| `GOGC=50` | 396 MB | 353 MB | 26.1 s |
+| `GOMEMLIMIT=300MiB` | 316 MB | 300 MB | 27.7 s |
+
+So 400 MB would cost nothing here, and the 700 MB of [decision 11](decisions.md#11-memory-in-go) never come into play. Prices are missing, and for a moment after new ones there are two stores.
+
+Again: a folder with `app/` (the repository, with `data/base.json`) and the Go program `openptcg`, and then in Linux `taskset -c 2-15 node experiments/bench/kept.mjs work <folder> 5 6` (2 minutes) and `... memory <folder> 5` (10 minutes).
+
 ## The first numbers, for TypeScript
 
 **Everything from here on is preliminary.** Other programs were busy on the same PC. The numbers show the order of size, not the truth to the percent. Do not compare them with those above: the questions, the settings and the day were others.

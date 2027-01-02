@@ -134,7 +134,7 @@ Spaces around a value are ignored, apart from `CLIENT_IP_HEADER`, `PRICES_DIR` a
 | `MAX_VISITOR_MS` | 5000 | digits | `server.ts:68` | `test/limits` | yes | |
 | `MAX_STALL_MS` | 120000 | digits | `server.ts:211` | `test/server`, `limits` | yes | A slow visitor who keeps reading |
 | `MAX_SEARCH_MS` | 1000 | digits. 0 means no limit | `query.ts:9` | `test/limits` | yes | |
-| `ANSWER_MEMORY_MB` | 64 | digits | `server.ts:108` | `test/answers` | **no** | |
+| `ANSWER_MEMORY_MB` | 64 | digits | `server.ts:108` | `test/answers`, and in Go `internal/server/kept_test.go` | **no** | |
 | `CLIENT_IP_HEADER` | none | a header's name | `server.ts:73` | `test/limits` | yes | |
 | `SKIP_LIMIT_KEY` | none | at least 32 characters. The log never shows it | `server.ts:69` | `test/limits`, `server` | yes | |
 | `METRICS_PORT` | none | digits | `server.ts:27` | `test/limits` | yes | |
