@@ -79,8 +79,8 @@ func (p place) ids(found []int) []string {
 	return ids
 }
 
-// foundByNode gives each search with what today's code finds.
-func foundByNode(args ...string) ([][]byte, error) {
+// askNode gives the lines that a program in scripts/golden writes about today's code.
+func askNode(program string, args ...string) ([][]byte, error) {
 	// Go remembers that a test passed until a file changes that the test has looked at. It cannot see what Node looks at.
 	for _, folder := range []string{"src", "scripts", "scripts/golden", "corrections", "extra", "imported", "imported/ja", "mapping", "rules"} {
 		if _, err := os.ReadDir("../../" + folder); err != nil {
@@ -88,7 +88,7 @@ func foundByNode(args ...string) ([][]byte, error) {
 		}
 	}
 	var out, problems bytes.Buffer
-	node := exec.Command("node", append([]string{"scripts/golden/finds.ts"}, args...)...)
+	node := exec.Command("node", append([]string{"scripts/golden/" + program}, args...)...)
 	node.Dir = "../.."
 	node.Stdout, node.Stderr = &out, &problems
 	if err := node.Run(); err != nil {
@@ -114,7 +114,7 @@ func TestFindsWhatNodeFinds(t *testing.T) {
 			nodes.Go(func() {
 				slots <- struct{}{}
 				defer func() { <-slots }()
-				found, err := foundByNode(kind, strconv.Itoa(of), strconv.Itoa(part))
+				found, err := askNode("finds.ts", kind, strconv.Itoa(of), strconv.Itoa(part))
 				if err != nil {
 					t.Error(err)
 				}
@@ -232,7 +232,7 @@ func BenchmarkFind(b *testing.B) {
 	}
 	var kinds []string
 	searches := map[string][]search{}
-	lines, err := foundByNode("crowd")
+	lines, err := askNode("finds.ts", "crowd")
 	if err != nil {
 		b.Fatal(err)
 	}
