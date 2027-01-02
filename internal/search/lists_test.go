@@ -3,6 +3,8 @@ package search
 import (
 	"context"
 	"errors"
+	"maps"
+	"os"
 	"slices"
 	"strings"
 	"sync"
@@ -154,7 +156,7 @@ func TestWordListsOnlySaveTime(t *testing.T) {
 			`name:charizard`, `name:"charizard ex"`, `name:charizard-ex`, `!name:"Mr. Mime"`, `!name:mew`, `name:"Farfetch’d"`, `name:pokemon`, `name:char*`, `!name:char*`, `name:"!"`, `name:nobody`,
 			`id:base1-4`, `id:base1-4 OR id:swsh4-25 OR id:nothing-1`, `!set.id:sv3`, `set.id:swsh`, `set.series:"sword & shield"`, `types:fire types:water`, `types:(fire OR water) subtypes:mega`,
 			`-types:fire name:mew`, `-types:fire`, `types:fire OR hp:300`, `types:fire OR artist:arita`, `types:fire OR -name:mew`, `hp:[300 TO *] types:water`, `number:TG04`, `nationalPokedexNumbers:6`,
-			`attacks.text:discard name:mew`, `abilities.name:*`, `set:base`, `nothing:x`, `NOT (name:mew OR name:mewtwo) set.id:base1`, `set.releaseDate:>=2024/03 hp:<90`, `attacks:*`,
+			`attacks.name:punch`, `attacks.text:discard name:mew`, `abilities.name:*`, `set:base`, `nothing:x`, `NOT (name:mew OR name:mewtwo) set.id:base1`, `set.releaseDate:>=2024/03 hp:<90`, `attacks:*`,
 		},
 		"/ja/v2/cards": {`name:ミュウツー`, `name:ロケット団のミュウツーex`, `name:ハ`, `id:SV3_ja-6`, `set.name:黒炎の支配者`, `types:炎`, `name:ピカチュウ OR name:ex`},
 	} {
@@ -255,15 +257,19 @@ func TestManyConditionsDoNotFillTheMemory(t *testing.T) {
 	}
 }
 
+// The fields are those of today's code. It has no prices among them, because they change.
 func TestOnlySomeFieldsHaveAList(t *testing.T) {
+	source, err := os.ReadFile("../../src/lookup.ts")
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, after, _ := strings.Cut(string(source), "const FIELDS = new Set(['")
+	names, _, _ := strings.Cut(after, "'])")
+	want := strings.Split(names, "', '")
+	slices.Sort(want)
 	for path, p := range placesOf(t) {
-		if len(p.lists.columns) != 22 {
-			t.Errorf("%s has %d lists", path, len(p.lists.columns))
-		}
-		for field := range p.lists.columns {
-			if strings.HasPrefix(field, "tcgplayer") || strings.HasPrefix(field, "cardmarket") {
-				t.Errorf("%s has a list of prices: %s", path, field)
-			}
+		if got := slices.Sorted(maps.Keys(p.lists.columns)); !slices.Equal(got, want) {
+			t.Errorf("%s has lists of %v, not of %v", path, got, want)
 		}
 	}
 }
