@@ -1,5 +1,5 @@
 /**
- * Writes what today's code reads in a search, for internal/search to compare with. The Go tests run it by themselves, and nothing of it is kept in git: it is 20 MB and always the same.
+ * Writes what today's code reads in a search, for internal/search to compare with. The Go tests run it by themselves, and nothing of it is kept in git: it is 14 MB and always the same.
  * Usage: node scripts/golden/searches.ts          prints 50,000 made-up searches, each with its tree or with why it is refused
  *        node scripts/golden/searches.ts speed    how long Node needs to read them, to compare with: go test -run xxx -bench Parse ./internal/search
  */
@@ -60,7 +60,7 @@ function search(): string {
 const CHOSEN = ['', ' ', '*', '*:*', ':', 'name', 'name:', 'name: ', 'name:""', 'name:"', 'name:\\', 'name:a\\', 'name:"a\\', 'name:"\\"', 'name:\\*', 'hp:[\\* TO "*"]', 'hp:[* TO *]', 'hp:{* TO *}', 'hp:[1 TO 2', 'hp:[1 TO]', 'hp:[1 to 2]', 'hp:[1TO 2]',
   'hp:[1 TO 2}', 'hp:[ TO 2]', 'hp:["" TO ""]', 'hp:>', 'hp:>*', 'hp:>==5', 'hp:> = 5', 'hp:=5', 'name:a OR', 'name:a OR ', 'name:a AND', 'name:a AND ', 'OR name:a', 'AND name:a', 'NOT', 'NOT ', '-', '+', '!', 'NOT name:a', 'NOTname:a', 'not(name:a)', 'name:a OR(name:b)',
   'name:a)', '(name:a', '()', 'name:()', 'name:(a)', 'name:(a hp:5 b)', 'name:(a OR(b))', '!name:(a b)', '!(name:a)', 'name:(!a)', 'name:"a"hp:5', 'name:a"b"', 'name:a(hp:5)', 'releaseDate:2020/1/1', 'releaseDate:[2020/1/1 TO *]', 'releaseDate:>2020/1', 'releaseDate:[2020 TO x',
-  `${'('.repeat(50)}name:a${')'.repeat(50)}`, `${'('.repeat(51)}name:a${')'.repeat(51)}`, `${'-'.repeat(50)}name:a`, `${'-'.repeat(51)}name:a`, `${'-('.repeat(25)}name:a${')'.repeat(25)}`, `${'-('.repeat(26)}name:a${')'.repeat(26)}`, `${'(name:a) '.repeat(60)}`, Array(500).fill('id:sv3-125').join(' OR ')]
+  `${'('.repeat(50)}name:a${')'.repeat(50)}`, `${'('.repeat(51)}name:a${')'.repeat(51)}`, `${'-'.repeat(50)}name:a`, `${'-'.repeat(51)}name:a`, `${'-('.repeat(25)}name:a${')'.repeat(25)}`, `${'-('.repeat(26)}name:a${')'.repeat(26)}`, '(name:a) '.repeat(60), '-name:a '.repeat(60), 'name:a NOT name:b '.repeat(60), 'hp:["1"TO 2]', 'hp:["1" TO"2"]', '😀 name:a', 'name:😀 )', Array(500).fill('id:sv3-125').join(' OR ')]
 const SEARCHES = [...CHOSEN, ...Array.from({ length: 50_000 - CHOSEN.length }, search)]
 
 function read(text: string): unknown {

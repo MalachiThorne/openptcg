@@ -129,8 +129,10 @@ func TestFiftyLevelsAndNoMore(t *testing.T) {
 		}
 	}
 	// One after the other is not one inside the other.
-	if _, err := Parse(strings.Repeat("(name:mew) ", 100)); err != nil {
-		t.Error(err)
+	for _, part := range []string{"(name:mew) ", "-name:mew ", "NOT name:mew "} {
+		if _, err := Parse(strings.Repeat(part, 100)); err != nil {
+			t.Errorf("100 times %q: %v", part, err)
+		}
 	}
 }
 
