@@ -14,8 +14,8 @@ import (
 	"unicode/utf8"
 )
 
-// fromNode asks scripts/golden/text.ts what today's code makes of text.
-func fromNode(t testing.TB, what string) []byte {
+// fromNode asks a script in scripts/golden what today's code makes of text.
+func fromNode(t testing.TB, script, what string) []byte {
 	t.Helper()
 	// Go remembers that a test passed until a file changes that the test has looked at. It cannot see what Node looks at.
 	for _, folder := range []string{"src", "scripts/golden", "corrections", "extra", "imported", "imported/ja", "mapping"} {
@@ -27,7 +27,7 @@ func fromNode(t testing.TB, what string) []byte {
 		t.Fatalf("no card data yet, run \"npm run data\" first: %v", err)
 	}
 	var out, problems bytes.Buffer
-	node := exec.Command("node", "scripts/golden/text.ts", what)
+	node := exec.Command("node", "scripts/golden/"+script+".ts", what)
 	node.Dir = "../.."
 	node.Stdout, node.Stderr = &out, &problems
 	if err := node.Run(); err != nil {
@@ -36,9 +36,9 @@ func fromNode(t testing.TB, what string) []byte {
 	return out.Bytes()
 }
 
-func golden(t testing.TB, what string) []string {
+func golden(t testing.TB, file string) []string {
 	t.Helper()
-	text, err := os.ReadFile("testdata/" + what + ".txt")
+	text, err := os.ReadFile(file)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -46,10 +46,12 @@ func golden(t testing.TB, what string) []string {
 }
 
 func TestGoldenFilesAreWhatNodeSaysToday(t *testing.T) {
-	for _, what := range []string{"characters", "numbers"} {
+	for what, from := range map[string]struct{ script, file string }{
+		"characters": {"text", "testdata/characters.txt"}, "numbers": {"text", "testdata/numbers.txt"}, "kanji": {"order", "kanji.txt"},
+	} {
 		t.Run(what, func(t *testing.T) {
 			t.Parallel()
-			kept, now := golden(t, what), strings.Split(strings.TrimSuffix(string(fromNode(t, what)), "\n"), "\n")
+			kept, now := golden(t, from.file), strings.Split(strings.TrimSuffix(string(fromNode(t, from.script, what)), "\n"), "\n")
 			if slices.Equal(kept, now) {
 				return
 			}
@@ -58,7 +60,7 @@ func TestGoldenFilesAreWhatNodeSaysToday(t *testing.T) {
 				at++
 			}
 			line := func(lines []string) string { return strings.Join(lines[min(at, len(lines)):min(at+1, len(lines))], "") }
-			t.Errorf("testdata/%s.txt, line %d is %q, and Node says %q. To write it again: node scripts/golden/text.ts", what, at+1, line(kept), line(now))
+			t.Errorf("%s, line %d is %q, and Node says %q. To write it again: node scripts/golden/%s.ts", from.file, at+1, line(kept), line(now), from.script)
 		})
 	}
 }
@@ -130,7 +132,7 @@ func TestAllCharacters(t *testing.T) {
 	t.Parallel()
 	becomes, behaves := map[rune]string{}, make([]string, utf8.MaxRune+1)
 	part := 0
-	for _, line := range golden(t, "characters") {
+	for _, line := range golden(t, "testdata/characters.txt") {
 		if line[0] == '#' {
 			part++
 			continue
@@ -169,7 +171,7 @@ func TestAllCharacters(t *testing.T) {
 func TestAllTextsOnCards(t *testing.T) {
 	t.Parallel()
 	count, different := 0, 0
-	lines := bufio.NewScanner(bytes.NewReader(fromNode(t, "texts")))
+	lines := bufio.NewScanner(bytes.NewReader(fromNode(t, "text", "texts")))
 	lines.Buffer(nil, 1<<20)
 	for ; lines.Scan(); count++ {
 		var want []string // the text, folded, and its words
@@ -215,7 +217,7 @@ func TestTheShortWayIsTheSame(t *testing.T) {
 }
 
 func TestTypedNumbers(t *testing.T) {
-	for _, line := range golden(t, "numbers") {
+	for _, line := range golden(t, "testdata/numbers.txt") {
 		at := strings.LastIndexByte(line, ' ')
 		var typed string
 		if err := json.Unmarshal([]byte(line[:at]), &typed); err != nil {
@@ -243,7 +245,7 @@ func TestSpaces(t *testing.T) {
 // The limit is what Node needs on the same day: node scripts/golden/text.ts speed
 func BenchmarkFoldAllTexts(b *testing.B) {
 	var texts []string
-	for line := range bytes.Lines(fromNode(b, "texts")) {
+	for line := range bytes.Lines(fromNode(b, "text", "texts")) {
 		var parts []string
 		if err := json.Unmarshal(line, &parts); err != nil {
 			b.Fatal(err)
