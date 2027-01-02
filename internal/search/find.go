@@ -180,11 +180,27 @@ func (s source) has(path string, t test) condition {
 		}
 	}
 	names := strings.Split(path, ".")
-	return func(at int) (ok bool, err error) {
-		walk(s.items.At(at), names, func(json jsonvalue.Value) bool {
-			ok, err = t.passes(&value{json: json})
-			return !ok && err == nil
-		})
+	// The same text stands on many cards: of 32,000 attacks, only 10,000 are different. So this search remembers what it has said about each.
+	said := map[string]bool{}
+	var ok bool
+	var err error
+	ask := func(json jsonvalue.Value) bool {
+		typed, isText := json.Text()
+		if isText {
+			if before, known := said[typed]; known {
+				ok = before
+				return !ok
+			}
+		}
+		ok, err = t.passes(&value{json: json})
+		if isText && err == nil {
+			said[typed] = ok
+		}
+		return !ok && err == nil
+	}
+	return func(at int) (bool, error) {
+		ok, err = false, nil
+		walk(s.items.At(at), names, ask)
 		return ok, err
 	}
 }

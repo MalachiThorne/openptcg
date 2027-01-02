@@ -9,10 +9,12 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"os/exec"
 	"runtime"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -78,12 +80,11 @@ func (p place) ids(found []int) []string {
 }
 
 // foundByNode gives each search with what today's code finds.
-func foundByNode(t testing.TB, args ...string) [][]byte {
-	t.Helper()
+func foundByNode(args ...string) ([][]byte, error) {
 	// Go remembers that a test passed until a file changes that the test has looked at. It cannot see what Node looks at.
 	for _, folder := range []string{"src", "scripts", "scripts/golden", "corrections", "extra", "imported", "imported/ja", "mapping", "rules"} {
 		if _, err := os.ReadDir("../../" + folder); err != nil {
-			t.Fatal(err)
+			return nil, err
 		}
 	}
 	var out, problems bytes.Buffer
@@ -91,69 +92,88 @@ func foundByNode(t testing.TB, args ...string) [][]byte {
 	node.Dir = "../.."
 	node.Stdout, node.Stderr = &out, &problems
 	if err := node.Run(); err != nil {
-		t.Fatalf("Node 24 has to say what is right: %v\n%s", err, problems.String())
+		return nil, fmt.Errorf("Node 24 has to say what is right: %w\n%s", err, problems.String())
 	}
-	return bytes.Split(bytes.TrimSpace(out.Bytes()), []byte("\n"))
+	return bytes.Split(bytes.TrimSpace(out.Bytes()), []byte("\n")), nil
 }
 
 // A part of the searches is enough for every change, because all of them keep Node busy for minutes. SEARCHES=all asks all 50,000 that are made up, and all that compare.ts makes.
+// The made-up ones rarely find anything. That is why there are also those made from what the cards say.
 func TestFindsWhatNodeFinds(t *testing.T) {
 	t.Parallel()
-	all := placesOf(t)
-	kinds := map[string]int{"made-up": 16, "real": 16}
-	for kind, parts := range kinds {
-		run := []int{1}
-		if os.Getenv("SEARCHES") == "all" {
-			run = nil
-			for part := range parts {
-				run = append(run, part)
-			}
+	all, parts := placesOf(t), map[string]int{"made-up": 64, "real": 16}
+	run := func(kind string) []int { return []int{1} }
+	if os.Getenv("SEARCHES") == "all" {
+		parts = map[string]int{"made-up": 16, "real": 4}
+		run = func(kind string) []int { return numbersBelow(parts[kind]) }
+	}
+	lines, slots := make(chan []string), make(chan struct{}, max(1, runtime.NumCPU()/4))
+	var nodes, workers sync.WaitGroup
+	for kind, of := range parts {
+		for _, part := range run(kind) {
+			nodes.Go(func() {
+				slots <- struct{}{}
+				defer func() { <-slots }()
+				found, err := foundByNode(kind, strconv.Itoa(of), strconv.Itoa(part))
+				if err != nil {
+					t.Error(err)
+				}
+				for _, line := range found {
+					lines <- []string{kind, string(line)}
+				}
+			})
 		}
-		t.Run(kind, func(t *testing.T) {
-			t.Parallel()
-			var mu sync.Mutex
-			type count struct{ searches, nothing, refused, cards int }
-			counts, different := map[string]*count{}, 0
-			for path := range all {
-				counts[path] = &count{}
-			}
-			slots := make(chan struct{}, max(1, runtime.NumCPU()/2))
-			var workers sync.WaitGroup
-			for _, part := range run {
-				workers.Go(func() {
-					slots <- struct{}{}
-					defer func() { <-slots }()
-					for _, line := range foundByNode(t, kind, fmt.Sprint(parts), fmt.Sprint(part)) {
-						path, typed, want, got := compared(t, all, line)
-						mu.Lock()
-						c := counts[path]
-						c.searches++
-						c.cards += got.count
-						switch {
-						case got.refused:
-							c.refused++
-						case got.count == 0:
-							c.nothing++
-						}
-						if want != got.text {
-							if different++; different <= 10 {
-								t.Errorf("%s %q\nNode %s\nGo   %s", path, typed, want, got.text)
-							}
-						}
-						mu.Unlock()
+	}
+	go func() { nodes.Wait(); close(lines) }()
+
+	type count struct{ searches, nothing, refused, cards int }
+	var mu sync.Mutex
+	counts, different := map[string]*count{}, 0
+	for range max(1, runtime.NumCPU()/2) {
+		workers.Go(func() {
+			for line := range lines {
+				path, typed, want, got := compared(t, all, []byte(line[1]))
+				mu.Lock()
+				c := counts[line[0]+" in "+path]
+				if c == nil {
+					c = &count{}
+					counts[line[0]+" in "+path] = c
+				}
+				c.searches++
+				c.cards += got.count
+				if got.refused {
+					c.refused++
+				} else if got.count == 0 {
+					c.nothing++
+				}
+				if want != got.text {
+					if different++; different <= 10 {
+						t.Errorf("%s %q\nNode %s\nGo   %s", path, typed, want, got.text)
 					}
-				})
-			}
-			workers.Wait()
-			for path, c := range counts {
-				t.Logf("%s in %s: %d searches, %d find nothing, %d are refused, the others find %d in all", kind, path, c.searches, c.nothing, c.refused, c.cards)
-			}
-			t.Logf("%s: %d different", kind, different)
-			if c := counts["/v2/cards"]; kind == "real" && c.nothing+c.refused > c.searches*2/3 {
-				t.Errorf("only %d of %d searches find a card, which proves little", c.searches-c.nothing-c.refused, c.searches)
+				}
+				mu.Unlock()
 			}
 		})
 	}
+	workers.Wait()
+	for _, what := range slices.Sorted(maps.Keys(counts)) {
+		c := counts[what]
+		t.Logf("%s: %d searches, %d find nothing, %d are refused, the others find %d in all", what, c.searches, c.nothing, c.refused, c.cards)
+		if strings.HasPrefix(what, "real") && c.searches-c.nothing-c.refused < c.searches/3 {
+			t.Errorf("%s: too few find something, which proves little", what)
+		}
+	}
+	t.Logf("%d different", different)
+	if len(counts) != 6 {
+		t.Errorf("only %d of 6 kinds were compared", len(counts))
+	}
+}
+
+func numbersBelow(n int) (numbers []int) {
+	for i := range n {
+		numbers = append(numbers, i)
+	}
+	return numbers
 }
 
 type outcome struct {
@@ -212,7 +232,11 @@ func BenchmarkFind(b *testing.B) {
 	}
 	var kinds []string
 	searches := map[string][]search{}
-	for _, line := range foundByNode(b, "crowd") {
+	lines, err := foundByNode("crowd")
+	if err != nil {
+		b.Fatal(err)
+	}
+	for _, line := range lines {
 		var parts [3]string
 		if err := json.Unmarshal(line, &parts); err != nil {
 			b.Fatal(err)

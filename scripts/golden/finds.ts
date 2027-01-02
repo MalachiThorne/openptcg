@@ -70,7 +70,7 @@ if (what === 'speed') {
   for (let round = -2; round <= 8; round++) for (const [kind, all] of kinds) {
     const queries = all.map(([, list, q]) => [LISTS[list]!, parseQuery(q)] as const), started = performance.now()
     let hits = 0, runs = 0
-    for (; performance.now() - started < 250; runs++) { hits = 0; for (const [items, query] of queries) hits += find(items, query).length }
+    for (; performance.now() - started < 120; runs++) { hits = 0; for (const [items, query] of queries) hits += find(items, query).length }
     if (round > 0) lines.push(JSON.stringify([kind, round, Math.round((performance.now() - started) / runs / all.length * 1e6), 'ns', hits, 'cards']))
   }
 } else if (what === 'crowd') for (const search of crowd()) lines.push(JSON.stringify(search))

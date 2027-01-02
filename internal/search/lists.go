@@ -103,26 +103,29 @@ func walk(v jsonvalue.Value, names []string, do func(jsonvalue.Value) bool) bool
 	if v.Missing() || v.IsNull() {
 		return true
 	}
-	list, inside := false, false
+	if isSingle(v) {
+		return len(names) > 0 || do(v)
+	}
+	// An object first, because most of a card is one. A list has no members to get.
+	if len(names) > 0 {
+		if inside := v.Get(names[0]); !inside.Missing() {
+			return walk(inside, names[1:], do)
+		}
+	}
 	for item := range v.Items() {
-		list = true
 		if !walk(item, names, do) {
 			return false
 		}
 	}
-	if list {
+	if len(names) > 0 {
 		return true
 	}
-	if len(names) > 0 {
-		return walk(v.Get(names[0]), names[1:], do)
-	}
 	for _, member := range v.Members() {
-		inside = true
 		if !walk(member, nil, do) {
 			return false
 		}
 	}
-	return inside || !isSingle(v) || do(v)
+	return true
 }
 
 // isSingle is false for a list or an object, also for an empty one.
