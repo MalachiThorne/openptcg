@@ -57,7 +57,7 @@ function search(): string {
   return text.toWellFormed()
 }
 /** One for each way to go through parseQuery that luck may miss. */
-const CHOSEN = ['', ' ', '*', '*:*', ':', 'name', 'name:', 'name: ', 'name:""', 'name:"', 'name:\\', 'name:a\\', 'name:"a\\', 'name:"\\"', 'name:\\*', 'hp:[\\* TO "*"]', 'hp:[* TO *]', 'hp:{* TO *}', 'hp:[1 TO 2', 'hp:[1 TO]', 'hp:[1 to 2]', 'hp:[1TO 2]',
+const CHOSEN = ['', ' ', '*', '*:*', ':', 'name', 'name:', 'name: ', 'name:""', 'name:"', 'name:\\', 'name:a\\', 'name:"a\\', 'name:"\\"', 'name:\\*', 'hp:[\\* TO "*"]', 'hp:[* TO *]', 'hp:[*\u0301 TO 5]', 'hp:{* TO *}', 'hp:[1 TO 2', 'hp:[1 TO]', 'hp:[1 to 2]', 'hp:[1TO 2]',
   'hp:[1 TO 2}', 'hp:[ TO 2]', 'hp:["" TO ""]', 'hp:>', 'hp:>*', 'hp:>==5', 'hp:> = 5', 'hp:=5', 'name:a OR', 'name:a OR ', 'name:a AND', 'name:a AND ', 'OR name:a', 'AND name:a', 'NOT', 'NOT ', '-', '+', '!', 'NOT name:a', 'NOTname:a', 'not(name:a)', 'name:a OR(name:b)',
   'name:a)', '(name:a', '()', 'name:()', 'name:(a)', 'name:(a hp:5 b)', 'name:(a OR(b))', '!name:(a b)', '!(name:a)', 'name:(!a)', 'name:"a"hp:5', 'name:a"b"', 'name:a(hp:5)', 'releaseDate:2020/1/1', 'releaseDate:[2020/1/1 TO *]', 'releaseDate:>2020/1', 'releaseDate:[2020 TO x',
   `${'('.repeat(50)}name:a${')'.repeat(50)}`, `${'('.repeat(51)}name:a${')'.repeat(51)}`, `${'-'.repeat(50)}name:a`, `${'-'.repeat(51)}name:a`, `${'-('.repeat(25)}name:a${')'.repeat(25)}`, `${'-('.repeat(26)}name:a${')'.repeat(26)}`, '(name:a) '.repeat(60), '-name:a '.repeat(60), 'name:a NOT name:b '.repeat(60), 'hp:["1"TO 2]', 'hp:["1" TO"2"]', '😀 name:a', 'name:😀 )', Array(500).fill('id:sv3-125').join(' OR ')]

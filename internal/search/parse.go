@@ -246,9 +246,9 @@ func (p *parser) value(path string, whole bool) (node, error) {
 		return nil, err
 	}
 	if whole {
-		return field{path, exact{typed}}, nil
+		return field{path, exact{text.Fold(typed)}}, nil
 	}
-	return field{path, words{typed}}, nil
+	return field{path, words{text.Fold(typed)}}, nil
 }
 
 // span refuses a badly written date here, so that the answer does not depend on which cards the search gets to.
@@ -340,32 +340,31 @@ func (p *parser) end(into *end) error {
 	if err != nil {
 		return err
 	}
-	if !inQuotes && typed == star {
+	// Before folding, which would also make a star of one with an accent.
+	if !inQuotes && typed == "*" {
 		into.open = true
 	} else {
-		into.value = typed
+		into.value = text.Fold(typed)
 	}
 	return nil
 }
 
-var star = text.Fold("*")
-
-func (p *parser) text() (text.Folded, error) {
+func (p *parser) text() (string, error) {
 	if p.take('"') {
 		return p.quoted()
 	}
 	return p.bare()
 }
 
-func (p *parser) quoted() (text.Folded, error) {
+func (p *parser) quoted() (string, error) {
 	typed := p.until(func(rest string) bool { return rest[0] == '"' })
 	if !p.take('"') {
-		return text.Folded{}, p.malformed()
+		return "", p.malformed()
 	}
-	return text.Fold(typed), nil
+	return typed, nil
 }
 
-func (p *parser) bare() (text.Folded, error) {
+func (p *parser) bare() (string, error) {
 	typed := p.until(func(rest string) bool {
 		if rest[0] < utf8.RuneSelf {
 			return strings.IndexByte("()\"[]{} \t\n\v\f\r", rest[0]) >= 0
@@ -373,9 +372,9 @@ func (p *parser) bare() (text.Folded, error) {
 		return beginsWithSpace(rest)
 	})
 	if typed == "" {
-		return text.Folded{}, p.malformed()
+		return "", p.malformed()
 	}
-	return text.Fold(typed), nil
+	return typed, nil
 }
 
 // until reads up to where the text ends. A character after \ belongs to the text, whatever it is, and the \ does not. At the very end \ is a character like others.
