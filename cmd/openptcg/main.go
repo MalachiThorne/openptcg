@@ -54,7 +54,7 @@ func run(ctx context.Context, getenv func(string) string, listen func(ctx contex
 		now.JapaneseLists = api.NewLists(now.Japanese)
 	}
 	s := server.New(server.Parts{
-		Live:      server.NewLive(server.Snapshot{Cards: now}),
+		Live:      server.NewLive(now, settings.AnswerMemory),
 		API:       api.New(api.Parts{Version: settings.Version, Now: time.Now, Log: log}),
 		MaxSearch: settings.MaxSearch,
 		Log:       log,
