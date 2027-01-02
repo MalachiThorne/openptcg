@@ -1,6 +1,6 @@
 /**
  * Tests the comparison: puts a small mistake into a copy of this server, as a new server could have it, and sees whether scripts/compare.ts finds it. Your own folder is never changed.
- * Usage: npm run compare-mistakes             all of them, in about three minutes
+ * Usage: npm run compare-mistakes             all of them, in about six minutes
  *        npm run compare-mistakes -- gzip     only those with "gzip" in their file or description
  * It asks only the questions that are always the same, and for a mistake in sorting the order of that field. It needs neither Go nor the shops: the prices are made up.
  * The first 18 once passed a whole comparison without being seen. To add one, write what it does, and a piece of code that is in the file exactly once.

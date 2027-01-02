@@ -1,6 +1,6 @@
 /**
  * Asks two servers the same questions and lists every difference in their answers, byte by byte. This proves that the Go version answers as this one does.
- * Usage: npm run compare -- http://localhost:3001 http://localhost:3002            about 130,000 questions, in less than five minutes
+ * Usage: npm run compare -- http://localhost:3001 http://localhost:3002            about 120,000 questions, in less than five minutes
  *        npm run compare -- http://localhost:3001 http://localhost:3002 orderBy    only questions with "orderBy" in them
  * Start both servers on this computer with the same settings, the same VERSION and a PRICES_DIR of their own, which `node scripts/compare-prices.ts <folder> <folder>` fills with the same prices for both, and also with:
  *        PUBLIC_URL=https://cards.example HISTORY=on PRICES=off RATE_LIMIT=0 MAX_VISITOR_MS=0 MAX_SEARCH_MS=10000

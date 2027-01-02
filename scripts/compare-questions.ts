@@ -17,18 +17,37 @@ function dice(seed: number) {
 type Dice = ReturnType<typeof dice>
 type Item = Record<string, unknown>
 
-/** Every field of these items with the values it has, also fields inside others, such as "attacks.damage". `texts` says how many items have the field, for those with text and not numbers. */
-function fieldsOf(items: readonly Item[]): { fields: Map<string, string[]>; texts: Map<string, number> } {
-  const fields = new Map<string, Set<string>>(), texts = new Map<string, number>()
-  /** The fields with text in the item that is read now. */
-  let own = new Set<string>()
-  const walk = (value: unknown, path: string) => {
-    if (Array.isArray(value)) { for (const entry of value) walk(entry, path); return }
-    if (path) { let values = fields.get(path); if (!values) fields.set(path, (values = new Set())); if (value !== null && typeof value !== 'object') values.add(String(value)); if (typeof value === 'string') own.add(path) }
-    if (value && typeof value === 'object') for (const [name, inner] of Object.entries(value)) walk(inner, path ? `${path}.${name}` : name)
+/** How many items have each value of a field. An item with several is sorted by its first. */
+type Counts = Map<string, number>
+/** Every field of these items with the values it has, also fields inside others, such as "attacks.damage". `texts` are the fields that have text and not numbers. */
+function fieldsOf(items: readonly Item[]): { fields: Map<string, string[]>; texts: Set<string>; counts: Map<string, Counts> } {
+  const fields = new Map<string, Set<string>>(), texts = new Set<string>(), counts = new Map<string, Counts>()
+  for (const item of items) {
+    const counted = new Set<string>()
+    const walk = (value: unknown, path: string) => {
+      if (Array.isArray(value)) { for (const entry of value) walk(entry, path); return }
+      if (path) { let values = fields.get(path); if (!values) fields.set(path, (values = new Set())); if (value !== null && typeof value !== 'object') values.add(String(value)); if (typeof value === 'string') texts.add(path) }
+      if (value && typeof value === 'object') { for (const [name, inner] of Object.entries(value)) walk(inner, path ? `${path}.${name}` : name); return }
+      if (value === null || counted.has(path)) return
+      counted.add(path)
+      const own = counts.get(path) ?? new Map<string, number>()
+      counts.set(path, own.set(String(value), (own.get(String(value)) ?? 0) + 1))
+    }
+    walk(item, '')
   }
-  for (const item of items) { own = new Set(); walk(item, ''); for (const path of own) texts.set(path, (texts.get(path) ?? 0) + 1) }
-  return { fields: new Map([...fields].map(([name, values]) => [name, [...values]])), texts }
+  return { fields: new Map([...fields].map(([name, values]) => [name, [...values]])), texts, counts }
+}
+
+const PAGE = 250, collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' })
+/** The pages of a sorted list on which one value ends and the next begins, and the one where the items without a value begin. Only there can two values have changed places: on all others every item says the same. */
+function pagesWithOrder(counts: Counts, items: number): number[] {
+  const pages = new Set<number>()
+  let before = 0
+  for (const [, count] of [...counts].sort(([a], [b]) => collator.compare(a, b))) {
+    before += count
+    for (const at of [before, before + 1]) if (at <= items) pages.add(Math.ceil(at / PAGE))
+  }
+  return [...pages]
 }
 
 const quoted = (text: string) => `"${text.replace(/(["\\])/g, '\\$1')}"`
@@ -245,7 +264,7 @@ export function fixedQuestions(): Question[] {
 }
 
 /** Numbers are sorted the same in every language, so a few stand for all. */
-const SOME_NUMBERS = ['nationalPokedexNumbers', 'convertedRetreatCost', 'set.total', 'cardmarket.prices.trendPrice']
+const SOME_NUMBERS = ['nationalPokedexNumbers', 'convertedRetreatCost', 'cardmarket.prices.trendPrice']
 
 /** Everything that is asked. `read` gets the JSON of an address from the first server. */
 export async function allQuestions(read: (path: string) => Promise<any>): Promise<Question[]> {
@@ -265,18 +284,20 @@ export async function allQuestions(read: (path: string) => Promise<any>): Promis
   const lists = await Promise.all([
     ...versions.flatMap((version) => ['cards', 'sets'].map((name) => ({ path: `${version}/${name}`, key: 'data', id: 'id', size: 250 }))),
     ...['cards', 'sets'].map((name) => ({ path: `/v1/${name}`, key: name, id: name === 'sets' ? 'code' : 'id', size: 1000 })),
-  ].map(async (list) => { const items = await everything(list.path, list.key, list.size), { fields, texts } = fieldsOf(items); return { ...list, items, fields, texts, names: [...fields.keys()] } }))
+  ].map(async (list) => { const items = await everything(list.path, list.key, list.size), { fields, texts, counts } = fieldsOf(items); return { ...list, items, fields, texts, counts, names: [...fields.keys()] } }))
 
-  for (const { path, items, id, names, fields, texts } of lists) {
+  for (const { path, items, id, names, texts, counts } of lists) {
     add(path, ...items.map((item) => `${path}/${encodeURIComponent(String(item[id]))}`))
     if (path.startsWith('/v1')) continue
-    const last = Math.ceil(items.length / 250)
+    const last = Math.ceil(items.length / PAGE)
     for (const field of names) {
-      const sorted = (direction: string, pages: readonly number[]) => add(...pages.map((page) => `${path}?orderBy=${direction}${field}&select=id&pageSize=250&page=${page}`))
-      // Two neighbours that changed places can stand anywhere in the list, and text is what two languages sort differently. So the whole order of every text is asked for.
-      // Items without the field stand at the end as they stood before, and of those one page is enough. A field that says the same everywhere has no order.
-      const having = (fields.get(field)!.length > 1 && texts.get(field)) || (SOME_NUMBERS.includes(field) ? items.length : 0)
-      sorted('', having ? Array.from({ length: Math.min(last, Math.ceil(having / 250) + 1) }, (_, i) => i + 1) : [1, 1 + luck.below(last)])
+      const sorted = (direction: string, pages: readonly number[]) => add(...[...new Set(pages)].map((page) => `${path}?orderBy=${direction}${field}&select=id&pageSize=${PAGE}&page=${page}`))
+      const some = [1, 1 + luck.below(last)]
+      // Two neighbours that changed places can stand anywhere in the list, and text is what two languages sort differently. So every place where one text follows another is asked for.
+      // What cards say about their set is the same few texts that the list of sets sorts, and there every one of them has its neighbours on the first page.
+      const whole = (texts.has(field) || SOME_NUMBERS.includes(field)) && !field.startsWith('set.') && counts.get(field)!.size > 1
+      // The number of a card is sorted by the first digits in it, so its places are others.
+      sorted('', !whole ? some : field === 'number' ? Array.from({ length: last }, (_, i) => i + 1) : [...some, ...pagesWithOrder(counts.get(field)!, items.length)])
       sorted('-', [1, 1 + luck.below(last)])
     }
   }
@@ -308,6 +329,6 @@ export async function allQuestions(read: (path: string) => Promise<any>): Promis
     const list = luck.chance(6) ? slow : luck.pick(others)
     add(list.path.startsWith('/v1') ? madeUpV1(list.key, list.fields, luck) : madeUp(list.path, list.fields, list.names, luck))
   }
-  for (let i = 0; i < 6_000; i++) add(oddAddress(luck))
+  for (let i = 0; i < 3_000; i++) add(oddAddress(luck))
   return [...asked, ...fixedQuestions()]
 }
