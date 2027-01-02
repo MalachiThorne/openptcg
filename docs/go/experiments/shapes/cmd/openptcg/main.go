@@ -21,7 +21,6 @@ import (
 	"experiments/shapes/internal/limit"
 	"experiments/shapes/internal/metrics"
 	"experiments/shapes/internal/prices"
-	"experiments/shapes/internal/search"
 	"experiments/shapes/internal/server"
 )
 
@@ -58,13 +57,13 @@ func run(ctx context.Context, getenv func(string) string, log *slog.Logger) erro
 		}
 	}
 	numbers := metrics.New(cfg.Version, time.Now)
-	lists := api.Lists{Cards: search.NewLists(english.Cards()), Sets: search.NewLists(english.Sets())}
+	lists := api.NewLists(english)
 	live := server.NewLive(snapshotWith(cfg, english, lists, saved))
 	refresher := prices.Refresher{Client: http.DefaultClient, Links: english.Links(), Now: time.Now, Log: log, Publish: func(p prices.Saved) {
 		live.Publish(snapshotWith(cfg, english, lists, p))
 	}}
 	srv := server.New(server.Parts{
-		Live: live, API: api.New(past, time.Now), Visitors: limit.New(cfg.RateLimit, cfg.MaxVisitor, time.Now),
+		Live: live, API: api.New(api.Parts{Version: cfg.Version, Past: past, Now: time.Now, Log: log}), MaxSearch: cfg.MaxSearch, Visitors: limit.New(cfg.RateLimit, cfg.MaxVisitor, time.Now),
 		Slots: limit.NewSlots(cfg.Cores), Visited: numbers.Visit, Log: log,
 	})
 	listener, err := net.Listen("tcp", cfg.Address)

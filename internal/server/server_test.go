@@ -133,7 +133,7 @@ func TestPackingAndKnownAnswers(t *testing.T) {
 		if got.StatusCode != c.status || got.Header.Get("Content-Encoding") != c.encoding || (got.Header.Get("ETag") != "") != c.tagged || got.Header.Get("Vary") != "Accept-Encoding" {
 			t.Errorf("%s %v: %d %v", c.path, c.header, got.StatusCode, got.Header)
 		}
-		if c.status == 304 && (body != "" || got.Header.Get("Content-Type") != "") {
+		if c.status == 304 && (body != "" || got.Header.Get("Content-Type") != "" || got.Header.Get("Content-Length") != "") {
 			t.Errorf("%s %v: a 304 has no content: %q %v", c.path, c.header, body, got.Header)
 		}
 		if c.encoding == "gzip" {
@@ -191,7 +191,7 @@ func TestAPanicHarmsNobodyElse(t *testing.T) {
 	<-waiting
 	for range 3 {
 		got, body := get(t, "GET", "http://"+address+"/broken", nil)
-		if got.StatusCode != 500 || body != `{"error":{"message":"Something went wrong on our end.","code":500}}` || got.Header.Get("Access-Control-Allow-Origin") != "*" || got.Header.Get("Cache-Control") != "no-store" || got.Header.Get("ETag") != "" {
+		if got.StatusCode != 500 || body != `{"error":{"message":"Something went wrong on our end.","code":500}}` || got.Header.Get("Access-Control-Allow-Origin") != "*" || got.Header.Get("Cache-Control") != "no-store" || got.Header.Get("Vary") != "Accept-Encoding" || got.Header.Get("ETag") != "" {
 			t.Errorf("%d %v %s", got.StatusCode, got.Header, body)
 		}
 		if got, body := get(t, "GET", "http://"+address+"/fine", nil); got.StatusCode != 200 || body != `{"path":"fine"}` {

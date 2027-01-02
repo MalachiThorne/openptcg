@@ -3,6 +3,7 @@
  * Usage: node scripts/golden/answers.ts    prints [method, address, status, headers, content] for each question
  * Far more questions, over HTTP: npm run compare
  */
+import { METHODS } from 'node:http'
 import { createApp } from '../../src/app.ts'
 import { loadJapanese, loadStore } from '../../src/load.ts'
 
@@ -30,6 +31,7 @@ async function write(method: string, address: string, headers: Record<string, st
 }
 for (const address of addresses) await write('GET', address)
 for (const address of ['/v2/cards/base1-4', '/v2/cards/%FF', '/nothing', '/health', '/']) {
-  for (const method of ['HEAD', 'OPTIONS', 'POST', 'PUT', 'PATCH', 'DELETE', 'PROPFIND', 'QUERY']) await write(method, address)
+  // No Request can be made with the other two: for TRACE the server sends a 400, and for CONNECT Node closes the connection.
+  for (const method of METHODS) if (method !== 'TRACE' && method !== 'CONNECT' && method !== 'GET') await write(method, address)
   await write('OPTIONS', address, { 'Access-Control-Request-Headers': 'x-api-key, x-other' })
 }

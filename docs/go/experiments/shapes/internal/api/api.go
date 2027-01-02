@@ -3,12 +3,14 @@ package api
 
 import (
 	"context"
+	"log/slog"
 	"net/http"
 	"time"
 
 	"experiments/shapes/internal/answers"
 	"experiments/shapes/internal/cards"
 	"experiments/shapes/internal/history"
+	"experiments/shapes/internal/jsonvalue"
 	"experiments/shapes/internal/search"
 )
 
@@ -16,10 +18,16 @@ import (
 type Cards struct {
 	English, Japanese           *cards.Catalog // Japanese is nil when it is switched off
 	EnglishLists, JapaneseLists Lists
+	TCGplayerDay, CardmarketDay string // of the prices, for /health. Empty without prices
 }
 
 // Lists are the word lists of one language.
-type Lists struct{ Cards, Sets *search.Lists }
+type Lists struct {
+	Cards, Sets *search.Lists
+	words       map[string]jsonvalue.Value // what /v2/types and the like answer
+}
+
+func NewLists(c *cards.Catalog) Lists { panic("sketch") }
 
 // Past is nil when there is no history.
 type Past interface {
@@ -40,9 +48,16 @@ type Params []struct{ Name, Value string }
 // ReadTarget reads an address as a browser does.
 func ReadTarget(method, target string, header http.Header) (Question, error) { panic("sketch") }
 
+type Parts struct {
+	Version string
+	Past    Past
+	Now     func() time.Time
+	Log     *slog.Logger
+}
+
 type API struct{}
 
-func New(past Past, now func() time.Time) *API { panic("sketch") }
+func New(p Parts) *API { panic("sketch") }
 
 // Answer never fails: a mistake becomes an answer, too.
 func (a *API) Answer(ctx context.Context, c Cards, q Question) answers.Answer { panic("sketch") }
