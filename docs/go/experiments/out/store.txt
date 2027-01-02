@@ -1,0 +1,11 @@
+0.47 0.17 0.38 1/559 56484
+tree      33210 cards: 59 MB in use, 216 MB from the system, read in 977ms | 250 cards (308 KB): written in 559µs, gzip 2.26ms | read one field of all cards: 12.7ms, 3824 hits | every byte the same: true
+tree+text 33210 cards: 98 MB in use, 281 MB from the system, read in 979ms | 250 cards (308 KB): written in 8µs, gzip 2.22ms | read one field of all cards: 11.2ms, 3824 hits | every byte the same: true
+text      33210 cards: 39 MB in use, 54 MB from the system, read in 74ms | 250 cards (308 KB): written in 6µs, gzip 2.51ms | read one field of all cards: 298ms, 3824 hits | every byte the same: not checked
+tree      33210 cards: 59 MB in use, 232 MB from the system, read in 914ms | 250 cards (308 KB): written in 565µs, gzip 2.19ms | read one field of all cards: 11.5ms, 3824 hits | every byte the same: true
+tree+text 33210 cards: 98 MB in use, 269 MB from the system, read in 941ms | 250 cards (308 KB): written in 7µs, gzip 2.2ms | read one field of all cards: 11.3ms, 3824 hits | every byte the same: true
+text      33210 cards: 39 MB in use, 57 MB from the system, read in 74ms | 250 cards (308 KB): written in 6µs, gzip 2.25ms | read one field of all cards: 292.6ms, 3824 hits | every byte the same: not checked
+tree      33210 cards: 59 MB in use, 220 MB from the system, read in 914ms | 250 cards (308 KB): written in 558µs, gzip 2.23ms | read one field of all cards: 11.2ms, 3824 hits | every byte the same: true
+tree+text 33210 cards: 98 MB in use, 273 MB from the system, read in 949ms | 250 cards (308 KB): written in 7µs, gzip 2.26ms | read one field of all cards: 11.3ms, 3824 hits | every byte the same: true
+text      33210 cards: 39 MB in use, 54 MB from the system, read in 81ms | 250 cards (308 KB): written in 6µs, gzip 2.28ms | read one field of all cards: 291.9ms, 3824 hits | every byte the same: not checked
+0.93 0.33 0.43 1/535 56629

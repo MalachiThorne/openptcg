@@ -1,0 +1,14 @@
+=== RUN   TestBroken
+    broken_test.go:53: 538 ours refuses, TypeScript accepts a proper file
+    broken_test.go:53: 22666 both refuse
+    broken_test.go:53: 6838 ours refuses, TypeScript accepts a file with a syntax error
+    broken_test.go:53: 9958 both the same
+--- PASS: TestBroken (1.94s)
+=== RUN   TestHostile
+--- PASS: TestHostile (1.07s)
+=== RUN   TestSets
+    sets_test.go:37: en: 206 of 206 sets the same, byte for byte, 21439 cards; we have 206 sets
+    sets_test.go:37: ja: 205 of 205 sets the same, byte for byte, 13721 cards; we have 205 sets
+--- PASS: TestSets (3.19s)
+PASS
+ok  	tcgdextrial	6.558s

@@ -1,0 +1,9 @@
+plain | stopped after 5.75s <nil> | asked 0.2 s after the stop began, on an open connection: false | a slow answer that was underway: true
+close unused | stopped after 1.09s <nil> | asked 0.2 s after the stop began, on an open connection: false | a slow answer that was underway: true
+wait first | stopped after 1.03s <nil> | asked 0.2 s after the stop began, on an open connection: true | a slow answer that was underway: true
+plain | stopped after 5.8s <nil> | asked 0.2 s after the stop began, on an open connection: false | a slow answer that was underway: true
+close unused | stopped after 1.06s <nil> | asked 0.2 s after the stop began, on an open connection: false | a slow answer that was underway: true
+wait first | stopped after 1.04s <nil> | asked 0.2 s after the stop began, on an open connection: true | a slow answer that was underway: true
+plain | stopped after 5.39s <nil> | asked 0.2 s after the stop began, on an open connection: false | a slow answer that was underway: true
+close unused | stopped after 1.05s <nil> | asked 0.2 s after the stop began, on an open connection: false | a slow answer that was underway: true
+wait first | stopped after 1.04s <nil> | asked 0.2 s after the stop began, on an open connection: true | a slow answer that was underway: true

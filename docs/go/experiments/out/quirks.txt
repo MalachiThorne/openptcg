@@ -1,0 +1,70 @@
+/v2/cards/base1-4?select=types.x,hp.x,name 
+    200  {"data":{"types":[null],"name":"Charizard"}}
+/v2/cards/base1-4?select=number,name,id 
+    200  {"data":{"number":"4","name":"Charizard","id":"base1-4"}}
+/v2/cards/base1-4?select=attacks.cost.x 
+    200  {"data":{"attacks":[{"cost":[null,null,null,null]}]}}
+/v2/cards/base1-4?select=__proto__,constructor,toString,id 
+    200  {"data":{"id":"base1-4"}}
+/v2/cards/base1-4?select=set.,id 
+    200  {"data":{"set":{},"id":"base1-4"}}
+/v2/cards/base1-4?select=, 
+    200  {"data":{"id":"base1-4","name":"Charizard","supertype":"Pokémon","subtypes":["Stage 2"],"level":"76","hp":"120","types":["Fire"],"evolvesFrom":"Charmeleon","abilities":[{"name":"Energy Burn"
+/v2/cards?pageSize=1&page=99999999999999999999999&select=id 
+    200  {"data":[],"page":1e+23,"pageSize":1,"count":0,"totalCount":21673}
+/v2/cards?pageSize=1&page=9999999999999999999999999999999999… 
+    200  {"data":[],"page":null,"pageSize":1,"count":0,"totalCount":21673}
+/v2/cards?pageSize=%202&select=id 
+    400  {"error":{"message":"Bad Request. Your request is either malformed, or is missing one or more required fields.","code":400}}
+/v2/cards?pageSize=٣&select=id 
+    400  {"error":{"message":"Bad Request. Your request is either malformed, or is missing one or more required fields.","code":400}}
+/v2/cards?pageSize=&select=id&page=5&page=6 
+    200  {"data":[{"id":"swsh2-5"},{"id":"swsh3-5"},{"id":"fut20-5"},{"id":"swsh35-5"},{"id":"swsh4-5"},{"id":"mcd21-5"},{"id":"swsh45-5"},{"id":"swsh45sv-SV005"},{"id":"swsh5-5"},{"id":"swsh6-5"},{"
+/v1/cards?pageSize=0x2&page=1e1 
+    200 count=2 page-size=2 total-count=21673 {"cards":[{"id":"ecard2-H1","name":"Ampharos","nationalPokedexNumber":…]}
+/v1/cards?pageSize=2.5&page=1.5 
+    200 count=2 page-size=2.5 total-count=21673 {"cards":[{"id":"base1-1","name":"Alakazam","nationalPokedexNumber":65…]}
+/v1/cards?pageSize=-5 
+    200 count=1 page-size=1 total-count=21673 {"cards":[{"id":"miscp-1","name":"Ancient Mew","nationalPokedexNumber"…]}
+/v1/cards?pageSize=Infinity&name=zzz 
+    200 count=0 page-size=1000 total-count=0 {"cards":[]}
+/v1/cards?pageSize=1&constructor=x 
+    200 count=0 page-size=1 total-count=0 {"cards":[]}
+/v1/sets?pageSize=1&standardLegal=true 
+    200 count=1 page-size=1 total-count=23 {"sets":[{"code":"svp","ptcgoCode":"PR-SV","name":"Scarlet & Violet B…]}
+/v2/cards?pageSize=1&select=id,hp&q=hp:[0x78 TO 1e3] 
+    200  {"data":[{"id":"ex2-1","hp":"120"}],"page":1,"pageSize":1,"count":1,"totalCount":6152}
+/v2/cards?pageSize=1&select=id&q=hp:["" TO *] 
+    200  {"data":[{"id":"miscp-1"}],"page":1,"pageSize":1,"count":1,"totalCount":18123}
+/v2/cards?pageSize=1&select=id&q=name: mew 
+    200  {"data":[{"id":"miscp-1"}],"page":1,"pageSize":1,"count":1,"totalCount":63}
+/v2/cards?pageSize=1&select=id&q=name:mew 
+    200  {"data":[{"id":"miscp-1"}],"page":1,"pageSize":1,"count":1,"totalCount":63}
+/v2/cards?pageSize=1&select=id&q=name:"mew 
+    400  {"error":{"message":"Bad Request. Your request is either malformed, or is missing one or more required fields.","code":400}}
+/v2/cards?pageSize=1&select=id&q=hp:infinity 
+    200  {"data":[],"page":1,"pageSize":1,"count":0,"totalCount":0}
+/v2/cards?pageSize=1&select=id&q=hp:[10 TO infinity] 
+    200  {"data":[{"id":"miscp-1"}],"page":1,"pageSize":1,"count":1,"totalCount":18123}
+/v2/cards?pageSize=1&select=id&q=convertedRetreatCost:1.0 
+    200  {"data":[],"page":1,"pageSize":1,"count":0,"totalCount":0}
+/v2/cards?pageSize=2&select=id,set.updatedAt&orderBy=-set.updatedAt 
+    200  {"data":[{"id":"me6-1","set":{"updatedAt":"2026/11/06 15:00:00"}},{"id":"me6-2","set":{"updatedAt":"2026/11/06 15:00:00"}}],"page":1,"pageSize":2,"count":2,"totalCount":21673}
+/v2/cards?orderBy=a,b,c,d,e,f,g,h,i,j,k 
+    400  {"error":{"message":"Bad Request. Your request is either malformed, or is missing one or more required fields.","code":400}}
+/health/anything 
+    200  {"ok":true,"version":"dev","sets":206,"cards":21673,"japanese":{"sets":100,"cards":11537},"history":false,"prices":{"tcgplayer":{"updatedAt":null,"stale":true},"cardmarket":{"updatedAt":null
+/v2/types/x 
+    404  {"error":{"message":"The requested resource was not found.","code":404}}
+/v1/rarities 
+    404  {"status":404,"error":"Not Found"}
+/ja/v1/cards 
+    404  {"error":{"message":"The requested resource was not found.","code":404}}
+/ja/v2 
+    404  {"error":{"message":"The requested resource was not found.","code":404}}
+/prices/tcgplayer/base1-4 
+    302 location=https://www.tcgplayer.com/product/42382 
+/prices/ebay/base1-4 
+    404  {"error":{"message":"The requested resource was not found.","code":404}}
+/v2/cards/base1-4/prices 
+    404  {"error":{"message":"The requested resource was not found.","code":404}}
