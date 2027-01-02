@@ -48,7 +48,7 @@ Go spends about a quarter of the usual mix on tidying up memory. So a limit buys
 
 ## The layer around each connection
 
-What [`conn.go`](../../internal/server/conn.go) costs. An ordinary card as a browser asks for it, packed with gzip, without prices. Limit of [issue 18](https://github.com/malachithorne/openptcg/issues/108): 2% more work.
+What [`conn.go`](../../internal/server/conn.go) costs. An ordinary card as a browser asks for it, packed with gzip, without prices. Limit of [issue 108](https://github.com/malachithorne/openptcg/issues/108): 2% more work.
 
 | January 2, 2027, 12 starts with 30 turns of 3,000 requests each | Without | With | More work |
 |---|---|---|---|
