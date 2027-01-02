@@ -11,6 +11,7 @@
  *        limits for each visitor, and X-Forwarded-For sent twice, where the last address has to count: test/limits.test.ts and issue #110
  *        slow and stalled visitors, many questions in a row on one connection, the polite stop, and errors of our own: test/server.test.ts, limits, reliability
  *        downloads of prices, saving the history, and the numbers about use: test/downloads.test.ts, reliability
+ *        what the server does with other settings: for IMAGE_SOURCE=tcgdex start both with it and ask for "GET /v2/cards/". JAPANESE=off is in test/server.test.ts
  */
 import { lookup } from 'node:dns/promises'
 import { readFile, writeFile } from 'node:fs/promises'

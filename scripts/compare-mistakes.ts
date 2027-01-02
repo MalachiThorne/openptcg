@@ -61,6 +61,7 @@ const MISTAKES: Mistake[] = [
     ['a card that one shop does not have is asked for there', 'product === undefined ? {} : ', ''],
     ['/v2/sets/<card>/prices has the prices of that card', "version === 'v2' && resource === 'cards' && extra", "version === 'v2' && extra"],
   ]),
+  ...inFile('store', [['accents count in the order of names', "typeof value === 'number' ? value : fold(String(value))", "typeof value === 'number' ? value : String(value)", 'name']]),
   ...inFile('query', [
     ['[* TO *] finds only numbers', 'if (from.value === null && to.value === null) return () => true', ''],
     ['"" as the end of a range is 0', "(v !== '' && Number.isFinite(Number(v)))", 'Number.isFinite(Number(v))'],
