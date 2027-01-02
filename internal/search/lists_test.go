@@ -89,12 +89,13 @@ func TestWhatAValueFits(t *testing.T) {
 		{`"2020/08/14"`, `x:>2020`, no},
 		{`"2021/01/01"`, `x:>2020`, yes},
 		{`"2020/08/14"`, `x:<=2020/08`, yes},
+		{`"2020/08/14"`, `x:[2020/08/14 TO 2020]`, yes},
 		{`"2020/08/14"`, `x:<2020-08-14`, no},
 		{`"2020/08/14 09:35:00"`, `x:>="2020/08/14 09:36"`, no},
 		{`"2020/08/14 09:35:00"`, `x:>=2020-08-14t09:35`, yes},
 		{`"2020/08/14 09:35:00"`, `x:>=2020-08-14t09:36`, no},
 		{`"2020/08/14"`, `x:[* TO *]`, yes},
-		// A wrong date is noticed only when it meets a date.
+		// A wrong date in a field that is not named like a date, which Parse would refuse, is noticed only when it meets one.
 		{`"2020/08/14"`, `x:>yesterday`, badDate},
 		{`"Mew"`, `x:<yesterday`, yes},
 	} {
@@ -220,40 +221,69 @@ func TestTheUsualSearchesReadFewCards(t *testing.T) {
 			t.Errorf("%s reads %d of %d cards", typed, n, p.items.Len())
 		}
 	}
-	// To join many long lists would take longer than to read all cards, however they are nested. Joined one after the other, these take seconds.
-	pair := `(types:fire OR types:water)`
-	for _, typed := range []string{strings.Repeat(`types:fire OR `, 900) + `types:fire`, strings.Repeat(pair+` `, 450), strings.Repeat(pair+` OR `, 450) + pair} {
+}
+
+// To join many long lists takes longer than to read all cards. Without a limit, each of these needs about half a second only for that.
+func TestJoiningListsGivesUp(t *testing.T) {
+	p := placesOf(t)["/v2/cards"]
+	for what, typed := range map[string]string{
+		"one long list":   `supertype:(pokemon` + strings.Repeat(` OR pokemon`, 1400) + `)`,
+		"many short ones": strings.Repeat(`supertype:(pokemon OR pokemon OR pokemon) `, 450),
+	} {
 		started := time.Now()
-		if p.reads(t, typed); time.Since(started) > 100*time.Millisecond {
-			t.Errorf("%.60s... joins lists for %v", typed, time.Since(started))
+		if n := p.reads(t, typed); n != p.items.Len() {
+			t.Errorf("%s: lists are joined until %d cards are left", what, n)
 		}
-		r := &room{p.items.Len()}
-		q, err := Parse(typed)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if (source{items: p.items, lists: p.lists}).candidates(q.root, r); r.left >= 0 {
-			t.Errorf("%.60s... has room for %d more places, so it does not show that joining stops", typed, r.left)
+		if took := time.Since(started); took > 100*time.Millisecond {
+			t.Errorf("%s: joining takes %v", what, took)
 		}
 	}
 }
 
-// Each condition remembers texts, and a visitor can write hundreds of them.
-func TestManyConditionsDoNotFillTheMemory(t *testing.T) {
+// Visitors can write hundreds of conditions for one field. Each card is read once for all of them, and each text folded once.
+func TestManyConditionsReadACardOnce(t *testing.T) {
 	p := placesOf(t)["/v2/cards"]
-	q, err := Parse(strings.Repeat(`-attacks.text:nobody `, 300))
+	s := source{p.items, nil, newSeen()}
+	q, err := Parse(strings.Repeat(`-attacks.text:>~~~ `, 300))
 	if err != nil {
 		t.Fatal(err)
 	}
-	s := source{p.items, p.lists, &room{1000}}
 	fits := s.condition(q.root)
-	for at := range p.items.Len() / 20 {
-		if ok, err := fits(at); !ok || err != nil {
-			t.Fatalf("card %d: %v, %v", at, ok, err)
+	// The first time, the maps grow.
+	all := func() {
+		for at := range 500 {
+			if ok, err := fits(at); !ok || err != nil {
+				t.Fatalf("card %d: %v, %v", at, ok, err)
+			}
 		}
 	}
-	if s.memory.left != 0 {
-		t.Errorf("there is room for %d more texts, so this does not show that it ends", s.memory.left)
+	all()
+	if n := testing.AllocsPerRun(3, all); n > 10*500 {
+		t.Errorf("300 conditions on 500 cards ask for memory %v times", n)
+	}
+}
+
+func TestASearchKeepsLittleText(t *testing.T) {
+	p := placesOf(t)["/v2/cards"]
+	s := source{p.items, nil, newSeen()}
+	s.seen.room = 10_000
+	q, err := Parse(`attacks.text:coin`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fits, found := s.condition(q.root), 0
+	for at := range p.items.Len() {
+		if ok, err := fits(at); err != nil {
+			t.Fatal(err)
+		} else if ok {
+			found++
+		}
+	}
+	if kept := len(s.seen.texts); kept == 0 || kept > 50 || s.seen.room < 0 {
+		t.Errorf("there was room for 10,000 bytes, and %d texts are kept", kept)
+	}
+	if want := len(p.find(t, `attacks.text:coin`)); found != want {
+		t.Errorf("with little room it finds %d cards, and not %d", found, want)
 	}
 }
 

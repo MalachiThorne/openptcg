@@ -22,7 +22,7 @@ func Find(ctx context.Context, items cards.List, lists *Lists, q Query) ([]int, 
 	if lists != nil && lists.items != items.Len() {
 		panic(fmt.Sprintf("search: lists of %d items for %d", lists.items, items.Len()))
 	}
-	s := source{items, lists, &room{items.Len()}}
+	s := source{items, lists, newSeen()}
 	fits := s.condition(q.root)
 	var found []int
 	try := func(nth, at int) error {
@@ -55,8 +55,7 @@ func Find(ctx context.Context, items cards.List, lists *Lists, q Query) ([]int, 
 type source struct {
 	items cards.List
 	lists *Lists
-	// memory is for how many texts a search may still remember what it has said about them, however many conditions it has. Otherwise a visitor could fill the server's memory with them.
-	memory *room
+	seen  *seen
 }
 
 func (s source) column(path string) *column {
@@ -66,7 +65,7 @@ func (s source) column(path string) *column {
 	return s.lists.columns[path]
 }
 
-// room is how much a whole search may still do of something, however it is nested. For joining places it is as many as there are items: beyond that, reading every item is faster.
+// room is how many places may still be joined in one search, however it is nested. Beyond that, reading every item is faster.
 type room struct{ left int }
 
 // candidates gives, in order, every item that can fit and some that do not. ok is false when it could be any.
@@ -129,7 +128,7 @@ func shorter(best []int32, ok bool, next []int32) ([]int32, bool) {
 	return next, true
 }
 
-// condition says whether the item at a place fits. The one error is a date that turns out to be badly written.
+// condition says whether the item at a place fits. The one error is errBadDate. Parse refuses a badly written date in the fields that are named like a date. In any other, it shows only when the value turns out to be one.
 type condition func(at int) (bool, error)
 
 func (s source) condition(n node) condition {
@@ -181,33 +180,94 @@ func (s source) has(path string, t test) condition {
 			return false, nil
 		}
 	}
-	names := strings.Split(path, ".")
-	// The same text stands on many cards: of 32,000 attacks, only 10,000 are different. So this search remembers what it has said about each.
-	said := map[string]bool{}
-	var v value
-	var ok bool
-	var err error
-	ask := func(json jsonvalue.Value) bool {
-		typed, isText := json.Text()
-		if isText {
-			if before, known := said[typed]; known {
-				ok = before
-				return !ok
+	r := s.seen.reader(s.items, path)
+	s.seen.conditions++
+	me := s.seen.conditions
+	return func(at int) (bool, error) {
+		for _, v := range r.of(at) {
+			// Most searches have one condition for a text, and then its answer is still there when the text comes again.
+			if v.askedBy != me {
+				ok, err := t.passes(v)
+				if err != nil {
+					return false, err
+				}
+				v.askedBy, v.answer = me, ok
+			}
+			if v.answer {
+				return true, nil
 			}
 		}
-		v = value{json: json}
-		ok, err = t.passes(&v)
-		if isText && err == nil && s.memory.left > 0 {
-			said[typed] = ok
-			s.memory.left--
+		return false, nil
+	}
+}
+
+// seen is what one search knows about values without a word list. Visitors can write hundreds of conditions for one field, and then each card is read only once for all of them.
+type seen struct {
+	readers map[string]*reader
+	// texts has each different text once: of 32,000 attacks, only 10,000 are different.
+	texts map[string]*value
+	block []value
+	// room is for how many more bytes texts may keep. Otherwise a visitor could fill the server's memory.
+	room int
+	// conditions counts them, so that each has a number from 1 on.
+	conditions int
+}
+
+// maxSeen is enough for the texts of all attacks.
+const maxSeen = 8 << 20
+
+func newSeen() *seen {
+	return &seen{readers: map[string]*reader{}, texts: map[string]*value{}, room: maxSeen}
+}
+
+// reader has the values that one item has at a path.
+type reader struct {
+	items  cards.List
+	names  []string
+	at     int
+	values []*value
+	add    func(jsonvalue.Value) bool
+}
+
+func (s *seen) reader(items cards.List, path string) *reader {
+	r := s.readers[path]
+	if r == nil {
+		r = &reader{items: items, names: strings.Split(path, "."), at: -1}
+		r.add = func(json jsonvalue.Value) bool {
+			r.values = append(r.values, s.value(json))
+			return true
 		}
-		return !ok && err == nil
+		s.readers[path] = r
 	}
-	return func(at int) (bool, error) {
-		ok, err = false, nil
-		walk(s.items.At(at), names, ask)
-		return ok, err
+	return r
+}
+
+func (r *reader) of(at int) []*value {
+	if r.at != at {
+		r.at, r.values = at, r.values[:0]
+		walk(r.items.At(at), r.names, r.add)
 	}
+	return r.values
+}
+
+func (s *seen) value(json jsonvalue.Value) *value {
+	typed, isText := json.Text()
+	if v := s.texts[typed]; isText && v != nil {
+		return v
+	}
+	// Made one by one, they would stand all over the memory, and a search looks at them again and again.
+	if len(s.block) == 0 {
+		s.block = make([]value, 64)
+	}
+	v := &s.block[0]
+	s.block = s.block[1:]
+	v.json = json
+	// Cut into words, a text needs about four times its length, and there is something for the value itself.
+	if needs := 4*len(typed) + 200; isText && s.room >= needs {
+		s.texts[typed] = v
+		s.room -= needs
+	}
+	return v
 }
 
 // test says whether one value fits.
@@ -253,10 +313,10 @@ func (t wordsInARow) passes(v *value) (bool, error) {
 		return false, nil
 	}
 	// Cutting a long text into words takes longer than to see that one of them is not in it.
-	if !v.known && !strings.Contains(folded.String(), t.wanted[0]) {
+	if !v.isCut && !strings.Contains(folded.String(), t.wanted[0]) {
 		return false, nil
 	}
-	has := v.wordsIn(folded)
+	has := v.cut()
 	for from := 0; from+len(t.wanted) <= len(has); from++ {
 		if slices.Equal(has[from:from+len(t.wanted)], t.wanted) {
 			return true, nil
@@ -291,7 +351,7 @@ func anyOfWords(parts []node) (path string, _ test) {
 }
 
 func (t anyWords) passes(v *value) (bool, error) {
-	for _, word := range v.wordsIn(v.folded()) {
+	for _, word := range v.cut() {
 		for _, one := range t[word] {
 			if ok, err := one.passes(v); ok || err != nil {
 				return ok, err
@@ -313,7 +373,7 @@ func (t *wildcard) passes(v *value) (bool, error) {
 	if t.fits(folded.String()) {
 		return true, nil
 	}
-	return t.alsoWords && slices.ContainsFunc(v.wordsIn(folded), t.fits), nil
+	return t.alsoWords && slices.ContainsFunc(v.cut(), t.fits), nil
 }
 
 // fits tries again from the last star only, so no pattern can take much longer than others. No visitor's text becomes a regular expression.
@@ -356,7 +416,7 @@ type within struct {
 	// numbers says that both ends can be read as numbers. Then other values do not count, apart from dates.
 	numbers   bool
 	low, high float64
-	// noDates is set when an end is no date. That shows only when a date has to be compared with it.
+	// noDates is set when an end is no date. That matters only when the value is a date.
 	noDates        bool
 	earliest, last string
 }

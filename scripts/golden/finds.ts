@@ -3,7 +3,7 @@
  * Usage: node scripts/golden/finds.ts made-up 20 3    the searches of searches.ts: of each 20 only the one at place 3. "1 0" is all of them, which takes three minutes
  *        node scripts/golden/finds.ts real 20 3       those that compare.ts makes from what the cards say, and its fixed list
  *        node scripts/golden/finds.ts crowd           200 searches of each kind that visitors ask for (load/crowd.js), and of some that need more work
- *        node scripts/golden/finds.ts speed           how long Node needs for these, to compare with: go test -run xxx -bench Find ./internal/search
+ *        node scripts/golden/finds.ts speed '^300'    only the kinds that fit, or all without it: how long Node needs for these, to compare with: go test -run xxx -bench Find ./internal/search
  * Each line has the list, the search, and then how many fit, a checksum of their places in the list, and the first 20 IDs. Or why it is refused.
  */
 import { execFileSync } from 'node:child_process'
@@ -52,11 +52,19 @@ function crowd(): [kind: string, list: string, q: string][] {
     }
   }
   Math.random = random
+  /** Different words of three letters, which no card has. */
+  const words = Array.from({ length: 300 }, (_, i) => String.fromCharCode(97 + (i % 26), 97 + (Math.floor(i / 26) % 26), 113))
   const more: Record<string, string[]> = {
     'a deck': Array.from({ length: 200 }, (_, i) => ids.slice(i * 60, i * 60 + 60).map((id) => `id:${id}`).join(' OR ')),
     'begins with': names.slice(0, 200).map((name) => `name:${name.replace(/[^A-Za-z]/g, '').slice(0, 4) || 'mew'}*`),
     'text of an attack': ['coin', 'discard', 'asleep', '"flip a coin"', 'bench', 'poisoned', 'paralyzed'].map((word) => `attacks.text:${word}`),
     'part of a text': ['*energy*', '*shuffle*', '*damage counter*'].map((word) => `attacks.text:"${word}"`),
+    // Nobody searches like this, unless to keep the server busy.
+    '50 spans': [words.slice(0, 50).map((word) => `attacks.text:<!${word}`).join(' OR ')],
+    '300 spans': [words.map((word) => `attacks.text:<!${word}`).join(' OR ')],
+    '300 phrases': [words.map((word) => `attacks.text:"flip ${word}"`).join(' OR ')],
+    '300 phrases of known words': [words.map((_, i) => `attacks.text:"${['coin', 'damage', 'your', 'the'][i % 4]} flip"`).join(' OR ')],
+    '300 wildcards': [words.map((word) => `attacks.text:"*${word}*"`).join(' OR ')],
     'all but one type': ['fire', 'water', 'grass', 'metal'].map((type) => `-types:${type}`),
     'since a day': ['2020', '2021/05', '2024/03/22'].map((day) => `set.releaseDate:>=${day}`),
   }
@@ -65,7 +73,7 @@ function crowd(): [kind: string, list: string, q: string][] {
 
 const placeOf = new Map(Object.values(LISTS).flatMap((items) => items.map((item, i) => [item, i] as const))), lines: string[] = []
 if (what === 'speed') {
-  const kinds = Map.groupBy(crowd(), ([kind]) => kind)
+  const kinds = Map.groupBy(crowd().filter(([kind]) => new RegExp(process.argv[3] ?? '').test(kind)), ([kind]) => kind)
   // The first rounds also make the word lists, and Node is still finding out how to run fast.
   for (let round = -2; round <= 8; round++) for (const [kind, all] of kinds) {
     const queries = all.map(([, list, q]) => [LISTS[list]!, parseQuery(q)] as const), started = performance.now()

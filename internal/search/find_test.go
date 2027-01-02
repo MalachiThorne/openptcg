@@ -216,7 +216,7 @@ func compared(t *testing.T, all map[string]place, line []byte) (path, typed, wan
 	if err != nil {
 		t.Error(err)
 	}
-	// An end that is no date is a mistake only when a card with a date is looked at, and the lists may have left all of them out.
+	// Parse has refused badly written dates in the fields that have some. In any other field, the lists may have left out the one card with a date.
 	if slow, err := Find(context.Background(), p.items, nil, q); !errors.Is(err, errBadDate) && (err != nil || !slices.Equal(slow, found)) {
 		t.Errorf("%s %q finds %d with word lists and %d without them: %v", path, typed, len(found), len(slow), err)
 	}
