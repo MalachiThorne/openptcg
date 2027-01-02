@@ -1,7 +1,7 @@
 /** What goes wrong around a server: disks, damaged files, sudden and polite stops, visitors who leave, and crowds. What the shops do wrong is in downloads.test.ts, slow readers are in server.test.ts. */
 import assert from 'node:assert/strict'
 import { chmod, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
-import { connect, createServer } from 'node:net'
+import { connect, createServer, type Socket } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
@@ -89,6 +89,39 @@ test('a polite stop finishes every answer that was begun, and then ends', { skip
   assert.ok(performance.now() - started < CUT_OFF, 'it did not have to be cut off')
   idle.destroy()
   for (const socket of keen) socket.destroy()
+})
+
+/** How many answers are in what a visitor received, and how many bytes the last one lacks. */
+function answersIn(received: Buffer): { answers: number; lacking: number } {
+  let answers = 0, at = 0
+  for (; at < received.length; answers++) {
+    const end = received.indexOf('\r\n\r\n', at)
+    at = end + 4 + Number(/content-length: (\d+)/i.exec(received.toString('latin1', at, end))![1])
+  }
+  return { answers, lacking: at - received.length }
+}
+
+test('a polite stop waits for visitors on a slow line, who have only a part of their answer', { skip: cannotStop }, async (t) => {
+  const server = await start(t, { PRICES: 'off', RATE_LIMIT: '0' })
+  // The system takes a few megabytes off the server's hands. Only what is beyond that can be lost.
+  const ask = Array.from({ length: 15 }, (_, i) => `GET /v1/cards?pageSize=1000&page=${i + 1} HTTP/1.1\r\nHost: a\r\n\r\n`).join('')
+  const visitors = await Promise.all(Array.from({ length: 4 }, () => new Promise<Socket>((resolve) => {
+    const socket = connect(server.port, '127.0.0.1', () => socket.write(ask)).on('error', () => {})
+    socket.once('readable', () => resolve(socket))
+  })))
+  // Until every line is full.
+  await sleep(1000)
+  server.stop()
+  await sleep(1000)
+  const received = await Promise.all(visitors.map((socket) => new Promise<Buffer>((resolve) => {
+    const parts: Buffer[] = []
+    socket.on('data', (chunk: Buffer) => parts.push(chunk)).on('close', () => resolve(Buffer.concat(parts)))
+  })))
+  for (const answer of received.map(answersIn)) {
+    assert.ok(answer.answers < 15, 'the line was never full, so this shows nothing')
+    assert.equal(answer.lacking, 0, `answer ${answer.answers} was cut off`)
+  }
+  assert.equal(await server.exited, 0)
 })
 
 const freePort = () => new Promise<number>((resolve) => { const server = createServer().listen(0, () => { const { port } = server.address() as { port: number }; server.close(() => resolve(port)) }) })

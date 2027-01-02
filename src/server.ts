@@ -2,7 +2,7 @@ import { createServer, STATUS_CODES, type IncomingMessage, type ServerResponse }
 import { createHash, timingSafeEqual } from 'node:crypto'
 import { mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import type { Socket } from 'node:net'
+import { Server as NetServer, type Socket } from 'node:net'
 import type { Duplex } from 'node:stream'
 import { promisify } from 'node:util'
 import { gzip } from 'node:zlib'
@@ -83,11 +83,12 @@ function clientOf(incoming: IncomingMessage): string {
  */
 const MAX_WAITING = 20
 const connections = new WeakMap<Duplex, { waiting: number; last: Promise<unknown> }>()
-/** Browsers open connections before they have anything to ask. */
-const unused = new Set<Socket>()
+/** Every open connection: whether it ever asked anything, since browsers connect before they do, and how many answers are not completely sent. */
+const open = new Map<Socket, { used: boolean; unfinished: number }>()
 let stopping = false, connected = 0
+/** Node has such a function too, but for Node an answer is done when it was written, although a slow line may have only a part of it. */
+function closeFinished(): void { for (const [socket, { used, unfinished }] of open) if (used && unfinished === 0) socket.destroySoon() }
 async function takeTurn(socket: Socket, outgoing: ServerResponse): Promise<boolean> {
-  unused.delete(socket)
   const line = connections.get(socket) ?? { waiting: 0, last: Promise.resolve() }
   connections.set(socket, line)
   if (line.waiting >= MAX_WAITING) { socket.destroy(); return false }
@@ -135,10 +136,15 @@ async function make(incoming: IncomingMessage, zipped: boolean, spend: (ms: numb
 }
 
 const server = createServer(async (incoming, outgoing) => {
+  const connection = open.get(incoming.socket)
+  if (connection) {
+    connection.used = true
+    connection.unfinished++
+    outgoing.once('close', () => { connection.unfinished--; if (stopping) closeFinished() })
+  }
   if (!(await takeTurn(incoming.socket, outgoing))) return
   // Otherwise somebody who keeps asking on the same connection would hold a stop up until it cuts everybody off.
   if (stopping) outgoing.setHeader('Connection', 'close')
-  outgoing.once('close', () => { if (stopping) server.closeIdleConnections() })
   const arrived = performance.now()
   const client = clientOf(incoming)
   const address = incoming.url ?? '/'
@@ -216,7 +222,7 @@ server.on('clientError', async (error: NodeJS.ErrnoException, socket) => {
 // Stops holding answers for visitors who do not read them. Progress starts the time again, so a slow line still gets everything.
 // The system reports progress only once its own buffer is partly empty, which can take a slow line a minute.
 server.timeout = numberSetting('MAX_STALL_MS', 120_000)
-server.on('connection', (socket) => { connected++; unused.add(socket); socket.once('close', () => unused.delete(socket)) })
+server.on('connection', (socket) => { connected++; open.set(socket, { used: false, unfinished: 0 }); socket.once('close', () => open.delete(socket)) })
 server.listen(port, () => {
   const address = server.address()
   if (japanese) console.log(`Serving ${japanese.cards.length} Japanese cards at /ja/v2`)
@@ -257,9 +263,11 @@ for (const signal of ['SIGINT', 'SIGTERM'] as const) {
     stopping = true
     const saved = days?.save()
     afterLastVisitor(() => {
-      server.close(async () => { await saved; process.exit(0) })
+      // Only stops listening. The server's own close() would also cut off answers that are on a slow line.
+      NetServer.prototype.close.call(server, async () => { await saved; process.exit(0) })
+      closeFinished()
       // Node waits for these too. A moment later, because a request may already be on its way.
-      setTimeout(() => afterNextLook(() => { for (const socket of unused) socket.destroy() }), 500).unref()
+      setTimeout(() => afterNextLook(() => { for (const [socket, { used }] of open) if (!used) socket.destroy() }), 500).unref()
     })
     setTimeout(() => process.exit(0), 5000).unref()
   })
