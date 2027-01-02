@@ -20,13 +20,13 @@ type node interface{ isNode() }
 
 func Parse(typed string) (Query, error) { panic("sketch") }
 
-// Lists are the word lists. They hold positions, and no prices, so they stay good when prices change.
+// Lists are the word lists of one list of cards or sets. They hold positions, and no prices, so they stay good when prices change.
 type Lists struct{}
 
-func NewLists(c *cards.Catalog) *Lists { panic("sketch") }
+func NewLists(items cards.List) *Lists { panic("sketch") }
 
-// Find gives positions in items, in their order. It stops with ErrBadQuery when ctx ends.
-func Find(ctx context.Context, items []jsonvalue.Value, lists *Lists, q Query) ([]int, error) {
+// Find gives positions in items, in their order. Without lists it reads every item. It stops with ErrBadQuery when ctx ends.
+func Find(ctx context.Context, items cards.List, lists *Lists, q Query) ([]int, error) {
 	panic("sketch")
 }
 

@@ -58,7 +58,7 @@ func run(ctx context.Context, getenv func(string) string, log *slog.Logger) erro
 		}
 	}
 	numbers := metrics.New(cfg.Version, time.Now)
-	lists := search.NewLists(english)
+	lists := api.Lists{Cards: search.NewLists(english.Cards()), Sets: search.NewLists(english.Sets())}
 	live := server.NewLive(snapshotWith(cfg, english, lists, saved))
 	refresher := prices.Refresher{Client: http.DefaultClient, Links: english.Links(), Now: time.Now, Log: log, Publish: func(p prices.Saved) {
 		live.Publish(snapshotWith(cfg, english, lists, p))
@@ -77,9 +77,9 @@ func run(ctx context.Context, getenv func(string) string, log *slog.Logger) erro
 	return errors.Join(err, <-done)
 }
 
-func snapshotWith(cfg config.Config, english *cards.Catalog, lists *search.Lists, saved prices.Saved) server.Snapshot {
+func snapshotWith(cfg config.Config, english *cards.Catalog, lists api.Lists, saved prices.Saved) server.Snapshot {
 	return server.Snapshot{
-		Cards:   api.Cards{English: prices.Apply(english, saved, cfg.PublicURL), Lists: lists},
+		Cards:   api.Cards{English: prices.Apply(english, saved, cfg.PublicURL), EnglishLists: lists},
 		Answers: answers.New(cfg.AnswerMemory),
 	}
 }

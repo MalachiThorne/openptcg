@@ -14,9 +14,12 @@ import (
 
 // Cards is what one request sees from its first line to its last.
 type Cards struct {
-	English, Japanese *cards.Catalog // Japanese is nil when it is switched off
-	Lists             *search.Lists
+	English, Japanese           *cards.Catalog // Japanese is nil when it is switched off
+	EnglishLists, JapaneseLists Lists
 }
+
+// Lists are the word lists of one language.
+type Lists struct{ Cards, Sets *search.Lists }
 
 // Past is nil when there is no history.
 type Past interface {
