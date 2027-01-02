@@ -217,20 +217,21 @@ func TestRefusedRequests(t *testing.T) {
 		line + host + "transfer-encoding: Chunked\r\ncontent-length: 0\r\n\r\n0\r\n\r\n": {refused},
 		line + host + "Transfer-Encoding: gzip, chunked\r\n\r\n0\r\n\r\n":                {refused},
 		line + host + "Transfer-Encoding: chunked\r\nTransfer-Encoding: chunked\r\n\r\n": {refused},
-		"GET /a HTTP/1.0\r\nTransfer-Encoding: chunked\r\n\r\n0\r\n\r\n":                 {refused},
-		line + host + "X: " + strings.Repeat("a", 15_000) + "\r\n\r\n":                   {good},
-		line + host + strings.Repeat("X:\r\n", 3000) + "\r\n":                            {good},
-		line + host + "X: " + strings.Repeat("a", 17_000) + "\r\n\r\n":                   {"431 close=true"},
-		line + host + "X: " + strings.Repeat("a", 400_000) + "\r\n\r\n":                  {"431 close=true"},
-		"GET /" + strings.Repeat("%", 15_000) + " HTTP/1.1\r\n" + host + "\r\n":          {"400 close=false"},
+		line: {refused}, // and then the visitor hangs up
+		"GET /a HTTP/1.0\r\nTransfer-Encoding: chunked\r\n\r\n0\r\n\r\n":        {refused},
+		line + host + "X: " + strings.Repeat("a", 15_000) + "\r\n\r\n":          {good},
+		line + host + strings.Repeat("X:\r\n", 3000) + "\r\n":                   {good},
+		line + host + "X: " + strings.Repeat("a", 17_000) + "\r\n\r\n":          {"431 close=true"},
+		line + host + "X: " + strings.Repeat("a", 400_000) + "\r\n\r\n":         {"431 close=true"},
+		"GET /" + strings.Repeat("%", 15_000) + " HTTP/1.1\r\n" + host + "\r\n": {"400 close=false"},
 		// The answers that are owed come first, and nothing behind a refusal is read.
 		line + host + "\r\n" + line + host + "\r\nhello\r\n\r\n" + line + host + "\r\n": {good, good, refused},
 		line + host + "\r\nGET /" + strings.Repeat("x", 20_000):                         {good, "431 close=true"},
-		// A piece whose size is not clear: nobody knows where the next request begins.
-		line + host + "Transfer-Encoding: chunked\r\n\r\n+1\r\na\r\n0\r\n\r\n" + line + host + "\r\n": {good},
-		line + host + "Transfer-Encoding: chunked\r\n\r\n1\na\r\n0\r\n\r\n" + line + host + "\r\n":    {good},
-		line + host + "Transfer-Encoding: chunked\r\n\r\n1\r\nab0\r\n\r\n" + line + host + "\r\n":     {good},
-		line + host + "Transfer-Encoding: chunked\r\n\r\n0\r\nX: y\r\n\r\n" + line + host + "\r\n":    {good},
+		// A piece whose size is not clear: nobody knows where the next request begins. The answer comes first, and then the refusal, as today.
+		line + host + "Transfer-Encoding: chunked\r\n\r\n+1\r\na\r\n0\r\n\r\n" + line + host + "\r\n": {good, refused},
+		line + host + "Transfer-Encoding: chunked\r\n\r\n1\na\r\n0\r\n\r\n" + line + host + "\r\n":    {good, refused},
+		line + host + "Transfer-Encoding: chunked\r\n\r\n1\r\nab0\r\n\r\n" + line + host + "\r\n":     {good, refused},
+		line + host + "Transfer-Encoding: chunked\r\n\r\n0\r\nX: y\r\n\r\n" + line + host + "\r\n":    {good, good},
 	} {
 		c, err := net.Dial("tcp", address)
 		if err != nil {
@@ -266,24 +267,71 @@ func TestRefusedRequests(t *testing.T) {
 	}
 }
 
-// Who was refused gets to read why, also when more of the request is still on its way.
-func TestARefusalArrives(t *testing.T) {
+// A system throws away what a visitor has not read yet when a connection closes while they still send. So each way of ending one has to wait for them.
+func TestAnswersArriveBeforeTheEnd(t *testing.T) {
 	t.Parallel()
 	address, _, _ := start(t, echo)
-	for range 20 {
-		c, err := net.Dial("tcp", address)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if _, err := io.WriteString(c, "GET / HTTP/1.1\r\nHost: x\r\nX: "+strings.Repeat("a", 100_000)); err != nil {
-			t.Fatal(err)
-		}
-		if got := ourForm(t, bufio.NewReader(c)); got != "431 close=true" {
-			t.Error(got)
-		}
-		if err := c.Close(); err != nil {
-			t.Error(err)
-		}
+	post, next := "POST /a HTTP/1.1\r\nHost: x\r\n", "GET /b HTTP/1.1\r\nHost: x\r\n\r\n"
+	pieces, a, b, refused := post+"Transfer-Encoding: chunked\r\n\r\n", `POST ["a"]`, `GET ["b"]`, "400 close=true"
+	length := func(n int) string {
+		return post + fmt.Sprintf("Content-Length: %d\r\n\r\n", n) + strings.Repeat("a", n)
+	}
+	large := strings.Repeat("a", 2_000_000)
+	for name, c := range map[string]struct {
+		sent string
+		want []string
+	}{
+		"a 400 and 2 MB":                   {post + "Content-Length: 3\r\nTransfer-Encoding: chunked\r\n\r\n" + large, []string{refused}},
+		"a 431 and 2 MB":                   {"GET /" + large, []string{"431 close=true"}},
+		"a size that is not clear":         {pieces + "3 \r\nabc\r\n0\r\n\r\n" + large, []string{a, refused}},
+		"a piece that is too long":         {pieces + "3\r\nabcd\r\n0\r\n\r\n" + large, []string{a, refused}},
+		"more requests than are answered":  {strings.Repeat(next, 20) + strings.Repeat(next, 3000), slices.Repeat([]string{b}, mostInARow)},
+		"headers behind the content":       {pieces + "1\r\na\r\n0\r\nX: y\r\nZ: z\r\n\r\n" + next, []string{a, b}},
+		"too many headers behind it":       {pieces + "0\r\n" + strings.Repeat("X: y\r\n", 3000) + "\r\n" + large, []string{a, refused}},
+		"content that is just too long":    {length(mostContent+1000) + next + large, []string{a}},
+		"content that is far too long":     {length(2_000_000) + next, []string{a}},
+		"content that is almost too long":  {length(mostContent) + next, []string{a, b}},
+		"an expectation that is not known": {post + "Expect: wonders\r\nContent-Length: 2000000\r\n\r\n" + large, []string{"417"}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			for range 10 {
+				c0, err := net.Dial("tcp", address)
+				if err != nil {
+					t.Fatal(err)
+				}
+				// Everything is sent before anything is read, as by a simple program.
+				if _, err := io.WriteString(c0, c.sent); err != nil {
+					t.Errorf("the server did not wait: %v", err)
+				}
+				in := bufio.NewReader(c0)
+				for i, want := range c.want {
+					if want == "417" {
+						if w, err := http.ReadResponse(in, nil); err != nil || w.StatusCode != 417 {
+							t.Errorf("%v %v", w, err)
+						}
+						continue
+					}
+					if got := ourForm(t, in); got != want {
+						t.Errorf("answer %d: %s, not %s", i+1, got, want)
+						break
+					}
+				}
+				if last := len(c.want) - 1; last != 1 || c.want[last] != b { // Otherwise the connection stays.
+					began := time.Now()
+					if rest, err := io.ReadAll(in); len(rest) > 0 || err != nil {
+						t.Errorf("and then %.60q %v", rest, err)
+					}
+					// The server says that it has ended, and does not leave the visitor waiting until it closes.
+					if took := time.Since(began); took >= lingerTime*9/10 {
+						t.Errorf("the end came after %v", took)
+					}
+				}
+				if err := c0.Close(); err != nil {
+					t.Error(err)
+				}
+			}
+		})
 	}
 }
 
