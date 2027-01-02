@@ -19,6 +19,7 @@
     "backfill-prices": "node scripts/backfill-prices.ts",
     "e2e": "node scripts/e2e.ts",
     "check": "node scripts/check.ts",
+    "compare": "node scripts/compare.ts",
     "contract": "node scripts/contract.ts",
     "endurance": "node scripts/endurance.ts",
     "faults": "node scripts/faults.ts",

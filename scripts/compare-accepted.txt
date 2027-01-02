@@ -1,0 +1,4 @@
+# Differences between two servers that are meant to be. Every other one fails `npm run compare`, and so does a line here that is never needed.
+# One per line: the part of the answer, then the question as `npm run compare` shows it, where * stands for anything, then BECAUSE and the reason.
+# The part is "status", "content", "the connection afterwards" or the name of a header. Example:
+# content-length | GET * with accept-encoding: gzip BECAUSE Go packs the same text into other bytes, and the unpacked text is compared
