@@ -57,7 +57,9 @@ jobs:
       - run: node scripts/check.ts go
       # Finds two things that change the same data at once. It needs a C compiler, so it is not part of the check on your computer.
       - run: go test -race ./...
-      - run: |
+      # Without the C library of the computer that builds it, which the small system in our image may not have.
+      - env: { CGO_ENABLED: 0 }
+        run: |
           for platform in linux/amd64 linux/arm64 windows/amd64 darwin/arm64; do
             echo "$platform"
             GOOS=${platform%/*} GOARCH=${platform#*/} go build -o "$RUNNER_TEMP/programs/$platform/" ./cmd/openptcg
