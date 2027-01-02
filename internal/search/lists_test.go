@@ -5,6 +5,7 @@ import (
 	"errors"
 	"maps"
 	"os"
+	"runtime"
 	"slices"
 	"strings"
 	"sync"
@@ -261,6 +262,40 @@ func TestManyConditionsReadACardOnce(t *testing.T) {
 	if n := testing.AllocsPerRun(3, all); n > 10*500 {
 		t.Errorf("300 conditions on 500 cards ask for memory %v times", n)
 	}
+}
+
+// Every path is read for itself, and everything on a card has hundreds of values. Only different texts may stay, and only as many as there is room for.
+func TestASearchKeepsNoMoreThanItsRoom(t *testing.T) {
+	p := placesOf(t)["/v2/cards"]
+	s := source{p.items, nil, newSeen()}
+	s.seen.room = 1 << 20
+	var parts []string
+	for _, path := range []string{"attacks", "abilities", "images", "flavorText", "nationalPokedexNumbers", "attacks.convertedEnergyCost", "set.total", "set.printedTotal", "weaknesses", "resistances"} {
+		parts = append(parts, path+`:"no card says this"`, path+`:<0`)
+	}
+	q, err := Parse(strings.Join(parts, " OR "))
+	if err != nil {
+		t.Fatal(err)
+	}
+	fits := s.condition(q.root)
+	kept := func() int {
+		var m runtime.MemStats
+		runtime.GC()
+		runtime.GC()
+		runtime.ReadMemStats(&m)
+		return int(m.HeapAlloc)
+	}
+	before := kept()
+	for at := range p.items.Len() / 2 {
+		if _, err := fits(at); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if more := kept() - before; more > 2<<20 {
+		t.Errorf("a search with room for 1 MB keeps %d bytes", more)
+	}
+	runtime.KeepAlive(s)
+	runtime.KeepAlive(fits)
 }
 
 func TestASearchKeepsLittleText(t *testing.T) {
