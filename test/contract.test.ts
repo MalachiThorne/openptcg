@@ -97,6 +97,11 @@ const BREAKING: Record<string, (api: any) => void> = {
   'a page no longer says how many there are': (api) => { delete api.components.schemas.Page.properties.totalCount; noLonger(api.components.schemas.Page, 'totalCount') },
   'an error no longer has its number': (api) => { const { error } = api.components.schemas.Error.properties; delete error.properties.code; noLonger(error, 'code') },
   'a header is gone': (api) => { delete api.components.responses.TooManyRequests.headers['Retry-After'] },
+  'a parameter is gone': (api) => { api.paths['/v2/cards'].get.parameters.pop() },
+  'a number is refused that was fine': (api) => { api.components.parameters.Page.schema.minimum = 2 },
+  'a field is gone that every card has': (api) => { for (const name of ['Card', 'JapaneseCard']) { delete api.components.schemas[name].properties.number; noLonger(api.components.schemas[name], 'number') } },
+  'a price is gone': (api) => { delete api.components.schemas.TcgplayerPrice.properties.market; noLonger(api.components.schemas.TcgplayerPrice, 'market') },
+  'a good answer is gone': (api) => { delete api.paths['/v2/types'].get.responses['200'] },
   'an unchanged answer is no longer a 304': (api) => { delete api.paths['/v2/cards'].get.responses['304'] },
 }
 const HARMLESS: Record<string, (api: any) => void> = {
