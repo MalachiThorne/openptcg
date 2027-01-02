@@ -15,8 +15,10 @@ import (
 	"testing/synctest"
 	"time"
 
+	"github.com/malachithorne/openptcg"
 	"github.com/malachithorne/openptcg/internal/answers"
 	"github.com/malachithorne/openptcg/internal/api"
+	"github.com/malachithorne/openptcg/internal/cards"
 	"github.com/malachithorne/openptcg/internal/config"
 )
 
@@ -254,48 +256,78 @@ func inUse() int64 {
 	return int64(m.HeapAlloc)
 }
 
-// What kept answers take, as Go counts it. Not parallel, so no other test is measured with it.
+// What kept answers take, as Go counts it, for every kind of answer that is kept, as the API really gives it. Not parallel, so no other test is measured with it.
 func TestMemoryOfKeptAnswers(t *testing.T) {
-	const most = 16 << 20
-	for _, c := range []struct {
-		name          string
-		content, more int // bytes, and how much longer the address is than usual
-		once          bool
-	}{
-		{"the smallest answers", 12, 0, true},
-		{"cards", 900, 0, true},
-		{"cards, asked for twice", 900, 0, false},
-		{"pages", 70_000, 0, true},
-		{"made-up addresses of 15 KB", 300, 15_000, true},
+	english, err := cards.LoadEnglish(openptcg.Files(), "../../data", config.OriginalImages)
+	if err != nil {
+		t.Fatal(err)
+	}
+	japanese, err := cards.LoadJapanese(openptcg.Files())
+	if err != nil {
+		t.Fatal(err)
+	}
+	all := api.Cards{English: english, EnglishLists: api.NewLists(english), Japanese: japanese, JapaneseLists: api.NewLists(japanese)}
+	real := api.New(api.Parts{Version: "test", Now: time.Now, Log: slog.New(slog.DiscardHandler)})
+	type kind struct {
+		target string // The %d makes it another address with the same answer.
+		more   int    // headers that a later step could add
+	}
+	var kinds []kind
+	for _, target := range []string{
+		"/v2/cards?n=%d", "/v2/cards?pageSize=3&n=%d", "/v2/cards?q=name:nobody&n=%d", "/v2/cards/base1-4?n=%d", "/v2/cards/base1-4?select=id&n=%d", "/v2/sets?n=%d", "/v2/sets/base1?n=%d", "/v2/types?n=%d",
+		// Just above a size that Go hands out, so a seventh is lost.
+		"/v2/types?" + strings.Repeat("a", 14_400) + "%d", "/ja/v2/cards?pageSize=3&n=%d", "/ja/v2/sets/SV3_ja?n=%d",
+		"/v1/cards?page=1.%d", "/v1/cards?pageSize=3&page=1.%d", "/v1/cards/base1-4?n=%d", "/v1/sets?page=1.%d", "/v1/sets?name=nobody&page=1.%d", "/v1/sets/base1?n=%d", "/v1/types?n=%d",
 	} {
-		t.Run(c.name, func(t *testing.T) {
-			body, long := strings.Repeat("a", c.content), strings.Repeat("b", c.more)
-			s := New(Parts{Live: NewLive(api.Cards{}, most), MaxSearch: config.NoLimit, Log: slog.New(slog.DiscardHandler), API: answerer(func(context.Context, api.Cards, api.Question) answers.Answer {
-				return content(200, "public, max-age=300", body)
-			})})
-			before := inUse()
-			fill := func(from string) {
-				// Half as much again as there is room for.
-				for i := range most * 3 / 2 / (c.content + c.more + 500) {
-					target := fmt.Sprintf("/v2/cards/%s-%d?select=%s", from, i, long)
-					ask(t.Context(), s, target, nil)
-					if !c.once {
-						ask(t.Context(), s, target, nil)
+		kinds = append(kinds, kind{target, 0})
+	}
+	for more := 1; more <= 32; more += 3 {
+		kinds = append(kinds, kind{"/v2/types?n=%d", more})
+	}
+	for _, k := range kinds {
+		for _, encoding := range []string{"identity", "gzip"} {
+			var once sync.Once
+			var answer answers.Answer
+			maker := answerer(func(ctx context.Context, c api.Cards, q api.Question) answers.Answer {
+				// The same answer for each, so that the test does not search ten thousand times.
+				once.Do(func() {
+					answer = real.Answer(ctx, c, q)
+					for i := range k.more {
+						answer.Header[fmt.Sprint("X-", i)] = []string{"100"}
+					}
+				})
+				// Headers of its own, because the API makes them anew for each answer. Only texts that stand in the program are shared.
+				a := answer
+				a.Header = a.Header.Clone()
+				for _, values := range a.Header {
+					if values[0][0] >= '0' && values[0][0] <= '9' {
+						values[0] = strings.Clone(values[0])
 					}
 				}
+				return a
+			})
+			header := http.Header{"Accept-Encoding": {encoding}}
+			first := ask(t.Context(), New(Parts{Live: NewLive(all, 0), MaxSearch: config.NoLimit, Log: slog.New(slog.DiscardHandler), API: maker}), fmt.Sprintf(k.target, 0), header)
+			name := fmt.Sprintf("%.40s %s, %d bytes, %d headers", k.target, encoding, len(first.Body), len(first.Header))
+			if first.Status != 200 || encoding == "gzip" && len(first.Body) > worthZipping && first.Header.Get("Content-Encoding") != "gzip" {
+				t.Fatalf("%s: %d %v", name, first.Status, first.Header)
 			}
-			for _, from := range []string{"full", "and everything replaced"} {
-				fill(strings.ReplaceAll(from, " ", ""))
-				share := float64(inUse()-before) / most
-				t.Logf("%s: %.0f%% of the limit", from, share*100)
-				if share > 1.1 {
-					t.Errorf("%s: it takes %.0f%% of what it may", from, share*100)
-				}
-				if share < 0.7 {
-					t.Errorf("%s: it takes only %.0f%% of what it may, so it counts too much", from, share*100)
-				}
+			// Room for 30 of them at least, because a single one may not take more than a sixteenth.
+			most := max(2<<20, 30*len(first.Body))
+			s := New(Parts{Live: NewLive(all, int64(most)), MaxSearch: config.NoLimit, Log: slog.New(slog.DiscardHandler), API: maker})
+			before := inUse()
+			// Two and a half times what there is room for, so that everything is replaced.
+			for i := range most * 5 / 2 / (len(first.Body) + len(k.target) + 700) {
+				// As net/http gives it: a part of the whole first line.
+				line := "GET " + fmt.Sprintf(k.target, i) + " HTTP/1.1"
+				ask(t.Context(), s, line[len("GET "):len(line)-len(" HTTP/1.1")], header)
+			}
+			share := float64(inUse()-before) / float64(most)
+			t.Logf("%3.0f%% %s", share*100, name)
+			if share > 1.1 || share < 0.7 {
+				t.Errorf("%s: it takes %.0f%% of what it may", name, share*100)
 			}
 			runtime.KeepAlive(s)
-		})
+		}
 	}
 }

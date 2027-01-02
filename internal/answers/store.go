@@ -2,7 +2,7 @@ package answers
 
 import (
 	"container/list"
-	"strings"
+	"net/http"
 	"sync"
 )
 
@@ -40,8 +40,24 @@ type making struct {
 	answer Answer
 }
 
-// perEntry is what an entry takes besides its address and its content: the headers that the server gives, the places in the map and the list. About 730 bytes, measured by TestMemoryOfKeptAnswers in internal/server, which fails when it is no longer true.
-const perEntry = 800
+// perEntry is what an entry takes besides its address, its headers and its content: itself, and the places in the map and the list. TestMemoryOfKeptAnswers in internal/server fails when this or headerBytes is no longer true.
+const perEntry = 300
+
+// headerBytes is what the headers take. Most of it is Go's map, which has room for 8, 16, 32 and so on, and above 8 leaves an eighth of it free. A place takes up to 48 bytes with what belongs to it.
+// The names are texts of the program and take nothing.
+func headerBytes(h http.Header) int {
+	places := 8
+	for len(h) > places || places > 8 && len(h) > places/8*7 {
+		places *= 2
+	}
+	n := places * 48
+	for _, values := range h {
+		for _, value := range values {
+			n += 16 + len(value) // 16 for the place in the list of values
+		}
+	}
+	return n
+}
 
 func NewStore(most int64) *Store {
 	return &Store{most: most, kept: map[Key]*list.Element{}, underway: map[Key]*making{}}
@@ -92,19 +108,14 @@ func (s *Store) GetOrMake(key Key, makeIt func() (a Answer, mayKeep bool)) Answe
 
 // entryOf is nil for an answer that is too large: no single one may push out a large part of the others.
 func (s *Store) entryOf(key Key, a Answer) *entry {
-	largest := s.most / 16
-	if int64(len(a.Body)+len(key.Target))+perEntry > largest {
+	// Go hands out memory in fixed sizes, so an address can take an eighth more than it is long.
+	besides := perEntry + headerBytes(a.Header) + len(key.Target) + len(key.Target)/8
+	if int64(besides+len(a.Body)) > s.most/16 {
 		return nil
 	}
-	// Copies, because the content was written into a larger piece of memory and the address is part of the whole first line. Keeping a part would keep all of it.
+	// A copy, because the content was written into a larger piece of memory. Here cap says how much Go gave.
 	a.Body = append([]byte(nil), a.Body...)
-	key.Target = strings.Clone(key.Target)
-	// Go hands out memory in fixed sizes. For the content, cap says which. An address gets at most an eighth more than it needs.
-	e := &entry{key: key, answer: a, bytes: int64(cap(a.Body)+len(key.Target)+len(key.Target)/8) + perEntry}
-	if e.bytes > largest {
-		return nil
-	}
-	return e
+	return &entry{key: key, answer: a, bytes: int64(besides + cap(a.Body))}
 }
 
 func (s *Store) keep(e *entry) {

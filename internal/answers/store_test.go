@@ -1,8 +1,11 @@
 package answers
 
 import (
+	"container/list"
 	"fmt"
 	"math"
+	"math/rand/v2"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -171,5 +174,81 @@ func TestMadeUpAddressesPushOutOnlyEachOther(t *testing.T) {
 	}
 	if ask("/new/999", 2000) || !ask(useful(1), 2000) {
 		t.Error("the new ones have to take the place of the old")
+	}
+}
+
+// Who leaves, and in which order. 17 of these answers fit, and 13 of them into the four fifths for those asked for again.
+func TestTheOrderOfLeaving(t *testing.T) {
+	t.Parallel()
+	const size = 50_000
+	s := NewStore(1_000_000)
+	ask := asker(s)
+	var all []string
+	use := func(targets ...string) {
+		for _, target := range targets {
+			ask(target, size)
+			all = append(all, target)
+		}
+	}
+	for i := range 13 {
+		use(fmt.Sprint("/often", i), fmt.Sprint("/often", i))
+	}
+	use("/once0", "/once1")
+	// The oldest is used again, so the next one has to make room for the new one: among those asked for once, and in front of them.
+	use("/often0", "/often13", "/often13")
+	var left []string
+	for i := range 6 {
+		use(fmt.Sprint("/new", i))
+		for _, target := range all {
+			if _, ok := s.kept[Key{Target: target}]; !ok && !slices.Contains(left, target) {
+				left = append(left, target)
+			}
+		}
+	}
+	if want := []string{"/once0", "/once1", "/often1", "/new0", "/new1"}; !slices.Equal(left, want) {
+		t.Errorf("%v left, not %v", left, want)
+	}
+}
+
+// After any use by many at once, the sums are right and no list is longer than it may be.
+func TestTheSumsAfterRandomUse(t *testing.T) {
+	t.Parallel()
+	for _, most := range []int64{0, 1, 13_000, 100_000, 1 << 20} {
+		s := NewStore(most)
+		var visitors sync.WaitGroup
+		for seed := range uint64(8) {
+			visitors.Go(func() {
+				chance := rand.New(rand.NewPCG(seed, 1))
+				for range 5000 {
+					// Few are asked for often, and many seldom.
+					n := int(chance.ExpFloat64() * 100)
+					size, mayKeep := n*37%7000, chance.IntN(10) > 0
+					if a := s.GetOrMake(Key{fmt.Sprint(n), n%2 == 0}, func() (Answer, bool) { return sized(size), mayKeep }); len(a.Body) != size {
+						t.Errorf("%d bytes, not %d", len(a.Body), size)
+					}
+				}
+			})
+		}
+		visitors.Wait()
+		sum := func(l *list.List, isOften bool) (bytes int64) {
+			for at := l.Front(); at != nil; at = at.Next() {
+				e := at.Value.(*entry)
+				bytes += e.bytes
+				if e.isOften != isOften || s.kept[e.key] != at {
+					t.Errorf("room for %d: %v is not where it should be", most, e.key)
+				}
+			}
+			return bytes
+		}
+		once, often := sum(&s.once, false), sum(&s.often, true)
+		if once+often != s.bytes || often != s.oftenBytes || s.once.Len()+s.often.Len() != len(s.kept) || len(s.underway) != 0 {
+			t.Errorf("room for %d: %d and %d bytes, counted %d and %d, %d kept, %d underway", most, once, often, s.bytes, s.oftenBytes, len(s.kept), len(s.underway))
+		}
+		if s.bytes > most || often > most/5*4 {
+			t.Errorf("room for %d: %d bytes, and %d of them asked for again", most, s.bytes, often)
+		}
+		if most >= 100_000 && (once == 0 || often == 0) {
+			t.Errorf("room for %d: the test uses only one of the lists", most)
+		}
 	}
 }
