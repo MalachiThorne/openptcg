@@ -11,6 +11,10 @@ func Fold(s string) Folded          { panic("sketch") }
 func (f Folded) String() string     { panic("sketch") }
 func (f Folded) Words() []string    { panic("sketch") }
 func (f Folded) Key() Key           { panic("sketch") }
+
+// Keys is for a list, and much faster than Key for each of them.
+func Keys(list []Folded) []Key { panic("sketch") }
+
 func JSNumber(typed string) float64 { panic("sketch") }
 func TrimSpace(typed string) string { panic("sketch") }
 func IsSpace(c rune) bool           { panic("sketch") }

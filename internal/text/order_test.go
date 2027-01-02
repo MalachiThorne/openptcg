@@ -8,7 +8,9 @@ import (
 	"testing"
 )
 
+// A new card can bring a character whose place has changed since 2013. Then this test names it, and sortable is the place to repair it.
 func TestOrderOfEveryField(t *testing.T) {
+	t.Parallel()
 	fields, different := 0, 0
 	for line := range bytes.Lines(fromNode(t, "order", "fields")) {
 		var parts []json.RawMessage
@@ -43,8 +45,9 @@ func TestOrderOfEveryField(t *testing.T) {
 			}
 		}
 	}
-	if fields != 78 {
-		t.Errorf("%d fields", fields)
+	// The 77 that cards have, all texts together, and what is made up. A new kind of card can bring more.
+	if fields < 79 {
+		t.Errorf("only %d fields", fields)
 	}
 	t.Logf("%d fields, %d neighbours different", fields, different)
 }

@@ -24,7 +24,16 @@ function* kanji(): Iterable<string> {
   }
 }
 
-/** The different folded values of each field, by its path, such as "ja.attacks.name". The last one has the texts of all fields, also those of the sets. */
+/** What cards have rarely or not yet: long numbers, zeros in front, quotes, and every kanji next to other letters. */
+function* madeUp(): Iterable<string> {
+  const numbers = ['0', '00', '1', '01', '9', '10', '99', '100', '０１', '９', '１０', ...[8, 9, 10, 17, 18, 19, 27, 100].flatMap((digits) => ['1'.repeat(digits), '9'.repeat(digits), `0${'9'.repeat(digits)}`])]
+  for (const number of numbers) yield* [number, `a${number}`, `a ${number}`, `${number}a`, `${number}-2`, `a${number}.10`, `2023/09/22 ${number}:00`]
+  for (const quote of ['"', '“', '”']) yield* [quote, `${quote}a${quote}`, `${quote}b`, `a${quote}`, `${quote}が`, `${quote}カ`, `${quote}ａ`, `${quote}1`]
+  for (const line of kanji()) yield* [line.slice(0, 4), line.slice(-4)].map((hex) => String.fromCharCode(parseInt(hex, 16)))
+  yield* ['', ' ', 'a', 'ａ', 'か', 'カ', 'ガ', 'が', 'カー', 'カア', 'ん', '々', '〇', '〇〇', '〇1', '①', '②', '⑩', 'a①', 'a②', 'x²', 'x2', 'x3', '½', '一1', '一01', '가', '★', '◆']
+}
+
+/** The different folded values of each field, by its path, such as "ja.attacks.name". "everything" has the texts of all fields, also those of the sets. */
 async function values(): Promise<Map<string, Set<string>>> {
   const found = new Map<string, Set<string>>(), everything = new Set<string>()
   const collect = (path: string, value: unknown) => {
@@ -40,7 +49,7 @@ async function values(): Promise<Map<string, Set<string>>> {
     for (const card of store.cards) collect(language, card)
     for (const set of store.sets) collect(`${language}.set`, set)
   }
-  return found.set('everything', everything)
+  return found.set('everything', everything).set('made up', new Set(madeUp()))
 }
 /** One line for each field: its name, then its values, as JSON. Values that count as equal are in a list of their own. */
 async function* fields(): AsyncIterable<string> {

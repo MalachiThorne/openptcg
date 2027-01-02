@@ -5,6 +5,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"unicode"
 	"unicode/utf8"
 
 	"golang.org/x/text/collate"
@@ -28,8 +29,8 @@ func Keys(list []Folded) []Key {
 	return keys
 }
 
-// sortable prepares a text for Go's own rules of order, which are those of 2013. Two things have changed since, or are wrong in them:
-// numbers, which its option "Numeric" gets wrong after zeros, and the order of kanji.
+// sortable prepares a text for Go's own rules of order, which are those of 2013. Three things have changed since, or are wrong in them:
+// numbers, which its option "Numeric" gets wrong after zeros, the order of kanji, and “ and ”, which are now variants of ".
 func sortable(s string) string {
 	plain := true
 	for i := range len(s) {
@@ -61,6 +62,19 @@ func sortable(s string) string {
 			writeNumber(&b, number)
 			number, inNumber = number[:0], false
 		}
+		// A variant is the same letter with an accent: it only decides when everything else is equal. Folded text has no accents of its own.
+		switch c {
+		case '“':
+			b.WriteString("\"\u0301")
+			continue
+		case '”':
+			b.WriteString("\"\u0300")
+			continue
+		}
+		// ①, ², ½ and 〇 come after all numbers and before all letters.
+		if c == '〇' || c < '\u2500' && unicode.Is(unicode.No, c) {
+			b.WriteByte('9')
+		}
 		if firstKanji <= c && c <= lastKanji && ranks[c-firstKanji] != 0 {
 			c = rankedKanji + rune(ranks[c-firstKanji])
 		}
@@ -72,11 +86,12 @@ func sortable(s string) string {
 	return b.String()
 }
 
-// writeNumber puts how many digits there are in front of them, so that 10 comes after 9. Each 9 in front says that nine or more are still to come.
+// writeNumber puts how many digits there are in front of them, so that 10 comes after 9. Each 8 in front says that eight or more are still to come.
+// No number begins with a 9, which is for other signs that count as digits.
 func writeNumber(b *strings.Builder, digits []byte) {
 	left := len(digits)
-	for ; left >= 9; left -= 9 {
-		b.WriteByte('9')
+	for ; left >= 8; left -= 8 {
+		b.WriteByte('8')
 	}
 	b.WriteByte('0' + byte(left))
 	b.Write(digits)
