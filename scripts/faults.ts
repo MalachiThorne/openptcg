@@ -160,10 +160,10 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const OTHERS = /^(contract|corrections|deploy|fill-gaps|front|mapping|oracle|shops|start|sync|tcgdex|tcgplayer|update|watch)\./
 /** Asked first, because they most likely notice. The order only saves time: in the end every test has its say. */
 const FIRST: Record<string, string[]> = {
-  prices: ['api', 'downloads', 'collect'], collect: ['downloads', 'reliability'], history: ['history', 'reliability'], limit: ['limits'], answers: ['answers'], http: ['server'], server: ['server', 'limits', 'reliability', 'downloads'], metrics: ['metrics', 'reliability'],
+  prices: ['api', 'prices', 'downloads', 'collect'], collect: ['prices', 'downloads', 'reliability'], history: ['history', 'history-damage'], limit: ['limiter', 'limits'], answers: ['answers'], http: ['settings', 'server'], server: ['server', 'limits', 'reliability', 'downloads'], metrics: ['metrics', 'reliability'],
 }
 /** These start servers and measure time, so on a busy computer one can fail by chance. Only what fails twice counts as noticed. */
-const TIMED = ['downloads', 'limits', 'reliability', 'server'].map((name) => `${name}.test.ts`)
+const TIMED = ['downloads', 'history-damage', 'limits', 'reliability', 'server'].map((name) => `${name}.test.ts`)
 const USUAL = ['api', 'v1', 'compat', 'lookup', 'japanese', 'data']
 const tests = (await readdir(join(root, 'test'))).filter((name) => name.endsWith('.test.ts') && !OTHERS.test(name))
 

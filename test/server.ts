@@ -1,12 +1,17 @@
 /** Starts the real server on a free port with its own data folder, for tests that talk to it over HTTP. Every answer is compared with docs/openapi.yaml and the rules for all answers. */
 import { spawn } from 'node:child_process'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
+import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { createServer } from 'node:http'
+import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { TestContext } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { checkContract, type Undescribed } from '../e2e/contract.ts'
 import { checkRules } from '../e2e/rules.ts'
+// @ts-expect-error The same file is loaded into the server, without types.
+import { shopAnswer } from './fixtures/shops.mjs'
 
 export const root = fileURLToPath(new URL('..', import.meta.url))
 const fixture = (name: string) => new URL(`fixtures/${name}.mjs`, import.meta.url).href
@@ -22,6 +27,28 @@ export const saved = JSON.stringify({
   cardmarket: { updatedAt: '2026/12/01', products: { [links[CARD]!.cm!]: { idProduct: links[CARD]!.cm, avg: 9, trend: 9 } } },
 })
 
+/** The command that starts another server, such as "./openptcg", to see whether it does what this one does. See docs/testing.md. */
+const command = process.env.SERVER_COMMAND?.trim().split(/\s+/)
+/** Why a test cannot be done with that server. These change something inside ours, such as its clock or its disk. */
+export const insideNode = command !== undefined && 'only possible inside our own Node server'
+export const cannotStop = command !== undefined && process.platform === 'win32' && 'Windows cannot ask another program to stop politely'
+
+/** The made-up shops over HTTP, for a server that we cannot put them into. */
+async function openShops(t: Pick<TestContext, 'after'>, folder: string, env: Record<string, string>): Promise<string> {
+  const mode = env.FAKE_SHOPS
+  const shops = createServer(async (asked, answer) => {
+    while (env.FAKE_CLOSED === 'on' && !existsSync(join(folder, 'open'))) await new Promise((resolve) => setTimeout(resolve, 20))
+    if (mode === 'down') { asked.socket.destroy(); return }
+    const { status, text } = shopAnswer(asked.url!, mode, JSON.parse(env.FAKE_CARDMARKET ?? cardmarket)) as { status: number; text: string }
+    const half = Buffer.from(text).subarray(0, text.length / 2)
+    if (mode === 'broken off') { answer.writeHead(200, { 'Content-Length': text.length }).write(half, () => asked.socket.destroy()); return }
+    answer.writeHead(status).end(mode === 'cut short' ? half : text)
+  }).listen(0, '127.0.0.1')
+  await new Promise((resolve) => shops.once('listening', resolve))
+  t.after(() => { shops.closeAllConnections(); shops.close() })
+  return `http://127.0.0.1:${(shops.address() as AddressInfo).port}`
+}
+
 export type Ask = RequestInit & {
   /** What is asked for on purpose although docs/openapi.yaml does not have it. */
   undescribed?: Undescribed
@@ -36,8 +63,11 @@ export async function start(t: Pick<TestContext, 'after'>, env: Record<string, s
   const folder = dir ?? await mkdtemp(join(tmpdir(), 'openptcg-'))
   if (savedPrices !== undefined) await writeFile(join(folder, 'prices.json'), savedPrices)
   if (savedHistory !== undefined) await writeFile(join(folder, 'history.db'), savedHistory)
-  const child = spawn(process.execPath, ['--expose-gc', '--import', fixture('fake-shops'), '--import', fixture('control'), 'src/server.ts'], {
-    cwd: root, stdio: ['ignore', 'pipe', 'pipe', 'ipc'], env: { ...process.env, PORT: '0', PUBLIC_URL: 'https://cards.example', PRICES_DIR: folder, FAKE_CARDMARKET: cardmarket, ...env },
+  const shops = command && env.FAKE_SHOPS ? await openShops(t, folder, env) : undefined
+  const [program, ...args] = command ?? [process.execPath, '--expose-gc', '--import', fixture('fake-shops'), '--import', fixture('control'), 'src/server.ts']
+  const child = spawn(program!, args, {
+    cwd: root, stdio: command ? ['ignore', 'pipe', 'pipe'] : ['ignore', 'pipe', 'pipe', 'ipc'],
+    env: { ...process.env, PORT: '0', PUBLIC_URL: 'https://cards.example', PRICES_DIR: folder, FAKE_CARDMARKET: cardmarket, ...(shops && { TCGCSV_URL: shops, CARDMARKET_URL: `${shops}/price_guide.json` }), ...env },
   })
   let log = ''
   for (const stream of [child.stdout!, child.stderr!]) stream.on('data', (chunk) => { log += chunk })
@@ -65,8 +95,14 @@ export async function start(t: Pick<TestContext, 'after'>, env: Record<string, s
   return {
     child, exited, log: () => log, port, until, get, dir: folder,
     card: async () => ((await (await get(`/v2/cards/${CARD}`)).json()) as any).data,
-    /** What `docker stop` and Ctrl+C do. Windows cannot send this signal, so the server gets it from inside. */
-    stop: () => child.send('stop'),
-    usage: () => new Promise<Usage>((resolve) => { child.once('message', (usage) => resolve(usage as Usage)); child.send('usage') }),
+    /** What `docker stop` and Ctrl+C do. Windows cannot send this signal, so our own server gets it from inside. */
+    stop: () => { if (command) child.kill('SIGTERM'); else child.send('stop') },
+    usage: async (): Promise<Usage> => {
+      if (!command) return new Promise((resolve) => { child.once('message', (usage) => resolve(usage as Usage)); child.send('usage') })
+      const metrics = /Metrics on port (\d+)/.exec(log)?.[1]
+      const text = metrics ? await (await fetch(`http://127.0.0.1:${metrics}/metrics`)).text() : ''
+      // Only Linux says what another program has open.
+      return { memory: Number(/^process_resident_memory_bytes (\S+)/m.exec(text)?.[1] ?? 0), open: await readdir(`/proc/${child.pid}/fd`).then((files) => files.length, () => 0) }
+    },
   }
 }

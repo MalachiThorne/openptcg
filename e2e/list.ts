@@ -92,7 +92,8 @@ export function behavesAsList(path: string, { known, word, skip = false }: { kno
 
   test(`${path}: an unknown ID is a 404, however odd`, { skip }, async () => {
     for (const id of ['none', `${known}x`, known.toUpperCase() === known ? known.toLowerCase() : known.toUpperCase(), '__proto__', 'constructor', '..%2f..%2fpackage.json', '%00', encodeURIComponent('🔥'), 'x'.repeat(3000)]) assert.equal((await get(`${path}/${id}`)).status, 404, id.slice(0, 40))
-    for (const id of ['%', '%E0%A4%A']) assert.equal((await get(`${path}/${id}`)).status, 400, id)
+    // Caddy and Cloudflare refuse an address with a broken % themselves.
+    for (const id of ['%FF', ...(inFront ? [] : ['%', '%E0%A4%A'])]) assert.equal((await get(`${path}/${id}`)).status, 400, id)
     assert.equal((await get(`${path}/${known}/more`, { undescribed: 'address' })).status, 404)
   })
 

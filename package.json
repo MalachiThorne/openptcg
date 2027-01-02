@@ -22,6 +22,7 @@
     "contract": "node scripts/contract.ts",
     "endurance": "node scripts/endurance.ts",
     "faults": "node scripts/faults.ts",
+    "judge": "node scripts/judge.ts",
     "load": "node scripts/load.ts",
     "typecheck": "tsc"
   },

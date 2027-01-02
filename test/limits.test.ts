@@ -3,9 +3,8 @@ import assert from 'node:assert/strict'
 import { connect } from 'node:net'
 import { networkInterfaces } from 'node:os'
 import { test } from 'node:test'
-import { addressOf, createLimiter } from '../src/limit.ts'
-import { secretSetting } from '../src/settings.ts'
-import { start } from './server.ts'
+import { exampleOf, paths } from '../e2e/contract.ts'
+import { insideNode, start } from './server.ts'
 
 test('0 turns each limit off', async (t) => {
   const server = await start(t, { PRICES: 'Off', RATE_LIMIT: '9', MAX_VISITOR_MS: '0', MAX_SEARCH_MS: '0' })
@@ -25,7 +24,7 @@ test('one visitor sending slow searches is cut off before others have to wait lo
   assert.ok(statuses.includes(429))
 })
 
-test('answers that are still on their way count until they are taken', async (t) => {
+test('answers that are still on their way count until they are taken', { skip: insideNode }, async (t) => {
   // Minutes pass fifty times as fast, and one answer never finishes.
   const slip = "import('node:http').then(({ServerResponse:{prototype:p}})=>{const{end}=p;p.end=function(...a){return/unread/.test(this.req.url)?this:end.apply(this,a)}});const now=Date.now;Date.now=()=>now()*50"
   const server = await start(t, { PRICES: 'off', RATE_LIMIT: '1', CLIENT_IP_HEADER: 'X-Forwarded-For', NODE_OPTIONS: `--import=data:text/javascript,${encodeURIComponent(slip)}` })
@@ -37,22 +36,6 @@ test('answers that are still on their way count until they are taken', async (t)
   socket.destroy()
   await pause()
   assert.equal(await from('203.0.113.1'), 200)
-})
-
-test('one visitor cannot collect unread answers from minute to minute', () => {
-  let time = 0
-  const limiter = createLimiter(2, 0, () => time)
-  const ask = (ip: string) => { const wait = limiter.wait(ip); if (wait === 0) limiter.hold(ip); return wait }
-  assert.deepEqual([ask('203.0.113.1'), ask('203.0.113.1')], [0, 0])
-  time = 60_000
-  assert.equal(ask('203.0.113.1'), 60)
-  assert.equal(ask('203.0.113.2'), 0, 'others are still served')
-  limiter.release('203.0.113.1')
-  assert.equal(ask('203.0.113.1'), 0)
-  assert.equal(ask('2001:db8:1:2::1'), 0)
-  const many = createLimiter(1000, 0, () => time)
-  for (let i = 0; i < 100; i++) { assert.equal(many.wait('203.0.113.1'), 0); many.hold('203.0.113.1') }
-  assert.ok(many.wait('203.0.113.1') > 0)
 })
 
 test('one heavy search cannot hold up other visitors', async (t) => {
@@ -142,6 +125,11 @@ test("a browser's question before the real request costs nothing and is always a
   assert.match(refused.headers.get('access-control-expose-headers')!, /\bRetry-After\b/)
 })
 
+test('our own tests of a live server get described answers at every address', async (t) => {
+  const key = 'k'.repeat(32), server = await start(t, { PRICES: 'off', RATE_LIMIT: '1', SKIP_LIMIT_KEY: key })
+  for (const path of paths) await server.get(exampleOf(path), { headers: { 'X-Skip-Limit-Key': key } })
+})
+
 test('only the right key skips the limit', async (t) => {
   const key = 'k'.repeat(32)
   const server = await start(t, { PRICES: 'off', RATE_LIMIT: '1', SKIP_LIMIT_KEY: key })
@@ -155,7 +143,6 @@ test('only the right key skips the limit', async (t) => {
   for (const wrong of ['wrong', '', key + 'k']) assert.equal((await send(wrong)).status, 429)
   const without = await start(t, { PRICES: 'off', RATE_LIMIT: '1', SKIP_LIMIT_KEY: '' })
   assert.deepEqual([(await without.get('/v2/types', { headers: { 'X-Skip-Limit-Key': '' } })).status, (await without.get('/v2/types', { headers: { 'X-Skip-Limit-Key': '' } })).status], [200, 429])
-  assert.throws(() => secretSetting('SKIP_LIMIT_KEY', { SKIP_LIMIT_KEY: 'short' }), /at least 32 characters$/)
 })
 
 test('numbers about use are on a port of their own, without our own tests', async (t) => {
@@ -193,31 +180,7 @@ test('without a request limit no answer mentions one', async (t) => {
   assert.deepEqual(LIMIT_HEADERS.map((name) => response.headers.get(name)), [null, null, null, null])
 })
 
-test('no requests are left once the time is used up, and all are back after the minute', () => {
-  let time = 0
-  const limiter = createLimiter(5, 1000, () => time)
-  const left = () => { const headers = limiter.headers('203.0.113.1'); return [headers['ratelimit-remaining'], headers['ratelimit-reset']] }
-  limiter.wait('203.0.113.1')
-  assert.deepEqual(left(), ['4', '60'])
-  time = 20_500
-  limiter.spend('203.0.113.1', 1000)
-  assert.deepEqual(left(), ['0', '40'])
-  time = 60_000
-  assert.deepEqual(left(), ['5', '0'])
-})
-
-test('the request limit resets each minute and groups an IPv6 network', () => {
-  let time = 0
-  const { wait: limit } = createLimiter(1, 1000, () => time)
-  assert.equal(limit('2001:db8:1:2::1'), 0)
-  assert.equal(limit('2001:db8:1:2:aaaa::9'), 60)
-  assert.equal(limit('2001:db8:1:3::1'), 0)
-  time = 60_000
-  assert.equal(limit('2001:db8:1:2::1'), 0)
-})
-
 test('a port that a proxy adds does not make a new visitor', async (t) => {
-  for (const [sent, address] of [['203.0.113.1:1000', '203.0.113.1'], ['203.0.113.1', '203.0.113.1'], ['[2001:db8::1]:443', '2001:db8::1'], ['[2001:db8::1]', '2001:db8::1'], ['2001:db8::1:443', '2001:db8::1:443'], ['::ffff:203.0.113.1', '::ffff:203.0.113.1']]) assert.equal(addressOf(sent!), address)
   const server = await start(t, { PRICES: 'off', RATE_LIMIT: '1', CLIENT_IP_HEADER: 'X-Forwarded-For' })
   const from = async (ip: string) => (await server.get('/v2/types', { headers: { 'X-Forwarded-For': ip } })).status
   assert.deepEqual([await from('203.0.113.1:1000'), await from('203.0.113.1:1001'), await from('203.0.113.1')], [200, 429, 429])

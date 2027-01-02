@@ -65,5 +65,5 @@ test('an unknown filter finds nothing, and an empty one is ignored', async () =>
 test('unknown IDs and addresses are a 404', async () => {
   for (const path of ['/v1/cards/none', '/v1/sets/none', '/v1/cards/__proto__', '/v1/cards/SV3_ja-66']) assert.equal((await get(path)).status, 404, path)
   for (const path of ['/v1', '/v1/nothing', '/v1/types/Fire', '/v1/cards/base1-4/prices']) assert.equal((await get(path, { undescribed: 'address' })).status, 404, path)
-  assert.equal((await get('/v1/cards/%')).status, 400)
+  assert.equal((await get('/v1/cards/%FF')).status, 400)
 })

@@ -7,7 +7,7 @@ import { exampleOf, paths } from './contract.ts'
 const health = await json('/health')
 const cannot = (path: string) => path === '/v2/cards/{id}/prices' ? !health.history : path.startsWith('/ja/') && !health.japanese
 /** One address for each in the description, and the usual mistakes. */
-const ADDRESSES = [...paths.filter((path) => !cannot(path)).map(exampleOf), '/v2/cards/none', '/v2/cards?page=0', '/v1/cards/none', '/v2/cards/%', '/v2/cards?q=name:pikachu&pageSize=5']
+const ADDRESSES = [...paths.filter((path) => !cannot(path)).map(exampleOf), '/v2/cards/none', '/v2/cards?page=0', '/v1/cards/none', '/v2/cards/%FF', '/v2/cards?q=name:pikachu&pageSize=5']
 
 /** These differ from answer to answer. */
 const PASSING = /^(date|age|connection|keep-alive|transfer-encoding|ratelimit-.+|retry-after|cf-.+|server-timing|report-to|nel)$/
@@ -61,7 +61,7 @@ test(`every address answers within ${LIMIT_MS} ms`, async () => {
   const way = await fastest(() => '/health')
   for (const path of ADDRESSES) {
     // Otherwise the second try would only get the first answer once more.
-    const again = (turn: number) => path === '/health' || path.includes('%') && !path.includes('?') ? path : `${path}${path.includes('?') ? '&' : '?'}turn=${turn}${process.pid}`
+    const again = (turn: number) => path === '/health' || path.includes('%FF') ? path : `${path}${path.includes('?') ? '&' : '?'}turn=${turn}${process.pid}`
     const ms = await fastest(again) - way
     assert.ok(ms < LIMIT_MS, `${path} takes ${Math.round(ms)} ms`)
   }

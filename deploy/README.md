@@ -14,7 +14,7 @@ Any host that runs a Docker image and pulls new versions will do. It either has 
 2. Set `PUBLIC_URL`, `RATE_LIMIT` and, behind a proxy, `CLIENT_IP_HEADER`. The main README explains them.
 3. If the host has a deploy hook, open **Settings → Environments → production** on GitHub and add the secret `DEPLOY_HOOK_URL`. Keep it there and not with the repository's secrets, because only `main` can use this environment.
 4. Under **Settings → Secrets and variables → Actions → Variables**, add `API_URL`, such as `https://api.example.com`. This turns releases and the check below on.
-5. To test every release completely, make up a secret of at least 32 letters and numbers, such as with `openssl rand -hex 32`. Give it to the server as `SKIP_LIMIT_KEY`, and to GitHub as a secret with the same name, next to `DEPLOY_HOOK_URL`. The tests make about a thousand requests, more than a visitor may.
+5. To test every release completely, make up a secret of at least 32 letters and numbers, such as with `openssl rand -hex 32`. Give it to the server as `SKIP_LIMIT_KEY`, and to GitHub as a secret with the same name, next to `DEPLOY_HOOK_URL`. The tests make about 2,600 requests, more than a visitor may.
 
 To approve each release yourself, open **Settings → Environments → production** and add yourself as a required reviewer.
 

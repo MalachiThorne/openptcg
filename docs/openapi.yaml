@@ -1427,6 +1427,10 @@ paths:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
             Vary:
               $ref: '#/components/headers/Vary'
+            Cache-Control:
+              description: Only for the owner's own tests, and then no-store.
+              schema:
+                type: string
             Location:
               $ref: '#/components/headers/Location'
             Access-Control-Expose-Headers:

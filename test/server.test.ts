@@ -4,24 +4,7 @@ import { writeFile } from 'node:fs/promises'
 import { connect } from 'node:net'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { acceptsGzip } from '../src/http.ts'
-import { addressSetting, choiceSetting, numberSetting } from '../src/settings.ts'
-import { CARD, saved, start, today } from './server.ts'
-
-test('a mistyped limit stops the server from starting', () => {
-  for (const text of ['60/min', '1s', '-1', 'NaN']) assert.throws(() => numberSetting('RATE_LIMIT', 0, { RATE_LIMIT: text }), /RATE_LIMIT must be a whole number/)
-  assert.equal(numberSetting('RATE_LIMIT', 7, { RATE_LIMIT: '' }), 7)
-  assert.equal(numberSetting('RATE_LIMIT', 7, { RATE_LIMIT: '60' }), 60)
-})
-
-test('a mistyped choice or address stops the server from starting', () => {
-  const prices = (text?: string) => choiceSetting('PRICES', ['on', 'off'], 'on', { PRICES: text })
-  assert.deepEqual([undefined, '', 'off', 'Off', ' OFF '].map(prices), ['on', 'on', 'off', 'off', 'off'])
-  assert.throws(() => prices('no'), /PRICES must be "on" or "off", not "no"/)
-  const address = (text?: string) => addressSetting('PUBLIC_URL', 'http://localhost:3000', { PUBLIC_URL: text })
-  assert.deepEqual([undefined, '', 'https://cards.example/', 'http://10.0.0.5:3000/cards'].map(address), ['http://localhost:3000', 'http://localhost:3000', 'https://cards.example', 'http://10.0.0.5:3000/cards'])
-  for (const text of ['cards.example', 'cards.example:3000', 'localhost:3000', 'ftp://cards.example', 'https://']) assert.throws(() => address(text), /PUBLIC_URL must be a full web address, such as https:\/\/api.example.com, not/, text)
-})
+import { CARD, insideNode, saved, start, today } from './server.ts'
 
 test('Japanese cards are served unless they are turned off', async (t) => {
   const [on, off] = await Promise.all([start(t, { PRICES: 'off' }), start(t, { PRICES: 'off', JAPANESE: 'off' })])
@@ -111,7 +94,7 @@ test('a search that is too long gets an answer a web page can read', async (t) =
   assert.equal((await server.get('/v2/types')).status, 200)
 })
 
-test('a mistake in our own code is a 500 and is logged', async (t) => {
+test('a mistake in our own code is a 500 and is logged', { skip: insideNode }, async (t) => {
   const slip = 'Response.prototype.arrayBuffer=()=>{throw(new(TypeError)("our_slip"))}'
   const server = await start(t, { PRICES: 'off', NODE_OPTIONS: `--import=data:text/javascript,${encodeURIComponent(slip)}` })
   const response = await server.get('/v2/types', { unchecked: true })
@@ -139,14 +122,6 @@ test('an answer the app already has is not sent again', async (t) => {
   assert.equal((await server.get(path, { headers: { 'If-None-Match': '"other"' } })).status, 200)
   assert.equal((await server.get('/v2/cards/none', { headers: { 'If-None-Match': '*' } })).status, 404)
   assert.equal((await server.get('/health')).headers.get('etag'), null)
-})
-
-test('gzip is only used when the client accepts it', () => {
-  for (const header of ['gzip', 'gzip, deflate, br', 'deflate, GZIP;q=0.5', 'gzip; q=1.0', 'gzip;q=0.01']) assert.ok(acceptsGzip(header), header)
-  const started = performance.now()
-  acceptsGzip(`gzip${' '.repeat(15_000)}x`)
-  assert.ok(performance.now() - started < 50, 'a long header must not hold up the server')
-  for (const header of [undefined, '', 'br', 'gzip;q=0', 'deflate, gzip; q=0.000', 'notgzip']) assert.ok(!acceptsGzip(header), header)
 })
 
 test('a finished answer is sent again, in the form each visitor takes, and never outlives the prices', async (t) => {

@@ -10,7 +10,8 @@ import { start, type Usage } from '../test/server.ts'
 
 const given = process.argv.slice(2), minutes = Number(/^MINUTES=(\d+(?:\.\d+)?)$/.exec(given[0] ?? 'MINUTES=1')?.[1])
 if (given.length > 1 || !(minutes > 0)) throw new Error('Usage: npm run endurance -- MINUTES=60')
-const VISITORS = 4, MOST_MB = 5, MOST_OPEN = 5
+// From outside only all of a program's memory can be seen, which goes up and down more.
+const VISITORS = 4, MOST_MB = process.env.SERVER_COMMAND ? 30 : 5, MOST_OPEN = 5
 
 const closing: (() => unknown)[] = []
 // Little room for finished answers, so that it is full long before the first measurement counts.
