@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping. Many fixes need no programming at all, only a card and a careful eye.
+Thank you for helping. Many fixes need no programming at all, only a card and a careful eye: to correct a card you need neither Go nor TypeScript.
 
 Please read the [security policy](SECURITY.md) before reporting a vulnerability
 and the [code of conduct](CODE_OF_CONDUCT.md) before participating.

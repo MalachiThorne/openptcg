@@ -1,0 +1,15 @@
+# The libraries that the Go program may use, approved by the owner. `npm run check -- go` fails for any other. Why these: docs/go/decisions.md.
+# One per line: its name, what it is for, and its licence. A new one needs the maintainer's yes first.
+github.com/go-chi/chi/v5            addresses                         MIT
+golang.org/x/text                   accents and the order of text     BSD-3-Clause
+modernc.org/sqlite                  past prices in history.db         BSD-3-Clause
+
+# The eight that modernc.org/sqlite brings. modernc.org/libc has to stay at exactly the version that modernc.org/sqlite names.
+github.com/dustin/go-humanize       brought by modernc.org/sqlite     MIT
+github.com/mattn/go-isatty          brought by modernc.org/sqlite     MIT
+github.com/ncruces/go-strftime      brought by modernc.org/sqlite     MIT
+github.com/remyoudompheng/bigfft    brought by modernc.org/sqlite     BSD-3-Clause
+golang.org/x/sys                    brought by modernc.org/sqlite     BSD-3-Clause
+modernc.org/libc                    brought by modernc.org/sqlite     BSD-3-Clause
+modernc.org/mathutil                brought by modernc.org/sqlite     BSD-3-Clause
+modernc.org/memory                  brought by modernc.org/sqlite     BSD-3-Clause
