@@ -13,7 +13,7 @@ import (
 )
 
 // Reader stores equal texts, lists and objects once, over everything that it reads: the set in each of its cards, "Colorless", every weakness.
-// That is why all cards need 59 MB. Throw it away after loading, it remembers everything. Only one goroutine at a time may use it.
+// That is why all cards need 43 MB without prices. Throw it away after loading, it remembers everything. Only one goroutine at a time may use it.
 type Reader struct {
 	seed    maphash.Seed
 	texts   map[string]string
