@@ -13,8 +13,9 @@ import (
 	"strconv"
 	"strings"
 	"time"
-	"unicode"
 	"unicode/utf16"
+
+	"github.com/malachithorne/openptcg/internal/text"
 )
 
 // Images says which shop of pictures the cards point to.
@@ -110,10 +111,8 @@ func (r *reader) fail(err error) {
 	}
 }
 
-// text is a setting without the spaces around it. What counts as a space is what JavaScript's trim takes away, which differs from Go in two characters.
-func (r *reader) text(name string) string {
-	return strings.TrimFunc(r.getenv(name), func(c rune) bool { return c == '\uFEFF' || c != '\u0085' && unicode.IsSpace(c) })
-}
+// text is a setting without the spaces around it.
+func (r *reader) text(name string) string { return text.TrimSpace(r.getenv(name)) }
 
 // number refuses "60/min" and "1s". Otherwise such a limit would mean no limit at all.
 func (r *reader) number(name string, usual int64) int64 {
