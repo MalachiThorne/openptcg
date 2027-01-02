@@ -35,6 +35,8 @@ Go refuses circles by itself. `net/http`'s requests and connections stay in `ser
 | `tcgdex.Source` | One file of TCGdex, read and checked. Only `Parse` makes one | Using text of others that was not checked, or running it |
 | `server.Snapshot` | Cards **and** the finished answers made from them | An answer with old prices that outlives them |
 
+`Members` and `Items` of a `jsonvalue.Value` are for `range` and do not hand out a slice: whoever writes into a slice changes every card that shares it. `Parse` takes the name of the file, so that no error is without one. Both concern `cards`, `prices`, `search`, `api` and the card tools.
+
 ## Two designs, and the choice
 
 **Design 1: carry today's over.** One store, prices written onto its cards. Finished answers in a second place, with a version number that says which are out of date. Word lists in a third, global place. Each needs a lock in Go, and the order of "new prices", "clear answers" and "begin an answer" has to be right everywhere.
