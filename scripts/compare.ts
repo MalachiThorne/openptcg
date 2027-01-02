@@ -15,11 +15,12 @@ import { api, exampleOf, paths, resolved } from '../e2e/contract.ts'
 
 /** A proper request, or bytes that no proper app would send, sent as they are. `name` is what the lists show. */
 export type Question = { name: string } & ({ kind: 'usual'; method: string; path: string; headers: Record<string, string> } | { kind: 'raw'; bytes: Buffer })
+type Usual = Extract<Question, { kind: 'usual' }>
 /** `parts` has the status line and each header. `failed` is set when no answer came. */
 type Answer = { parts: Map<string, string>; body: Buffer; failed?: string }
 export type Difference = { question: string; part: string; one: string; other: string }
 
-const usual = (path: string, method = 'GET', headers: Record<string, string> = {}): Question =>
+const usual = (path: string, method = 'GET', headers: Record<string, string> = {}): Usual =>
   ({ kind: 'usual', method, path, headers, name: `${method} ${path}${Object.entries(headers).map(([name, value]) => ` with ${name}: ${value}`).join('')}` })
 
 // What is asked.
@@ -203,7 +204,7 @@ function partsOf(status: string, headers: Iterable<[string, string]>): Map<strin
 }
 const failure = (failed: string): Answer => ({ parts: new Map([['status', failed]]), body: Buffer.alloc(0), failed })
 
-function askUsual(server: URL, question: Extract<Question, { kind: 'usual' }>, again = false): Promise<Answer> {
+function askUsual(server: URL, question: Usual, again = false): Promise<Answer> {
   return new Promise((resolve) => {
     // Both get the same Host, so that an answer cannot depend on the port. Letters go out as the UTF-8 bytes that apps send.
     const asked = request({ host: server.hostname, port: server.port, method: question.method, path: Buffer.from(question.path).toString('latin1'), headers: { host: 'localhost', ...question.headers }, agent, signal: AbortSignal.timeout(LONGEST_MS) }, (incoming) => {
@@ -295,7 +296,7 @@ export async function compare(servers: readonly [URL, URL], questions: readonly 
 /** What would make every answer different, or stop half of them, is said before the first question. */
 async function checkSettings(servers: readonly [URL, URL]): Promise<void> {
   const addresses = await Promise.all(servers.map(async (server) => {
-    const { parts, body, failed } = await askUsual(server, usual('/v2/cards?q=tcgplayer.url:http* OR cardmarket.url:http*&pageSize=1&select=tcgplayer.url,cardmarket.url'.replaceAll(' ', '%20')) as Extract<Question, { kind: 'usual' }>)
+    const { parts, body, failed } = await askUsual(server, usual('/v2/cards?q=tcgplayer.url:http*%20OR%20cardmarket.url:http*&pageSize=1&select=tcgplayer.url,cardmarket.url'))
     if (failed !== undefined) throw new Error(`${server.origin}: ${failed}`)
     const limited = (await fetch(new URL('/v2/types', server))).headers.has('ratelimit-limit')
     if (limited) throw new Error(`${server.origin} limits its visitors. Start it with RATE_LIMIT=0 MAX_VISITOR_MS=0`)
