@@ -136,23 +136,26 @@ func isSingle(v jsonvalue.Value) bool {
 	return isText || isNumber || isBool
 }
 
-// value is something on a card. In lists, everything that a search asks about it is known already. Otherwise it is worked out when it is asked for, and not kept.
+// value is something on a card. What a search asks about it is worked out once, when it is first asked for. In lists, which many searches use at the same time, read has asked for everything.
 type value struct {
-	json  jsonvalue.Value
-	known bool
-	text  text.Folded
-	words []string
-	kind  kind
+	json jsonvalue.Value
+
+	isFolded, isCut, isRead bool
+	text                    text.Folded
+	words                   []string
+	kind                    kind
 	// number is only for the kind number.
 	number float64
+
+	// answer is what the condition with the number askedBy has said last. Only for values without a word list.
+	askedBy int
+	answer  bool
 }
 
 func read(json jsonvalue.Value) value {
 	v := value{json: json}
-	v.text = v.folded()
-	v.words = v.wordsIn(v.text)
-	v.kind, v.number = v.reads()
-	v.known = true
+	v.cut()
+	v.reads()
 	return v
 }
 
@@ -165,29 +168,34 @@ func (v *value) raw() string {
 }
 
 func (v *value) folded() text.Folded {
-	if v.known {
-		return v.text
+	if !v.isFolded {
+		v.text, v.isFolded = text.Fold(v.raw()), true
 	}
-	return text.Fold(v.raw())
+	return v.text
 }
 
-// wordsIn takes what folded has given, so that nothing is folded twice.
-func (v *value) wordsIn(folded text.Folded) []string {
-	if v.known {
-		return v.words
+// cut gives the words.
+func (v *value) cut() []string {
+	if !v.isCut {
+		v.words, v.isCut = v.folded().Words(), true
 	}
-	return folded.Words()
+	return v.words
 }
 
 // reads says as what a span reads the value, and the number if it is one.
 func (v *value) reads() (kind, float64) {
-	if v.known {
-		return v.kind, v.number
+	if !v.isRead {
+		v.kind, v.number = kindOf(v.json)
+		v.isRead = true
 	}
-	if n, ok := v.json.Number(); ok {
+	return v.kind, v.number
+}
+
+func kindOf(json jsonvalue.Value) (kind, float64) {
+	if n, ok := json.Number(); ok {
 		return number, n
 	}
-	s, ok := v.json.Text()
+	s, ok := json.Text()
 	if !ok {
 		return almostNumber, 0
 	}
