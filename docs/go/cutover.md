@@ -2,7 +2,7 @@
 
 The old version is TypeScript, the new one is Go. Both are in the same repository, answer the same questions, and read the same files. The change is one tag on one image. So is the way back.
 
-Nothing here has been tried on the real server yet. Issues [31](issues.md#31-the-docker-image), [32](issues.md#32-publish-and-release-two-versions), [36](issues.md#36-the-trial-copy-on-the-server), [38](issues.md#38-rehearse-the-way-back) and [39](issues.md#39-the-switch) build and try it.
+Nothing here has been tried on the real server yet. Issues [31](https://github.com/malachithorne/openptcg/issues/121), [32](https://github.com/malachithorne/openptcg/issues/122), [36](https://github.com/malachithorne/openptcg/issues/126), [38](https://github.com/malachithorne/openptcg/issues/128) and [39](https://github.com/malachithorne/openptcg/issues/129) build and try it.
 
 ## Before the switch
 
@@ -15,7 +15,7 @@ Every line needs a tick and a link to its proof.
 - [ ] A million people in five minutes, with 99 of 100 answers under 250 ms, plain and with `--cloudflare`, on a quiet PC
 - [ ] `npm run endurance` passes, and the faults in the Go code are noticed by the tests
 - [ ] The trial copy ran for 14 days, and every difference has an explanation
-- [ ] The way back was [rehearsed](issues.md#38-rehearse-the-way-back) with real data, and took under 10 minutes
+- [ ] The way back was [rehearsed](https://github.com/malachithorne/openptcg/issues/128) with real data, and took under 10 minutes
 - [ ] Somebody who did not build it tried exactly this version the way a user would, and wrote PASS
 - [ ] The charts and the watcher work with the Go version
 - [ ] The owner has said yes on the day itself. The question to them says how many days are left until March 1, 2027, or that it has passed
@@ -54,7 +54,7 @@ The Go version runs next to the live one and answers the same questions. Visitor
 
 **Switch, on a quiet morning with hours of free time after it**
 
-1. Set the repository variable `LIVE_VERSION` to `go`. [Issue 32](issues.md#32-publish-and-release-two-versions) adds it. Without it, **the next merge into `main` would put TypeScript back**, because every merge releases a version.
+1. Set the repository variable `LIVE_VERSION` to `go`. [Issue 32](https://github.com/malachithorne/openptcg/issues/122) adds it. Without it, **the next merge into `main` would put TypeScript back**, because every merge releases a version.
 2. GitHub → Actions → Release → Run workflow → `<12 characters>-go`.
 3. The script moves the tag `live`. The server looks for it every minute.
 4. The script then checks from the outside. If the check fails, it goes back by itself.
@@ -93,9 +93,9 @@ Step 2 of the quick way also asks GitHub's image store for the image. If the sto
 | Data | Why it fits | Proof |
 |---|---|---|
 | `history.db` and its two neighbours | Same tables, and the same file format of SQLite | Tried: Node and Go wrote into one file at the same time. 39,943 rows read the same afterwards, and SQLite's own check was fine |
-| `prices.json` | Same form | Test in [issue 24](issues.md#24-prices-on-cards-and-pricesjson), both ways |
-| `usage` | Same form, and a day goes on where it stopped | Test in [issue 27](issues.md#27-numbers-about-use), both ways |
-| `data/base.json` and the others | Same files, downloaded from the same place | Test in [issue 28](issues.md#28-download-the-cards-at-the-first-start-and-a-health-check) |
+| `prices.json` | Same form | Test in [issue 24](https://github.com/malachithorne/openptcg/issues/114), both ways |
+| `usage` | Same form, and a day goes on where it stopped | Test in [issue 27](https://github.com/malachithorne/openptcg/issues/117), both ways |
+| `data/base.json` and the others | Same files, downloaded from the same place | Test in [issue 28](https://github.com/malachithorne/openptcg/issues/118) |
 
 Until TypeScript is removed, **the form of these files must not change**. A change would close the way back. The files belong to user number 1000 in both images.
 
@@ -110,6 +110,6 @@ All of these:
 - [ ] Everything the TypeScript tests guarantee is also tested for Go, see [compatibility](compatibility.md)
 - [ ] The owner has said yes
 
-Then [issue 40](issues.md#40-retire-the-typescript-server) removes the old server and everything that was built only for the trial: the sender, `LIVE_VERSION`, the ending `-go` and most of the comparer. The tag `typescript-final` and its image stay for at least 90 days more.
+Then [issue 40](https://github.com/malachithorne/openptcg/issues/130) removes the old server and everything that was built only for the trial: the sender, `LIVE_VERSION`, the ending `-go` and most of the comparer. The tag `typescript-final` and its image stay for at least 90 days more.
 
-The card tools have their own phase and their own proof. Until [issue 55](issues.md#55-remove-the-typescript-card-tools), the few files of `src/` that they need stay. For people who correct cards nothing changes at any point.
+The card tools have their own phase and their own proof. Until [issue 55](https://github.com/malachithorne/openptcg/issues/145), the few files of `src/` that they need stay. For people who correct cards nothing changes at any point.

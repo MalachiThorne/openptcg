@@ -102,7 +102,7 @@ They come from pstack's skill benchmark-checklist. The numbers above do not meet
 6. **Count wrong answers, and check right ones.** A server that quickly says 500 wins every race. Run `npm run compare` against the same two servers first.
 7. **Say what it means for a visitor.** Half the work on something that takes a hundredth of the time changes nothing.
 
-**When:** after [issue 17](issues.md#17-the-older-v1), for the decision to go on, with single requests and memory only. After [issue 31](issues.md#31-the-docker-image), for everything.
+**When:** after [issue 17](https://github.com/malachithorne/openptcg/issues/107), for the decision to go on, with single requests and memory only. After [issue 31](https://github.com/malachithorne/openptcg/issues/121), for everything.
 
 ## Measure again
 
@@ -116,6 +116,6 @@ bash experiments/bench/rush-third.sh   # a third of the pace, 3 minutes
 bash experiments/bench/rush.sh         # the full pace, quiet PC only
 ```
 
-For Go, replace `src/server.ts` in the scripts with the Go program. [Issue 33](issues.md#33-load-and-endurance-for-the-go-version) does this properly and fills the column.
+For Go, replace `src/server.ts` in the scripts with the Go program. [Issue 33](https://github.com/malachithorne/openptcg/issues/123) does this properly and fills the column.
 
 **What Go has to reach:** the standard of the project on the real size of server, and not worse than TypeScript in any line by more than a fifth. At most 150 MB for the cards, and an image of at most 25 MB. These limits are my proposal, written down before Go is measured, so that nobody can fit them to the result.

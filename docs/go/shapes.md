@@ -55,7 +55,7 @@ Tree only wins. Compressing the same page takes 2.2 ms, so the finished text wou
 
 ## The card tools
 
-They are a second program, `cmd/cardtools`, with one command for each tool: `sync`, `sync-japanese`, `mapping`, `fill-gaps`, `pictures`, `coverage`, `check`, and `update`, which runs them in order. They share `internal/cards` with the server, so the rules for corrections and the rotation exist once. Nothing of them gets into the server's program, and [issue 41](issues.md#41-a-program-that-compares-a-card-tool-in-both-languages) adds a check for it.
+They are a second program, `cmd/cardtools`, with one command for each tool: `sync`, `sync-japanese`, `mapping`, `fill-gaps`, `pictures`, `coverage`, `check`, and `update`, which runs them in order. They share `internal/cards` with the server, so the rules for corrections and the rotation exist once. Nothing of them gets into the server's program, and [issue 41](https://github.com/malachithorne/openptcg/issues/131) adds a check for it.
 
 Each tool gets what it reads and returns what it wants to write: files with their names, and a report. Only `cmd/cardtools` touches the disk, the clock and the internet. That is why two versions can be compared byte for byte.
 

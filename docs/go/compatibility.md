@@ -5,12 +5,12 @@ Everything that somebody outside the code can depend on, where it is defined, wh
 **Can it judge Go?** says whether the test can test a server in another language today.
 
 - **yes**: it asks over HTTP. Run `npm run judge -- "./openptcg"`, or `npm run e2e -- <address>`.
-- **no**: it calls the TypeScript code. Issues [03](issues.md#03-let-the-recorded-answers-of-the-original-api-judge-any-server) and [04](issues.md#04-ask-over-http-what-only-unit-tests-know-so-far) move it, or a Go test takes its place.
+- **no**: it calls the TypeScript code. Issues [03](https://github.com/malachithorne/openptcg/issues/93) and [04](https://github.com/malachithorne/openptcg/issues/94) move it, or a Go test takes its place.
 - **partly**: some of it.
 
 Every answer that an outside test gets also goes through `e2e/contract.ts` (is it as `docs/openapi.yaml` says?) and `e2e/rules.ts` (the rules for all answers).
 
-**The short version:** the addresses are well covered. Four things are not, and come first: the recorded answers of the original API, the exact bytes of an answer, the exact order of sorted text, and the price job's files. Issues [03](issues.md#03-let-the-recorded-answers-of-the-original-api-judge-any-server), [04](issues.md#04-ask-over-http-what-only-unit-tests-know-so-far), [05](issues.md#05-a-program-that-compares-two-servers-byte-by-byte) and [09](issues.md#09-the-order-of-text) close all but the last, which is [issue 29](issues.md#29-the-price-job).
+**The short version:** the addresses are well covered. Four things are not, and come first: the recorded answers of the original API, the exact bytes of an answer, the exact order of sorted text, and the price job's files. Issues [03](https://github.com/malachithorne/openptcg/issues/93), [04](https://github.com/malachithorne/openptcg/issues/94), [05](https://github.com/malachithorne/openptcg/issues/95) and [09](https://github.com/malachithorne/openptcg/issues/99) close all but the last, which is [issue 29](https://github.com/malachithorne/openptcg/issues/119).
 
 ## Addresses
 
@@ -19,7 +19,7 @@ All take GET, HEAD and OPTIONS. Extra slashes, such as `/v2//cards/`, are ignore
 | Address | Answers | Defined in | Held by | Judge Go? | Missing |
 |---|---|---|---|---|---|
 | `/v2/cards` | 200, 304, 400, 429, 431 | `app.ts:83` | `e2e/cards`, `list`, `contract`, `journey`; `test/compat` | yes; compat **no** | Recorded answers over HTTP |
-| `/v2/cards/{id}` | 200, 304, 400, 404, 429 | `app.ts:97` | the same | yes; compat **no** | Every card, byte by byte: [issue 05](issues.md#05-a-program-that-compares-two-servers-byte-by-byte) |
+| `/v2/cards/{id}` | 200, 304, 400, 404, 429 | `app.ts:97` | the same | yes; compat **no** | Every card, byte by byte: [issue 05](https://github.com/malachithorne/openptcg/issues/95) |
 | `/v2/cards/{id}/prices` | 200, 304, 400, 404, 429. 404 for every card without `HISTORY=on` | `app.ts:104` | `e2e/prices`; `test/history` | yes; history **no** | Days across months, over HTTP |
 | `/v2/sets`, `/v2/sets/{id}` | as for cards | `app.ts:118` | `e2e/sets`, `list`; `test/compat` | yes; compat **no** | |
 | `/v2/types`, `subtypes`, `supertypes`, `rarities` | 200, 304, 429 | `app.ts:119` | `e2e/lists` | yes | |
@@ -49,15 +49,15 @@ All take GET, HEAD and OPTIONS. Extra slashes, such as `/v2//cards/`, are ignore
 | `q` | The [search language](../../docs/search.md). Empty, `*` and `*:*` mean everything | `e2e/cards`, `list`; `test/api`, `lookup`, `compat` | partly | All forms of dates, open ranges, and what is badly written: only in `test/api` |
 | `q`, 50 brackets deep | 400 beyond it | `test/api` | **no** | |
 | `q` longer than `MAX_SEARCH_MS` | 400 | `test/limits` | yes | |
-| `orderBy` | Up to 10 fields, `-` in front turns round. Missing values last, in both directions. Equal ones keep the usual order. `number` counts by its digits | `e2e/cards`, `list`; `test/api`, `compat` | partly | **Order of all names as ICU gives it**: [issue 09](issues.md#09-the-order-of-text) |
+| `orderBy` | Up to 10 fields, `-` in front turns round. Missing values last, in both directions. Equal ones keep the usual order. `number` counts by its digits | `e2e/cards`, `list`; `test/api`, `compat` | partly | **Order of all names as ICU gives it**: [issue 09](https://github.com/malachithorne/openptcg/issues/99) |
 | no `orderBy` | Cards by the digits of the number, then release date. Sets by release date | `e2e/cards`, `sets`, `compat` | yes; compat **no** | |
 | `page` | Digits only, from 1. Empty means 1. 400 above 9,007,199,254,740,991 | `e2e/list` | yes | |
 | `pageSize` | Digits only, from 1. More than 250 counts as 250 | `e2e/list` | yes | |
 | `select` | Keys in the order of the question. Dots for inner fields. A whole field wins over its parts | `e2e/cards`, `list`; `test/api` | partly | [Odd cases](experiments/out/quirks.txt): `null` for each word of a list |
 | `days` (past prices) | Digits only, from 1, usually 90, at most 3,660 | `e2e/prices` | yes | |
 | unknown ones | ignored | `e2e/list` | yes | |
-| repeated ones | the first counts | none | **no test** | [Issue 04](issues.md#04-ask-over-http-what-only-unit-tests-know-so-far) |
-| broken escapes | In the path 400. In a parameter, `%zz` stays as it is | `test/server` (path) | partly | 300,000 addresses as a golden file: [issue 12](issues.md#12-read-an-address-as-a-browser-does) |
+| repeated ones | the first counts | none | **no test** | [Issue 04](https://github.com/malachithorne/openptcg/issues/94) |
+| broken escapes | In the path 400. In a parameter, `%zz` stays as it is | `test/server` (path) | partly | 300,000 addresses as a golden file: [issue 12](https://github.com/malachithorne/openptcg/issues/102) |
 
 ## Parameters of `/v1`
 
@@ -68,7 +68,7 @@ All take GET, HEAD and OPTIONS. Extra slashes, such as `/v2//cards/`, are ignore
 | All other fields | A part of the value is enough | the same | partly | |
 | `contains`, `attackDamage`, `attackCost`, `attackName`, `attackText`, `abilityName`, `abilityText`, `abilityType`, `weaknesses`, `resistances` | Look inside | the same | partly | |
 | `a\|b`, `a,b`, `gt`, `gte`, `lt`, `lte` | Either, both, compare | `e2e/v1` | yes | |
-| repeated ones | all count | none | **no test** | [Issue 04](issues.md#04-ask-over-http-what-only-unit-tests-know-so-far) |
+| repeated ones | all count | none | **no test** | [Issue 04](https://github.com/malachithorne/openptcg/issues/94) |
 | an unknown filter | finds nothing | `e2e/v1` | yes | |
 
 ## Headers a visitor sends
@@ -78,7 +78,7 @@ All take GET, HEAD and OPTIONS. Extra slashes, such as `/v2//cards/`, are ignore
 | `Accept-Encoding` | gzip for answers above 1,024 bytes. `gzip;q=0` refuses it | `test/server` | partly: `q=0` only in `test/settings` | |
 | `If-None-Match` | 304 for the same tag, with or without `W/`, in a list, or `*` | `test/server` | yes | |
 | `X-Api-Key` and others | ignored | `e2e/rules` | yes | |
-| The one in `CLIENT_IP_HEADER` | The **last** address in it is the visitor. A port behind it is removed | `test/limits`, `test/limiter` | partly | **The header sent twice.** Go's usual way would trust the visitor: [issue 20](issues.md#20-limits-for-each-visitor) |
+| The one in `CLIENT_IP_HEADER` | The **last** address in it is the visitor. A port behind it is removed | `test/limits`, `test/limiter` | partly | **The header sent twice.** Go's usual way would trust the visitor: [issue 20](https://github.com/malachithorne/openptcg/issues/110) |
 | `X-Skip-Limit-Key` | No limit, `Cache-Control: no-store`, not counted | `test/limits` | yes | |
 | `CDN-Loop` | No limit headers on good answers | `test/limits` | yes | |
 | `Access-Control-Request-Headers` | repeated in the answer | `e2e/rules` | yes | |
@@ -92,7 +92,7 @@ All take GET, HEAD and OPTIONS. Extra slashes, such as `/v2//cards/`, are ignore
 | `Access-Control-Allow-Origin` | `*`, always, also on 400, 431 and 500 | `e2e/rules`, `test/server` | yes |
 | `Access-Control-Expose-Headers` | Names the limit headers, `Retry-After` and v1's numbers, when they are there | `e2e/rules` | yes |
 | `Cache-Control` | `public, max-age=300` on 200 and 304; `no-store` on errors and `/health` | `e2e/rules` | yes |
-| `ETag` | `W/"` + SHA-1 of the uncompressed answer, in base64url, 27 characters. Only on 200 and 304, not `/health` | `e2e/rules` (form) | the form yes; **the value: [issue 05](issues.md#05-a-program-that-compares-two-servers-byte-by-byte)** |
+| `ETag` | `W/"` + SHA-1 of the uncompressed answer, in base64url, 27 characters. Only on 200 and 304, not `/health` | `e2e/rules` (form) | the form yes; **the value: [issue 05](https://github.com/malachithorne/openptcg/issues/95)** |
 | `Vary` | `Accept-Encoding` | `e2e/rules` | yes |
 | `Content-Encoding`, `Content-Length` | The length of what is sent. Never sent in pieces | `test/server`, k6 | yes |
 | `RateLimit-Limit`, `-Remaining`, `-Reset` | All three or none | `e2e/rules`, `test/limits` | yes |
@@ -113,9 +113,9 @@ Errors of `/v2` look like `{"error":{"message":"…","code":404}}`. Errors 404 o
 | 408 | The headers took over a minute | none | **no test.** Go closes the connection instead. Accepted: [decision 4](decisions.md#4-limits-and-timeouts-of-gos-web-server) |
 | 429 | Over a limit | `test/limits` | yes |
 | 431 | More than 16 KB | `test/server` | yes |
-| 500 | Our own mistake. Goes to the log | `test/server` | **no.** Needs a Go test: [issue 18](issues.md#18-our-own-answers-for-requests-that-go-refuses) |
+| 500 | Our own mistake. Goes to the log | `test/server` | **no.** Needs a Go test: [issue 18](https://github.com/malachithorne/openptcg/issues/108) |
 
-The text of a message may be read by people, so it stays word for word. [Issue 05](issues.md#05-a-program-that-compares-two-servers-byte-by-byte) compares it.
+The text of a message may be read by people, so it stays word for word. [Issue 05](https://github.com/malachithorne/openptcg/issues/95) compares it.
 
 ## Settings
 
@@ -153,23 +153,23 @@ Everything is in `PRICES_DIR`, apart from the cards. Files are written next to t
 
 | File | Form | Who writes | Held by | Judge Go? | Missing |
 |---|---|---|---|---|---|
-| `prices.json` | `{"tcgplayer":{"updatedAt":"2026/12/30","products":{"<number>":{"holofoil":{"low","mid","high","market","directLow"}}}},"cardmarket":{"updatedAt","products":{"<number>":{the shop's whole row}}}}`. A damaged half is ignored, the other used | server, price job | `test/downloads`, `reliability` | reading yes | **Go writes it, TypeScript reads it**: [issue 24](issues.md#24-prices-on-cards-and-pricesjson) |
-| `history.db` | SQLite in WAL mode. `price(product, shop, kind, month, cents)`: one row for a product's month, 31 numbers of 4 bytes, smallest byte first, in cents, 0 for none. `shop` 0 is TCGplayer, 1 Cardmarket. `month` is 202612. `saved(shop, date)` and `lost(shop, date)` | server, price job, backfill | `test/history`, `history-damage`, `collect` | **no** | Both versions on one file: tried, and a test in [issue 26](issues.md#26-price-history) |
+| `prices.json` | `{"tcgplayer":{"updatedAt":"2026/12/30","products":{"<number>":{"holofoil":{"low","mid","high","market","directLow"}}}},"cardmarket":{"updatedAt","products":{"<number>":{the shop's whole row}}}}`. A damaged half is ignored, the other used | server, price job | `test/downloads`, `reliability` | reading yes | **Go writes it, TypeScript reads it**: [issue 24](https://github.com/malachithorne/openptcg/issues/114) |
+| `history.db` | SQLite in WAL mode. `price(product, shop, kind, month, cents)`: one row for a product's month, 31 numbers of 4 bytes, smallest byte first, in cents, 0 for none. `shop` 0 is TCGplayer, 1 Cardmarket. `month` is 202612. `saved(shop, date)` and `lost(shop, date)` | server, price job, backfill | `test/history`, `history-damage`, `collect` | **no** | Both versions on one file: tried, and a test in [issue 26](https://github.com/malachithorne/openptcg/issues/116) |
 | `history.db-wal`, `-shm` | SQLite's own | SQLite | | | Copy all three, or stop the server first |
-| `usage/2026-12-30.json` | One day's numbers, indented by one space, with `speed` added | server | `test/metrics` | **no** | Go continues a day that TypeScript began: [issue 27](issues.md#27-numbers-about-use) |
-| `cardmarket/2026-12-30.json.gz` | The shop's whole file. A fuller one is never replaced | price job | `test/collect` | **no** | [Issue 29](issues.md#29-the-price-job) |
+| `usage/2026-12-30.json` | One day's numbers, indented by one space, with `speed` added | server | `test/metrics` | **no** | Go continues a day that TypeScript began: [issue 27](https://github.com/malachithorne/openptcg/issues/117) |
+| `cardmarket/2026-12-30.json.gz` | The shop's whole file. A fuller one is never replaced | price job | `test/collect` | **no** | [Issue 29](https://github.com/malachithorne/openptcg/issues/119) |
 | `*.tmp` | Left over after a sudden stop. Ignored | | `test/reliability` | | |
-| `data/base.json` | `{"commit","sets","cards":{"<set>":[…]}}` | start, `npm run data` | `test/start` | **no** | [Issue 28](issues.md#28-download-the-cards-at-the-first-start-and-a-health-check) |
+| `data/base.json` | `{"commit","sets","cards":{"<set>":[…]}}` | start, `npm run data` | `test/start` | **no** | [Issue 28](https://github.com/malachithorne/openptcg/issues/118) |
 | `data/archive/prices-….7z` | tcgcsv.com's archives | backfill | `test/collect` | **no** | Never downloaded twice |
 
 ## Files that people and scripts write
 
 | Folder | Written by | Read by | Changes |
 |---|---|---|---|
-| `corrections/*.json` | people, in the browser | both versions, the card tools | none. Mistakes are explained in plain words, by `test/corrections` today and by `cardtools check` after [issue 53](issues.md#53-check-corrections-and-cards-in-plain-words) |
-| `imported/`, `mapping/` | the weekly card tools, in Go after [issue 54](issues.md#54-the-weekly-update-runs-in-go) | both versions | none. The Go tools write the same bytes |
-| `rules/standard.json` (new) | people, once a year | both versions | The Standard marks move here from the code: [issue 11](issues.md#11-the-standard-rotation) |
-| `rules/sets.json` (new) | people, for a set that needs a decision | the card tools, in both languages | Moves here from the code: [issue 43](issues.md#43-decisions-about-single-sets-in-a-file-that-anybody-can-edit) |
+| `corrections/*.json` | people, in the browser | both versions, the card tools | none. Mistakes are explained in plain words, by `test/corrections` today and by `cardtools check` after [issue 53](https://github.com/malachithorne/openptcg/issues/143) |
+| `imported/`, `mapping/` | the weekly card tools, in Go after [issue 54](https://github.com/malachithorne/openptcg/issues/144) | both versions | none. The Go tools write the same bytes |
+| `rules/standard.json` (new) | people, once a year | both versions | The Standard marks move here from the code: [issue 11](https://github.com/malachithorne/openptcg/issues/101) |
+| `rules/sets.json` (new) | people, for a set that needs a decision | the card tools, in both languages | Moves here from the code: [issue 43](https://github.com/malachithorne/openptcg/issues/133) |
 | `extra/recovered.json` | by hand, once | both versions | none |
 
 ## Programs around it
@@ -179,7 +179,7 @@ Everything is in `PRICES_DIR`, apart from the cards. Files are written next to t
 | The original's Python library (`e2e/python_sdk.py`) | The shape of `/v2`, pictures always there | yes |
 | `deploy/deploy.sh`, `scripts/smoke.ts` | `/health` with `version`, `cards` | yes |
 | `scripts/watch.ts` | `/health` with `prices.*.stale` | yes |
-| Grafana's charts | The names and labels of 14 numbers at `/metrics` | **no test over HTTP**: [issue 27](issues.md#27-numbers-about-use) |
+| Grafana's charts | The names and labels of 14 numbers at `/metrics` | **no test over HTTP**: [issue 27](https://github.com/malachithorne/openptcg/issues/117) |
 | Caddy | `X-Forwarded-For`, port 3000, `idle` connections | yes, `npm run load -- --https` |
 | A price job that somebody runs outside the server | Its own copy of the version it was installed from. **Not touched by any of this** | not needed |
-| Docker users | Folders `/app/data` and `/app/prices`, user number 1000, port 3000, image name | `scripts/image.ts`, after [issue 31](issues.md#31-the-docker-image) |
+| Docker users | Folders `/app/data` and `/app/prices`, user number 1000, port 3000, image name | `scripts/image.ts`, after [issue 31](https://github.com/malachithorne/openptcg/issues/121) |
