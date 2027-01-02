@@ -118,4 +118,32 @@ bash experiments/bench/rush.sh         # the full pace, quiet PC only
 
 For Go, replace `src/server.ts` in the scripts with the Go program. [Issue 33](https://github.com/malachithorne/openptcg/issues/123) does this properly and fills the column.
 
+### TypeScript and Go side by side
+
+For the decision after phase 3: single requests and memory, without a rush. Both versions come from **the same commit**. In the repository, with the source cards in `data/base.json`:
+
+```
+mkdir -p /tmp/both && git archive -o /tmp/both/app.tar HEAD && cp data/base.json /tmp/both/
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /tmp/both/openptcg ./cmd/openptcg
+```
+
+Then in Linux, on a quiet PC, with that folder:
+
+```
+bash docs/go/experiments/bench/both.sh /tmp/both        # five rounds in turn, about 8 minutes
+```
+
+It starts `node src/server.ts` and `./openptcg` one after the other, each alone on core 0, with these settings. Each is there because Go cannot do a part yet:
+
+| Setting | Why |
+|---|---|
+| `PRICES=off`, `HISTORY=off`, an empty `PRICES_DIR` | Go has no prices. Cards with them are larger, so the real numbers are higher for both |
+| `RATE_LIMIT=0`, `MAX_VISITOR_MS=0` | Go has no limits |
+| `ANSWER_MEMORY_MB=0`, and each address is used once | Go keeps no answers, and makes one for each who asks. TypeScript makes one for all who ask at the same moment |
+| `MAX_SEARCH_MS=10000` | A search that waits for the core must not become a quick 400 |
+
+Everything else is as usual: both languages, gzip, ETags. Run `npm run compare -- <TypeScript> <Go> --without-prices` first: only `/prices` and what belongs to [#108](https://github.com/malachithorne/openptcg/issues/108) may differ. `bad` has to be 0 in every line, and `kb` nearly the same for both in the lines that always ask for the same, such as "whole set" and "slow search": Go's gzip makes up to 8% more. The other lines pick cards and sets by chance.
+
+**What it does not show:** the work that limits, prices, kept answers and metrics will cost in Go, the slower ARM cores of the real machine, and more than one core. Go's memory is without the 64 MB for kept answers and without the limit of decision 11.
+
 **What Go has to reach:** the standard of the project on the real size of server, and not worse than TypeScript in any line by more than a fifth. At most 150 MB for the cards, and an image of at most 25 MB. These limits are my proposal, written down before Go is measured, so that nobody can fit them to the result.

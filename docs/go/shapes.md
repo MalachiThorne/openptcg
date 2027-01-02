@@ -47,6 +47,8 @@ The parts of a `cards.Catalog` come from functions and not from fields, for the 
 
 `search.ReadPage` and `search.ReadChosen` read `page`, `pageSize` and `select` once, and what they give is used for every card on a page. So no card is cut with a page size that nobody checked, and the text of `select` is not read 250 times. This concerns `api`.
 
+`text.Folded.IsPartOf` looks for a folded text in a raw one without making the folded whole, and `jsonvalue.Value.IsList` knows an empty list. Both are for the filters of `/v1` in `api`.
+
 `search.Sort` takes a context, as `Find` does, so the time for a search covers its sorting, too. This concerns `api`.
 
 `api.New` takes `api.Parts`: the version, a clock and the log, and later the past prices. `api.NewLists` makes the word lists of one language together with the content of `/v2/types` and the like. `api.Cards` has the days of the prices, which whoever brings new prices fills in, because `/health` is asked all the time and looking through all cards takes 5 ms. `chi` is in `api` and only finds the route for a path that our own reader has read. Nobody gets a connection from it. This concerns `cmd/openptcg` and `server`.

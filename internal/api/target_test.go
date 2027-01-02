@@ -14,13 +14,15 @@ import (
 )
 
 // askNode gives the lines that a program in scripts/golden writes about today's code.
-func askNode(program string) ([][]byte, error) {
+func askNode(program string, args ...string) ([][]byte, error) {
 	// Go remembers that a test passed until a file changes that the test has looked at. It cannot see what Node looks at.
-	if _, err := os.ReadDir("../../scripts/golden"); err != nil {
-		return nil, err
+	for _, folder := range []string{"src", "scripts/golden", "corrections", "extra", "imported", "imported/ja", "mapping", "rules"} {
+		if _, err := os.ReadDir("../../" + folder); err != nil {
+			return nil, err
+		}
 	}
 	var out, problems bytes.Buffer
-	node := exec.Command("node", "scripts/golden/"+program)
+	node := exec.Command("node", append([]string{"scripts/golden/" + program}, args...)...)
 	node.Dir = "../.."
 	node.Stdout, node.Stderr = &out, &problems
 	if err := node.Run(); err != nil {

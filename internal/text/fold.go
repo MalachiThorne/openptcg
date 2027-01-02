@@ -2,6 +2,7 @@
 package text
 
 import (
+	"bytes"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -23,6 +24,30 @@ func Fold(s string) Folded {
 		return Folded{folded}
 	}
 	return Folded{foldAny(s)}
+}
+
+// IsPartOf says whether f is somewhere in Fold(whole). Almost always it needs no memory for that, which counts when a search goes through the texts of all cards.
+func (f Folded) IsPartOf(whole string) bool {
+	var room [512]byte
+	folded := room[:0]
+	for i := 0; i < len(whole); i++ {
+		c := whole[i]
+		switch {
+		case 'A' <= c && c <= 'Z':
+			c += 'a' - 'A'
+		case c < utf8.RuneSelf:
+		case strings.HasPrefix(whole[i:], "é"):
+			c = 'e'
+			i += len("é") - 1
+		case strings.HasPrefix(whole[i:], "’"):
+			c = '\''
+			i += len("’") - 1
+		default:
+			return strings.Contains(Fold(whole).s, f.s)
+		}
+		folded = append(folded, c)
+	}
+	return bytes.Contains(folded, []byte(f.s))
 }
 
 // foldCommon does the same as foldAny in a third of the time, for texts of which each letter can be folded by itself: almost all on cards.
