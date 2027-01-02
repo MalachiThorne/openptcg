@@ -228,10 +228,12 @@ func TestRefusedRequests(t *testing.T) {
 		line + host + "\r\n" + line + host + "\r\nhello\r\n\r\n" + line + host + "\r\n": {good, good, refused},
 		line + host + "\r\nGET /" + strings.Repeat("x", 20_000):                         {good, "431 close=true"},
 		// A piece whose size is not clear: nobody knows where the next request begins. The answer comes first, and then the refusal, as today.
-		line + host + "Transfer-Encoding: chunked\r\n\r\n+1\r\na\r\n0\r\n\r\n" + line + host + "\r\n": {good, refused},
-		line + host + "Transfer-Encoding: chunked\r\n\r\n1\na\r\n0\r\n\r\n" + line + host + "\r\n":    {good, refused},
-		line + host + "Transfer-Encoding: chunked\r\n\r\n1\r\nab0\r\n\r\n" + line + host + "\r\n":     {good, refused},
-		line + host + "Transfer-Encoding: chunked\r\n\r\n0\r\nX: y\r\n\r\n" + line + host + "\r\n":    {good, good},
+		line + host + "Transfer-Encoding: chunked\r\n\r\n" + strings.Repeat("0", 21) + "1\r\na\r\n0\r\n\r\n": {good, refused},
+		line + host + "Transfer-Encoding: chunked\r\n\r\n1;a\rb\r\na\r\n0\r\n\r\n":                           {good, refused},
+		line + host + "Transfer-Encoding: chunked\r\n\r\n+1\r\na\r\n0\r\n\r\n" + line + host + "\r\n":        {good, refused},
+		line + host + "Transfer-Encoding: chunked\r\n\r\n1\na\r\n0\r\n\r\n" + line + host + "\r\n":           {good, refused},
+		line + host + "Transfer-Encoding: chunked\r\n\r\n1\r\nab0\r\n\r\n" + line + host + "\r\n":            {good, refused},
+		line + host + "Transfer-Encoding: chunked\r\n\r\n0\r\nX: y\r\n\r\n" + line + host + "\r\n":           {good, good},
 	} {
 		c, err := net.Dial("tcp", address)
 		if err != nil {
@@ -642,7 +644,7 @@ func (timeIsOver) Error() string   { return "the time is over" }
 func (timeIsOver) Timeout() bool   { return true }
 func (timeIsOver) Temporary() bool { return true }
 
-// What the layer costs, with an answer as long as a card and the headers of a browser. The time of a whole card is in docs/go/benchmarks.md.
+// What the layer costs, with an answer as long as a card and the headers of a browser. What it costs beside a real card, with the network, is in docs/go/benchmarks.md.
 func BenchmarkLayer(b *testing.B) {
 	card := content(200, "public, max-age=300", `{"data":"`+strings.Repeat("card "+strconv.Itoa(25), 400)+`"}`)
 	s := New(Parts{Live: NewLive(Snapshot{}), MaxSearch: config.NoLimit, Log: slog.New(slog.DiscardHandler), API: answerer(func(context.Context, api.Cards, api.Question) answers.Answer { return card })})

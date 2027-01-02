@@ -211,7 +211,7 @@ func (c *conn) readLine() error {
 			continue
 		}
 		line, ok := bytes.CutSuffix(c.held[:max(i+1, 0)], []byte("\r\n"))
-		ok = ok && i <= maxPiece
+		ok = ok && i <= maxPiece && !bytes.Contains(line, []byte("\r"))
 		switch c.next {
 		case nextSize:
 			typed, _, _ := bytes.Cut(line, []byte(";"))
