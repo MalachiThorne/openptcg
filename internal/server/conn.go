@@ -26,10 +26,10 @@ import (
 const (
 	maxHead    = 16 << 10          // address and headers together, as in Node
 	headTime   = time.Minute       // from the first byte of a request to the end of its headers
-	lingerTime = time.Second       // for a refused visitor to read why
+	lingerTime = time.Second       // for a visitor who still sends to read the last answer
 	maxPiece   = 1 << 10           // the line with the size of a piece
 	nonsense   = "refused\r\n\r\n" // net/http answers this with a 400, which Write replaces
-	mostInARow = 20                // requests that a visitor may send without waiting for an answer
+	mostInARow = 20                // whole requests from one read of the network, see readHead
 )
 
 // listener puts the layer around each connection.
@@ -47,18 +47,20 @@ func (l listener) Accept() (net.Conn, error) {
 type next int
 
 const (
-	nextHead    next = iota // the first line of a request and its headers
-	nextContent             // as many bytes as left says
-	nextSize                // the line with the size of a piece of content
-	nextEnd                 // the empty line behind the last piece
-	nextNothing             // whatever comes is not read any more
+	nextHead     next = iota // the first line of a request and its headers
+	nextContent              // as many bytes as left says
+	nextSize                 // the line with the size of a piece of content
+	nextPieceEnd             // the end of the line behind a piece
+	nextEnd                  // the empty line behind the last piece, and maybe headers in front of it
+	nextNothing              // whatever comes is not read any more
 )
 
 // conn is used by one goroutine at a time, as net/http does it. Only the time limits can be set while another one reads.
 type conn struct {
 	net.Conn
 	next     next
-	left     int64  // of the content, or of a piece of it with the line end behind it
+	left     int64  // of the content, or of a piece of it
+	extra    int    // bytes of headers behind the content
 	inPieces bool   // the content comes in pieces, each with its size in front
 	held     []byte // arrived, but not looked at
 	seen     int    // how much of held are whole lines
@@ -90,13 +92,20 @@ func (c *conn) Read(p []byte) (int, error) {
 			}
 			c.next = nextHead
 			if c.inPieces {
-				c.next = nextSize
+				c.next = nextPieceEnd
 			}
-		case nextSize, nextEnd:
+		case nextSize, nextPieceEnd, nextEnd:
 			if err := c.readLine(); err != nil {
 				return 0, err
 			}
 		case nextNothing:
+			// While an answer is made, net/http reads a single byte to see whether the visitor is still there. It is too early for the end then.
+			// Otherwise it wants the next request, and has sent all answers.
+			if len(p) > 1 {
+				if err := c.end(); err != nil {
+					return 0, err
+				}
+			}
 			return 0, io.EOF
 		}
 	}
@@ -112,7 +121,7 @@ func (c *conn) readHead(p []byte) (int, error) {
 		}
 		// Almost always this is one whole head and nothing else. Then nothing is copied.
 		if end, _, ok := endOfHead(p[:n], 0); ok && end == n {
-			if f, ok := readFrame(p[:n]); ok && !f.hasLonePercent {
+			if f, ok := readFrame(p[:n]); ok && !f.isHidden {
 				c.expect(f)
 				return n, nil
 			}
@@ -138,7 +147,8 @@ func (c *conn) readHead(p []byte) (int, error) {
 				return 0, err
 			}
 			if c.inARow++; c.inARow > mostInARow {
-				// As today: whoever sends that many at once is no browser, and the connection ends.
+				// This is no protection: net/http answers one request at a time, so many of them cost no memory. It ends a connection as the TypeScript
+				// server does when they are short, which test/server.test.ts asks for. Longer ones need several reads, and then the count begins again.
 				c.next, c.held = nextNothing, nil
 				return 0, nil
 			}
@@ -148,7 +158,7 @@ func (c *conn) readHead(p []byte) (int, error) {
 				c.refuse(http.StatusBadRequest)
 				return 0, nil
 			}
-			if f.hasLonePercent {
+			if f.isHidden {
 				head = hidePercent(head)
 			}
 			c.expect(f)
@@ -190,8 +200,7 @@ func (c *conn) readContent(p []byte) (n int, err error) {
 	return n, err
 }
 
-// readLine reads what stands between pieces of content. net/http reads it again, and would accept more than this does.
-// Whatever is not clear ends the connection, because nobody could say where the next request begins.
+// readLine reads what stands between pieces of content, and net/http reads it again.
 func (c *conn) readLine() error {
 	for {
 		i := bytes.IndexByte(c.held, '\n')
@@ -202,27 +211,46 @@ func (c *conn) readLine() error {
 			continue
 		}
 		line, ok := bytes.CutSuffix(c.held[:max(i+1, 0)], []byte("\r\n"))
-		size, _, _ := bytes.Cut(line, []byte(";"))
-		switch {
-		case !ok || i > maxPiece || c.next == nextEnd && len(line) > 0:
-			c.next = nextNothing
-			return nil
-		case c.next == nextEnd:
-			c.next = nextHead
-		default:
-			n, err := strconv.ParseUint(string(size), 16, 60) // far more than anybody can send
-			if err != nil {
-				c.next = nextNothing
+		ok = ok && i <= maxPiece
+		switch c.next {
+		case nextSize:
+			typed, _, _ := bytes.Cut(line, []byte(";"))
+			n, err := strconv.ParseUint(string(typed), 16, 60) // far more than anybody can send
+			if !ok || err != nil || len(typed) > 16 {
+				c.refuseBehind("0\r\n\r\n")
 				return nil
 			}
-			c.next, c.left = nextContent, int64(n)+int64(len("\r\n"))
+			c.next, c.left, c.extra = nextContent, int64(n), 0
 			if n == 0 {
 				c.next = nextEnd
 			}
+		case nextPieceEnd:
+			if !ok || len(line) > 0 {
+				c.refuseBehind("\r\n0\r\n\r\n")
+				return nil
+			}
+			c.next = nextSize
+		default:
+			if c.extra += i + 1; !ok || c.extra > maxHead {
+				c.refuseBehind("\r\n")
+				return nil
+			}
+			if len(line) > 0 {
+				c.take(i + 1) // A header behind the content. Nobody here wants to know it.
+				return nil
+			}
+			c.next = nextHead
 		}
 		c.ready = c.take(i + 1)
 		return nil
 	}
+}
+
+// refuseBehind ends the content of a request in the middle, because nobody could say where it ends and the next request begins. net/http gets the end that it waits for,
+// answers the request, and then refuses what follows.
+func (c *conn) refuseBehind(end string) {
+	c.refuse(http.StatusBadRequest)
+	c.ready = []byte(end + nonsense)
 }
 
 func (c *conn) expect(f frame) {
@@ -284,9 +312,9 @@ func endOfHead(b []byte, from int) (end, seen int, ok bool) {
 
 // frame says what comes behind a head.
 type frame struct {
-	length         int64
-	inPieces       bool
-	hasLonePercent bool
+	length   int64
+	inPieces bool
+	isHidden bool // the address has to be hidden from net/http
 }
 
 // readFrame refuses every head that two programs could read differently. Everything else that is wrong with it is left to net/http.
@@ -298,7 +326,7 @@ func readFrame(head []byte) (f frame, ok bool) {
 			return f, false
 		}
 	}
-	f.hasLonePercent = hasLonePercent(address)
+	f.isHidden = mustBeHidden(address)
 	hasLength := false
 	for {
 		line, rest, _ = bytes.Cut(rest, []byte("\r\n"))
@@ -341,8 +369,8 @@ func readLength(typed []byte) (int64, bool) {
 // hidden begins an address that net/http would refuse. In it, every % is written as %25.
 const hidden = "/hidden-percent/"
 
-// hasLonePercent finds a % that does not begin an escaped byte. An address that looks like a hidden one is hidden as well, so that seenAddress gives back each as it was.
-func hasLonePercent(address []byte) bool {
+// mustBeHidden finds a % that does not begin an escaped byte, or that stands in the name of a computer (http://a%41/health). net/http would refuse both. An address that looks like a hidden one is hidden as well, so that seenAddress gives back each as it was.
+func mustBeHidden(address []byte) bool {
 	isHex := func(at int) bool {
 		return at < len(address) && ('0' <= address[at] && address[at] <= '9' || 'a' <= address[at]|0x20 && address[at]|0x20 <= 'f')
 	}
@@ -356,7 +384,8 @@ func hasLonePercent(address []byte) bool {
 		}
 		at += 1 + step
 	}
-	return bytes.Contains(address, []byte(" "+hidden))
+	_, target, _ := bytes.Cut(address, []byte(" "))
+	return bytes.HasPrefix(target, []byte(hidden)) || !bytes.HasPrefix(target, []byte("/")) && bytes.Contains(target, []byte("%"))
 }
 
 func hidePercent(head []byte) []byte {
@@ -376,29 +405,40 @@ func seenAddress(requestURI string) string {
 	return requestURI
 }
 
+// atStatus is where the status stands in the first line of an answer.
+const atStatus = len("HTTP/1.1 ")
+
 // behindRefusal stands behind the first line of everything that net/http writes without our code. Our own answers never have it: they are always JSON.
 var behindRefusal = []byte("Content-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n")
 
 // refusalIn says whether net/http writes this by itself, and the status that we have for it.
 func refusalIn(b []byte) (status int, ok bool) {
-	const status4 = len("HTTP/1.1 ")
-	if len(b) <= status4 || b[status4] != '4' && b[status4] != '5' {
+	if len(b) <= atStatus || b[atStatus] != '4' && b[atStatus] != '5' {
 		return 0, false
 	}
 	line, rest, _ := bytes.Cut(b, []byte("\r\n"))
 	if !bytes.HasPrefix(rest, behindRefusal) {
 		return 0, false
 	}
-	if bytes.HasPrefix(line[status4:], []byte("431")) {
+	if bytes.HasPrefix(line[atStatus:], []byte("431")) {
 		return http.StatusRequestHeaderFieldsTooLarge, true
 	}
 	return http.StatusBadRequest, true
 }
 
+// isExpectationFailed finds the one answer without content that net/http sends by itself, to an unknown "Expect". It closes right behind it. None of ours has this status.
+func isExpectationFailed(b []byte) bool {
+	return len(b) > atStatus+3 && string(b[atStatus:atStatus+3]) == "417"
+}
+
 func (c *conn) Write(b []byte) (int, error) {
 	status, ok := refusalIn(b)
 	if !ok {
-		return c.Conn.Write(b)
+		n, err := c.Conn.Write(b)
+		if err == nil && isExpectationFailed(b) {
+			err = c.end()
+		}
+		return n, err
 	}
 	if c.status != 0 {
 		status = c.status
@@ -423,15 +463,24 @@ func (c *conn) sendRefusal(status int) error {
 	if _, err := c.Conn.Write(b.Bytes()); err != nil {
 		return err
 	}
-	// Closing while the visitor still sends would throw the answer away. Most read it and leave at once.
+	return c.end()
+}
+
+// end says goodbye: the visitor learns that nothing more comes, and has a moment to read the last answer and to leave. Most do it at once.
+// Closing while they still send would throw away every answer that they have not read yet.
+// It is called where a connection ends although more may be on its way, once all answers are sent. Not in Close, which net/http also calls for other connections while it holds a lock.
+func (c *conn) end() error {
 	if err := c.CloseWrite(); err != nil {
 		return err
 	}
 	if err := c.Conn.SetReadDeadline(time.Now().Add(lingerTime)); err != nil {
 		return err
 	}
-	// Nothing more comes, the time is over, or the visitor has left. net/http does not look at which, and closes.
-	_, err := io.CopyN(io.Discard, c.Conn, mostContent)
+	// As much as they can send in that time. It is not kept.
+	_, err := io.Copy(io.Discard, c.Conn)
+	if late := net.Error(nil); errors.As(err, &late) && late.Timeout() {
+		return nil
+	}
 	return err
 }
 

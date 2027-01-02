@@ -290,6 +290,7 @@ func TestAnswersArriveBeforeTheEnd(t *testing.T) {
 		"too many headers behind it":       {pieces + "0\r\n" + strings.Repeat("X: y\r\n", 3000) + "\r\n" + large, []string{a, refused}},
 		"content that is just too long":    {length(mostContent+1000) + next + large, []string{a}},
 		"content that is far too long":     {length(2_000_000) + next, []string{a}},
+		"content one byte too long":        {length(mostContent+1) + next, []string{a, b}},
 		"content that is almost too long":  {length(mostContent) + next, []string{a, b}},
 		"an expectation that is not known": {post + "Expect: wonders\r\nContent-Length: 2000000\r\n\r\n" + large, []string{"417"}},
 	} {
@@ -353,6 +354,7 @@ func TestALonePercentReachesTheAPI(t *testing.T) {
 		{"GET /a%2Fb%2", "400 close=false"},
 		{"GET http://x/a%", "400 close=false"},
 		{"GET http://x/a?%", `GET ["a"]`},
+		{"GET http://a%41/b", `GET ["b"]`},
 		{"GET /hidden-percent/a", `GET ["hidden-percent" "a"]`},
 		{"GET /hidden-percent/%2525", `GET ["hidden-percent" "%25"]`},
 		{"GET /hidden-percent/a?%", `GET ["hidden-percent" "a"]`},
@@ -380,7 +382,7 @@ func TestHiddenAddresses(t *testing.T) {
 		for range chance.IntN(7) + 1 {
 			address += parts[chance.IntN(len(parts))]
 		}
-		if !hasLonePercent([]byte("GET " + address)) {
+		if !mustBeHidden([]byte("GET " + address)) {
 			if strings.HasPrefix(address, hidden) {
 				t.Fatalf("%s is taken for a hidden one", address)
 			}
@@ -507,28 +509,40 @@ func FuzzLayer(f *testing.F) {
 	})
 }
 
-// As many as a browser would never send at once. Today the connection ends, too.
-func TestTooManyRequestsAtOnce(t *testing.T) {
+// Many requests that arrive in one read end the connection, as today. Longer ones need several reads, and then all are answered, where the TypeScript server answers none.
+// That is no danger: one is answered after the other, so they cost the visitor as much as they cost us.
+func TestManyRequestsAtOnce(t *testing.T) {
 	t.Parallel()
 	address, _, _ := start(t, echo)
-	c, err := net.Dial("tcp", address)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if _, err := io.WriteString(c, strings.Repeat("GET /a HTTP/1.1\r\nHost: x\r\n\r\n", 60)); err != nil {
-		t.Fatal(err)
-	}
-	in := bufio.NewReader(c)
-	for range mostInARow {
-		if got := ourForm(t, in); got != `GET ["a"]` {
-			t.Fatal(got)
+	for header, answered := range map[string]int{"": mostInARow, "X: " + strings.Repeat("a", 370) + "\r\n": 600} {
+		c, err := net.Dial("tcp", address)
+		if err != nil {
+			t.Fatal(err)
 		}
-	}
-	if got := ourForm(t, in); strings.HasPrefix(got, "GET") {
-		t.Errorf("one more: %s", got)
-	}
-	if err := c.Close(); err != nil {
-		t.Error(err)
+		failed := make(chan error, 1)
+		go func() {
+			_, err := io.WriteString(c, strings.Repeat("GET /a HTTP/1.1\r\nHost: x\r\n"+header+"\r\n", 600))
+			failed <- err
+		}()
+		in := bufio.NewReader(c)
+		for i := range answered {
+			if got := ourForm(t, in); got != `GET ["a"]` {
+				t.Fatalf("request %d: %s", i+1, got)
+			}
+		}
+		if err := <-failed; err != nil {
+			t.Error(err)
+		}
+		if answered < 600 {
+			if rest, err := io.ReadAll(in); len(rest) > 0 || err != nil {
+				t.Errorf("and then %.90q %v", rest, err)
+			}
+		} else if _, err := io.WriteString(c, "GET /a HTTP/1.1\r\nHost: x\r\n\r\n"); err != nil || ourForm(t, in) != `GET ["a"]` {
+			t.Errorf("the connection did not stay: %v", err)
+		}
+		if err := c.Close(); err != nil {
+			t.Error(err)
+		}
 	}
 }
 

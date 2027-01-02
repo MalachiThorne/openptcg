@@ -74,11 +74,15 @@ func (z *zippers) Put(w *gzip.Writer) { z.pool.Put(w) }
 // stopTime is how long answers that are on their way may take after the program was asked to stop.
 const stopTime = 5 * time.Second
 
+// connKey finds the connection of a request in its context.
+type connKey struct{}
+
 // web has the limits of decision 4 in docs/go/decisions.md that need nothing else. Those for the size are above what the layer in conn.go lets through.
 func (s *Server) web() *http.Server {
 	return &http.Server{
 		Handler: s, ReadHeaderTimeout: headTime, IdleTimeout: 3 * time.Minute, MaxHeaderBytes: 4 * maxHead, MaxHeaderValueCount: maxHead,
 		DisableGeneralOptionsHandler: true, // It would answer "OPTIONS *" itself, without the headers that browsers ask for.
+		ConnContext:                  func(ctx context.Context, c net.Conn) context.Context { return context.WithValue(ctx, connKey{}, c) },
 		ErrorLog:                     slog.NewLogLogger(s.parts.Log.Handler(), slog.LevelWarn),
 	}
 }
@@ -126,7 +130,8 @@ func (s *Server) skipContent(w http.ResponseWriter, r *http.Request) bool {
 		return false
 	}
 	// After an error the limit stays, because net/http tries to read the rest once more.
-	if _, err := io.CopyN(io.Discard, r.Body, mostContent); !errors.Is(err, io.EOF) {
+	// The last byte of an announced length is the end as well. net/http knows that, and already listens for the next request.
+	if n, err := io.CopyN(io.Discard, r.Body, mostContent+1); !errors.Is(err, io.EOF) && n != r.ContentLength {
 		return false
 	}
 	return line.SetReadDeadline(time.Time{}) == nil
@@ -135,7 +140,8 @@ func (s *Server) skipContent(w http.ResponseWriter, r *http.Request) bool {
 // ServeHTTP is called by net/http for each request, each in a goroutine of its own.
 func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	// Before the answer is made, so that nobody makes us keep one while we wait.
-	if !s.skipContent(w, r) {
+	isWhole := s.skipContent(w, r)
+	if !isWhole {
 		w.Header().Set("Connection", "close")
 	}
 	a := s.finished(r)
@@ -150,6 +156,22 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			s.parts.Log.Debug("an answer was not sent", "error", err)
 		}
 	}
+	if !isWhole {
+		if err := endBehindAnswer(w, r); err != nil {
+			s.parts.Log.Debug("the visitor left before the end", "error", err)
+		}
+	}
+}
+
+// endBehindAnswer ends a connection whose visitor may still send content. net/http would close it at once when little of it is left, and the answer could be lost.
+func endBehindAnswer(w http.ResponseWriter, r *http.Request) error {
+	if err := http.NewResponseController(w).Flush(); err != nil {
+		return err
+	}
+	if c, ok := r.Context().Value(connKey{}).(*conn); ok {
+		return c.end()
+	}
+	return nil
 }
 
 // finished gives the answer as it is sent: with its ETag, and compressed for those who understand it. Mistakes of ours become a 500.
