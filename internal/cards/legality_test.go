@@ -82,6 +82,7 @@ func TestWhatIsStandard(t *testing.T) {
 		"another damage":                      {"N", with(`"damage":"10"`, `"damage":"20"`), "N", pokemon, false},
 		"another text of the attack":          {"N", with(`"text":"U"`, `"text":"V"`), "N", pokemon, false},
 		"an empty text that is missing":       {"N", with(`,"text":"U"`, ""), "N", with(`"text":"U"`, `"text":""`), true},
+		"an empty list and none at all":       {"N", with(`[{"name":"A","text":"T","type":"Ability"}]`, "[]"), "N", with(`"abilities":[{"name":"A","text":"T","type":"Ability"}],`, ""), false},
 		"a Trainer with another text":         {"N", `"supertype":"Trainer","rules":["a"]`, "N", `"supertype":"Trainer","rules":["b"]`, true},
 		"a Supporter with another picture":    {"Boss's Orders (Ghetsis)", supporter, "Boss's Orders (Giovanni)", supporter, true},
 		"a Supporter printed without a name":  {"Boss's Orders (Ghetsis)", supporter, "Boss's Orders", supporter, true},
@@ -128,6 +129,16 @@ func TestStandardSets(t *testing.T) {
 		c := loaded(t, file(setA, `"a":[`+strings.Join(all, ",")+`]`), nil, config.OriginalImages)
 		if got := standard(t, c.Sets().At(0)); got != test.want {
 			t.Errorf("a set with %s: Standard is %t", what, got)
+		}
+	}
+}
+
+func TestEveryLetterCanBeAMark(t *testing.T) {
+	base := file(setA, `"a":[{"id":"a-1","number":"1","name":"N","supertype":"Trainer","regulationMark":"A"},{"id":"a-2","number":"2","name":"M","supertype":"Trainer","regulationMark":"Z"},{"id":"a-3","number":"3","name":"O","supertype":"Trainer","regulationMark":"H"}]`)
+	c := loaded(t, base, map[string]string{"rules/standard.json": `{"about":"","marks":["A","Z"]}`}, config.OriginalImages)
+	for id, want := range map[ID]bool{"a-1": true, "a-2": true, "a-3": false} {
+		if got := standard(t, cardOf(t, c, id)); got != want {
+			t.Errorf("%s: Standard is %t", id, got)
 		}
 	}
 }
