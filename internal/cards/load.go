@@ -120,7 +120,14 @@ func LoadEnglish(repository fs.FS, dataDir string, images config.Images) (*Catal
 	if err := l.addFolder("corrections", l.correct); err != nil {
 		return nil, err
 	}
-	return l.catalog(images)
+	var standard marks
+	if err := l.addFile("rules/standard.json", func(file jsonvalue.Value) (err error) {
+		standard, err = marksIn(file)
+		return err
+	}); err != nil {
+		return nil, err
+	}
+	return l.catalog(images, standardFormat(standard, l.cards))
 }
 
 // LoadJapanese reads the Japanese cards. They are a catalog of their own, so that no English answer can contain one.
@@ -129,7 +136,7 @@ func LoadJapanese(repository fs.FS) (*Catalog, error) {
 	if err := l.addFolder("imported/ja", l.addCards); err != nil {
 		return nil, err
 	}
-	return l.catalog(config.OriginalImages)
+	return l.catalog(config.OriginalImages, unknownFormat())
 }
 
 type (
@@ -154,8 +161,8 @@ type (
 		// file is the first one that named it.
 		file  string
 		value jsonvalue.Value
-		// cards counts them.
-		cards int
+		// cards are filled in once all files are read.
+		cards []jsonvalue.Value
 		// place is known once the sets are sorted.
 		place int
 	}
@@ -258,7 +265,6 @@ func (l *loader) addCards(file jsonvalue.Value) error {
 			case !ok:
 				known = &card{id: id, set: in}
 				l.cardByID[id], l.cards = known, append(l.cards, known)
-				in.cards++
 			case known.set != in:
 				return fmt.Errorf("card %q is in set %q and in set %q, and could be found in only one of them", id, known.set.id, in.id)
 			}
@@ -375,22 +381,20 @@ func (l *loader) correct(file jsonvalue.Value) error {
 // order has every field of a card, in the order in which the original API sends them. A field that is missing here never reaches an app.
 var order = [...]string{"id", "name", "supertype", "subtypes", "level", "hp", "types", "evolvesFrom", "evolvesTo", "rules", "ancientTrait", "abilities", "attacks", "weaknesses", "resistances", "retreatCost", "convertedRetreatCost", "set", "number", "artist", "rarity", "flavorText", "nationalPokedexNumbers", "legalities", "regulationMark", "images"}
 
-// homePlay has the sets with their own card backs, sold for play at home. Their cards may not be used in tournaments, even when the same card is legal from another set.
-var homePlay = map[ID]bool{"clv": true, "clc": true, "clb": true, "mfb": true}
-
 // catalog puts everything together. Nothing of the loader is used afterwards.
-func (l *loader) catalog(images config.Images) (*Catalog, error) {
+func (l *loader) catalog(images config.Images, allowed format) (*Catalog, error) {
 	for _, k := range l.cards {
 		if k.set.value.Missing() {
 			return nil, fmt.Errorf("%s: there are cards of set %q, but no file describes this set", k.set.file, k.set.id)
 		}
+		k.set.cards = append(k.set.cards, k.value)
 	}
 	for _, s := range l.sets {
 		// Apps page through a set until they reach its total, so it can never be less than the cards there are.
-		if total, _ := s.value.Get("total").Number(); total < float64(s.cards) {
-			s.value = s.value.With("total", jsonvalue.Number(float64(s.cards)))
+		if total, _ := s.value.Get("total").Number(); total < float64(len(s.cards)) {
+			s.value = s.value.With("total", jsonvalue.Number(float64(len(s.cards))))
 		}
-		s.value = s.value.With("legalities", legalities(s, s.value.Get("legalities")))
+		s.value = s.value.With("legalities", legalities(s.id, s.value.Get("legalities"), allowed.set(s.cards)))
 	}
 	sorted(l.sets, func(s *set) string { return textOf(s.value, "releaseDate") }, nil)
 	c := &Catalog{cardAt: make(map[ID]int, len(l.cards)), setAt: make(map[ID]int, len(l.sets)), links: l.links}
@@ -405,7 +409,7 @@ func (l *loader) catalog(images config.Images) (*Catalog, error) {
 	})
 	c.cards = make([]jsonvalue.Value, len(l.cards))
 	for place, k := range l.cards {
-		c.cards[place], c.cardAt[k.id] = l.finished(k, images), place
+		c.cards[place], c.cardAt[k.id] = l.finished(k, images, allowed), place
 	}
 	return c, nil
 }
@@ -452,7 +456,7 @@ func digits(number string) float64 {
 func isDigit(c rune) bool { return '0' <= c && c <= '9' }
 
 // finished is a card as an app gets it, apart from prices.
-func (l *loader) finished(k *card, images config.Images) jsonvalue.Value {
+func (l *loader) finished(k *card, images config.Images, allowed format) jsonvalue.Value {
 	members := make([]jsonvalue.Member, 0, len(order))
 	for _, key := range order {
 		value := k.value.Get(key)
@@ -465,7 +469,7 @@ func (l *loader) finished(k *card, images config.Images) jsonvalue.Value {
 			if value.Missing() || value.IsNull() {
 				value = k.set.value.Get(key)
 			}
-			value = legalities(k.set, value)
+			value = legalities(k.set.id, value, allowed.card(k.value))
 		case "images":
 			if picture := l.pictures[k.id]; picture != "" && images == config.TCGdexImages && !k.pictured {
 				at := "https://assets.tcgdex.net/en/" + picture
@@ -496,17 +500,6 @@ func wholeAttacks(attacks jsonvalue.Value) jsonvalue.Value {
 		return attacks
 	}
 	return jsonvalue.List(whole...)
-}
-
-// legalities leaves out "standard", because the source stopped following the rotation in 2024.
-func legalities(s *set, from jsonvalue.Value) jsonvalue.Value {
-	if homePlay[s.id] {
-		return jsonvalue.Object()
-	}
-	if from.Get("standard").Missing() {
-		return from
-	}
-	return from.With("standard", jsonvalue.Value{})
 }
 
 // The checks of what comes from files.

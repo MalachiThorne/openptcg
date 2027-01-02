@@ -1,10 +1,14 @@
+import { readFileSync } from 'node:fs'
+import { root } from './settings.ts'
 import type { CardSet, RawCard } from './types.ts'
 
-/**
- * Regulation marks allowed in the Standard format. This changes about once a year, usually in April.
- * G left on 2026-04-10: https://bulbapedia.bulbagarden.net/wiki/2026-27_Standard_format_(TCG)
- */
-const STANDARD_MARKS = ['H', 'I', 'J']
+/** Regulation marks allowed in the Standard format, from a file that the Go version reads too. A slip in it stops the start, because it would take thousands of cards out of Standard. */
+const STANDARD_MARKS = ((name) => {
+  let marks: unknown
+  try { ({ marks } = JSON.parse(readFileSync(new URL(name, root), 'utf8'))) } catch (error) { throw new Error(`${name}: ${(error as Error).message}`) }
+  if (Array.isArray(marks) && marks.length && marks.every((mark) => typeof mark === 'string' && /^[A-Z]$/.test(mark))) return marks as string[]
+  throw new Error(`${name}: "marks" has to be a list of capital letters, such as ["H", "I"]`)
+})('rules/standard.json')
 
 /** Sets with their own card backs, sold for play at home. Their cards may not be used in tournaments, even when the same card is legal from another set. */
 export const HOME_PLAY = new Set(['clv', 'clc', 'clb', 'mfb'])

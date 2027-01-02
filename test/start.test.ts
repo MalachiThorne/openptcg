@@ -1,7 +1,7 @@
 /** Starts a copy of the project the way `npm start` does, with a tiny card download served from here. */
 import assert from 'node:assert/strict'
 import { execFile, spawn } from 'node:child_process'
-import { readFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { join } from 'node:path'
@@ -51,6 +51,16 @@ test('npm start replaces cards that belong to another version', async (t) => {
   const project = await copyProject(t, { commit: 'old', sets: [], cards: {} })
   assert.match(await npmStart(project, await cardSource(t)), /Serving 1 cards/)
   assert.equal((await savedCards(project)).commit, 'new')
+})
+
+test('a slip in the marks allowed in Standard stops the start, and the message names the file', async (t) => {
+  const project = await copyProject(t, { commit: 'new', sets: [SET], cards: { a: [CARD] } })
+  for (const text of ['{ "marks": ["H" "I"] }', '{ "marks": [] }', '{ "marks": ["h"] }', '{ "marks": "H" }', '{ "mark": ["H"] }', 'null']) {
+    await writeFile(join(project, 'rules/standard.json'), text)
+    const log = await npmStart(project, 'http://localhost:9')
+    assert.match(log, /Error: rules\/standard\.json: /, text)
+    assert.doesNotMatch(log, /on port/, text)
+  }
 })
 
 test('npm start needs no network when the right cards are there', async (t) => {

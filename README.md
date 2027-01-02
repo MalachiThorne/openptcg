@@ -95,7 +95,7 @@ See the [search guide](docs/search.md) for examples of words, phrases, wildcards
 - The request limit is off until you set `RATE_LIMIT`. Set it on any public server.
 - `orderBy` takes at most 10 fields.
 - One search can look up [about 500 cards by ID](docs/search.md#look-up-many-cards). A longer one gets a 431 that says so.
-- `legalities.standard` follows the current rotation (marks H, I and J). The original stopped at 2024 and never marked its newest cards. The list is one line in `src/legality.ts`. The Expanded ban list is still the original's.
+- `legalities.standard` follows the current rotation (marks H, I and J). The original stopped at 2024 and never marked its newest cards. The list is one line in `rules/standard.json`. The Expanded ban list is still the original's.
 - A set's `total` counts every card in it. The original was a few cards short for six sets.
 - Prices belong to the ordinary print of each card. The original sometimes used a rarer print, such as the shadowless Base Set. Every link agrees with the shop's own list on name and number, or name and attacks. A card that cannot be told apart from another print has no price: about 1 in 68 at TCGplayer. At Cardmarket it is about 1 in 29, half of them in 14 small sets, nearly all trainer kits, that have no price link there at all.
 - `/v1` card and set details, searches and errors are tested against 9 recorded responses. The original v1 stopped getting new sets, returned searches in no fixed order and had older wording for some card fields; here it serves every set with the current data.

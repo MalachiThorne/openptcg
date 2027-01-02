@@ -63,6 +63,7 @@ npm run check       # before you open a pull request: everything GitHub checks t
 | `test/` | Tests of single parts, and of a real server in trouble |
 | `deploy/` | How a version goes live |
 | `corrections/` | Card fixes made by hand |
+| `rules/` | Decisions that people make about all cards: `standard.json` has the marks allowed in Standard |
 | `mapping/`, `imported/` | Written by scripts. Japanese cards are in `imported/ja/`; `corrections/` does not reach them yet, so fix those at [TCGdex](https://github.com/tcgdex/cards-database). Don't edit these files: a correction does the same and is never overwritten |
 
 A few rules keep this useful as a replacement:

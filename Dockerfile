@@ -10,6 +10,7 @@ COPY mapping ./mapping
 COPY extra ./extra
 COPY imported ./imported
 COPY corrections ./corrections
+COPY rules ./rules
 RUN mkdir data prices && if [ "$CARD_DATA" = now ]; then node scripts/fetch-data.ts; fi
 
 FROM node:24-alpine AS node

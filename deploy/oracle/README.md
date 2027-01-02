@@ -62,7 +62,7 @@ The https address is away for a few seconds while the web server starts again.
 | Caddy, the web server, once a day | The monitor: raise its number in `compose.yaml` when [a new version](https://github.com/grafana/alloy/releases) fixes a security problem |
 | Ubuntu's security fixes | A restart when Ubuntu asks for one: `ls /var/run/reboot-required`, then `sudo reboot` |
 | The https certificate, and Cloudflare's addresses if you [put it in front](../README.md#put-cloudflare-in-front) | The keys for Grafana, before they run out |
-| Cards and prices | The marks allowed in Standard, in `src/legality.ts`, about once a year, usually in April |
+| Cards and prices | The marks allowed in Standard, in `rules/standard.json`, about once a year, usually in April |
 
 ## Will Oracle take the server back?
 
