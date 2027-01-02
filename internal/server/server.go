@@ -23,20 +23,31 @@ import (
 	"github.com/malachithorne/openptcg/internal/api"
 )
 
-// Snapshot is what all answers are made from. New prices make a new one, and requests that began with the old one end with it.
-type Snapshot struct{ Cards api.Cards }
+// Snapshot is what all answers are made from, and those that are finished. New prices make a new one, and requests that began with the old one end with it.
+type Snapshot struct {
+	Cards   api.Cards
+	answers *answers.Store
+}
 
 // Live has the newest snapshot.
-type Live struct{ now atomic.Pointer[Snapshot] }
+type Live struct {
+	answerMemory int64
+	now          atomic.Pointer[Snapshot]
+}
 
-func NewLive(s Snapshot) *Live {
-	l := &Live{}
-	l.Publish(s)
+// NewLive keeps at most answerMemory bytes of finished answers. For a moment after Publish there are those of the old snapshot as well.
+func NewLive(c api.Cards, answerMemory int64) *Live {
+	l := &Live{answerMemory: answerMemory}
+	l.Publish(c)
 	return l
 }
 
-func (l *Live) Publish(s Snapshot) { l.now.Store(&s) }
-func (l *Live) Get() *Snapshot     { return l.now.Load() }
+// Publish is the only way to a snapshot, so new cards never come with answers made from the old ones.
+func (l *Live) Publish(c api.Cards) {
+	l.now.Store(&Snapshot{Cards: c, answers: answers.NewStore(l.answerMemory)})
+}
+
+func (l *Live) Get() *Snapshot { return l.now.Load() }
 
 // Answerer makes the answer to a question. It is the API, and in tests whatever can go wrong.
 type Answerer interface {
@@ -174,46 +185,70 @@ func endBehindAnswer(w http.ResponseWriter, r *http.Request) error {
 	return nil
 }
 
-// finished gives the answer as it is sent: with its ETag, and compressed for those who understand it. Mistakes of ours become a 500.
-func (s *Server) finished(r *http.Request) (a answers.Answer) {
-	defer func() {
-		if problem := recover(); problem != nil {
-			s.parts.Log.Error("an answer could not be made", "panic", problem, "stack", string(debug.Stack()))
-			a = api.Failure(http.StatusInternalServerError)
-			a.Header.Set("Vary", "Accept-Encoding")
-		}
-	}()
-	a = s.answer(r)
-	// A map of its own, because an answer never changes.
-	a.Header = maps.Clone(a.Header)
-	a.Header.Set("Vary", "Accept-Encoding")
-	if a.Status == http.StatusOK && a.Header.Get("Cache-Control") != "no-store" {
-		etag := etagOf(a.Body)
-		a.Header.Set("ETag", etag)
-		if known := r.Header.Values("If-None-Match"); len(known) > 0 && alreadyHas(strings.Join(known, ","), etag) {
-			a.Header.Del("Content-Type")
-			return answers.Answer{Status: http.StatusNotModified, Header: a.Header}
-		}
+// mayShare says whether everybody who asks for this address gets the same. Only then is the answer made for all at once. A browser's question (OPTIONS) is about its own headers, and /health is about this moment.
+func mayShare(method, target string) bool {
+	if method != http.MethodGet && method != http.MethodHead {
+		return false
 	}
-	if len(a.Body) > worthZipping && acceptsGzip(strings.Join(r.Header.Values("Accept-Encoding"), ",")) {
-		zipped, err := s.zip(a.Body)
-		if err != nil {
-			panic(err) // Writing into memory cannot fail.
-		}
-		a.Body = zipped
-		a.Header.Set("Content-Encoding", "gzip")
+	target = strings.TrimPrefix(target, "/ja")
+	return strings.HasPrefix(target, "/v1/") || strings.HasPrefix(target, "/v2/")
+}
+
+// finished gives the answer as it is sent to this visitor.
+// The limits for each visitor (issue 110) belong in front of it. The work slots (issue 111) belong into make: who gets a kept answer, or waits for that of somebody else, does not need one.
+func (s *Server) finished(r *http.Request) answers.Answer {
+	// RequestURI is what the visitor wrote. Go's own r.URL reads many addresses in another way than a browser.
+	target := seenAddress(r.RequestURI)
+	zipped := acceptsGzip(strings.Join(r.Header.Values("Accept-Encoding"), ","))
+	// One snapshot from here to the end.
+	now := s.parts.Live.Get()
+	makeIt := func() (answers.Answer, bool) { return s.make(r, target, zipped, now.Cards) }
+	var a answers.Answer
+	if mayShare(r.Method, target) {
+		a = now.answers.GetOrMake(answers.Key{Target: target, Gzip: zipped}, makeIt)
+	} else {
+		a, _ = makeIt()
+	}
+	etag, known := a.Header.Get("ETag"), r.Header.Values("If-None-Match")
+	if etag != "" && len(known) > 0 && alreadyHas(strings.Join(known, ","), etag) {
+		// A map of its own, because an answer never changes.
+		header := maps.Clone(a.Header)
+		header.Del("Content-Encoding")
+		return answers.Answer{Status: http.StatusNotModified, Header: header}
 	}
 	return a
 }
 
-func (s *Server) answer(r *http.Request) answers.Answer {
-	// RequestURI is what the visitor wrote. Go's own r.URL reads many addresses in another way than a browser.
-	q, err := api.ReadTarget(r.Method, seenAddress(r.RequestURI), r.Header)
+// make makes the whole answer, compressed when that is wanted, and says whether it may be sent again. Mistakes of ours become a 500.
+func (s *Server) make(r *http.Request, target string, zipped bool, c api.Cards) (a answers.Answer, mayKeep bool) {
+	defer func() {
+		if problem := recover(); problem != nil {
+			s.parts.Log.Error("an answer could not be made", "panic", problem, "stack", string(debug.Stack()))
+			a, mayKeep = api.Failure(http.StatusInternalServerError), false
+			a.Header.Set("Vary", "Accept-Encoding")
+		}
+	}()
+	q, err := api.ReadTarget(r.Method, target, r.Header)
 	if err != nil {
-		return api.Failure(http.StatusBadRequest)
+		a = api.Failure(http.StatusBadRequest)
+	} else {
+		// Not ended by the visitor leaving, because others may wait for the same answer.
+		ctx, cancel := context.WithTimeout(context.WithoutCancel(r.Context()), s.parts.MaxSearch)
+		defer cancel()
+		a = s.parts.API.Answer(ctx, c, q)
 	}
-	// Not ended by the visitor leaving: from issue 109 on, others may wait for the same answer.
-	ctx, cancel := context.WithTimeout(context.WithoutCancel(r.Context()), s.parts.MaxSearch)
-	defer cancel()
-	return s.parts.API.Answer(ctx, s.parts.Live.Get().Cards, q)
+	a.Header = maps.Clone(a.Header)
+	a.Header.Set("Vary", "Accept-Encoding")
+	if a.Status == http.StatusOK && a.Header.Get("Cache-Control") != "no-store" {
+		a.Header.Set("ETag", etagOf(a.Body))
+		// The past prices of a card change at midnight, without new prices. Only the address that was read shows them: "/%70rices" is the same.
+		mayKeep = len(q.Path) > 0 && q.Path[len(q.Path)-1] != "prices"
+	}
+	if zipped && len(a.Body) > worthZipping {
+		if a.Body, err = s.zip(a.Body); err != nil {
+			panic(err) // Writing into memory cannot fail.
+		}
+		a.Header.Set("Content-Encoding", "gzip")
+	}
+	return a, mayKeep
 }

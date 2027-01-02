@@ -56,7 +56,7 @@ func TestContentThatNeverComes(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			synctest.Test(t, func(t *testing.T) {
 				asked := 0
-				s := New(Parts{Live: NewLive(Snapshot{}), MaxSearch: config.NoLimit, Log: slog.New(slog.DiscardHandler), API: answerer(func(context.Context, api.Cards, api.Question) answers.Answer {
+				s := New(Parts{Live: NewLive(api.Cards{}, 1<<20), MaxSearch: config.NoLimit, Log: slog.New(slog.DiscardHandler), API: answerer(func(context.Context, api.Cards, api.Question) answers.Answer {
 					asked++
 					return content(200, "no-store", "{}")
 				})})

@@ -433,7 +433,7 @@ func TestRequestsInAnyPieces(t *testing.T) {
 			return fmt.Sprintf("POST /c%d HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: chunked\r\n\r\n%x;a=b\r\n%s\r\n1\r\n0\r\n0\r\n\r\n", i, len(inside), inside), fmt.Sprintf("POST [\"c%d\"]", i)
 		},
 	}
-	s := New(Parts{Live: NewLive(Snapshot{}), MaxSearch: config.NoLimit, Log: slog.New(slog.DiscardHandler), API: echo})
+	s := New(Parts{Live: NewLive(api.Cards{}, 1<<20), MaxSearch: config.NoLimit, Log: slog.New(slog.DiscardHandler), API: echo})
 	for seed := range uint64(100) {
 		synctest.Test(t, func(t *testing.T) {
 			chance := rand.New(rand.NewPCG(seed, 0))
@@ -569,7 +569,7 @@ func TestTimesOfAConnection(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			synctest.Test(t, func(t *testing.T) {
-				s := New(Parts{Live: NewLive(Snapshot{}), MaxSearch: config.NoLimit, Log: slog.New(slog.DiscardHandler), API: echo})
+				s := New(Parts{Live: NewLive(api.Cards{}, 1<<20), MaxSearch: config.NoLimit, Log: slog.New(slog.DiscardHandler), API: echo})
 				ctx, stop := context.WithCancel(t.Context())
 				door, ended := pipes{make(chan net.Conn), make(chan struct{})}, make(chan error, 1)
 				go func() { ended <- s.Serve(ctx, door) }()
@@ -647,7 +647,7 @@ func (timeIsOver) Temporary() bool { return true }
 // What the layer costs, with an answer as long as a card and the headers of a browser. What it costs beside a real card, with the network, is in docs/go/benchmarks.md.
 func BenchmarkLayer(b *testing.B) {
 	card := content(200, "public, max-age=300", `{"data":"`+strings.Repeat("card "+strconv.Itoa(25), 400)+`"}`)
-	s := New(Parts{Live: NewLive(Snapshot{}), MaxSearch: config.NoLimit, Log: slog.New(slog.DiscardHandler), API: answerer(func(context.Context, api.Cards, api.Question) answers.Answer { return card })})
+	s := New(Parts{Live: NewLive(api.Cards{}, 1<<20), MaxSearch: config.NoLimit, Log: slog.New(slog.DiscardHandler), API: answerer(func(context.Context, api.Cards, api.Question) answers.Answer { return card })})
 	request := []byte("GET /v2/cards/base1-4 HTTP/1.1\r\nHost: api.example\r\nUser-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0\r\nAccept: */*\r\nAccept-Language: en-US,en;q=0.5\r\nAccept-Encoding: gzip, deflate, br, zstd\r\nOrigin: https://app.example\r\nReferer: https://app.example/\r\nX-Forwarded-For: 203.0.113.7\r\nX-Forwarded-Proto: https\r\nX-Forwarded-Host: api.example\r\n\r\n")
 	for _, name := range []string{"without", "with"} {
 		b.Run(name, func(b *testing.B) {

@@ -1,4 +1,4 @@
-// Package answers has the finished answer. Keeping answers within a fixed memory comes with issue 109.
+// Package answers has the finished answer, and keeps those that will be asked for again within a fixed memory.
 package answers
 
 import "net/http"

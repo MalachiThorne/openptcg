@@ -48,7 +48,7 @@ func (s *safe) String() string {
 func start(t testing.TB, a Answerer) (address string, log *safe, stop func() error) {
 	t.Helper()
 	log = &safe{}
-	s := New(Parts{Live: NewLive(Snapshot{}), API: a, MaxSearch: config.NoLimit, Log: slog.New(slog.NewTextHandler(log, nil))})
+	s := New(Parts{Live: NewLive(api.Cards{}, 1<<20), API: a, MaxSearch: config.NoLimit, Log: slog.New(slog.NewTextHandler(log, nil))})
 	l, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
 		t.Fatal(err)
@@ -253,7 +253,7 @@ func TestTimeOfASearch(t *testing.T) {
 	t.Parallel()
 	left := make(chan struct{})
 	over := make(chan error, 1)
-	s := New(Parts{Live: NewLive(Snapshot{}), MaxSearch: time.Hour, Log: slog.New(slog.DiscardHandler), API: answerer(func(ctx context.Context, _ api.Cards, _ api.Question) answers.Answer {
+	s := New(Parts{Live: NewLive(api.Cards{}, 1<<20), MaxSearch: time.Hour, Log: slog.New(slog.DiscardHandler), API: answerer(func(ctx context.Context, _ api.Cards, _ api.Question) answers.Answer {
 		<-left
 		if until, ok := ctx.Deadline(); !ok || time.Until(until) > time.Hour || time.Until(until) < time.Hour-time.Minute {
 			t.Errorf("it may take until %v", until)
