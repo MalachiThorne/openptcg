@@ -7,10 +7,10 @@ type Folded struct{ s string }
 // Key puts texts in today's order when its bytes are compared.
 type Key string
 
-func Fold(s string) Folded          { panic("sketch") }
-func (f Folded) String() string     { panic("sketch") }
-func (f Folded) Words() []string    { panic("sketch") }
-func (f Folded) Key() Key           { panic("sketch") }
+func Fold(s string) Folded       { panic("sketch") }
+func (f Folded) String() string  { panic("sketch") }
+func (f Folded) Words() []string { panic("sketch") }
+func (f Folded) Key() Key        { panic("sketch") }
 
 // Keys is for a list, and much faster than Key for each of them.
 func Keys(list []Folded) []Key { panic("sketch") }
