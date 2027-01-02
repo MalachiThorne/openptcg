@@ -245,8 +245,12 @@ const show = ({ question, part, one, other }: Difference) => `${question}\n    $
 
 /** The test that runs with the others on every pull request, but always anew, and it says what it compared. */
 function compareCards(): void {
-  const { status, error } = spawnSync(process.env.GO || 'go', ['test', './internal/cards', '-run', '^TestEveryCardAsNodeHasIt$', '-count=1', '-v'], { cwd: new URL('..', import.meta.url), stdio: 'inherit' })
+  const test = 'TestEveryCardAsNodeHasIt'
+  const { status, error, stdout } = spawnSync(process.env.GO || 'go', ['test', './internal/cards', '-run', `^${test}$`, '-count=1', '-v'], { cwd: new URL('..', import.meta.url), stdio: ['ignore', 'pipe', 'inherit'], encoding: 'utf8' })
   if (error) throw new Error(`Go does not run, and the cards of the Go version need it: https://go.dev/dl. GO can name the program when it is not on the PATH. ${error.message}`)
+  process.stdout.write(stdout)
+  // Go is also content when there is no test with this name.
+  if (status === 0 && !stdout.includes(`--- PASS: ${test} `)) throw new Error(`Nothing was compared, because ${test} did not run. It belongs in internal/cards/golden_test.go`)
   process.exitCode = status ?? 1
 }
 
