@@ -105,6 +105,7 @@ test('servers that cannot be compared well are refused before the first question
   const fine = await like({})
   await checkSettings([fine, await like({})])
   await assert.rejects(checkSettings([fine, await like({ history: false })]), /HISTORY=on/)
+  await checkSettings([await like({ history: false, prices: {} }), await like({ history: false, prices: {} })], true)
   await assert.rejects(checkSettings([await like({ prices: { ...good.prices, cardmarket: { updatedAt: null } } }), fine]), /no prices from cardmarket/)
   await assert.rejects(checkSettings([fine, await like({ japanese: null })]), /Japanese/)
   await assert.rejects(checkSettings([fine, await like({}, { 'access-control-expose-headers': 'RateLimit-Limit' })]), /RATE_LIMIT=0/)

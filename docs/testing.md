@@ -64,6 +64,8 @@ The API will be rewritten in Go, and this version stays until the new one answer
 | Contract, rules, all resource suites, journeys | `npm run e2e -- http://localhost:3000`, for any server that runs |
 | The same, and the server in trouble: `test/server.test.ts`, `downloads`, `limits`, `reliability` | `npm run judge -- "./openptcg"`, with the command that starts it |
 | Endurance | `SERVER_COMMAND="./openptcg" npm run endurance` |
+| Every byte of the answers, next to this version | Start both, then `npm run compare -- http://localhost:3001 http://localhost:3002`. The beginning of [`scripts/compare.ts`](../scripts/compare.ts) says with which settings, and what it cannot see |
+| Would the comparison notice a mistake? | `npm run compare-mistakes`, after every change to `scripts/compare*.ts` |
 | Load | `load/rush.js` with k6 only needs an address. `npm run load` still starts our own server |
 
 Use Linux or a Mac: Windows cannot ask another program to stop politely, so two tests are left out there. `npm run judge -- "node src/server.ts"` judges our own server the same way, to check the tests.

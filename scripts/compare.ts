@@ -4,6 +4,7 @@
  *        npm run compare -- http://localhost:3001 http://localhost:3002 orderBy    only questions with "orderBy" in them
  * Start both servers on this computer with the same settings, the same VERSION and a PRICES_DIR of their own with the same prices.json and history.db in it, and also with:
  *        PUBLIC_URL=https://cards.example HISTORY=on PRICES=off RATE_LIMIT=0 MAX_VISITOR_MS=0 MAX_SEARCH_MS=10000
+ * As long as one of them cannot do prices yet: start both without the two files and with HISTORY=off, and add --without-prices. The result then says what was left out.
  * The first server says what there is to ask for, and scripts/compare-questions.ts makes the questions. They are the same each time. All differences go into compare.log.
  * A difference that is meant to be stands in scripts/compare-accepted.txt, with both values and the reason. `npm run compare-mistakes` shows that mistakes are found.
  * It cannot see what one answer does not show. These have tests of their own, which `npm run judge` runs for any server:
@@ -201,13 +202,13 @@ async function placeOf(url: URL): Promise<string> {
   return `${/^(127\.|::1$|::ffff:127\.|0\.0\.0\.0$|::$)/.test(address) || ours.includes(address) ? 'here' : address}:${url.port || 80}`
 }
 /** What would make every answer different, or leave a part of the questions without a real answer, is said before the first question. */
-export async function checkSettings(urls: readonly [URL, URL]): Promise<void> {
+export async function checkSettings(urls: readonly [URL, URL], withoutPrices = false): Promise<void> {
   if (urls.some(({ protocol }) => protocol !== 'http:')) throw new Error('Both addresses have to begin with http://. So many questions are only for servers of your own, on this computer')
   if (await placeOf(urls[0]) === await placeOf(urls[1])) throw new Error('Both addresses are the same server, and that has no difference to itself')
   const links = await Promise.all(urls.map(async (url) => {
     const read = readFrom(url), { history, prices, japanese } = await read('/health')
-    if (!history) throw new Error(`${url.origin} has no price history. Start it with HISTORY=on`)
-    for (const shop of ['tcgplayer', 'cardmarket']) if (!prices?.[shop]?.updatedAt) throw new Error(`${url.origin} has no prices from ${shop}. Put a prices.json into its PRICES_DIR`)
+    if (!withoutPrices && !history) throw new Error(`${url.origin} has no price history. Start it with HISTORY=on`)
+    for (const shop of ['tcgplayer', 'cardmarket']) if (!withoutPrices && !prices?.[shop]?.updatedAt) throw new Error(`${url.origin} has no prices from ${shop}. Put a prices.json into its PRICES_DIR`)
     if (!japanese) throw new Error(`${url.origin} has no Japanese cards. Start it without JAPANESE=off`)
     const { parts } = await askOnce(serverAt(url), usual('/v2/types'))
     // The RateLimit headers themselves are not compared, but without them nothing has to be exposed.
@@ -221,10 +222,10 @@ export async function checkSettings(urls: readonly [URL, URL]): Promise<void> {
 const show = ({ question, part, one, other }: Difference) => `${question}\n    ${part}\n      1: ${one}\n      2: ${other}`
 
 if (import.meta.main) {
-  const [first, second, ...words] = process.argv.slice(2), wanted = words.join(' ')
+  const NO_PRICES = '--without-prices', [first, second, ...words] = process.argv.slice(2).filter((word) => word !== NO_PRICES), wanted = words.join(' '), withoutPrices = process.argv.includes(NO_PRICES)
   if (!first || !second) throw new Error('Usage: npm run compare -- <address> <address>. The beginning of scripts/compare.ts says how to start the two servers')
   const servers = [new URL(first), new URL(second)] as const
-  await checkSettings(servers)
+  await checkSettings(servers, withoutPrices)
   const started = performance.now(), seconds = () => Math.round((performance.now() - started) / 1000)
   const questions = (await allQuestions(readFrom(servers[0]))).filter(({ name }) => name.includes(wanted))
   if (!questions.length) throw new Error(`No question has "${wanted}" in it`)
@@ -241,12 +242,13 @@ if (import.meta.main) {
   if (dropped.some(Boolean)) problems.push('A server closed connections instead of answering. That is what it does when our own code crashes.')
   // Only the whole list of questions can say that something is missing.
   if (!wanted) {
-    if (!pastPrices) problems.push('No answer had past prices in it, so they were not compared. Put a history.db with some days into both PRICES_DIR.')
+    if (!pastPrices && !withoutPrices) problems.push('No answer had past prices in it, so they were not compared. Put a history.db with some days into both PRICES_DIR.')
     // Two servers of the same kind need none of the accepted differences, and then the list is not about them.
     if (unused.length === accepted.length) { if (accepted.length) console.log(`None of the ${accepted.length} accepted differences appeared, as with two servers of the same kind.`) }
     else for (const line of unused) problems.push(`This accepted difference never appeared, so take it out of scripts/compare-accepted.txt: ${line}`)
   }
   for (const problem of problems) console.log(problem)
+  if (withoutPrices) console.log('Prices and past prices were left out. This says nothing about them.')
   const answers = new Set(differences.map(({ question }) => question)).size
   console.log(differences.length ? `${differences.length} differences in the answers to ${answers} of ${questions.length} questions (${seconds()} s).` : `No difference in ${questions.length} questions (${seconds()} s).`)
   if (differences.length || problems.length) process.exitCode = 1
