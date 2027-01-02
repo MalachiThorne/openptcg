@@ -203,27 +203,21 @@ func TestSortLeavesWhatWasFoundAlone(t *testing.T) {
 // A field with numbers and texts is on no card, but an app may send its own question about the next one.
 func TestNumbersNextToTexts(t *testing.T) {
 	number, word := jsonvalue.Number, jsonvalue.Text
-	items := someCards(t, number(10), word("9"), word("mew"), jsonvalue.Bool(true), number(8.5), jsonvalue.Null(), word("Abra"))
+	items := someCards(t, "x", number(10), word("9"), word("mew"), jsonvalue.Bool(true), number(8.5), jsonvalue.Null(), word("Abra"))
 	for orderBy, want := range map[string][]int{"x": {4, 1, 0, 6, 2, 3, 5}, "-x": {3, 2, 6, 0, 1, 4, 5}} {
 		if got, err := Sort(items, []int{0, 1, 2, 3, 4, 5, 6}, orderBy); err != nil || !slices.Equal(got, want) {
 			t.Errorf("by %s the order is %v, not %v: %v", orderBy, got, want, err)
 		}
 	}
-	// "number" goes by its first digits, whatever is around them.
-	items = someCards(t, word("TG04"), word("x"), word("H3"), number(5), word("10a2"))
-	numbered := make([]jsonvalue.Value, 5)
-	for i := range numbered {
-		numbered[i] = items.At(i).Get("x")
-	}
-	for i, want := range []float64{4, 1<<53 - 1, 3, 5, 10} {
-		if got := digits((&value{json: numbered[i]}).raw()); got != want {
-			t.Errorf("the digits are %v, not %v", got, want)
-		}
+	// "number" goes by its first digits, whatever is around them. A card without digits comes after all others, but before one without a number.
+	items = someCards(t, "number", word("TG04"), word("x"), word("H3"), jsonvalue.Null(), number(5), word("10a2"))
+	if got, err := Sort(items, []int{0, 1, 2, 3, 4, 5}, "number"); err != nil || !slices.Equal(got, []int{2, 0, 4, 5, 1, 3}) {
+		t.Errorf("by number the order is %v: %v", got, err)
 	}
 }
 
-// someCards gives the first Japanese cards these values of a field x.
-func someCards(t *testing.T, values ...jsonvalue.Value) cards.List {
+// someCards gives the first Japanese cards these values of a field.
+func someCards(t *testing.T, field string, values ...jsonvalue.Value) cards.List {
 	t.Helper()
 	catalog, err := cards.LoadJapanese(openptcg.Files())
 	if err != nil {
@@ -232,7 +226,7 @@ func someCards(t *testing.T, values ...jsonvalue.Value) cards.List {
 	var all []jsonvalue.Value
 	for at, card := range catalog.Cards().All() {
 		if at < len(values) {
-			card = card.With("x", values[at])
+			card = card.With(field, values[at])
 		}
 		all = append(all, card)
 	}
