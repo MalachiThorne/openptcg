@@ -18,6 +18,8 @@ These three and the eight that SQLite brings are **approved, and no others**. Th
 
 The eight that SQLite brings: `modernc.org/libc`, `modernc.org/mathutil`, `modernc.org/memory`, `golang.org/x/sys` and `remyoudompheng/bigfft` (BSD-3-Clause), `dustin/go-humanize`, `mattn/go-isatty` and `ncruces/go-strftime` (MIT). I read the licence file of each. All fit our MIT licence; their notices go into `NOTICE`.
 
+**A ninth one waits for the owner.** On Linux and a Mac, `modernc.org/libc` also uses `github.com/google/uuid` v1.6.0 (BSD-3-Clause). On Windows it is not used. It was missing here at first. It is not approved and not in `docs/go/libraries.txt`. Until the owner decides, the check fails as soon as `modernc.org/sqlite` is used, which is [issue 26](issues.md#26-price-history).
+
 **Looked at and not taken:**
 
 | Library | Licence | What it would bring | Why not |

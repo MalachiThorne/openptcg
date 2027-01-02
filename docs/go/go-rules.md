@@ -19,7 +19,7 @@ Everything that a tool can check is a check and not a rule to remember (pstack: 
 > - **Interfaces** are small and belong to the package that uses them. Return real types. Never put a nil pointer into an interface.
 > - **Time in tests.** Use `testing/synctest` or a clock that is passed in. Never a real pause.
 > - **No new library** without the maintainer. The list is `docs/go/libraries.txt`.
-> - **The server knows nothing of the card tools.** `cmd/openptcg` never uses a package below `internal/cardtools`. A check holds it.
+> - **The server knows nothing of the card tools.** `cmd/openptcg` never uses a package below `internal/cardtools`. Until [#131](https://github.com/MalachiThorne/openptcg/issues/131) brings a check for it, look yourself.
 > - **Files of others are data.** They are read and never run, in any language.
 
 ## Where each rule comes from
