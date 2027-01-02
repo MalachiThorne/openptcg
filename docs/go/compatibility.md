@@ -119,7 +119,7 @@ The text of a message may be read by people, so it stays word for word. [Issue 0
 
 ## Settings
 
-Spaces around a value are ignored. Empty means the usual value. A mistake stops the start, and the log names the setting.
+Spaces around a value are ignored, apart from `CLIENT_IP_HEADER`, `PRICES_DIR` and `VERSION`, which are taken as they are. Empty means the usual value. A mistake stops the start, and the log names the setting. With several mistakes it names the first one in the order of `config.Load`. Only Go also names `PORT` and `METRICS_PORT` when they are above 65535: today that stops the start as well, after the cards are loaded and without the name.
 
 | Setting | Usual value | Allowed | Defined in | Held by | Judge Go? | Missing |
 |---|---|---|---|---|---|---|

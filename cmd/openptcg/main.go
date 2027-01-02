@@ -1,17 +1,29 @@
-// The Go version of the server. So far it only says which version it is: docs/go/migration.md has the plan.
+// The Go version of the server. So far it only checks its settings and says which version it is: docs/go/migration.md has the plan.
 package main
 
 import (
 	"fmt"
+	"io"
 	"os"
 	"runtime/debug"
+
+	"github.com/malachithorne/openptcg/internal/config"
 )
 
 func main() {
-	info, _ := debug.ReadBuildInfo()
-	if _, err := fmt.Println("openptcg", versionOf(info)); err != nil {
+	if err := run(os.Getenv, os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, "Error:", err)
 		os.Exit(1)
 	}
+}
+
+func run(getenv func(string) string, out io.Writer) error {
+	if _, err := config.Load(getenv); err != nil {
+		return err
+	}
+	info, _ := debug.ReadBuildInfo()
+	_, err := fmt.Fprintln(out, "openptcg", versionOf(info))
+	return err
 }
 
 // versionOf names the commit that the program was built from, as Go writes it into every program it builds inside a git folder.
