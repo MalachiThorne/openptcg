@@ -206,8 +206,7 @@ type seen struct {
 	readers map[string]*reader
 	// texts has each different text once: of 32,000 attacks, only 10,000 are different.
 	texts map[string]*value
-	block []value
-	// room is for how many more bytes texts may keep. Otherwise a visitor could fill the server's memory.
+	// room is for how many more bytes texts may keep. Every other value is garbage after its card. Otherwise a visitor could fill the server's memory.
 	room int
 	// conditions counts them, so that each has a number from 1 on.
 	conditions int
@@ -255,13 +254,7 @@ func (s *seen) value(json jsonvalue.Value) *value {
 	if v := s.texts[typed]; isText && v != nil {
 		return v
 	}
-	// Made one by one, they would stand all over the memory, and a search looks at them again and again.
-	if len(s.block) == 0 {
-		s.block = make([]value, 64)
-	}
-	v := &s.block[0]
-	s.block = s.block[1:]
-	v.json = json
+	v := &value{json: json}
 	// Cut into words, a text needs about four times its length, and there is something for the value itself.
 	if needs := 4*len(typed) + 200; isText && s.room >= needs {
 		s.texts[typed] = v
