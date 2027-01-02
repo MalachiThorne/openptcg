@@ -75,6 +75,7 @@ Choices: one Go module for everything, or a module for each part.
 | Time for the headers | Node's 60 s, then a 408 | `ReadHeaderTimeout` 60 s. Go closes without a word. **Different, and nobody can notice** who sends a proper request |
 | Address and headers | 16 KB, then our 431 | `MaxHeaderBytes` 12 KB, because Go adds 4, and our own 431 |
 | A visitor who reads nothing | `MAX_STALL_MS`, 120 s | Sent 64 KB at a time, with a new limit before each |
+| Content that a request announces | Answered at once, and closed after 6 s when it does not come | Half a second and at most 256 KB, then the answer with `Connection: close`. Go by itself reads the content before it sends the answer and has no time limit for that: a `GET` with `Content-Length: 5` and nothing after it held its connection and its finished answer for more than 260 s. Nobody has to send content here, so **nobody can notice** |
 | The whole answer | no limit | `WriteTimeout` stays 0. It would cut off slow lines. Tried |
 | Idle connections | 5 s | `IdleTimeout` 180 s, longer than [Caddy keeps its own](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy) ("Default: 2m", and our Caddyfile does not change it), because a server that closes first causes errors |
 | Requests in a row on one connection | 20 waiting, then closed | Not needed: Go reads the next one only when the last is answered |

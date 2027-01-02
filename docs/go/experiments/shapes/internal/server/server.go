@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"net"
 	"sync/atomic"
+	"time"
 
 	"experiments/shapes/internal/answers"
 	"experiments/shapes/internal/api"
@@ -25,13 +26,19 @@ func NewLive(s Snapshot) *Live     { l := &Live{}; l.Publish(s); return l }
 func (l *Live) Publish(s Snapshot) { l.now.Store(&s) }
 func (l *Live) Get() *Snapshot     { return l.now.Load() }
 
+// Answerer is the API, and in tests whatever can go wrong.
+type Answerer interface {
+	Answer(ctx context.Context, c api.Cards, q api.Question) answers.Answer
+}
+
 type Parts struct {
-	Live     *Live
-	API      *api.API
-	Visitors *limit.Visitors
-	Slots    *limit.Slots
-	Visited  func(metrics.Visit)
-	Log      *slog.Logger
+	Live      *Live
+	API       Answerer
+	Visitors  *limit.Visitors
+	Slots     *limit.Slots
+	Visited   func(metrics.Visit)
+	Log       *slog.Logger
+	MaxSearch time.Duration
 }
 
 type Server struct{ parts Parts }

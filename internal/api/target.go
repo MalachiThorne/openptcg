@@ -1,4 +1,3 @@
-// Package api answers /v2, /ja/v2 and /health. It knows nothing about connections, limits or compression.
 package api
 
 import (
@@ -22,6 +21,16 @@ type Question struct {
 
 // Params keeps repeated parameters in their order: /v2 takes the first, /v1 all.
 type Params []struct{ Name, Value string }
+
+// first is empty when nobody wrote the parameter. In /v2 that is the same as writing nothing behind it.
+func (p Params) first(name string) string {
+	for _, param := range p {
+		if param.Name == name {
+			return param.Value
+		}
+	}
+	return ""
+}
 
 // ErrBadAddress is for an address that is none. The visitor gets a 400.
 var ErrBadAddress = errors.New("this is no address")

@@ -29,8 +29,8 @@ func askNode(program string) ([][]byte, error) {
 	return bytes.Split(bytes.TrimSpace(out.Bytes()), []byte("\n")), nil
 }
 
-// inJSON writes a question as scripts/golden/address.ts does.
-func inJSON(q Question, err error) string {
+// asNode writes a question as scripts/golden/address.ts does.
+func asNode(q Question, err error) string {
 	if err != nil {
 		return "null"
 	}
@@ -64,7 +64,7 @@ func TestReadsWhatNodeReads(t *testing.T) {
 		}
 		var got any
 		q, err := ReadTarget("GET", row[0].(string), nil)
-		if err := json.Unmarshal([]byte(inJSON(q, err)), &got); err != nil {
+		if err := json.Unmarshal([]byte(asNode(q, err)), &got); err != nil {
 			t.Fatal(err)
 		}
 		if row[1] == nil {
@@ -101,7 +101,7 @@ func TestReadTarget(t *testing.T) {
 		{"OPTIONS", "/v2/cards/%FF", "[[],[]]"},
 		{"POST", "//", "null"},
 	} {
-		if got := inJSON(ReadTarget(c.method, c.target, nil)); got != c.want {
+		if got := asNode(ReadTarget(c.method, c.target, nil)); got != c.want {
 			t.Errorf("%s %s: %s, not %s", c.method, c.target, got, c.want)
 		}
 	}

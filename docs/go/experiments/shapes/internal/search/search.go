@@ -31,7 +31,9 @@ func Find(ctx context.Context, items cards.List, lists *Lists, q Query) ([]int, 
 }
 
 // Sort gives the same places in another order, and leaves found as it is.
-func Sort(items cards.List, found []int, orderBy string) ([]int, error) { panic("sketch") }
+func Sort(ctx context.Context, items cards.List, found []int, orderBy string) ([]int, error) {
+	panic("sketch")
+}
 
 // Page is a part of what was found. Only ReadPage makes one.
 type Page struct{ number, size int }

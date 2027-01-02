@@ -3,3 +3,11 @@
 # One per line: the part of the answer | the question as `npm run compare` shows it | the value of the first server | the value of the second BECAUSE the reason.
 # The part is "status", "content", "the connection afterwards" or the name of a header. * stands for anything in a question or a part of a value, but never for a whole value, and not in the values of "content". "(not there)" is a missing header, "(empty)" an empty content. Example:
 # status | raw request "HTTP/1.0" | HTTP/1.1 200 OK | HTTP/1.0 200 OK BECAUSE Go answers in the version of the question, and every app reads both
+vary | GET *é* | (not there) | Accept-Encoding BECAUSE Node refuses letters without escaping before our code runs, and nothing keeps a 400
+vary | GET *Ã* | (not there) | Accept-Encoding BECAUSE Node refuses letters without escaping before our code runs, and nothing keeps a 400
+vary | FOO * | (not there) | Accept-Encoding BECAUSE Node refuses invented methods before our code runs, and nothing keeps a 400
+vary | raw request "raw é in q" | (not there) | Accept-Encoding BECAUSE Node refuses letters without escaping before our code runs, and nothing keeps a 400
+vary | raw request "an unknown method" | (not there) | Accept-Encoding BECAUSE Node refuses invented methods before our code runs, and nothing keeps a 400
+vary | raw request "a method in small letters" | (not there) | Accept-Encoding BECAUSE Node refuses invented methods before our code runs, and nothing keeps a 400
+status | raw request "HTTP/1.0" | HTTP/1.1 200 OK | HTTP/1.0 200 OK BECAUSE Go answers in the version of the question, and every program that asks in 1.0 reads it
+status | raw request "HTTP/1.0 that wants to stay" | HTTP/1.1 200 OK | HTTP/1.0 200 OK BECAUSE Go answers in the version of the question, and every program that asks in 1.0 reads it
