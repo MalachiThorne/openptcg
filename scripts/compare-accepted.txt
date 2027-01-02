@@ -1,4 +1,5 @@
-# Differences between two servers that are meant to be. Every other one fails `npm run compare`, and so does a line here that is never needed.
-# One per line: the part of the answer, then the question as `npm run compare` shows it, where * stands for anything, then BECAUSE and the reason.
-# The part is "status", "content", "the connection afterwards" or the name of a header. Example:
-# content-length | GET * with accept-encoding: gzip BECAUSE Go packs the same text into other bytes, and the unpacked text is compared
+# Differences between the TypeScript server, which comes first, and the Go server that are meant to be. Every other one fails `npm run compare`.
+# A line that is never needed fails it too, unless none of them is: then both servers are of the same kind.
+# One per line: the part of the answer | the question as `npm run compare` shows it | the value of the first server | the value of the second BECAUSE the reason.
+# The part is "status", "content", "the connection afterwards" or the name of a header. * stands for anything, but not for both values. "(not there)" is a missing header, "(empty)" an empty content. Example:
+# status | raw request "HTTP/1.0" | HTTP/1.1 200 OK | HTTP/1.0 200 OK BECAUSE Go answers in the version of the question, and every app reads both
