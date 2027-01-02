@@ -84,7 +84,7 @@ With the real store of finished answers ([issue 109](https://github.com/malachit
 
 Filled means 60,000 short and 600 long answers that are all different, twice what there is room for. TypeScript's memory at rest is higher than in the first table. The wait is shorter here, 5 seconds and not 8, which is probably why: it depends on when Node last tidied up.
 
-**While it fills, Go needs more than TypeScript: 258 MB more for a store of 64.** The store is not to blame. Go's own log says what was in use after each tidying up: 88 MB before, 152 to 162 MB with the store full, so 64 to 74 MB more, and about 200 MB while eight long pages were being made. But Go tidies up only when that has doubled, and gives memory back to the system slowly. A limit changes that. One run of each, so only a hint:
+**While it fills, Go needs more than TypeScript: 258 MB more for a store of 64.** The store is not to blame. Go's own log says what was in use after each tidying up: 88 MB before, 152 to 162 MB with the store full, so 64 to 74 MB more, and about 200 MB while eight long pages were being made. But Go tidies up only when that has doubled, and gives memory back to the system slowly. A limit changes that, and costs work. One run of each, as a first look:
 
 | Go, one run | Most memory | After use | Work for all requests |
 |---|---|---|---|
@@ -93,7 +93,18 @@ Filled means 60,000 short and 600 long answers that are all different, twice wha
 | `GOGC=50` | 396 MB | 353 MB | 26.1 s |
 | `GOMEMLIMIT=300MiB` | 316 MB | 300 MB | 27.7 s |
 
-So 400 MB would cost nothing here, and the 700 MB of [decision 11](decisions.md#11-memory-in-go) never come into play. Prices are missing, and for a moment after new ones there are two stores.
+**From this I first wrote that 400 MB cost nothing. That was wrong.** With more runs, and with a store of 128 MB, which stands for the moment after new prices when there are two:
+
+| Three runs of each, all filled as above | `GOMEMLIMIT=700MiB` | `GOMEMLIMIT=400MiB` | More work |
+|---|---|---|---|
+| 64 MB of answers: most memory | 576 to 582 MB | 415 MB | |
+| 64 MB of answers: work | 10.4 to 11.8 s | 11.4 to 13.0 s | 0 to 10%, **7%** in all |
+| 128 MB of answers: most memory | 714 to 715 MB | 428 to 429 MB | |
+| 128 MB of answers: work | 18.3 to 20.8 s | 25.8 to 28.7 s | 37 to 41%, **39%** in all |
+
+A second person measured the same: 4 to 8% and about 40%, with at most 597 to 603 MB against 416 to 419, and 716 against 428 to 433. With two stores Go has to tidy up four times as often to stay below 400 MB.
+
+**For [issue 121](https://github.com/malachithorne/openptcg/issues/121):** measure the limit with prices, and while new prices come in under a rush. Until then it stays at 700.
 
 Again: a folder with `app/` (the repository, with `data/base.json`) and the Go program `openptcg`, and then in Linux `taskset -c 2-15 node experiments/bench/kept.mjs work <folder> 5 6` (2 minutes) and `... memory <folder> 5` (10 minutes).
 
