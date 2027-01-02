@@ -9,7 +9,7 @@ const mod = (libraries: Record<string, string>): GoMod => ({ Require: Object.ent
 /** All that are approved. */
 const all = {
   'github.com/go-chi/chi/v5': 'v5.5.0', 'golang.org/x/text': 'v0.45.0', 'modernc.org/sqlite': 'v1.64.0',
-  'github.com/dustin/go-humanize': 'v1.1.0', 'github.com/mattn/go-isatty': 'v0.0.24', 'github.com/ncruces/go-strftime': 'v1.1.0', 'github.com/remyoudompheng/bigfft': 'v0.0.0-20230129092748-24d4a6f8daec',
+  'github.com/dustin/go-humanize': 'v1.1.0', 'github.com/google/uuid': 'v1.6.0', 'github.com/mattn/go-isatty': 'v0.0.24', 'github.com/ncruces/go-strftime': 'v1.1.0', 'github.com/remyoudompheng/bigfft': 'v0.0.0-20230129092748-24d4a6f8daec',
   'golang.org/x/sys': 'v0.49.0', 'modernc.org/libc': 'v1.80.1', 'modernc.org/mathutil': 'v1.7.1', 'modernc.org/memory': 'v1.12.1',
 }
 const sqlite = mod({ 'modernc.org/libc': 'v1.80.1' })
@@ -20,9 +20,9 @@ test('the approved Go libraries pass, and so does none at all', () => {
 })
 
 test('any other Go library is named', () => {
-  const problems = libraryProblems(mod({ ...all, 'github.com/google/uuid': 'v1.6.0' }), approved, sqlite)
+  const problems = libraryProblems(mod({ ...all, 'github.com/google/go-cmp': 'v0.7.0' }), approved, sqlite)
   assert.equal(problems.length, 1)
-  assert.match(problems[0]!, /github\.com\/google\/uuid.*libraries\.txt/)
+  assert.match(problems[0]!, /github\.com\/google\/go-cmp.*libraries\.txt/)
 })
 
 test('a Go library cannot come in under the name of another', () => {

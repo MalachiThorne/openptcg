@@ -8,7 +8,7 @@ Go itself, `chi`, SQLite, `slog` and "no outside service" were decided by the ow
 
 ## The libraries in one table
 
-These three and the eight that SQLite brings are **approved, and no others**. The list will be `docs/go/libraries.txt`, and [issue 01](https://github.com/malachithorne/openptcg/issues/91) adds the check. The card tools need no library beyond them.
+These three and the nine that SQLite brings are **approved, and no others**. The list will be `docs/go/libraries.txt`, and [issue 01](https://github.com/malachithorne/openptcg/issues/91) adds the check. The card tools need no library beyond them.
 
 | Library | For | Licence | Newest version | Upkeep | What it brings along | Adds to the program |
 |---|---|---|---|---|---|---|
@@ -16,9 +16,9 @@ These three and the eight that SQLite brings are **approved, and no others**. Th
 | [golang.org/x/text](https://pkg.go.dev/golang.org/x/text) | Accents, order of text | BSD-3-Clause | v0.45.0, 2026-12-09 | By the Go team, last change 2026-12-09 | nothing | 1.6 MB |
 | [modernc.org/sqlite](https://gitlab.com/cznic/sqlite) | history.db | BSD-3-Clause | v1.64.0, 2026-12-01 | 516 stars on GitLab, last change 2026-12-30 | 8, see below | the trial program with it alone has 6.5 MB |
 
-The eight that SQLite brings: `modernc.org/libc`, `modernc.org/mathutil`, `modernc.org/memory`, `golang.org/x/sys` and `remyoudompheng/bigfft` (BSD-3-Clause), `dustin/go-humanize`, `mattn/go-isatty` and `ncruces/go-strftime` (MIT). I read the licence file of each. All fit our MIT licence; their notices go into `NOTICE`.
+The nine that SQLite brings: `modernc.org/libc`, `modernc.org/mathutil`, `modernc.org/memory`, `golang.org/x/sys`, `remyoudompheng/bigfft` and `google/uuid` (BSD-3-Clause), `dustin/go-humanize`, `mattn/go-isatty` and `ncruces/go-strftime` (MIT). I read the licence file of each. All fit our MIT licence; their notices go into `NOTICE`.
 
-**A ninth one waits for the owner.** On Linux and a Mac, `modernc.org/libc` also uses `github.com/google/uuid` v1.6.0 (BSD-3-Clause). On Windows it is not used. It was missing here at first. It is not approved and not in `docs/go/libraries.txt`. Until the owner decides, the check fails as soon as `modernc.org/sqlite` is used, which is [issue 26](issues.md#26-price-history).
+`google/uuid` v1.6.0 is used only on Linux and a Mac, by `modernc.org/libc`. It was missing here at first, and the owner approved it on 2027-01-02.
 
 **Looked at and not taken:**
 

@@ -4,8 +4,9 @@ github.com/go-chi/chi/v5            addresses                         MIT
 golang.org/x/text                   accents and the order of text     BSD-3-Clause
 modernc.org/sqlite                  past prices in history.db         BSD-3-Clause
 
-# The eight that modernc.org/sqlite brings. modernc.org/libc has to stay at exactly the version that modernc.org/sqlite names.
+# The nine that modernc.org/sqlite brings. modernc.org/libc has to stay at exactly the version that modernc.org/sqlite names.
 github.com/dustin/go-humanize       brought by modernc.org/sqlite     MIT
+github.com/google/uuid              brought by modernc.org/sqlite     BSD-3-Clause, only on Linux and Mac
 github.com/mattn/go-isatty          brought by modernc.org/sqlite     MIT
 github.com/ncruces/go-strftime      brought by modernc.org/sqlite     MIT
 github.com/remyoudompheng/bigfft    brought by modernc.org/sqlite     BSD-3-Clause

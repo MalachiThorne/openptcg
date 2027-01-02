@@ -10,7 +10,7 @@ Build, fix and review here with [pstack](https://github.com/cursor/plugins/tree/
 
 This project differs from pstack in three ways:
 
-- **No runtime dependencies** in TypeScript. In Go, only the three approved libraries (chi, golang.org/x/text and modernc.org/sqlite) and the eight they bring, and no other. Check outside data with small functions, not a schema library.
+- **No runtime dependencies** in TypeScript. In Go, only the three approved libraries (chi, golang.org/x/text and modernc.org/sqlite) and the nine they bring, and no other. Check outside data with small functions, not a schema library.
 - **Comments stay** when they say why something is so, or help people who don't write code. `CONTRIBUTING.md` invites them.
 - **People decide** what is published. Ask the maintainer before a release, or a message to anybody else.
 
