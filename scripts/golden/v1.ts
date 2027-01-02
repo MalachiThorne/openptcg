@@ -3,11 +3,14 @@
  * Usage: node scripts/golden/v1.ts          prints [method, address, headers, status, headers of the answer, content] for each question
  *                                          Of the odd values each filter for cards gets every sixth, because all of them take half a minute
  *        node scripts/golden/v1.ts all      with every odd value for every filter
+ *        node scripts/golden/v1.ts made-up  prints [card, filter, value, content] for cards that leave out what every real one has
  *        node scripts/golden/v1.ts speed    how long Node needs for some searches, to compare with: go test -run xxx -bench V1 ./internal/api
  * Far more questions, over HTTP: npm run compare
  */
 import { createApp } from '../../src/app.ts'
 import { loadStore } from '../../src/load.ts'
+import type { Store } from '../../src/store.ts'
+import { handleV1 } from '../../src/v1.ts'
 
 /** Every filter with values that some cards or sets have, and that some have not. */
 const CARDS: Record<string, string[]> = {
@@ -42,6 +45,23 @@ function* addresses(): Iterable<string> {
     for (const page of PAGES) yield* [`/v1/${kind}?name=base&${query(['page', page])}&pageSize=2`, `/v1/${kind}?name=gyarados&${query(['pageSize', page])}`]
     yield* [`/v1/${kind}?page=2&page=3&pageSize=2&pageSize=4`, `/v1/${kind}?pageSize=&pageSize=4&name=base`, `/v1/${kind}?Page=2&name=base`]
   }
+}
+
+const SET = { id: 'x1', name: 'X', series: 'Y' }
+const MADE_UP = [
+  { id: 'x1-1', name: 'Bare', images: {}, set: SET },
+  { id: 'x1-2', name: 'Empty', images: { small: '' }, set: SET, hp: '', types: [], subtypes: [], rules: [], abilities: [], attacks: [], weaknesses: [], resistances: [], retreatCost: [], nationalPokedexNumbers: [] },
+  { id: 'x1-3', name: 'Gaps', images: {}, set: SET, subtypes: ['Star'], abilities: [{}], attacks: [{}, { name: 'A', cost: [] }], weaknesses: [{}], resistances: [{ type: 'Fire' }], evolvesFrom: null },
+  { id: 'x1-4', name: 'Star', images: {}, set: SET, subtypes: ['Basic', 'Star'], hp: ' ', level: 'X', convertedRetreatCost: 0, abilities: [{ name: 'B' }, { name: 'C' }], weaknesses: [{ type: 'Water' }] },
+  { id: 'x1-5', name: 'Mega', images: {}, set: SET, subtypes: ['MEGA', 'EX'], hp: '1e2', level: 'Infinity', attacks: [{ name: 'A', damage: '' }, { damage: '20', cost: ['Fire'] }] },
+]
+if (process.argv[2] === 'made-up') {
+  const values = ['', ',', '|', 'x', 'a', 'undefined', 'null', 'object', 'star', 'gte0', 'lte0', 'gt10', 'lt999', 'fire', 'water', 'ability', 'attacks', 'text', 'weaknesses', 'resistances', 'ancientTrait']
+  for (const card of MADE_UP) for (const name of Object.keys(CARDS)) for (const value of values) {
+    const answer = handleV1({ cardsByNumber: [card] } as unknown as Store, 'cards', undefined, new URLSearchParams([[name, value]]))
+    process.stdout.write(`${JSON.stringify([card, name, value, await answer.text()])}\n`)
+  }
+  process.exit()
 }
 
 const store = await loadStore('original'), app = createApp(() => store)

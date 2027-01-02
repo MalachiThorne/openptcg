@@ -306,7 +306,7 @@ func numberInV1(v jsonvalue.Value) (float64, bool) {
 			n = 1
 		}
 	}
-	return n, ok && !math.IsNaN(n) && !math.IsInf(n, 0)
+	return n, (ok || v.IsNull()) && !math.IsNaN(n) && !math.IsInf(n, 0)
 }
 
 // listV1 answers a search in all cards or sets. Pages that make no sense count as the first, and sizes as the usual one.

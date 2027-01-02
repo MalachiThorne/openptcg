@@ -10,6 +10,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/malachithorne/openptcg/internal/jsonvalue"
 )
 
 // Each filter once, twice and with others, odd values, unknown filters, odd pages and every address of version 1.
@@ -22,6 +24,36 @@ func TestV1AnswersAsNode(t *testing.T) {
 	statuses := sameAsNode(t, "v1.ts", args...)
 	if statuses[200] < 1000 || statuses[404] < 15 || statuses[400] < 1 {
 		t.Errorf("too few questions: %v", statuses)
+	}
+}
+
+// Cards without what every real one has: no damage, no name of a weakness, empty lists.
+func TestV1AnswersAsNodeForMadeUpCards(t *testing.T) {
+	t.Parallel()
+	lines, err := askNode("v1.ts", "made-up")
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := jsonvalue.NewReader()
+	for _, line := range lines {
+		row, err := r.Parse("v1.ts", line)
+		if err != nil {
+			t.Fatal(err)
+		}
+		parts := slices.Collect(row.Items())
+		name, _ := parts[1].Text()
+		typed, _ := parts[2].Text()
+		want, _ := parts[3].Text()
+		var found []jsonvalue.Value
+		if typed == "" || filterV1(name, typed, v1CardFilters)(parts[0]) {
+			found = append(found, inV1(v1Card, parts[0]))
+		}
+		if got := string(jsonvalue.Object(jsonvalue.Member{Key: "cards", Value: jsonvalue.List(found...)}).Append(nil)); got != want {
+			t.Errorf("%s=%s for %s\n  Node %s\n  Go   %s", name, typed, parts[0].Append(nil), want, got)
+		}
+	}
+	if len(lines) < 3000 {
+		t.Errorf("only %d questions", len(lines))
 	}
 }
 
