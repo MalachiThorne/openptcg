@@ -56,7 +56,18 @@ func ask(t testing.TB, a *API, c Cards, method, target string, header http.Heade
 // One question or more for each address, compared with what today's code answers.
 func TestAnswersAsNode(t *testing.T) {
 	t.Parallel()
-	lines, err := askNode("answers.ts")
+	statuses := sameAsNode(t, "answers.ts")
+	for _, status := range []int{200, 204, 400, 404, 405} {
+		if statuses[status] < 5 {
+			t.Errorf("only %d answers with status %d", statuses[status], status)
+		}
+	}
+}
+
+// sameAsNode asks what a program in scripts/golden asks today's code, and counts the statuses.
+func sameAsNode(t *testing.T, program string, args ...string) map[int]int {
+	t.Helper()
+	lines, err := askNode(program, args...)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -83,14 +94,10 @@ func TestAnswersAsNode(t *testing.T) {
 		}
 		statuses[status]++
 	}
-	for _, status := range []int{200, 204, 400, 404, 405} {
-		if statuses[status] < 5 {
-			t.Errorf("only %d answers with status %d", statuses[status], status)
-		}
-	}
 	if log.Len() > 0 {
 		t.Errorf("no visitor's mistake belongs into the log: %s", log)
 	}
+	return statuses
 }
 
 func TestMethodsThatNodeRefusesByItself(t *testing.T) {

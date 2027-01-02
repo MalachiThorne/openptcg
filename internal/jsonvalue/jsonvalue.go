@@ -64,6 +64,12 @@ func (v Value) IsNull() bool {
 	return is
 }
 
+// IsList also knows an empty list, which Len and Items cannot tell from everything else.
+func (v Value) IsList() bool {
+	_, is := v.v.(*list)
+	return is
+}
+
 func (v Value) Bool() (value, ok bool) {
 	value, ok = v.v.(bool)
 	return value, ok

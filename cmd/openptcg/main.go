@@ -1,4 +1,4 @@
-// The Go version of the server. It answers /v2, /ja/v2 and /health, and is not finished: docs/go/migration.md has the plan. It is not what is published.
+// The Go version of the server. It answers /v2, /ja/v2, /v1 and /health, and is not finished: docs/go/migration.md has the plan. It is not what is published.
 package main
 
 import (

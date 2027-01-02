@@ -1,4 +1,4 @@
-// Package api answers /v2, /ja/v2 and /health. It knows nothing about connections, limits or compression.
+// Package api answers /v2, /ja/v2, /v1 and /health. It knows nothing about connections, limits or compression.
 package api
 
 import (
@@ -97,6 +97,7 @@ func New(parts Parts) *API {
 	a.addLanguage("/v2", func(c Cards) (*cards.Catalog, Lists) { return c.English, c.EnglishLists })
 	// The same addresses with the language in front, such as /ja/v2/cards/SV3_ja-6.
 	a.addLanguage("/ja/v2", func(c Cards) (*cards.Catalog, Lists) { return c.Japanese, c.JapaneseLists })
+	a.addV1()
 	return a
 }
 
@@ -278,7 +279,7 @@ var messages = map[int]string{
 	http.StatusInternalServerError:         "Something went wrong on our end.",
 }
 
-// Failure is the only place that writes an error answer. What went wrong inside is never in it.
+// Failure writes every error answer, apart from the 404 of version 1. What went wrong inside is never in it.
 func Failure(status int) answers.Answer {
 	message, ok := messages[status]
 	if !ok {

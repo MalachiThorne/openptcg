@@ -85,7 +85,7 @@ func sameCard(card jsonvalue.Value) string {
 
 // only keeps these fields of every item. Without a list there is nothing to keep.
 func only(list jsonvalue.Value, keys ...string) jsonvalue.Value {
-	if !isList(list) {
+	if !list.IsList() {
 		return jsonvalue.Value{}
 	}
 	var items []jsonvalue.Value

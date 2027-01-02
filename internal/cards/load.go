@@ -235,7 +235,7 @@ func (l *loader) set(id ID) *set {
 
 // addCards takes a file with sets and their cards. What it says about a set or a card replaces everything that was known of it.
 func (l *loader) addCards(file jsonvalue.Value) error {
-	if !isList(file.Get("sets")) || !isObject(file.Get("cards")) {
+	if !file.Get("sets").IsList() || !isObject(file.Get("cards")) {
 		return errors.New(`it needs a list "sets" and an object "cards"`)
 	}
 	for value := range file.Get("sets").Items() {
@@ -252,7 +252,7 @@ func (l *loader) addCards(file jsonvalue.Value) error {
 		described.value = value
 	}
 	for setID, cards := range file.Get("cards").Members() {
-		if !isList(cards) {
+		if !cards.IsList() {
 			return fmt.Errorf("the cards of set %q are not a list", setID)
 		}
 		for value := range cards.Items() {
@@ -483,7 +483,7 @@ func (l *loader) finished(k *card, images config.Images, allowed format) jsonval
 
 // wholeAttacks adds what a few recent source cards leave out, because the official SDKs fail without it.
 func wholeAttacks(attacks jsonvalue.Value) jsonvalue.Value {
-	if !isList(attacks) {
+	if !attacks.IsList() {
 		return jsonvalue.Value{}
 	}
 	whole, changed := make([]jsonvalue.Value, 0, attacks.Len()), false
@@ -512,7 +512,7 @@ func checkCard(card jsonvalue.Value) error {
 		return fmt.Errorf("card %q: \"legalities\" has to be an object", idOf(card))
 	}
 	attacks := card.Get("attacks")
-	if !attacks.Missing() && !attacks.IsNull() && !isList(attacks) {
+	if !attacks.Missing() && !attacks.IsNull() && !attacks.IsList() {
 		return fmt.Errorf("card %q: \"attacks\" has to be a list", idOf(card))
 	}
 	for attack := range attacks.Items() {
@@ -549,18 +549,7 @@ func isObject(value jsonvalue.Value) bool {
 	for range value.Members() {
 		return true
 	}
-	return isEmpty(value, "{}")
-}
-func isList(value jsonvalue.Value) bool {
-	for range value.Items() {
-		return true
-	}
-	return isEmpty(value, "[]")
-}
-
-// isEmpty looks at how a value is written, because nothing else tells an empty list from an empty object.
-func isEmpty(value jsonvalue.Value, written string) bool {
-	return value.Len() == 0 && string(value.Append(nil)) == written
+	return string(value.Append(nil)) == "{}"
 }
 
 // idOf is empty for something without an ID.

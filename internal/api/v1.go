@@ -1,0 +1,390 @@
+package api
+
+import (
+	"context"
+	"fmt"
+	"math"
+	"net/http"
+	"strconv"
+	"strings"
+
+	"github.com/malachithorne/openptcg/internal/answers"
+	"github.com/malachithorne/openptcg/internal/cards"
+	"github.com/malachithorne/openptcg/internal/jsonvalue"
+	"github.com/malachithorne/openptcg/internal/search"
+	"github.com/malachithorne/openptcg/internal/text"
+)
+
+// The older version of the API. It was deprecated years ago, but apps still call it, so the same shapes are made from the cards of version 2.
+
+const mostInV1 = 1000
+
+// v1Field is a field of version 1, and where version 2 has it. A missing value and an empty list are left out.
+type v1Field struct {
+	name string
+	of   func(item jsonvalue.Value) jsonvalue.Value
+}
+
+// at finds a field by the names on the way to it.
+func at(path ...string) func(jsonvalue.Value) jsonvalue.Value {
+	return func(v jsonvalue.Value) jsonvalue.Value {
+		for _, name := range path {
+			v = v.Get(name)
+		}
+		return v
+	}
+}
+
+// The fields in the order of the answer. They are the filters, too.
+var v1Card = []v1Field{
+	{"id", at("id")}, {"name", at("name")}, {"nationalPokedexNumber", firstOf("nationalPokedexNumbers")}, {"imageUrl", at("images", "small")}, {"imageUrlHiRes", at("images", "large")},
+	{"types", at("types")}, {"supertype", at("supertype")}, {"subtype", v1Subtype}, {"evolvesFrom", at("evolvesFrom")}, {"ability", firstOf("abilities")}, {"ancientTrait", at("ancientTrait")},
+	{"level", at("level")}, {"hp", at("hp")}, {"retreatCost", at("retreatCost")}, {"convertedRetreatCost", at("convertedRetreatCost")}, {"number", at("number")}, {"artist", at("artist")}, {"rarity", at("rarity")},
+	{"series", at("set", "series")}, {"set", at("set", "name")}, {"setCode", at("set", "id")}, {"text", at("rules")}, {"attacks", at("attacks")}, {"resistances", at("resistances")}, {"weaknesses", at("weaknesses")},
+}
+
+var v1Set = []v1Field{
+	{"code", at("id")}, {"ptcgoCode", at("ptcgoCode")}, {"name", at("name")}, {"series", at("series")}, {"totalCards", at("total")},
+	{"standardLegal", isLegal("standard")}, {"expandedLegal", isLegal("expanded")},
+	{"releaseDate", v1Date("releaseDate")}, {"symbolUrl", at("images", "symbol")}, {"logoUrl", at("images", "logo")}, {"updatedAt", v1Date("updatedAt")},
+}
+
+func firstOf(name string) func(jsonvalue.Value) jsonvalue.Value {
+	return func(card jsonvalue.Value) jsonvalue.Value {
+		for first := range card.Get(name).Items() {
+			return first
+		}
+		return jsonvalue.Value{}
+	}
+}
+
+// v1Subtype picks one of several: "MEGA" for Mega Evolutions and the stage for Pokémon Star, otherwise the last, which says the most.
+func v1Subtype(card jsonvalue.Value) jsonvalue.Value {
+	var last, lastButStar jsonvalue.Value
+	for subtype := range card.Get("subtypes").Items() {
+		last = subtype
+		switch name, _ := subtype.Text(); name {
+		case "MEGA":
+			return subtype
+		case "Star":
+		default:
+			lastButStar = subtype
+		}
+	}
+	if lastButStar.Missing() {
+		return last
+	}
+	return lastButStar
+}
+
+func isLegal(format string) func(jsonvalue.Value) jsonvalue.Value {
+	return func(set jsonvalue.Value) jsonvalue.Value {
+		legality, _ := set.Get("legalities").Get(format).Text()
+		return jsonvalue.Bool(legality == "Legal")
+	}
+}
+
+// v1Date puts the month first: "2020/08/14 09:35:00" becomes "08/14/2020 09:35:00".
+func v1Date(name string) func(jsonvalue.Value) jsonvalue.Value {
+	return func(set jsonvalue.Value) jsonvalue.Value {
+		date, _ := set.Get(name).Text()
+		parts := strings.SplitN(date, "/", 3)
+		if len(parts) < 3 {
+			return set.Get(name)
+		}
+		time := strings.TrimLeft(parts[2], "0123456789")
+		return jsonvalue.Text(parts[1] + "/" + strings.TrimSuffix(parts[2], time) + "/" + parts[0] + time)
+	}
+}
+
+func inV1(fields []v1Field, item jsonvalue.Value) jsonvalue.Value {
+	members := make([]jsonvalue.Member, 0, len(fields))
+	for _, f := range fields {
+		if value := f.of(item); !isEmptyList(value) {
+			members = append(members, jsonvalue.Member{Key: f.name, Value: value})
+		}
+	}
+	return jsonvalue.Object(members...)
+}
+
+func isEmptyList(v jsonvalue.Value) bool { return v.IsList() && v.Len() == 0 }
+
+// reads goes through the values that a filter looks at, until one fits.
+type reads func(item jsonvalue.Value, fits func(jsonvalue.Value) bool) bool
+
+// each reads a field, and of a list each item: one that fits is enough.
+func each(of func(jsonvalue.Value) jsonvalue.Value) reads {
+	return func(item jsonvalue.Value, fits func(jsonvalue.Value) bool) bool {
+		value := of(item)
+		if !value.IsList() {
+			return !value.Missing() && fits(value)
+		}
+		for one := range value.Items() {
+			if fits(one) {
+				return true
+			}
+		}
+		return false
+	}
+}
+
+// inside reads one field of each object in a list. An object without it counts as "undefined", which a visitor can search for.
+func inside(list, name string) reads {
+	return func(card jsonvalue.Value, fits func(jsonvalue.Value) bool) bool {
+		for one := range card.Get(list).Items() {
+			if fits(one.Get(name)) {
+				return true
+			}
+		}
+		return false
+	}
+}
+
+func ofAbility(name string) reads {
+	return each(func(card jsonvalue.Value) jsonvalue.Value { return firstOf("abilities")(card).Get(name) })
+}
+
+// v1Filters are the filters of each kind of item by their names: its fields, and for cards some that look inside of them.
+var v1CardFilters, v1SetFilters = filtersOf(v1Card, map[string]reads{
+	"contains":     containedIn,
+	"attackDamage": inside("attacks", "damage"),
+	"attackName":   inside("attacks", "name"),
+	"attackText":   inside("attacks", "text"),
+	"attackCost":   energies,
+	"abilityName":  ofAbility("name"),
+	"abilityText":  ofAbility("text"),
+	"abilityType":  ofAbility("type"),
+	"weaknesses":   inside("weaknesses", "type"),
+	"resistances":  inside("resistances", "type"),
+}), filtersOf(v1Set, nil)
+
+func filtersOf(fields []v1Field, more map[string]reads) map[string]reads {
+	filters := map[string]reads{}
+	for _, f := range fields {
+		filters[f.name] = each(f.of)
+	}
+	for name, read := range more {
+		filters[name] = read
+	}
+	return filters
+}
+
+// containedIn reads the names of what a card has.
+func containedIn(card jsonvalue.Value, fits func(jsonvalue.Value) bool) bool {
+	for _, f := range v1Card {
+		switch f.name {
+		case "ability", "ancientTrait", "text", "attacks", "weaknesses", "resistances":
+			if value := f.of(card); !value.Missing() && !isEmptyList(value) && fits(jsonvalue.Text(f.name)) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func energies(card jsonvalue.Value, fits func(jsonvalue.Value) bool) bool {
+	for attack := range card.Get("attacks").Items() {
+		for energy := range attack.Get("cost").Items() {
+			if fits(energy) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// wholeInV1 are the filters that want the whole value. For all others a part is enough.
+var wholeInV1 = map[string]bool{
+	"id": true, "code": true, "setCode": true, "number": true, "supertype": true, "subtype": true, "rarity": true, "nationalPokedexNumber": true, "hp": true,
+	"retreatCost": true, "convertedRetreatCost": true, "ptcgoCode": true, "standardLegal": true, "expandedLegal": true,
+}
+
+// wanted is one piece of what a visitor wrote behind a filter: a text, or a bound such as "gte100".
+type wanted struct {
+	text  text.Folded
+	limit func(float64) bool // nil for a text
+}
+
+func readWanted(typed string) wanted {
+	w := wanted{text: text.Fold(typed)}
+	sign := strings.TrimRight(typed, "0123456789")
+	if sign == typed {
+		return w
+	}
+	n := text.JSNumber(typed[len(sign):])
+	switch sign {
+	case "gt":
+		w.limit = func(have float64) bool { return have > n }
+	case "gte":
+		w.limit = func(have float64) bool { return have >= n }
+	case "lt":
+		w.limit = func(have float64) bool { return have < n }
+	case "lte":
+		w.limit = func(have float64) bool { return have <= n }
+	}
+	return w
+}
+
+// filterV1 makes the test for one filter. "a|b" means either and "a,b" both. A filter for the whole value takes both signs as either.
+func filterV1(name, typed string, filters map[string]reads) func(jsonvalue.Value) bool {
+	read, known := filters[name]
+	if !known {
+		read = func(jsonvalue.Value, func(jsonvalue.Value) bool) bool { return false }
+	}
+	whole := wholeInV1[name]
+	either := whole || strings.Contains(typed, "|")
+	isSign := func(c rune) bool { return c == '|' || c == ',' && (whole || !either) }
+	var parts []func(jsonvalue.Value) bool
+	for begin := 0; begin <= len(typed); {
+		end := strings.IndexFunc(typed[begin:], isSign)
+		if end < 0 {
+			end = len(typed) - begin
+		}
+		parts = append(parts, oneOfV1(read, readWanted(typed[begin:begin+end]), whole))
+		begin += end + 1
+	}
+	return func(item jsonvalue.Value) bool {
+		for _, fits := range parts {
+			if fits(item) == either {
+				return either
+			}
+		}
+		return !either
+	}
+}
+
+func oneOfV1(read reads, w wanted, whole bool) func(jsonvalue.Value) bool {
+	switch {
+	case w.limit != nil:
+		fits := func(v jsonvalue.Value) bool {
+			n, ok := numberInV1(v)
+			return ok && w.limit(n)
+		}
+		return func(item jsonvalue.Value) bool { return read(item, fits) }
+	case whole && w.text == text.Folded{}:
+		// "hp=|" finds what has no HP.
+		return func(item jsonvalue.Value) bool {
+			return !read(item, func(v jsonvalue.Value) bool { return textInV1(v) != "" })
+		}
+	case whole:
+		fits := func(v jsonvalue.Value) bool { return text.Fold(textInV1(v)) == w.text }
+		return func(item jsonvalue.Value) bool { return read(item, fits) }
+	}
+	fits := func(v jsonvalue.Value) bool { return w.text.IsPartOf(textInV1(v)) }
+	return func(item jsonvalue.Value) bool { return read(item, fits) }
+}
+
+// textInV1 writes a value as JavaScript's String does. No list is in a list here.
+func textInV1(v jsonvalue.Value) string {
+	if s, ok := v.Text(); ok {
+		return s
+	}
+	if v.Missing() {
+		return "undefined"
+	}
+	if v.IsNull() {
+		return "null"
+	}
+	if _, isNumber := v.Number(); isNumber {
+		return string(v.Append(nil))
+	}
+	if b, isBool := v.Bool(); isBool {
+		return strconv.FormatBool(b)
+	}
+	return "[object Object]"
+}
+
+// numberInV1 reads a value as JavaScript's Number does. An empty text is no number here.
+func numberInV1(v jsonvalue.Value) (float64, bool) {
+	n, ok := v.Number()
+	if s, isText := v.Text(); isText && s != "" {
+		n, ok = text.JSNumber(s), true
+	}
+	if b, isBool := v.Bool(); isBool {
+		ok = true
+		if b {
+			n = 1
+		}
+	}
+	return n, ok && !math.IsNaN(n) && !math.IsInf(n, 0)
+}
+
+// listV1 answers a search in all cards or sets. Pages that make no sense count as the first, and sizes as the usual one.
+func listV1(ctx context.Context, key string, items cards.List, fields []v1Field, filters map[string]reads, p Params, usualSize int) (answers.Answer, error) {
+	page, size := wholeNumber(p.first("page"), 1), int(min(mostInV1, wholeNumber(p.first("pageSize"), usualSize)))
+	var tests []func(jsonvalue.Value) bool
+	for _, param := range p {
+		if param.Name != "page" && param.Name != "pageSize" && param.Value != "" {
+			tests = append(tests, filterV1(param.Name, param.Value, filters))
+		}
+	}
+	var data []jsonvalue.Value
+	total, begin := 0, (page-1)*float64(size)
+	for i, item := range items.All() {
+		if i%32 == 0 && ctx.Err() != nil {
+			return answers.Answer{}, fmt.Errorf("%w: it takes too long, use fewer or simpler filters", search.ErrBadQuery)
+		}
+		if !fitsAll(tests, item) {
+			continue
+		}
+		if float64(total) >= begin && len(data) < size {
+			data = append(data, inV1(fields, item))
+		}
+		total++
+	}
+	answer := good(jsonvalue.Member{Key: key, Value: jsonvalue.List(data...)})
+	answer.Header.Set("Page-Size", strconv.Itoa(size))
+	answer.Header.Set("Count", strconv.Itoa(len(data)))
+	answer.Header.Set("Total-Count", strconv.Itoa(total))
+	answer.Header.Set("Access-Control-Expose-Headers", "Page-Size, Count, Total-Count")
+	return answer, nil
+}
+
+func fitsAll(tests []func(jsonvalue.Value) bool, item jsonvalue.Value) bool {
+	for _, fits := range tests {
+		if !fits(item) {
+			return false
+		}
+	}
+	return true
+}
+
+// wholeNumber leaves out what stands behind the point. It can be Infinity.
+func wholeNumber(typed string, usual int) float64 {
+	n := text.JSNumber(typed)
+	if n == 0 || math.IsNaN(n) {
+		n = float64(usual)
+	}
+	return max(1, math.Trunc(n))
+}
+
+func (a *API) addV1() {
+	kind := func(name, single string, usualSize int, fields []v1Field, filters map[string]reads, items func(*cards.Catalog) cards.List, find func(*cards.Catalog, cards.ID) (at int, ok bool)) {
+		a.add("/v1/"+name, func(ctx context.Context, c Cards, q Question) (answers.Answer, error) {
+			return listV1(ctx, name, items(c.English), fields, filters, q.Params, usualSize)
+		})
+		a.add("/v1/"+name+"/{id}", func(_ context.Context, c Cards, q Question) (answers.Answer, error) {
+			at, ok := find(c.English, cards.ID(q.Path[2]))
+			if !ok {
+				return notInV1(), nil
+			}
+			return good(jsonvalue.Member{Key: single, Value: inV1(fields, items(c.English).At(at))}), nil
+		})
+	}
+	kind("cards", "card", 100, v1Card, v1CardFilters, (*cards.Catalog).Cards, (*cards.Catalog).CardAt)
+	kind("sets", "set", mostInV1, v1Set, v1SetFilters, (*cards.Catalog).Sets, (*cards.Catalog).SetAt)
+	for _, name := range []string{"types", "subtypes", "supertypes"} {
+		a.add("/v1/"+name, func(_ context.Context, c Cards, _ Question) (answers.Answer, error) {
+			return good(jsonvalue.Member{Key: name, Value: c.EnglishLists.words[name]}), nil
+		})
+	}
+	// Everything else of this length has the 404 of version 1, and longer addresses the usual one.
+	for _, pattern := range []string{"/v1", "/v1/{resource}", "/v1/{resource}/{id}"} {
+		a.add(pattern, func(context.Context, Cards, Question) (answers.Answer, error) { return notInV1(), nil })
+	}
+}
+
+// notInV1 is the "not found" that version 1 always had.
+func notInV1() answers.Answer {
+	return inJSON(http.StatusNotFound, number("status", http.StatusNotFound), jsonvalue.Member{Key: "error", Value: jsonvalue.Text("Not Found")})
+}
