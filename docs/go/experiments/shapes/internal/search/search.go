@@ -30,5 +30,19 @@ func Find(ctx context.Context, items cards.List, lists *Lists, q Query) ([]int, 
 	panic("sketch")
 }
 
-func Sort(items []jsonvalue.Value, found []int, orderBy string) ([]int, error) { panic("sketch") }
-func Select(item jsonvalue.Value, fields []string) jsonvalue.Value             { panic("sketch") }
+// Sort gives the same places in another order, and leaves found as it is.
+func Sort(items cards.List, found []int, orderBy string) ([]int, error) { panic("sketch") }
+
+// Page is a part of what was found. Only ReadPage makes one.
+type Page struct{ number, size int }
+
+func ReadPage(page, pageSize string) (Page, error) { panic("sketch") }
+func (p Page) Number() int                         { panic("sketch") }
+func (p Page) Size() int                           { panic("sketch") }
+func (p Page) Of(found []int) []int                { panic("sketch") }
+
+// Chosen are the fields an app wants to have. The zero value wants everything.
+type Chosen struct{}
+
+func ReadChosen(typed string) Chosen                       { panic("sketch") }
+func (c Chosen) From(item jsonvalue.Value) jsonvalue.Value { panic("sketch") }
