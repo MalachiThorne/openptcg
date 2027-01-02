@@ -74,16 +74,20 @@ func (z *zippers) Put(w *gzip.Writer) { z.pool.Put(w) }
 // stopTime is how long answers that are on their way may take after the program was asked to stop.
 const stopTime = 5 * time.Second
 
-// Serve returns when ctx ended and the last answers are sent, or when nobody can be let in any more.
-func (s *Server) Serve(ctx context.Context, l net.Listener) error {
-	// The limits of decision 4 in docs/go/decisions.md that need nothing else. Go adds 4 KB to the 12.
-	web := &http.Server{
-		Handler: s, ReadHeaderTimeout: time.Minute, IdleTimeout: 3 * time.Minute, MaxHeaderBytes: 12 << 10,
+// web has the limits of decision 4 in docs/go/decisions.md that need nothing else. Those for the size are above what the layer in conn.go lets through.
+func (s *Server) web() *http.Server {
+	return &http.Server{
+		Handler: s, ReadHeaderTimeout: headTime, IdleTimeout: 3 * time.Minute, MaxHeaderBytes: 4 * maxHead, MaxHeaderValueCount: maxHead,
 		DisableGeneralOptionsHandler: true, // It would answer "OPTIONS *" itself, without the headers that browsers ask for.
 		ErrorLog:                     slog.NewLogLogger(s.parts.Log.Handler(), slog.LevelWarn),
 	}
+}
+
+// Serve returns when ctx ended and the last answers are sent, or when nobody can be let in any more.
+func (s *Server) Serve(ctx context.Context, l net.Listener) error {
+	web := s.web()
 	failed := make(chan error, 1)
-	go func() { failed <- web.Serve(l) }()
+	go func() { failed <- web.Serve(listener{l}) }()
 	select {
 	case err := <-failed:
 		return fmt.Errorf("serving: %w", err)
@@ -182,7 +186,7 @@ func (s *Server) finished(r *http.Request) (a answers.Answer) {
 
 func (s *Server) answer(r *http.Request) answers.Answer {
 	// RequestURI is what the visitor wrote. Go's own r.URL reads many addresses in another way than a browser.
-	q, err := api.ReadTarget(r.Method, r.RequestURI, r.Header)
+	q, err := api.ReadTarget(r.Method, seenAddress(r.RequestURI), r.Header)
 	if err != nil {
 		return api.Failure(http.StatusBadRequest)
 	}
