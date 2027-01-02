@@ -105,12 +105,23 @@ func TestLinks(t *testing.T) {
 			t.Errorf("%s has the link %v, not %v", id, got, want)
 		}
 	}
+	// The source is not ours, and nobody there knows our links.
+	c = loaded(t, `{"sets":[`+setA+`],"cards":{},"links":{"a-1":{"tp":1}}}`, nil, config.OriginalImages)
+	if got := c.Link("a-1"); got != (Link{}) {
+		t.Errorf("the source cards have brought the link %v", got)
+	}
+}
+
+func TestAProductNumberIsNoFieldOfACard(t *testing.T) {
+	c := loaded(t, file(setA, `"a":[`+cardA("2", "")+`]`), map[string]string{"corrections/a.json": `{"a-2":{"cardmarketProduct":40}}`}, config.OriginalImages)
 	check(t, "a product number", cardOf(t, c, "a-2").Get("cardmarketProduct"), "")
 }
 
 func TestPictures(t *testing.T) {
 	base := file(setA, `"a":[`+cardA("1", `,"images":{"small":"s"}`)+`,`+cardA("2", `,"images":{"small":"s"}`)+`,`+cardA("3", `,"images":{"small":"s"}`)+`,`+cardA("4", "")+`]`)
 	files := map[string]string{
+		// It says nothing about the picture, so the one in links.json stays.
+		"extra/a.json":          `{"sets":[],"cards":{},"links":{"a-1":{"tp":1}}}`,
 		"mapping/links.json":    `{"a-1":{"img":"set/1"},"a-2":{"img":"set/2"},"a-4":{"img":"set/4"}}`,
 		"mapping/pictures.json": `{"a-2":{"images":{"small":"chosen"}}}`,
 		"corrections/a.json":    `{"a-1":{"images":null}}`,
@@ -157,7 +168,7 @@ func TestTheUsualOrder(t *testing.T) {
 		return `{"id":"` + id + `","name":"N","total":9,"legalities":{},"releaseDate":"` + date + `"}`
 	}
 	c := loaded(t, file(set("new", "2020/01/01")+`,`+set("old", "1999/01/09")+`,`+set("same", "2020/01/01"),
-		cards("new", "10", "TG9", "?", "9", "H9")+`,`+cards("same", "9")+`,`+cards("old", "9", "!", "99999999999999999999", "010")), nil, config.OriginalImages)
+		cards("new", "10", "TG9b", "?", "9", "H9")+`,`+cards("same", "9")+`,`+cards("old", "9", "!", "99999999999999999999", "010")), nil, config.OriginalImages)
 	var sets, all []string
 	for _, set := range c.Sets().All() {
 		sets = append(sets, string(idOf(set)))
@@ -172,7 +183,7 @@ func TestTheUsualOrder(t *testing.T) {
 	if got, want := strings.Join(sets, " "), "old new same"; got != want {
 		t.Errorf("sets: %s, not %s", got, want)
 	}
-	if got, want := strings.Join(all, " "), "old-9 new-9 new-H9 new-TG9 same-9 old-010 new-10 old-! new-? old-99999999999999999999"; got != want {
+	if got, want := strings.Join(all, " "), "old-9 new-9 new-H9 new-TG9b same-9 old-010 new-10 old-! new-? old-99999999999999999999"; got != want {
 		t.Errorf("cards: %s, not %s", got, want)
 	}
 	if at, ok := c.SetAt("new"); at != 1 || !ok {
@@ -187,28 +198,32 @@ func TestTheUsualOrder(t *testing.T) {
 func TestABrokenFileStopsTheStart(t *testing.T) {
 	base := file(setA, `"a":[`+cardA("1", "")+`]`)
 	for what, broken := range map[string]struct{ file, content, want string }{
-		"no JSON":                     {"corrections/a.json", "{\n\"a-1\": {\"hp\": \"10\",}\n}", "corrections/a.json, line 2"},
-		"empty":                       {"corrections/a.json", "", "corrections/a.json"},
-		"a list":                      {"corrections/a.json", "[]", "corrections/a.json: not an object"},
-		"a correction that is a text": {"corrections/a.json", `{"a-1":"hp"}`, `corrections/a.json: the correction of card "a-1" is not an object`},
-		"no name left":                {"corrections/a.json", `{"a-1":{"name":null}}`, `corrections/a.json: after the correction of card "a-1": card "a-1": "name" has to be a text`},
-		"another ID":                  {"corrections/a.json", `{"a-1":{"id":"a-2"}}`, `corrections/a.json: card "a-1" cannot get another ID`},
-		"a product that is a text":    {"corrections/a.json", `{"a-1":{"tcgplayerProduct":"5"}}`, `corrections/a.json: card "a-1": "tcgplayerProduct" has to be the number of a product`},
-		"half a product":              {"corrections/a.json", `{"a-1":{"cardmarketProduct":1.5}}`, `corrections/a.json: card "a-1": "cardmarketProduct" has to be`},
-		"attacks that are a text":     {"corrections/a.json", `{"a-1":{"attacks":"Tackle"}}`, `"attacks" has to be a list`},
-		"an attack that is a text":    {"corrections/a.json", `{"a-1":{"attacks":["Tackle"]}}`, "every attack has to be an object"},
-		"legalities that are a list":  {"corrections/a.json", `{"a-1":{"legalities":[]}}`, `"legalities" has to be an object`},
-		"facts":                       {"mapping/facts.json", "{", "mapping/facts.json"},
-		"pictures":                    {"mapping/pictures.json", "{", "mapping/pictures.json"},
-		"links":                       {"mapping/links.json", `{"a-1":5}`, `mapping/links.json: the link of card "a-1" is not an object`},
-		"links that came with cards":  {"extra/a.json", `{"sets":[],"cards":{},"links":{"a-1":{"cm":-1}}}`, `extra/a.json: card "a-1": "cm"`},
-		"cards without sets":          {"imported/a.json", `{"cards":{}}`, `imported/a.json: it needs a list "sets"`},
-		"cards that are no list":      {"imported/a.json", file("", `"a":{}`), `imported/a.json: the cards of set "a" are not a list`},
-		"a card without a number":     {"imported/a.json", file("", `"a":[{"id":"a-9","name":"N","supertype":"Energy"}]`), `imported/a.json: card "a-9": "number"`},
-		"a set without a total":       {"imported/a.json", file(`{"id":"b","name":"B","releaseDate":"2001/01/01","legalities":{}}`, ""), `imported/a.json: set "b": "total"`},
-		"a set without legalities":    {"imported/a.json", file(`{"id":"b","name":"B","releaseDate":"2001/01/01","total":1}`, ""), `imported/a.json: set "b": "legalities"`},
-		"cards of a set nobody knows": {"imported/a.json", file("", `"b":[{"id":"b-1","name":"N","supertype":"Energy","number":"1"}]`), `cards of set "b"`},
-		"a card that is in two sets":  {"imported/a.json", file(`{"id":"b","name":"B","releaseDate":"2001/01/01","total":1,"legalities":{}}`, `"b":[`+cardA("1", "")+`]`), `imported/a.json: card "a-1" is in set "a" and in set "b"`},
+		"no JSON":                      {"corrections/a.json", "{\n\"a-1\": {\"hp\": \"10\",}\n}", "corrections/a.json, line 2"},
+		"empty":                        {"corrections/a.json", "", "corrections/a.json"},
+		"a list":                       {"corrections/a.json", "[]", "corrections/a.json: not an object"},
+		"a correction that is a text":  {"corrections/a.json", `{"a-1":"hp"}`, `corrections/a.json: the correction of card "a-1" is not an object`},
+		"no name left":                 {"corrections/a.json", `{"a-1":{"name":null}}`, `corrections/a.json: after the correction of card "a-1": card "a-1": "name" has to be a text`},
+		"another ID":                   {"corrections/a.json", `{"a-1":{"id":"a-2"}}`, `corrections/a.json: card "a-1" cannot get another ID`},
+		"a product that is a text":     {"corrections/a.json", `{"a-1":{"tcgplayerProduct":"5"}}`, `corrections/a.json: card "a-1": "tcgplayerProduct" has to be the number of a product`},
+		"half a product":               {"corrections/a.json", `{"a-1":{"cardmarketProduct":1.5}}`, `corrections/a.json: card "a-1": "cardmarketProduct" has to be`},
+		"attacks that are a text":      {"corrections/a.json", `{"a-1":{"attacks":"Tackle"}}`, `"attacks" has to be a list`},
+		"an attack that is a text":     {"corrections/a.json", `{"a-1":{"attacks":["Tackle"]}}`, "every attack has to be an object"},
+		"legalities that are a list":   {"corrections/a.json", `{"a-1":{"legalities":[]}}`, `"legalities" has to be an object`},
+		"facts":                        {"mapping/facts.json", "{", "mapping/facts.json"},
+		"pictures":                     {"mapping/pictures.json", "{", "mapping/pictures.json"},
+		"links":                        {"mapping/links.json", `{"a-1":5}`, `mapping/links.json: the link of card "a-1" is not an object`},
+		"links that came with cards":   {"extra/a.json", `{"sets":[],"cards":{},"links":{"a-1":{"cm":-1}}}`, `extra/a.json: card "a-1": "cm"`},
+		"links that are a list":        {"extra/a.json", `{"sets":[],"cards":{},"links":[]}`, `extra/a.json: "links" has to be an object`},
+		"cards without sets":           {"imported/a.json", `{"cards":{}}`, `imported/a.json: it needs a list "sets"`},
+		"sets without cards":           {"imported/a.json", `{"sets":[]}`, `imported/a.json: it needs a list "sets" and an object "cards"`},
+		"a set without a name":         {"imported/a.json", file(`{"id":"b","releaseDate":"2001/01/01","total":1,"legalities":{}}`, ""), `imported/a.json: set "b": "name"`},
+		"a folder that cannot be read": {"corrections", "a file", "corrections"},
+		"cards that are no list":       {"imported/a.json", file("", `"a":{}`), `imported/a.json: the cards of set "a" are not a list`},
+		"a card without a number":      {"imported/a.json", file("", `"a":[{"id":"a-9","name":"N","supertype":"Energy"}]`), `imported/a.json: card "a-9": "number"`},
+		"a set without a total":        {"imported/a.json", file(`{"id":"b","name":"B","releaseDate":"2001/01/01","legalities":{}}`, ""), `imported/a.json: set "b": "total"`},
+		"a set without legalities":     {"imported/a.json", file(`{"id":"b","name":"B","releaseDate":"2001/01/01","total":1}`, ""), `imported/a.json: set "b": "legalities"`},
+		"cards of a set nobody knows":  {"imported/a.json", file("", `"b":[{"id":"b-1","name":"N","supertype":"Energy","number":"1"}]`), `cards of set "b"`},
+		"a card that is in two sets":   {"imported/a.json", file(`{"id":"b","name":"B","releaseDate":"2001/01/01","total":1,"legalities":{}}`, `"b":[`+cardA("1", "")+`]`), `imported/a.json: card "a-1" is in set "a" and in set "b"`},
 	} {
 		if _, err := load(t, base, map[string]string{broken.file: broken.content}, config.OriginalImages); err == nil || !strings.Contains(err.Error(), broken.want) {
 			t.Errorf("%s: the error is %v, without %s", what, err, broken.want)

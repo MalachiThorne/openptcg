@@ -65,6 +65,7 @@ The API will be rewritten in Go, and this version stays until the new one answer
 | The same, and the server in trouble: `test/server.test.ts`, `downloads`, `limits`, `reliability` | `npm run judge -- "./openptcg"`, with the command that starts it |
 | Endurance | `SERVER_COMMAND="./openptcg" npm run endurance` |
 | Every byte of the answers, next to this version | Start both, then `npm run compare -- http://localhost:3001 http://localhost:3002`. The beginning of [`scripts/compare.ts`](../scripts/compare.ts) says with which settings, and what it cannot see |
+| Every card, set and shop link that it loads, next to this version | `npm run compare -- cards`, without servers. Also part of `npm run check -- go` |
 | Would the comparison notice a mistake? | `npm run compare-mistakes`, after every change to `scripts/compare*.ts` |
 | Load | `load/rush.js` with k6 only needs an address. `npm run load` still starts our own server |
 

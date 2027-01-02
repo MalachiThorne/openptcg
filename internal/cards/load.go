@@ -107,7 +107,7 @@ func LoadEnglish(repository fs.FS, dataDir string, images config.Images) (*Catal
 		return nil, err
 	}
 	for _, folder := range []string{"imported", "extra"} {
-		if err := l.addFolder(folder, l.addCards); err != nil {
+		if err := l.addFolder(folder, l.addCardsAndLinks); err != nil {
 			return nil, err
 		}
 	}
@@ -216,7 +216,7 @@ func (l *loader) set(id ID) *set {
 	return s
 }
 
-// addCards takes a file with sets, their cards, and sometimes links. What it says about a set or a card replaces everything that was known of it.
+// addCards takes a file with sets and their cards. What it says about a set or a card replaces everything that was known of it.
 func (l *loader) addCards(file jsonvalue.Value) error {
 	if !isList(file.Get("sets")) || !isObject(file.Get("cards")) {
 		return errors.New(`it needs a list "sets" and an object "cards"`)
@@ -251,10 +251,19 @@ func (l *loader) addCards(file jsonvalue.Value) error {
 			known.value = value
 		}
 	}
-	if links := file.Get("links"); !links.Missing() {
-		return l.addLinks(links)
-	}
 	return nil
+}
+
+// addCardsAndLinks is for our own files. Nobody else can say what a card of ours is at the shops.
+func (l *loader) addCardsAndLinks(file jsonvalue.Value) error {
+	if err := l.addCards(file); err != nil {
+		return err
+	}
+	links := file.Get("links")
+	if !links.Missing() && !isObject(links) {
+		return errors.New(`"links" has to be an object`)
+	}
+	return l.addLinks(links)
 }
 
 // addLinks takes only what the file names, and leaves the other shop as it was.
