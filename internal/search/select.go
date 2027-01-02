@@ -102,13 +102,16 @@ func (c Chosen) From(item jsonvalue.Value) jsonvalue.Value {
 	if len(c.parts) == 0 {
 		return item
 	}
-	members := make([]jsonvalue.Member, 0, len(c.parts))
+	// A visitor can name thousands of fields that no card has.
+	members := make([]jsonvalue.Member, 0, min(len(c.parts), item.Len()))
 	for _, p := range c.parts {
 		v := item.Get(p.name)
 		if p.below != nil {
 			v = p.inside(v)
 		}
-		members = append(members, jsonvalue.Member{Key: p.name, Value: v})
+		if !v.Missing() {
+			members = append(members, jsonvalue.Member{Key: p.name, Value: v})
+		}
 	}
 	return jsonvalue.Object(members...)
 }

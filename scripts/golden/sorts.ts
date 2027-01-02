@@ -2,7 +2,7 @@
  * Writes how today's code sorts, cuts into pages and chooses fields, for internal/search to compare with. Nothing of it is kept in git, because it changes with every new card.
  * Usage: node scripts/golden/sorts.ts fields    every field that an item has, in both directions: [list, orderBy, checksum of the places, the first 20 IDs]
  *        node scripts/golden/sorts.ts pages 8 1 of each 8 questions only the one at place 1; "1 0" is all of them. What compare.ts asks with a page, an order or chosen fields: [list, one ID or null, the parameters, checksum of the answer, its beginning]
- *        node scripts/golden/sorts.ts speed     how long it takes to sort all English cards by name: [round, milliseconds]
+ *        node scripts/golden/sorts.ts speed     how long it takes to sort all English cards: [by what, round, milliseconds]
  */
 import { createHash } from 'node:crypto'
 
@@ -46,10 +46,12 @@ if (what === 'pages') {
   const app = createApp(() => ({ ...english, cardsByNumber: shown(english.cardsByNumber), sets: shown(english.sets) }), undefined, { ...japanese, cardsByNumber: shown(priced), sets: shown(japanese.sets) })
   const sort = (list: string, orderBy: string) => { whole = []; app(new Request(`http://localhost${list}?orderBy=${encodeURIComponent(orderBy)}`)); return whole }
   if (what === 'speed') {
-    for (let round = -2; round <= 8; round++) {
+    // The last three are what somebody would write to keep the server busy.
+    const long = 'attacks.text,abilities.text,flavorText,rules,images.small,images.large,name,artist,attacks.name,set.name'
+    for (const [what, orderBy] of [['name', 'name'], ['ten times the same', Array(10).fill('images.large').join(',')], ['ten times one with equal values', Array(10).fill('attacks.text').join(',')], ['ten long ones', long]] as const) for (let round = -2; round <= 8; round++) {
       const started = performance.now()
-      for (let i = 0; i < 5; i++) sort('/v2/cards', 'name')
-      if (round > 0) lines.push(JSON.stringify([round, (performance.now() - started) / 5]))
+      for (let i = 0; i < 3; i++) sort('/v2/cards', orderBy)
+      if (round > 0) lines.push(JSON.stringify([what, round, (performance.now() - started) / 3]))
     }
   } else for (const [list, items] of Object.entries(lists)) {
     const fields = new Set<string>(), placeOf = new Map(items.map((item, at) => [item.id, at] as const))
@@ -58,7 +60,7 @@ if (what === 'pages') {
       else if (value && typeof value === 'object') for (const [name, inner] of Object.entries(value)) { const at = path ? `${path}.${name}` : name; fields.add(at); collect(inner, at) }
     }
     for (const item of items) collect(item, '')
-    for (const field of [...fields, 'nobody', 'set.id,number', 'rarity,-hp,name', '-nobody,-name']) for (const orderBy of [field, `-${field}`]) {
+    for (const field of [...fields, 'nobody', 'set.id,number', 'rarity,-hp,name', 'name,-name,+name,number,name', '-hp,hp,rarity,-rarity', '-nobody,-name']) for (const orderBy of [field, `-${field}`]) {
       const found = sort(list, orderBy)
       if (found.length !== items.length) throw new Error(`${list} by ${orderBy} gives ${found.length} of ${items.length}`)
       lines.push(JSON.stringify([list, orderBy, sha1(Int32Array.from(found, ({ id }) => placeOf.get(id)!)), found.slice(0, 20).map(({ id }) => id)]))

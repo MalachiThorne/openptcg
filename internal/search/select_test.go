@@ -3,6 +3,7 @@ package search
 import (
 	"errors"
 	"fmt"
+	"runtime"
 	"slices"
 	"strings"
 	"testing"
@@ -60,6 +61,22 @@ func TestADeepFieldCostsNothing(t *testing.T) {
 	started := time.Now()
 	if order, err := Sort(placesOf(t)["/v2/cards"].items, everyPlace(placesOf(t)["/v2/cards"].items), deep); err != nil || !slices.IsSorted(order) || time.Since(started) > time.Second {
 		t.Errorf("sorting by it takes %v, error %v", time.Since(started), err)
+	}
+}
+
+// Each of the 250 cards on a page has room only for what it has.
+func TestThousandsOfFieldsNeedLittleMemory(t *testing.T) {
+	items, fields := placesOf(t)["/v2/cards"].items, ReadChosen(thousandsOfFields())
+	var before, after runtime.MemStats
+	runtime.ReadMemStats(&before)
+	for at := range 250 {
+		if got := string(fields.From(items.At(at)).Append(nil)); !strings.HasPrefix(got, `{"id":`) {
+			t.Fatalf("card %d is %s", at, got)
+		}
+	}
+	runtime.ReadMemStats(&after)
+	if made := after.TotalAlloc - before.TotalAlloc; made > 2_000_000 {
+		t.Errorf("a page with thousands of fields that no card has makes %d bytes", made)
 	}
 }
 

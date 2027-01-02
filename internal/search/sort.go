@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"sync"
 
 	"github.com/malachithorne/openptcg/internal/cards"
 	"github.com/malachithorne/openptcg/internal/jsonvalue"
@@ -20,14 +21,24 @@ func Sort(items cards.List, found []int, orderBy string) ([]int, error) {
 	if len(fields) > maxSortFields {
 		return nil, fmt.Errorf("%w: sort by at most %d fields", ErrBadQuery, maxSortFields)
 	}
-	by := make([]sortKeys, len(fields))
-	for i, typed := range fields {
+	var by []func() sortKeys
+	known := map[string]bool{}
+	for _, typed := range fields {
 		path, down := strings.CutPrefix(typed, "-")
 		if !down {
 			path = strings.TrimPrefix(typed, "+")
 		}
-		by[i] = sortKeysOf(items, found, strings.Split(path, "."))
-		by[i].down = down
+		// What is equal in a field is still equal when it is asked for again, also the other way round.
+		if known[path] {
+			continue
+		}
+		known[path] = true
+		// The keys of a later field are only made when two items are equal in all fields before it.
+		by = append(by, sync.OnceValue(func() sortKeys {
+			k := sortKeysOf(items, found, strings.Split(path, "."))
+			k.down = down
+			return k
+		}))
 	}
 	// What is sorted are places in found, because the keys stand at the same places.
 	order := make([]int, len(found))
@@ -35,8 +46,8 @@ func Sort(items cards.List, found []int, orderBy string) ([]int, error) {
 		order[i] = i
 	}
 	slices.SortStableFunc(order, func(a, b int) int {
-		for i := range by {
-			if c := by[i].compare(a, b); c != 0 {
+		for _, keys := range by {
+			if c := keys().compare(a, b); c != 0 {
 				return c
 			}
 		}

@@ -11,6 +11,8 @@ import (
 	"maps"
 	"os"
 	"slices"
+	"strconv"
+	"strings"
 	"testing"
 
 	"github.com/malachithorne/openptcg"
@@ -234,6 +236,26 @@ func someCards(t *testing.T, field string, values ...jsonvalue.Value) cards.List
 	return catalog.WithCards(all).Cards()
 }
 
+func TestAFieldCostsOnlyWhatItDecides(t *testing.T) {
+	items := placesOf(t)["/v2/cards"].items
+	all := everyPlace(items)
+	cost := func(orderBy string) float64 {
+		return testing.AllocsPerRun(1, func() {
+			if _, err := Sort(items, all, orderBy); err != nil {
+				t.Fatal(err)
+			}
+		})
+	}
+	// Many cards have the same name or no text, so the next field is asked for.
+	if once, often := cost("name"), cost("name,-name,+name,name,name,name,name,name,name,name"); often > once*1.1 {
+		t.Errorf("sorting by name needs memory %v times, and %v times when it is written ten times", once, often)
+	}
+	// No two cards have the same ID.
+	if one, more := cost("id"), cost("id,attacks.text,flavorText,images.large"); more > one*1.1 {
+		t.Errorf("sorting by ID needs memory %v times, and %v times with fields behind it that decide nothing", one, more)
+	}
+}
+
 func TestAtMostTenFields(t *testing.T) {
 	items := placesOf(t)["/v2/sets"].items
 	if _, err := Sort(items, nil, "a,b,c,d,e,f,g,h,i,j,, "); err != nil {
@@ -242,16 +264,48 @@ func TestAtMostTenFields(t *testing.T) {
 	if _, err := Sort(items, nil, "a,b,c,d,e,f,g,h,i,j,k"); !errors.Is(err, ErrBadQuery) {
 		t.Errorf("eleven fields give the error %v", err)
 	}
+	if _, err := Sort(items, nil, "a,a,a,a,a,a,a,a,a,a,a"); !errors.Is(err, ErrBadQuery) {
+		t.Errorf("eleven times the same field gives the error %v", err)
+	}
 }
 
 // The limit is what Node needs on the same day: node scripts/golden/sorts.ts speed
-func BenchmarkSortAllCardsByName(b *testing.B) {
+func BenchmarkSortAllCards(b *testing.B) {
 	items := placesOf(b)["/v2/cards"].items
 	all := everyPlace(items)
+	for _, c := range [][2]string{
+		{"name", "name"}, {"ten times the same", "images.large" + strings.Repeat(",images.large", 9)}, {"ten times one with equal values", "attacks.text" + strings.Repeat(",attacks.text", 9)},
+		{"ten long ones", "attacks.text,abilities.text,flavorText,rules,images.small,images.large,name,artist,attacks.name,set.name"},
+	} {
+		b.Run(c[0], func(b *testing.B) {
+			b.ReportAllocs()
+			for b.Loop() {
+				if _, err := Sort(items, all, c[1]); err != nil {
+					b.Fatal(err)
+				}
+			}
+		})
+	}
+}
+
+// What a page costs when somebody asks for thousands of fields that no card has.
+func BenchmarkSelectThousands(b *testing.B) {
+	items, typed := placesOf(b)["/v2/cards"].items, thousandsOfFields()
 	b.ReportAllocs()
 	for b.Loop() {
-		if _, err := Sort(items, all, "name"); err != nil {
-			b.Fatal(err)
+		fields := ReadChosen(typed)
+		for at := range 250 {
+			fields.From(items.At(at))
 		}
 	}
+}
+
+// thousandsOfFields is as long as an address may be.
+func thousandsOfFields() string {
+	var b strings.Builder
+	for i := 0; b.Len() < 16_000; i++ {
+		b.WriteString(strconv.FormatInt(int64(i), 36))
+		b.WriteByte(',')
+	}
+	return b.String() + "id"
 }
