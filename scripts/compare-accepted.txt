@@ -1,5 +1,5 @@
 # Differences between the TypeScript server, which comes first, and the Go server that are meant to be. Every other one fails `npm run compare`.
 # A line that is never needed fails it too, unless none of them is: then both servers are of the same kind.
 # One per line: the part of the answer | the question as `npm run compare` shows it | the value of the first server | the value of the second BECAUSE the reason.
-# The part is "status", "content", "the connection afterwards" or the name of a header. * stands for anything, but not for both values. "(not there)" is a missing header, "(empty)" an empty content. Example:
+# The part is "status", "content", "the connection afterwards" or the name of a header. * stands for anything in a question or a part of a value, but never for a whole value, and not in the values of "content". "(not there)" is a missing header, "(empty)" an empty content. Example:
 # status | raw request "HTTP/1.0" | HTTP/1.1 200 OK | HTTP/1.0 200 OK BECAUSE Go answers in the version of the question, and every app reads both

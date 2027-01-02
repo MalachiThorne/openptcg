@@ -5,11 +5,12 @@
  * It asks only the questions that are always the same, and for a mistake in sorting the order of that field. It needs neither Go nor the shops: the prices are made up.
  * The first 18 once passed a whole comparison without being seen. To add one, write what it does, and a piece of code that is in the file exactly once.
  */
-import { readFile, writeFile } from 'node:fs/promises'
-import { availableParallelism, freemem } from 'node:os'
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { availableParallelism, freemem, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { compare, readFrom } from './compare.ts'
+import { openHistory } from '../src/history.ts'
+import { compare, readFrom, zoneWithAnotherDay } from './compare.ts'
 import { allQuestions, fixedQuestions, type Question } from './compare-questions.ts'
 import { copyProject, removeCopy, root } from './copy-project.ts'
 
@@ -61,6 +62,14 @@ const MISTAKES: Mistake[] = [
     ['a card that one shop does not have is asked for there', 'product === undefined ? {} : ', ''],
     ['/v2/sets/<card>/prices has the prices of that card', "version === 'v2' && resource === 'cards' && extra", "version === 'v2' && extra"],
   ]),
+  // Shown by people who looked at the comparison with fresh eyes.
+  ...inFile('server', [['only the first of two Accept-Encoding lines counts', "String(incoming.headers['accept-encoding'] ?? '')", "String(incoming.headersDistinct['accept-encoding']?.[0] ?? '')"]]),
+  ...inFile('app', [['past prices begin and end on the day it is here, and not in UTC', 'new Date(Date.now() - back * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)', "new Date(Date.now() - back * 24 * 60 * 60 * 1000).toLocaleDateString('sv')"]]),
+  ...inFile('prices', [['prices are never old', '> STALE_AFTER', '> Infinity'], ['prices are old one day too late', 'STALE_AFTER = 3 *', 'STALE_AFTER = 4 *'], ['prices are old one day too early', 'STALE_AFTER = 3 *', 'STALE_AFTER = 2 *']]),
+  ...inFile('query', [
+    ['a word such as OR ends only at a usual space', String.raw`/[\s(]/.test(input[at + word.length] ?? '')`, String.raw`/[ \t\n\r(]/.test(input[at + word.length] ?? '')`],
+    ['\\n inside quotes is a new line', '      text += input[at++]\n    }\n    if (input[at] !== \'"\') fail()', '      text += input[at - 1] === \'\\\\\' && input[at] === \'n\' ? (at++, \'\\n\') : input[at++]\n    }\n    if (input[at] !== \'"\') fail()'],
+  ]),
   ...inFile('store', [['accents count in the order of names', "typeof value === 'number' ? value : fold(String(value))", "typeof value === 'number' ? value : String(value)", 'name']]),
   ...inFile('query', [
     ['[* TO *] finds only numbers', 'if (from.value === null && to.value === null) return () => true', ''],
@@ -83,19 +92,29 @@ const sources = new Map(await Promise.all([...new Set(MISTAKES.map(({ file }) =>
 const lost = chosen.filter(({ file, find }) => sources.get(file)!.split(find).length !== 2)
 if (lost.length) throw new Error(`The code has changed, so these mistakes need a new place, where "find" is there exactly once:\n${lost.map(({ file, what }) => `${file}: ${what}`).join('\n')}`)
 
-/** Made-up prices for a card with a reverse holo, two without, and the one that TCGplayer's made-up shop has. */
-const links = JSON.parse(await readFile(join(root, 'mapping/links.json'), 'utf8')) as Record<string, { cm?: number }>
-const FAKE_CARDMARKET = JSON.stringify(['base2-45', 'base1-4', 'xy7-54', 'sv3-125'].map((id) => ({ idProduct: links[id]!.cm, avg: 7, low: 1, trend: 5, 'avg-holo': 9, 'low-holo': 2, 'trend-holo': 8 })))
+/** Made-up prices for a card with a reverse holo, two without, and one that also TCGplayer has. That shop's are just old enough to be stale. */
+const links = JSON.parse(await readFile(join(root, 'mapping/links.json'), 'utf8')) as Record<string, { tp?: number; cm?: number }>
+const ago = (days: number) => new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString().slice(0, 10).replaceAll('-', '/')
+const prices = {
+  tcgplayer: { updatedAt: ago(3), products: { [links['sv3-125']!.tp!]: { holofoil: { low: 1, mid: 2, high: 3, market: 2.5, directLow: null } } } },
+  cardmarket: { updatedAt: ago(2), products: Object.fromEntries(['base2-45', 'base1-4', 'xy7-54', 'sv3-125'].map((id) => links[id]!.cm!).map((idProduct) => [idProduct, { idProduct, avg: 7, low: 1, trend: 5, 'avg-holo': 9, 'low-holo': 2, 'trend-holo': 8 }])) },
+}
+async function pastPrices(): Promise<Buffer> {
+  const folder = await mkdtemp(join(tmpdir(), 'openptcg-')), file = join(folder, 'history.db'), history = openHistory(file)
+  for (const back of [3659, 100, 40, 1, 0]) await history.saveToday({ tcgplayer: { ...prices.tcgplayer, updatedAt: ago(back) }, cardmarket: { ...prices.cardmarket, updatedAt: ago(back) } })
+  history.close()
+  const whole = await readFile(file)
+  await rm(folder, { recursive: true })
+  return whole
+}
+const history = await pastPrices()
 
 /** Starts the server of that folder, lets `use` have its address, and stops it. */
 async function withServer<T>(folder: string, use: (address: URL) => Promise<T>): Promise<T> {
   const ends: (() => unknown)[] = [], { start } = await import(pathToFileURL(join(folder, 'test/server.ts')).href) as typeof import('../test/server.ts')
   try {
-    const { port } = await start({ after: (end: () => unknown) => { ends.push(end) } } as Parameters<typeof start>[0], { FAKE_SHOPS: 'good', FAKE_CARDMARKET, HISTORY: 'on', RATE_LIMIT: '0', MAX_VISITOR_MS: '0' })
-    const address = new URL(`http://127.0.0.1:${port}`), read = readFrom(address)
-    // Saving the past prices is the last thing that happens after the start.
-    for (let i = 0; !('trendPrice' in (await read('/v2/cards/base2-45/prices')).data.cardmarket.prices); i++) { if (i > 100) throw new Error('The made-up prices did not arrive'); await new Promise((resolve) => setTimeout(resolve, 50)) }
-    return await use(address)
+    const { port } = await start({ after: (end: () => unknown) => { ends.push(end) } } as Parameters<typeof start>[0], { PRICES: 'off', HISTORY: 'on', RATE_LIMIT: '0', MAX_VISITOR_MS: '0', TZ: zoneWithAnotherDay() }, JSON.stringify(prices), history)
+    return await use(new URL(`http://127.0.0.1:${port}`))
   } finally { for (const end of ends) await end() }
 }
 

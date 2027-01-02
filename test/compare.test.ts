@@ -4,7 +4,7 @@ import { createServer, type RequestListener } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { test, type TestContext } from 'node:test'
 import { gzipSync } from 'node:zlib'
-import { checkSettings, compare, readAccepted } from '../scripts/compare.ts'
+import { checkSettings, compare, readAccepted, zoneWithAnotherDay } from '../scripts/compare.ts'
 import type { Question } from '../scripts/compare-questions.ts'
 
 const question: Question = { kind: 'usual', method: 'GET', path: '/v2/cards/a-1', headers: {}, name: 'GET /v2/cards/a-1' }
@@ -45,8 +45,35 @@ test('every kind of difference is found', async (t) => {
 test('packed answers are compared by what is in them', async (t) => {
   const text = 'the same text, '.repeat(100), packed = (level: number, content = text): Reply => ({ headers: { 'content-encoding': 'gzip' }, body: gzipSync(content, { level }) })
   assert.deepEqual(await parts(t, packed(1), packed(1)), [])
-  assert.deepEqual(await parts(t, packed(0), packed(9)), ['content-length'])
+  assert.deepEqual(await parts(t, packed(0), packed(9)), [])
   assert.ok((await parts(t, packed(9, text.replace('same', 'sane')), packed(9))).includes('content'))
+})
+
+test('a packed answer may have another length, but has to say the right one', async (t) => {
+  const packed = gzipSync('the same text, '.repeat(100), { level: 9 }), other = gzipSync('the same text, '.repeat(100), { level: 0 })
+  /** `says` is what the header says after GET, and `afterHead` after HEAD. */
+  const like = (body: Buffer, says = body.length, afterHead = says): RequestListener => (incoming) => {
+    const head = incoming.method === 'HEAD'
+    // Written by hand, because Node would correct a wrong length.
+    incoming.socket.end(`HTTP/1.1 200 OK\r\nconnection: close\r\ncontent-encoding: gzip\r\ncontent-length: ${head ? afterHead : says}\r\n\r\n${head ? '' : body.toString('latin1')}`, 'latin1')
+  }
+  const differ = async (second: RequestListener, asked: Question = question) => (await compare([await serve(t, like(packed)), await serve(t, second)], [asked], [])).differences.length > 0
+  const head: Question = { ...question, method: 'HEAD' }
+  for (const asked of [question, head, raw] as Question[]) assert.equal(await differ(like(other), asked), false, asked.name)
+  assert.equal(await differ(like(other, other.length, 5), head), true)
+  for (const wrong of [-3, 3]) for (const wronged of [question, raw] as Question[]) {
+    const shown: boolean = await differ(like(other, other.length + wrong), wronged)
+    assert.ok(shown, `${wrong} ${wronged.name}`)
+  }
+})
+
+test('the time zone it asks for has another day than UTC at every hour', () => {
+  for (let hour = 0; hour < 24; hour++) for (const minute of [0, 59]) {
+    // Also for as long as the comparison takes.
+    const now = new Date(Date.UTC(2026, 11, 31, hour, minute)), timeZone = zoneWithAnotherDay(now)
+    if (hour === 23 && minute === 59) continue
+    assert.notEqual(now.toLocaleDateString('sv', { timeZone }), now.toISOString().slice(0, 10))
+  }
 })
 
 test('two servers that do not answer are not equal', async (t) => {
@@ -96,7 +123,7 @@ test('an accepted difference names both values, hides nothing else, and has to b
   assert.deepEqual(await allow('# a note\n\nstatus | GET /v2/cards/* | HTTP/1.1 200 OK | * 400 * BECAUSE the new server is stricter here\ncontent | GET /v1/* | a | b BECAUSE this one is never needed\n'), [['x-a'], 1])
   assert.deepEqual(await allow('status | GET /v2/cards/* | HTTP/1.1 200 OK | * 404 * BECAUSE another value is another mistake'), [['status', 'x-a'], 1])
   assert.deepEqual(await allow('x-a | * | (not there) | 1 BECAUSE the new server has one more header'), [['status'], 0])
-  for (const line of ['status | GET /v2/cards | 1 | 2', 'status | GET /v2/cards | 1 | 2 BECAUSE so', 'status | GET /v2/cards BECAUSE there are no values in it', 'status | GET /v2/cards | * | * BECAUSE every value is fine for us']) assert.throws(() => readAccepted(line), /compare-accepted\.txt/)
+  for (const line of ['status | GET /v2/cards | 1 | 2', 'status | GET /v2/cards | 1 | 2 BECAUSE so', 'status | GET /v2/cards BECAUSE there are no values in it', 'status | GET /v2/cards | * | * BECAUSE every value is fine for us', 'status | * | HTTP/1.1 200 OK | * BECAUSE every second value is fine', 'status | * | ** | HTTP/1.1 200 OK BECAUSE every first value is fine', 'content | * | {"data"* | {} BECAUSE a part of the text is not all of it']) assert.throws(() => readAccepted(line), /compare-accepted\.txt/)
 })
 
 test('servers that cannot be compared well are refused before the first question', async (t) => {

@@ -4,12 +4,15 @@
  *        npm run compare -- http://localhost:3001 http://localhost:3002 orderBy    only questions with "orderBy" in them
  * Start both servers on this computer with the same settings, the same VERSION and a PRICES_DIR of their own, which `node scripts/compare-prices.ts <folder> <folder>` fills with the same prices for both, and also with:
  *        PUBLIC_URL=https://cards.example HISTORY=on PRICES=off RATE_LIMIT=0 MAX_VISITOR_MS=0 MAX_SEARCH_MS=10000
+ *        TZ=Etc/GMT+12 before 11:00 UTC, and TZ=Etc/GMT-14 after that, also for this program. There it is another day than in UTC now, and only then does a server show that it counts days in its own time zone.
+ *        Go ignores TZ on Windows, so there this cannot be seen of a Go server. Its own test with a fixed clock has to hold it: issue #116.
  * As long as one of them cannot do prices yet: start both without the two files and with HISTORY=off, and add --without-prices. The result then says what was left out.
  * The first server says what there is to ask for, and scripts/compare-questions.ts makes the questions. They are the same each time. All differences go into compare.log.
  * A difference that is meant to be stands in scripts/compare-accepted.txt, with both values and the reason. `npm run compare-mistakes` shows that mistakes are found.
  * It cannot see what one answer does not show. These have tests of their own, which `npm run judge` runs for any server:
  *        limits for each visitor, and X-Forwarded-For sent twice, where the last address has to count: test/limits.test.ts and issue #110
  *        slow and stalled visitors, many questions in a row on one connection, the polite stop, and errors of our own: test/server.test.ts, limits, reliability
+ *        a search that takes too long: test/limits.test.ts. Past prices that are still yesterday's after midnight, because the finished answer was kept: issue #109
  *        downloads of prices, saving the history, and the numbers about use: test/downloads.test.ts, reliability
  *        what the server does with other settings: for IMAGE_SOURCE=tcgdex start both with it and ask for "GET /v2/cards/". JAPANESE=off is in test/server.test.ts
  */
@@ -116,7 +119,7 @@ const ask = (server: Server, question: Question) => (question.kind === 'raw' ? a
 
 // Comparing.
 
-/** Two programs pack the same text into different bytes, so the text is compared. How long the packed text is, its header says. */
+/** Two programs pack the same text into different bytes, so the text is compared. */
 function unpacked({ parts, body }: Answer): Buffer {
   if (parts.get('content-encoding') !== 'gzip' || !body.length) return body
   try { return gunzipSync(body) } catch { return body }
@@ -143,6 +146,14 @@ function differencesIn({ name: question }: Question, one: Answer, other: Answer)
   return found
 }
 
+/** Two programs also pack the same text into a different number of bytes. That is fine as long as each header says how many there really are. After HEAD, that is how many GET brings. */
+async function onlyPackedOtherwise(servers: readonly [Server, Server], question: Question, answers: readonly [Answer, Answer]): Promise<boolean> {
+  if (answers.some(({ parts }) => parts.get('content-encoding') !== 'gzip')) return false
+  const head = question.kind === 'usual' && question.method === 'HEAD'
+  const whole = await Promise.all(answers.map((answer, i) => (head ? ask(servers[i]!, { ...question, method: 'GET' }) : answer)))
+  return answers.every(({ parts }, i) => parts.get('content-length') === String(whole[i]!.body.length)) && unpacked(whole[0]!).equals(unpacked(whole[1]!))
+}
+
 type Accepted = { line: string; fits: (found: Found) => boolean }
 /** Each line names both values, or a second mistake in the same place would hide behind the first. */
 export function readAccepted(file: string): Accepted[] {
@@ -150,7 +161,7 @@ export function readAccepted(file: string): Accepted[] {
   return file.split(/\r?\n/).filter((line) => line.trim() && !line.startsWith('#')).map((line) => {
     const [values = '', reason = ''] = line.split(' BECAUSE '), [part, question, one, other, ...more] = values.split(' | ')
     if (!part || !question || !one || !other || more.length || reason.trim().length < 10) throw new Error(`scripts/compare-accepted.txt has a line that is not "part | question | first server | second server BECAUSE reason": ${line}`)
-    if (/^\**$/.test(one) && /^\**$/.test(other)) throw new Error(`scripts/compare-accepted.txt has a line that accepts any values, which hides mistakes: ${line}`)
+    if ([one, other].some((value) => /^\**$/.test(value) || (part === 'content' && value.includes('*')))) throw new Error(`scripts/compare-accepted.txt has a line that accepts any value, which hides mistakes. For "content", write all of both: ${line}`)
     const [whose, first, second] = [question, one, other].map(pattern) as [RegExp, RegExp, RegExp]
     return { line, fits: (found) => found.part === part && whose.test(found.question) && first.test(found.values[0]) && second.test(found.values[1]) }
   })
@@ -179,7 +190,9 @@ export async function compare(urls: readonly [URL, URL], questions: readonly Que
       const status = one.failed ?? /^HTTP\/\S+ (\d+)/.exec(one.parts.get('status') ?? '')?.[1] ?? 'not HTTP'
       statuses.set(status, (statuses.get(status) ?? 0) + 1)
       if (question.kind === 'usual' && /^\/v2\/cards\/[^/]+\/prices/.test(question.path)) for (const [, shop] of one.body.toString().matchAll(/"(tcgplayer|cardmarket)":\{"currency":"[A-Z]+","prices":\{"/g)) pastPrices[shop as keyof typeof pastPrices]++
-      differences[i] = differencesIn(question, one, other).filter((found) => {
+      let found = differencesIn(question, one, other)
+      if (found.some(({ part }) => part === 'content-length') && await onlyPackedOtherwise(servers, question, [one, other])) found = found.filter(({ part }) => part !== 'content-length')
+      differences[i] = found.filter((found) => {
         const reasons = accepted.filter(({ fits }) => fits(found))
         for (const reason of reasons) used.add(reason)
         return reasons.length === 0
@@ -203,6 +216,10 @@ async function placeOf(url: URL): Promise<string> {
   const { address } = await lookup(hostOf(url)), ours = Object.values(networkInterfaces()).flatMap((list) => list ?? []).map((one) => one.address)
   return `${/^(127\.|::1$|::ffff:127\.|0\.0\.0\.0$|::$)/.test(address) || ours.includes(address) ? 'here' : address}:${url.port || 80}`
 }
+/** A time zone in which it is another day than in UTC, and stays so for the next hour. */
+export const zoneWithAnotherDay = (now = new Date()) => (now.getUTCHours() < 11 ? 'Etc/GMT+12' : 'Etc/GMT-14')
+/** Whether the servers could hide that they count days in their own time zone. What zone they have cannot be asked, so this looks at the one of this program. */
+export const sameDayAsUtc = (now = new Date()) => now.getDate() === now.getUTCDate()
 /** What would make every answer different, or leave a part of the questions without a real answer, is said before the first question. */
 export async function checkSettings(urls: readonly [URL, URL], withoutPrices = false): Promise<void> {
   if (urls.some(({ protocol }) => protocol !== 'http:')) throw new Error('Both addresses have to begin with http://. So many questions are only for servers of your own, on this computer')
@@ -227,6 +244,8 @@ if (import.meta.main) {
   const NO_PRICES = '--without-prices', [first, second, ...words] = process.argv.slice(2).filter((word) => word !== NO_PRICES), wanted = words.join(' '), withoutPrices = process.argv.includes(NO_PRICES)
   if (!first || !second) throw new Error('Usage: npm run compare -- <address> <address>. The beginning of scripts/compare.ts says how to start the two servers')
   const servers = [new URL(first), new URL(second)] as const
+  // A part of the questions is for finding one difference, and says nothing about the rest anyway.
+  if (!wanted && !withoutPrices && sameDayAsUtc()) throw new Error(`Here it is the same day as in UTC, so a server that counts days in its own time zone would not be noticed. Start both servers and this program with TZ=${zoneWithAnotherDay()}`)
   await checkSettings(servers, withoutPrices)
   const started = performance.now(), seconds = () => Math.round((performance.now() - started) / 1000)
   const questions = (await allQuestions(readFrom(servers[0]))).filter(({ name }) => name.includes(wanted))
@@ -250,6 +269,7 @@ if (import.meta.main) {
     else for (const line of unused) problems.push(`This accepted difference never appeared, so take it out of scripts/compare-accepted.txt: ${line}`)
   }
   for (const problem of problems) console.log(problem)
+  if (process.platform === 'win32' && !withoutPrices) console.log('On Windows a Go server ignores TZ, so this cannot show whether it counts days in UTC.')
   if (withoutPrices) console.log('Prices and past prices were left out. This says nothing about them.')
   const answers = new Set(differences.map(({ question }) => question)).size
   console.log(differences.length ? `${differences.length} differences in the answers to ${answers} of ${questions.length} questions (${seconds()} s).` : `No difference in ${questions.length} questions (${seconds()} s).`)
