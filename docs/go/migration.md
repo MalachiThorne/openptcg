@@ -42,7 +42,7 @@ The shares are an estimate from the size and difficulty of the files, not a prom
 
 1. Today's version goes live as soon as there is a server. Go follows when it is ready.
 2. Everything moves to Go, the card tools too, and the Go tools must be able to read TypeScript files. [That was tried](decisions.md#17-how-go-reads-tcgdexs-card-files-written-in-typescript): a reader of our own gives the same data as today's for all 43,427 files, needs no library, and never runs a line of them.
-3. The three libraries and the eight they bring are approved, as a fixed list with a check that stops any other.
+3. The three libraries and the nine they bring are approved, as a fixed list with a check that stops any other.
 4. The trial copy is approved: it answers a share of the real questions unseen for two weeks, and the README says so in one sentence.
 5. Odd answers of today stay odd until after the switch. Improvements come afterwards, one by one.
 
