@@ -2,6 +2,7 @@ package search
 
 import (
 	"cmp"
+	"context"
 	"fmt"
 	"slices"
 	"strings"
@@ -15,7 +16,8 @@ const maxSortFields = 10
 
 // Sort gives the same places in the order of orderBy, such as "set.releaseDate,-hp". found stays as it is. What is equal keeps its order, in both directions.
 // Of several values the first one counts, and an item without any comes last, also in both directions.
-func Sort(items cards.List, found []int, orderBy string) ([]int, error) {
+// When ctx ends first, the error wraps ErrBadQuery, as in Find. It is looked at before each field.
+func Sort(ctx context.Context, items cards.List, found []int, orderBy string) ([]int, error) {
 	fields := listIn(orderBy)
 	if len(fields) > maxSortFields {
 		return nil, fmt.Errorf("%w: sort by at most %d fields", ErrBadQuery, maxSortFields)
@@ -24,6 +26,9 @@ func Sort(items cards.List, found []int, orderBy string) ([]int, error) {
 	// open are the parts of sorted whose items are equal in all fields so far. Only they are looked at for the next field.
 	open := [][]int{sorted}
 	for _, typed := range fields {
+		if ctx.Err() != nil {
+			return nil, errTooSlow
+		}
 		path, down := strings.CutPrefix(typed, "-")
 		if !down {
 			path = strings.TrimPrefix(typed, "+")

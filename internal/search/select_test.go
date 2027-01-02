@@ -1,6 +1,7 @@
 package search
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"runtime"
@@ -59,7 +60,7 @@ func TestADeepFieldCostsNothing(t *testing.T) {
 		}
 	}
 	started := time.Now()
-	if order, err := Sort(placesOf(t)["/v2/cards"].items, everyPlace(placesOf(t)["/v2/cards"].items), deep); err != nil || !slices.IsSorted(order) || time.Since(started) > time.Second {
+	if order, err := Sort(context.Background(), placesOf(t)["/v2/cards"].items, everyPlace(placesOf(t)["/v2/cards"].items), deep); err != nil || !slices.IsSorted(order) || time.Since(started) > time.Second {
 		t.Errorf("sorting by it takes %v, error %v", time.Since(started), err)
 	}
 }

@@ -63,7 +63,7 @@ func TestSortsEveryFieldAsNodeDoes(t *testing.T) {
 			t.Fatal(err)
 		}
 		p := all[path]
-		found, err := Sort(p.items, everyPlace(p.items), orderBy)
+		found, err := Sort(context.Background(), p.items, everyPlace(p.items), orderBy)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -144,7 +144,7 @@ func answer(p place, id *string, params map[string]string) (string, error) {
 			return "", err
 		}
 	}
-	if found, err = Sort(p.items, found, params["orderBy"]); err != nil {
+	if found, err = Sort(context.Background(), p.items, found, params["orderBy"]); err != nil {
 		return "", err
 	}
 	var data []jsonvalue.Value
@@ -162,7 +162,7 @@ func TestEqualAndMissingValues(t *testing.T) {
 	items := priced(t)
 	price := func(at int) (float64, bool) { return items.At(at).Get("cardmarket").Get("prices").Get("low").Number() }
 	for _, orderBy := range []string{"cardmarket.prices.low", "-cardmarket.prices.low", "+cardmarket.prices.low", " - , cardmarket.prices.low"} {
-		found, err := Sort(items, everyPlace(items), orderBy)
+		found, err := Sort(context.Background(), items, everyPlace(items), orderBy)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -194,11 +194,11 @@ func TestEqualAndMissingValues(t *testing.T) {
 func TestSortLeavesWhatWasFoundAlone(t *testing.T) {
 	items := placesOf(t)["/v2/sets"].items
 	found := []int{5, 3, 9, 3}
-	sorted, err := Sort(items, found, "-id")
+	sorted, err := Sort(context.Background(), items, found, "-id")
 	if err != nil || !slices.Equal(found, []int{5, 3, 9, 3}) || len(sorted) != 4 {
 		t.Errorf("found is now %v, sorted %v, error %v", found, sorted, err)
 	}
-	if sorted, err = Sort(items, found, " , "); err != nil || !slices.Equal(sorted, found) {
+	if sorted, err = Sort(context.Background(), items, found, " , "); err != nil || !slices.Equal(sorted, found) {
 		t.Errorf("without a field the order is %v, and the error %v", sorted, err)
 	}
 }
@@ -208,13 +208,13 @@ func TestNumbersNextToTexts(t *testing.T) {
 	number, word := jsonvalue.Number, jsonvalue.Text
 	items := someCards(t, "x", number(10), word("9"), word("mew"), jsonvalue.Bool(true), number(8.5), jsonvalue.Null(), word("Abra"))
 	for orderBy, want := range map[string][]int{"x": {4, 1, 0, 6, 2, 3, 5}, "-x": {3, 2, 6, 0, 1, 4, 5}} {
-		if got, err := Sort(items, []int{0, 1, 2, 3, 4, 5, 6}, orderBy); err != nil || !slices.Equal(got, want) {
+		if got, err := Sort(context.Background(), items, []int{0, 1, 2, 3, 4, 5, 6}, orderBy); err != nil || !slices.Equal(got, want) {
 			t.Errorf("by %s the order is %v, not %v: %v", orderBy, got, want, err)
 		}
 	}
 	// "number" goes by its first digits, whatever is around them. A card without digits comes after all others, but before one without a number.
 	items = someCards(t, "number", word("TG04"), word("x"), word("H3"), jsonvalue.Null(), number(5), word("10a2"))
-	if got, err := Sort(items, []int{0, 1, 2, 3, 4, 5}, "number"); err != nil || !slices.Equal(got, []int{2, 0, 4, 5, 1, 3}) {
+	if got, err := Sort(context.Background(), items, []int{0, 1, 2, 3, 4, 5}, "number"); err != nil || !slices.Equal(got, []int{2, 0, 4, 5, 1, 3}) {
 		t.Errorf("by number the order is %v: %v", got, err)
 	}
 }
@@ -241,7 +241,7 @@ func TestAFieldCostsOnlyWhatItDecides(t *testing.T) {
 	all := everyPlace(items)
 	cost := func(orderBy string) float64 {
 		return testing.AllocsPerRun(1, func() {
-			if _, err := Sort(items, all, orderBy); err != nil {
+			if _, err := Sort(context.Background(), items, all, orderBy); err != nil {
 				t.Fatal(err)
 			}
 		})
@@ -258,13 +258,13 @@ func TestAFieldCostsOnlyWhatItDecides(t *testing.T) {
 
 func TestAtMostTenFields(t *testing.T) {
 	items := placesOf(t)["/v2/sets"].items
-	if _, err := Sort(items, nil, "a,b,c,d,e,f,g,h,i,j,, "); err != nil {
+	if _, err := Sort(context.Background(), items, nil, "a,b,c,d,e,f,g,h,i,j,, "); err != nil {
 		t.Errorf("ten fields are refused: %v", err)
 	}
-	if _, err := Sort(items, nil, "a,b,c,d,e,f,g,h,i,j,k"); !errors.Is(err, ErrBadQuery) {
+	if _, err := Sort(context.Background(), items, nil, "a,b,c,d,e,f,g,h,i,j,k"); !errors.Is(err, ErrBadQuery) {
 		t.Errorf("eleven fields give the error %v", err)
 	}
-	if _, err := Sort(items, nil, "a,a,a,a,a,a,a,a,a,a,a"); !errors.Is(err, ErrBadQuery) {
+	if _, err := Sort(context.Background(), items, nil, "a,a,a,a,a,a,a,a,a,a,a"); !errors.Is(err, ErrBadQuery) {
 		t.Errorf("eleven times the same field gives the error %v", err)
 	}
 }
@@ -280,7 +280,7 @@ func BenchmarkSortAllCards(b *testing.B) {
 		b.Run(c[0], func(b *testing.B) {
 			b.ReportAllocs()
 			for b.Loop() {
-				if _, err := Sort(items, all, c[1]); err != nil {
+				if _, err := Sort(context.Background(), items, all, c[1]); err != nil {
 					b.Fatal(err)
 				}
 			}
