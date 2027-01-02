@@ -197,7 +197,7 @@ func TestFullAddress(t *testing.T) {
 		"http://a:x": false, "http://:80": false, "http://me:secret@a": true, "http://me@": false, "http://a b": false, "http://a/b c": true, "http://cards.example/100%": true,
 		"http://a%41": true, "http://a%2Fb": false, "http://a%zz": false, "http://a_b": true, "http://a|b": false, "http://a..b": true, "http://kärten.example": true,
 		"http://[::1]:3000": true, "http://[::1": false, "http://[::1%25eth0]": false, "http://[1.2.3.4]": false, "http://[::ffff:1.2.3.4]": true, "http://[]": false,
-		"http://10.0.0.256": false, "http://10.0.0.5.": true, "http://127.1": true, "http://1.2.3.4.5": false, "http://a.5": false, "http://0x7f.1": true, "http://a.0x": false,
+		"http://10.0.0.256": false, "http://10.0.0.5.": true, "http://127.1": true, "http://1.2.3.4.5": false, "http://1.2.3.4.0": false, "http://a.5": false, "http://0x7f.1": true, "http://a.0x": false,
 		"http://09": false, "http://4294967295": true, "http://4294967296": false, "http://99999999999999999999": false, "http://99999999999999999999*": true, "http://a?b": true, "http://?b": false, "http://a#b": true,
 		"http://a\tb": true, "http://a\x01": true, "http://a\x01b": false, "http://ſ": true, "httpſ://a": false,
 	} {
