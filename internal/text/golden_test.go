@@ -240,7 +240,7 @@ func TestSpaces(t *testing.T) {
 	}
 }
 
-// Fails its limit when Node needs less time on the same day: node scripts/golden/text.ts speed
+// The limit is what Node needs on the same day: node scripts/golden/text.ts speed
 func BenchmarkFoldAllTexts(b *testing.B) {
 	var texts []string
 	for line := range bytes.Lines(fromNode(b, "texts")) {

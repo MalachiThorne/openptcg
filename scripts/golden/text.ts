@@ -3,6 +3,7 @@
  * Usage: node scripts/golden/text.ts                      writes the files in internal/text/testdata again
  *        node scripts/golden/text.ts characters|numbers   prints one of them
  *        node scripts/golden/text.ts texts                prints every text on a card. Not kept in git: 20 MB that belong to others, and new cards would change it every week
+ *        node scripts/golden/text.ts speed                how long Node needs to fold all those texts, to compare with: go test -bench Fold ./internal/text
  */
 import { writeFileSync } from 'node:fs'
 import { loadJapanese, loadStore } from '../../src/load.ts'
@@ -57,18 +58,30 @@ function* numbers(): Iterable<string> {
   for (const text of TYPED) { view.setFloat64(0, Number(text)); yield `${JSON.stringify(text)} ${view.getBigUint64(0).toString(16).padStart(16, '0')}` }
 }
 
-/** Each different text on a card or set, folded, and its words, as JSON. */
-async function* texts(): AsyncIterable<string> {
+/** Each different text on a card or set. */
+async function everyText(): Promise<Set<string>> {
   const found = new Set<string>()
   const collect = (value: unknown) => { if (typeof value === 'string') found.add(value); else if (value && typeof value === 'object') Object.values(value).forEach(collect) }
   for (const store of [await loadStore('original'), await loadJapanese()]) {
     for (const { images: _, ...card } of store.cards) collect(card)
     store.sets.forEach(collect)
   }
-  for (const text of found) { const folded = foldInput(text); yield JSON.stringify([text, folded, ...wordsOf(folded)]) }
+  return found
+}
+/** Each of them, folded, and its words, as JSON. */
+async function* texts(): AsyncIterable<string> {
+  for (const text of await everyText()) { const folded = foldInput(text); yield JSON.stringify([text, folded, ...wordsOf(folded)]) }
+}
+async function* speed(): AsyncIterable<string> {
+  const all = await everyText()
+  for (let round = 1; round <= 8; round++) {
+    const started = performance.now()
+    for (const text of all) foldInput(text)
+    yield `Round ${round}: ${(performance.now() - started).toFixed(1)} ms for ${all.size} texts`
+  }
 }
 
-const WHAT: Record<string, () => Iterable<string> | AsyncIterable<string>> = { characters, numbers, texts }
+const WHAT: Record<string, () => Iterable<string> | AsyncIterable<string>> = { characters, numbers, texts, speed }
 async function write(what: string): Promise<string> {
   const lines = []
   for await (const line of WHAT[what]!()) lines.push(line)
