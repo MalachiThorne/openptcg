@@ -79,7 +79,8 @@ func TestBuilding(t *testing.T) {
 
 func TestNobodyCanChangeAValue(t *testing.T) {
 	items, members := []Value{Text("a"), Text("b")}, []Member{{"a", Number(1)}, {"b", Number(2)}}
-	l, o := List(items...), Object(members...)
+	// The one that is left out must leave no room behind the others, or two copies would write into the same place.
+	l, o := List(items...), Object(append(members, Member{"gone", Value{}})...)
 	items[0], members[0] = Text("x"), Member{"x", Null()}
 	check(t, l, `["a","b"]`)
 	check(t, o, `{"a":1,"b":2}`)
