@@ -95,7 +95,9 @@ function answersIn(all: Buffer, heads: readonly boolean[]): { parts: Map<string,
     const end = all.indexOf('\r\n\r\n'), [status = '', ...lines] = all.subarray(0, end < 0 ? all.length : end).toString('latin1').split('\r\n')
     const own = partsOf(status, lines.map((line): [string, string] => { const at = line.indexOf(':'); return [line.slice(0, at), line.slice(at + 1).trim()] }))
     for (const [name, value] of own) parts.set(nth ? `answer ${nth + 1}: ${name}` : name, value)
-    const rest = end < 0 ? Buffer.alloc(0) : all.subarray(end + 4), passing = / 1\d\d/.test(status.slice(8, 12))
+    // Node's own refusals have no content and say so as the end of a content in pieces.
+    const nothing = own.get('transfer-encoding') === 'chunked' && all.subarray(end + 4, end + 9).toString('latin1') === '0\r\n\r\n' ? 5 : 0
+    const rest = end < 0 ? Buffer.alloc(0) : all.subarray(end + 4 + nothing), passing = / 1\d\d/.test(status.slice(8, 12))
     const length = passing || heads[final] ? 0 : Number(own.get('content-length') ?? 0)
     if (!passing) final++
     // Whatever does not begin like another answer belongs to this one, also when its length says otherwise.
@@ -160,7 +162,7 @@ async function onlyPackedOtherwise(servers: readonly [Server, Server], question:
 type Accepted = { line: string; fits: (found: Found) => boolean }
 /** Each line names both values, or a second mistake in the same place would hide behind the first. */
 export function readAccepted(file: string): Accepted[] {
-  const pattern = (text: string) => new RegExp(`^${text.split('*').map((piece) => piece.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&')).join('.*')}$`, 's')
+  const pattern = (text: string) => new RegExp(`^${text.split(/(?<!\\)\*/).map((piece) => piece.replaceAll('\\*', '*').replace(/[\\^$.*+?()[\]{}|]/g, '\\$&')).join('.*')}$`, 's')
   return file.split(/\r?\n/).filter((line) => line.trim() && !line.startsWith('#')).map((line) => {
     const [values = '', reason = ''] = line.split(' BECAUSE '), [part, question, one, other, ...more] = values.split(' | ')
     if (!part || !question || !one || !other || more.length || reason.trim().length < 10) throw new Error(`scripts/compare-accepted.txt has a line that is not "part | question | first server | second server BECAUSE reason": ${line}`)

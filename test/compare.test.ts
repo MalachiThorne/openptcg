@@ -117,12 +117,20 @@ test('each answer on one connection is compared', async (t) => {
   assert.deepEqual(await differ('abcd'), ['answer 3: content-length', 'content'])
 })
 
+test('an answer without content in pieces has no content', async (t) => {
+  const pieces = await serve(t, (_, outgoing) => { outgoing.writeHead(417, { date: 'now' }); outgoing.write(''); outgoing.end() }), length = await serve(t, replying({ status: 417, body: '', headers: { date: 'now' } }))
+  const parts = (await compare([pieces, length], [raw], [])).differences.map(({ part }) => part)
+  assert.ok(parts.includes('transfer-encoding') && !parts.includes('content'), parts.join())
+})
+
 test('an accepted difference names both values, hides nothing else, and has to be needed', async (t) => {
   const servers = [await serve(t, replying({})), await serve(t, replying({ status: 400, headers: { 'x-a': '1' } }))] as const
   const allow = async (file: string) => { const { differences, unused } = await compare(servers, [question], readAccepted(file)); return [differences.map(({ part }) => part), unused.length] }
   assert.deepEqual(await allow('# a note\n\nstatus | GET /v2/cards/* | HTTP/1.1 200 OK | * 400 * BECAUSE the new server is stricter here\ncontent | GET /v1/* | a | b BECAUSE this one is never needed\n'), [['x-a'], 1])
   assert.deepEqual(await allow('status | GET /v2/cards/* | HTTP/1.1 200 OK | * 404 * BECAUSE another value is another mistake'), [['status', 'x-a'], 1])
   assert.deepEqual(await allow('x-a | * | (not there) | 1 BECAUSE the new server has one more header'), [['status'], 0])
+  const star = [await serve(t, replying({})), await serve(t, replying({ headers: { 'x-a': '*' } }))] as const, left = async (value: string) => (await compare(star, [question], readAccepted(`x-a | * | (not there) | ${value} BECAUSE web pages may read it`))).differences.length
+  assert.deepEqual([await left('\\*'), await left('\\*\\*')], [0, 1], 'a star itself')
   for (const line of ['status | GET /v2/cards | 1 | 2', 'status | GET /v2/cards | 1 | 2 BECAUSE so', 'status | GET /v2/cards BECAUSE there are no values in it', 'status | GET /v2/cards | * | * BECAUSE every value is fine for us', 'status | * | HTTP/1.1 200 OK | * BECAUSE every second value is fine', 'status | * | ** | HTTP/1.1 200 OK BECAUSE every first value is fine', 'content | * | {"data"* | {} BECAUSE a part of the text is not all of it']) assert.throws(() => readAccepted(line), /compare-accepted\.txt/)
 })
 

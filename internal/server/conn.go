@@ -111,7 +111,7 @@ func (c *conn) readHead(p []byte) (int, error) {
 			return 0, err
 		}
 		// Almost always this is one whole head and nothing else. Then nothing is copied.
-		if end, _, ok := endOfHead(p[:n], 0); ok && end == n && p[0] != '\r' {
+		if end, _, ok := endOfHead(p[:n], 0); ok && end == n {
 			if f, ok := readFrame(p[:n]); ok && !f.hasLonePercent {
 				c.expect(f)
 				return n, nil
@@ -210,13 +210,12 @@ func (c *conn) readLine() error {
 		case c.next == nextEnd:
 			c.next = nextHead
 		default:
-			// 15 digits are more than anybody can send, and no number of this length is too large.
-			n, err := strconv.ParseInt(string(size), 16, 64)
-			if err != nil || len(size) > 15 || size[0] == '+' || size[0] == '-' {
+			n, err := strconv.ParseUint(string(size), 16, 60) // far more than anybody can send
+			if err != nil {
 				c.next = nextNothing
 				return nil
 			}
-			c.next, c.left = nextContent, n+int64(len("\r\n"))
+			c.next, c.left = nextContent, int64(n)+int64(len("\r\n"))
 			if n == 0 {
 				c.next = nextEnd
 			}
