@@ -76,7 +76,11 @@ const stopTime = 5 * time.Second
 // Serve returns when ctx ended and the last answers are sent, or when nobody can be let in any more.
 func (s *Server) Serve(ctx context.Context, l net.Listener) error {
 	// The limits of decision 4 in docs/go/decisions.md that need nothing else. Go adds 4 KB to the 12.
-	web := &http.Server{Handler: s, ReadHeaderTimeout: time.Minute, IdleTimeout: 3 * time.Minute, MaxHeaderBytes: 12 << 10, ErrorLog: slog.NewLogLogger(s.parts.Log.Handler(), slog.LevelWarn)}
+	web := &http.Server{
+		Handler: s, ReadHeaderTimeout: time.Minute, IdleTimeout: 3 * time.Minute, MaxHeaderBytes: 12 << 10,
+		DisableGeneralOptionsHandler: true, // It would answer "OPTIONS *" itself, without the headers that browsers ask for.
+		ErrorLog:                     slog.NewLogLogger(s.parts.Log.Handler(), slog.LevelWarn),
+	}
 	failed := make(chan error, 1)
 	go func() { failed <- web.Serve(l) }()
 	select {

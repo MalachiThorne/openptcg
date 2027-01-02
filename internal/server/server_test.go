@@ -214,6 +214,7 @@ func TestOddAddresses(t *testing.T) {
 		return content(200, "no-store", fmt.Sprintf("%q %q", q.Path, q.Params))
 	}))
 	for target, want := range map[string]string{
+		"*":                                 `200 ["*"] []`,
 		"/v2//cards/a%2Fb/?q=a;b&q=%zz&x=+": `200 ["v2" "cards" "a/b"] [{"q" "a;b"} {"q" "%zz"} {"x" " "}]`,
 		`/x/../v2\sets`:                     `200 ["v2" "sets"] []`,
 		"http://a:80/v2?b":                  `200 ["v2"] [{"b" ""}]`,
@@ -222,11 +223,15 @@ func TestOddAddresses(t *testing.T) {
 		"/v2?q=é":                           `400 {"error":{"message":"Bad Request. Your request is either malformed, or is missing one or more required fields.","code":400}}`,
 		"/v2/%FF":                           `400 {"error":{"message":"Bad Request. Your request is either malformed, or is missing one or more required fields.","code":400}}`,
 	} {
+		method := "GET"
+		if target == "*" {
+			method = "OPTIONS"
+		}
 		c, err := net.Dial("tcp", address)
 		if err != nil {
 			t.Fatal(err)
 		}
-		if _, err := fmt.Fprintf(c, "GET %s HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n", target); err != nil {
+		if _, err := fmt.Fprintf(c, "%s %s HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n", method, target); err != nil {
 			t.Fatal(err)
 		}
 		w, err := http.ReadResponse(bufio.NewReader(c), nil)
