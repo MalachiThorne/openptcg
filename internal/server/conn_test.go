@@ -420,6 +420,45 @@ func TestRequestsInAnyPieces(t *testing.T) {
 	}
 }
 
+// sent gives a text away in pieces, and then ends.
+type sent struct {
+	net.Conn
+	text   *strings.Reader
+	chance *rand.Rand
+}
+
+func (s sent) Read(p []byte) (int, error)      { return s.text.Read(p[:min(len(p), 1+s.chance.IntN(60))]) }
+func (s sent) SetReadDeadline(time.Time) error { return nil }
+
+// net/http also reads in a goroutine of its own, where a panic would end the whole server. So nothing that arrives may cause one, or an endless loop.
+// For more than these: go test -run xxx -fuzz Layer ./internal/server
+func FuzzLayer(f *testing.F) {
+	for _, text := range []string{
+		"", "\r\n", "\n", "\r", "GET /% HTTP/1.1\r\nHost: x\r\n\r\n", "POST / HTTP/1.1\r\nContent-Length: 2\r\n\r\n{}GET / HTTP/1.0\r\n\r\n",
+		"POST / HTTP/1.1\r\nTransfer-Encoding: chunked\r\n\r\n2;a\r\n{}\r\n0\r\n\r\nhello\r\n\r\n", "POST / HTTP/1.1\r\nTransfer-Encoding: chunked\r\n\r\nffffffffffffffff\r\n", " HTTP/1.1\r\n:\r\n\r\n",
+		"GET / HTTP/1.1\r\nContent-Length: 9223372036854775807\r\n\r\na",
+	} {
+		f.Add(text, uint64(1))
+	}
+	f.Fuzz(func(t *testing.T, text string, seed uint64) {
+		chance := rand.New(rand.NewPCG(seed, 0))
+		c := &conn{Conn: sent{text: strings.NewReader(text), chance: chance}}
+		most := 3*len(text) + len(nonsense) + len(hidden)*(strings.Count(text, "%")+1)
+		for got, calls := 0, 0; ; calls++ {
+			n, err := c.Read(make([]byte, 1+chance.IntN(50)))
+			if got += n; got > most || calls > most+10 {
+				t.Fatalf("%d bytes became more than %d, after %d calls", len(text), got, calls)
+			}
+			if err != nil {
+				return
+			}
+			if n == 0 {
+				t.Fatal("nothing, and no reason")
+			}
+		}
+	})
+}
+
 // As many as a browser would never send at once. Today the connection ends, too.
 func TestTooManyRequestsAtOnce(t *testing.T) {
 	t.Parallel()
