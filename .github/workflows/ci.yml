@@ -43,6 +43,25 @@ jobs:
       - run: npm ci
       - run: pip install pokemontcgsdk==3.4.0
       - run: npm run check -- docker
+  # The Go version, which grows next to the TypeScript version. Nothing of it is published yet: docs/go/migration.md.
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 24 }
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        # scripts/go.ts names the version of staticcheck, which takes longest to build.
+        with: { go-version-file: go.mod, cache-dependency-path: "go.*\nscripts/go.ts" }
+      - run: node scripts/check.ts go
+      # Finds two things that change the same data at once. It needs a C compiler, so it is not part of the check on your computer.
+      - run: go test -race ./...
+      - run: |
+          for platform in linux/amd64 linux/arm64 windows/amd64 darwin/arm64; do
+            echo "$platform"
+            GOOS=${platform%/*} GOARCH=${platform#*/} go build -o "$RUNNER_TEMP/programs/$platform/" ./cmd/openptcg
+          done
 
   publish:
     if: github.event_name == 'push' && github.repository == 'MalachiThorne/openptcg'
