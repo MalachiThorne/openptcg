@@ -2,7 +2,7 @@
  * Asks two servers the same questions and lists every difference in their answers, byte by byte. This proves that the Go version answers as this one does.
  * Usage: npm run compare -- http://localhost:3001 http://localhost:3002            about 130,000 questions, in less than five minutes
  *        npm run compare -- http://localhost:3001 http://localhost:3002 orderBy    only questions with "orderBy" in them
- * Start both servers on this computer with the same settings, the same VERSION and a PRICES_DIR of their own with the same prices.json and history.db in it, and also with:
+ * Start both servers on this computer with the same settings, the same VERSION and a PRICES_DIR of their own, which `node scripts/compare-prices.ts <folder> <folder>` fills with the same prices for both, and also with:
  *        PUBLIC_URL=https://cards.example HISTORY=on PRICES=off RATE_LIMIT=0 MAX_VISITOR_MS=0 MAX_SEARCH_MS=10000
  * As long as one of them cannot do prices yet: start both without the two files and with HISTORY=off, and add --without-prices. The result then says what was left out.
  * The first server says what there is to ask for, and scripts/compare-questions.ts makes the questions. They are the same each time. All differences go into compare.log.
@@ -159,8 +159,8 @@ export type Result = {
   differences: Difference[]
   /** The accepted differences that never appeared. */
   unused: string[]
-  /** How many answers of the first server had each status, and how many had past prices in them. */
-  statuses: Map<string, number>; pastPrices: number
+  /** How many answers of the first server had each status, and how many had past prices of each shop in them. */
+  statuses: Map<string, number>; pastPrices: Record<'tcgplayer' | 'cardmarket', number>
   quiet: [number, number]; dropped: [number, number]
 }
 /** Asks both servers everything, a few questions at a time. */
@@ -169,14 +169,15 @@ export async function compare(urls: readonly [URL, URL], questions: readonly Que
   const differences: Difference[][] = questions.map(() => []), used = new Set<Accepted>(), statuses = new Map<string, number>()
   // Slow questions stand together in the list. Mixed, they do not hold all the others up. 7919 is a prime number, so each question gets its turn once.
   const step = questions.length % 7919 === 0 ? 1 : 7919
-  let next = 0, pastPrices = 0
+  const pastPrices = { tcgplayer: 0, cardmarket: 0 }
+  let next = 0
   await Promise.all(Array.from({ length: 12 }, async () => {
     while (next < questions.length) {
       const i = (next++ * step) % questions.length, question = questions[i]!
       const [one, other] = await Promise.all([ask(servers[0], question), ask(servers[1], question)])
       const status = one.failed ?? /^HTTP\/\S+ (\d+)/.exec(one.parts.get('status') ?? '')?.[1] ?? 'not HTTP'
       statuses.set(status, (statuses.get(status) ?? 0) + 1)
-      if (question.kind === 'usual' && /^\/v2\/cards\/[^/]+\/prices/.test(question.path) && one.body.includes('"price":')) pastPrices++
+      if (question.kind === 'usual' && /^\/v2\/cards\/[^/]+\/prices/.test(question.path)) for (const [, shop] of one.body.toString().matchAll(/"(tcgplayer|cardmarket)":\{"currency":"[A-Z]+","prices":\{"/g)) pastPrices[shop as keyof typeof pastPrices]++
       differences[i] = differencesIn(question, one, other).filter((found) => {
         const reasons = accepted.filter(({ fits }) => fits(found))
         for (const reason of reasons) used.add(reason)
@@ -237,12 +238,12 @@ if (import.meta.main) {
   const SHOWN = 20, problems: string[] = []
   for (const difference of differences.slice(0, SHOWN)) console.log(show(difference))
   if (differences.length > SHOWN) console.log(`... and ${differences.length - SHOWN} more, all of them in compare.log`)
-  console.log(`Answers of the first server: ${[...statuses].sort(([a], [b]) => a.localeCompare(b)).map(([status, count]) => `${count} times ${status}`).join(', ')}. ${pastPrices} had past prices in them.`)
+  console.log(`Answers of the first server: ${[...statuses].sort(([a], [b]) => a.localeCompare(b)).map(([status, count]) => `${count} times ${status}`).join(', ')}. Past prices of TCGplayer were in ${pastPrices.tcgplayer}, those of Cardmarket in ${pastPrices.cardmarket}.`)
   console.log(`Connections closed after a long silence, and asked once more: ${quiet.join(' and ')}. Closed instead of an answer: ${dropped.join(' and ')}.`)
   if (dropped.some(Boolean)) problems.push('A server closed connections instead of answering. That is what it does when our own code crashes.')
   // Only the whole list of questions can say that something is missing.
   if (!wanted) {
-    if (!pastPrices && !withoutPrices) problems.push('No answer had past prices in it, so they were not compared. Put a history.db with some days into both PRICES_DIR.')
+    for (const [shop, count] of Object.entries(pastPrices)) if (!count && !withoutPrices) problems.push(`No answer had past prices of ${shop} in it, so they were not compared. Fill both PRICES_DIR with scripts/compare-prices.ts.`)
     // Two servers of the same kind need none of the accepted differences, and then the list is not about them.
     if (unused.length === accepted.length) { if (accepted.length) console.log(`None of the ${accepted.length} accepted differences appeared, as with two servers of the same kind.`) }
     else for (const line of unused) problems.push(`This accepted difference never appeared, so take it out of scripts/compare-accepted.txt: ${line}`)
