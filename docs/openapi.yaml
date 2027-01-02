@@ -1,11 +1,84 @@
 openapi: 3.1.0
 info:
-  title: OpenPTCG v2 API
+  title: OpenPTCG API
   version: v2
-  description: Search Pokémon TCG cards and sets from an OpenPTCG server. URLs are relative to your server.
+  description: |-
+    Search Pokémon TCG cards and sets from an OpenPTCG server. URLs are relative to your server.
+
+    For every address:
+    - HEAD answers like GET, without the body. OPTIONS answers 204, for browsers. Any other method gets a 405.
+    - A mistake in the server gives a 500, and a request that takes too long to arrive a 408. Both look like the other errors.
+    - An address that is not listed here gets a 404. A slash at the end makes no difference.
+
+    Version 1 is marked as deprecated because new apps should use version 2. It stays for the apps that still need it.
+
+    Each example says under "summary" what was asked. Our tests really ask it and expect this answer. With x-changes only the fields and their types are fixed, because the values change.
 servers:
 - url: http://localhost:3000
   description: Default local server
+# Headers that many answers share. "*good" further down means the list named "&good" here.
+x-headers:
+  good: &good
+    Access-Control-Allow-Origin:
+      $ref: '#/components/headers/Access-Control-Allow-Origin'
+    Vary:
+      $ref: '#/components/headers/Vary'
+    X-Content-Type-Options:
+      $ref: '#/components/headers/X-Content-Type-Options'
+    Cache-Control:
+      $ref: '#/components/headers/Cache-Control'
+    ETag:
+      $ref: '#/components/headers/ETag'
+    Access-Control-Expose-Headers:
+      $ref: '#/components/headers/Access-Control-Expose-Headers'
+    RateLimit-Limit:
+      $ref: '#/components/headers/RateLimit-Limit'
+    RateLimit-Remaining:
+      $ref: '#/components/headers/RateLimit-Remaining'
+    RateLimit-Reset:
+      $ref: '#/components/headers/RateLimit-Reset'
+  goodV1List: &goodV1List
+    Access-Control-Allow-Origin:
+      $ref: '#/components/headers/Access-Control-Allow-Origin'
+    Vary:
+      $ref: '#/components/headers/Vary'
+    X-Content-Type-Options:
+      $ref: '#/components/headers/X-Content-Type-Options'
+    Cache-Control:
+      $ref: '#/components/headers/Cache-Control'
+    ETag:
+      $ref: '#/components/headers/ETag'
+    Page-Size:
+      $ref: '#/components/headers/Page-Size'
+    Count:
+      $ref: '#/components/headers/Count'
+    Total-Count:
+      $ref: '#/components/headers/Total-Count'
+    Access-Control-Expose-Headers:
+      $ref: '#/components/headers/Access-Control-Expose-Headers'
+    RateLimit-Limit:
+      $ref: '#/components/headers/RateLimit-Limit'
+    RateLimit-Remaining:
+      $ref: '#/components/headers/RateLimit-Remaining'
+    RateLimit-Reset:
+      $ref: '#/components/headers/RateLimit-Reset'
+  error: &error
+    Access-Control-Allow-Origin:
+      $ref: '#/components/headers/Access-Control-Allow-Origin'
+    Vary:
+      $ref: '#/components/headers/Vary'
+    X-Content-Type-Options:
+      $ref: '#/components/headers/X-Content-Type-Options'
+    Cache-Control:
+      $ref: '#/components/headers/Cache-Control'
+    Access-Control-Expose-Headers:
+      $ref: '#/components/headers/Access-Control-Expose-Headers'
+    RateLimit-Limit:
+      $ref: '#/components/headers/RateLimit-Limit'
+    RateLimit-Remaining:
+      $ref: '#/components/headers/RateLimit-Remaining'
+    RateLimit-Reset:
+      $ref: '#/components/headers/RateLimit-Reset'
 paths:
   /v2/cards:
     get:
@@ -19,13 +92,7 @@ paths:
       - $ref: '#/components/parameters/Select'
       responses:
         '200':
-          headers:
-            RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
-            RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
-            RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+          headers: *good
           description: A page of matching cards.
           content:
             application/json:
@@ -40,12 +107,51 @@ paths:
                         anyOf:
                         - $ref: '#/components/schemas/Card'
                         - $ref: '#/components/schemas/SelectedFields'
+              examples:
+                search:
+                  summary: GET /v2/cards?q=name:charizard set.id:base1&select=id,name,set.name,attacks.name
+                  value:
+                    data:
+                    - id: base1-4
+                      name: Charizard
+                      set:
+                        name: Base
+                      attacks:
+                      - name: Fire Spin
+                    page: 1
+                    pageSize: 250
+                    count: 1
+                    totalCount: 1
+                sorted:
+                  summary: GET /v2/cards?q=set.id:base1 rarity:"rare holo"&orderBy=-hp,name&pageSize=2&page=2&select=id,name,hp
+                  value:
+                    data:
+                    - id: base1-2
+                      name: Blastoise
+                      hp: '100'
+                    - id: base1-6
+                      name: Gyarados
+                      hp: '100'
+                    page: 2
+                    pageSize: 2
+                    count: 2
+                    totalCount: 16
+                nothing found:
+                  summary: GET /v2/cards?q=name:nosuchpokemon
+                  value:
+                    data: []
+                    page: 1
+                    pageSize: 250
+                    count: 0
+                    totalCount: 0
         '304':
           $ref: '#/components/responses/NotModified'
         '400':
           $ref: '#/components/responses/BadRequest'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /v2/cards/{id}:
     get:
       operationId: getCard
@@ -55,13 +161,7 @@ paths:
       - $ref: '#/components/parameters/Select'
       responses:
         '200':
-          headers:
-            RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
-            RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
-            RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+          headers: *good
           description: The requested card.
           content:
             application/json:
@@ -74,12 +174,88 @@ paths:
                     - $ref: '#/components/schemas/SelectedFields'
                 required:
                 - data
+              examples:
+                one card:
+                  summary: GET /v2/cards/base1-4?select=id,name,supertype,subtypes,level,hp,types,evolvesFrom,abilities,attacks,weaknesses,resistances,retreatCost,convertedRetreatCost,set,number,artist,rarity,flavorText,nationalPokedexNumbers,legalities,images
+                  value:
+                    data:
+                      id: base1-4
+                      name: Charizard
+                      supertype: Pokémon
+                      subtypes:
+                      - Stage 2
+                      level: '76'
+                      hp: '120'
+                      types:
+                      - Fire
+                      evolvesFrom: Charmeleon
+                      abilities:
+                      - name: Energy Burn
+                        text: As often as you like during your turn (before your attack), you may turn all Energy attached to Charizard into Fire Energy for the rest of the turn. This power can't be used if Charizard is Asleep, Confused, or Paralyzed.
+                        type: Pokémon Power
+                      attacks:
+                      - name: Fire Spin
+                        cost:
+                        - Fire
+                        - Fire
+                        - Fire
+                        - Fire
+                        convertedEnergyCost: 4
+                        damage: '100'
+                        text: Discard 2 Energy cards attached to Charizard in order to use this attack.
+                      weaknesses:
+                      - type: Water
+                        value: ×2
+                      resistances:
+                      - type: Fighting
+                        value: '-30'
+                      retreatCost:
+                      - Colorless
+                      - Colorless
+                      - Colorless
+                      convertedRetreatCost: 3
+                      set:
+                        id: base1
+                        name: Base
+                        series: Base
+                        printedTotal: 102
+                        total: 102
+                        legalities:
+                          unlimited: Legal
+                        ptcgoCode: BS
+                        releaseDate: 1999/01/09
+                        updatedAt: 2022/10/10 15:12:00
+                        images:
+                          symbol: https://images.pokemontcg.io/base1/symbol.png
+                          logo: https://images.pokemontcg.io/base1/logo.png
+                      number: '4'
+                      artist: Mitsuhiro Arita
+                      rarity: Rare Holo
+                      flavorText: Spits fire that is hot enough to melt boulders. Known to unintentionally cause forest fires.
+                      nationalPokedexNumbers:
+                      - 6
+                      legalities:
+                        unlimited: Legal
+                      images:
+                        small: https://images.pokemontcg.io/base1/4.png
+                        large: https://images.pokemontcg.io/base1/4_hires.png
+                some fields:
+                  summary: GET /v2/cards/base1-4?select=name,set.name
+                  value:
+                    data:
+                      name: Charizard
+                      set:
+                        name: Base
         '304':
           $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /v2/cards/{id}/prices:
     get:
       operationId: getCardPrices
@@ -90,13 +266,7 @@ paths:
       - $ref: '#/components/parameters/Days'
       responses:
         '200':
-          headers:
-            RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
-            RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
-            RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+          headers: *good
           description: One price per day for each version of the card. Days without a price are left out.
           content:
             application/json:
@@ -107,6 +277,27 @@ paths:
                     $ref: '#/components/schemas/PastPrices'
                 required:
                 - data
+              examples:
+                last two days:
+                  summary: GET /v2/cards/sv3-125/prices?days=2
+                  x-changes: true
+                  value:
+                    data:
+                      id: sv3-125
+                      from: 2026/12/31
+                      to: 2027/01/01
+                      tcgplayer:
+                        currency: USD
+                        prices:
+                          holofoil:
+                          - date: 2027/01/01
+                            price: 2.5
+                      cardmarket:
+                        currency: EUR
+                        prices:
+                          trendPrice:
+                          - date: 2027/01/01
+                            price: 5
         '304':
           $ref: '#/components/responses/NotModified'
         '400':
@@ -115,6 +306,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /v2/sets:
     get:
       operationId: listSets
@@ -127,13 +320,7 @@ paths:
       - $ref: '#/components/parameters/Select'
       responses:
         '200':
-          headers:
-            RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
-            RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
-            RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+          headers: *good
           description: A page of matching sets.
           content:
             application/json:
@@ -148,12 +335,29 @@ paths:
                         anyOf:
                         - $ref: '#/components/schemas/CardSet'
                         - $ref: '#/components/schemas/SelectedFields'
+              examples:
+                search:
+                  summary: GET /v2/sets?q=series:base&orderBy=releaseDate&pageSize=2&select=id,name,releaseDate
+                  value:
+                    data:
+                    - id: base1
+                      name: Base
+                      releaseDate: 1999/01/09
+                    - id: base2
+                      name: Jungle
+                      releaseDate: 1999/06/16
+                    page: 1
+                    pageSize: 2
+                    count: 2
+                    totalCount: 6
         '304':
           $ref: '#/components/responses/NotModified'
         '400':
           $ref: '#/components/responses/BadRequest'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /v2/sets/{id}:
     get:
       operationId: getSet
@@ -163,13 +367,7 @@ paths:
       - $ref: '#/components/parameters/Select'
       responses:
         '200':
-          headers:
-            RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
-            RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
-            RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+          headers: *good
           description: The requested set.
           content:
             application/json:
@@ -182,100 +380,148 @@ paths:
                     - $ref: '#/components/schemas/SelectedFields'
                 required:
                 - data
+              examples:
+                one set:
+                  summary: GET /v2/sets/base1
+                  value:
+                    data:
+                      id: base1
+                      name: Base
+                      series: Base
+                      printedTotal: 102
+                      total: 102
+                      legalities:
+                        unlimited: Legal
+                      ptcgoCode: BS
+                      releaseDate: 1999/01/09
+                      updatedAt: 2022/10/10 15:12:00
+                      images:
+                        symbol: https://images.pokemontcg.io/base1/symbol.png
+                        logo: https://images.pokemontcg.io/base1/logo.png
         '304':
           $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /v2/types:
     get:
       operationId: listTypes
       summary: List card types
       responses:
         '200':
-          headers:
-            RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
-            RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
-            RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+          headers: *good
           description: The available card types.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/StringList'
+              examples:
+                all types:
+                  summary: GET /v2/types
+                  value:
+                    data:
+                    - Colorless
+                    - Darkness
+                    - Dragon
+                    - Fairy
+                    - Fighting
+                    - Fire
+                    - Grass
+                    - Lightning
+                    - Metal
+                    - Psychic
+                    - Water
         '304':
           $ref: '#/components/responses/NotModified'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /v2/subtypes:
     get:
       operationId: listSubtypes
       summary: List card subtypes
       responses:
         '200':
-          headers:
-            RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
-            RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
-            RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+          headers: *good
           description: The available card subtypes.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/StringList'
+              examples:
+                all subtypes:
+                  summary: GET /v2/subtypes
+                  x-changes: true
+                  value:
+                    data:
+                    - ACE SPEC
+                    - Ancient
+                    - BREAK
         '304':
           $ref: '#/components/responses/NotModified'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /v2/supertypes:
     get:
       operationId: listSupertypes
       summary: List card supertypes
       responses:
         '200':
-          headers:
-            RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
-            RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
-            RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+          headers: *good
           description: The available card supertypes.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/StringList'
+              examples:
+                all supertypes:
+                  summary: GET /v2/supertypes
+                  value:
+                    data:
+                    - Energy
+                    - Pokémon
+                    - Trainer
         '304':
           $ref: '#/components/responses/NotModified'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /v2/rarities:
     get:
       operationId: listRarities
       summary: List card rarities
       responses:
         '200':
-          headers:
-            RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
-            RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
-            RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+          headers: *good
           description: The available card rarities.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/StringList'
+              examples:
+                all rarities:
+                  summary: GET /v2/rarities
+                  x-changes: true
+                  value:
+                    data:
+                    - ACE SPEC Rare
+                    - Amazing Rare
+                    - Black White Rare
         '304':
           $ref: '#/components/responses/NotModified'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /ja/v2/cards:
     get:
       operationId: listJapaneseCards
@@ -288,13 +534,7 @@ paths:
       - $ref: '#/components/parameters/Select'
       responses:
         '200':
-          headers:
-            RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
-            RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
-            RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+          headers: *good
           description: A page of matching cards.
           content:
             application/json:
@@ -309,12 +549,33 @@ paths:
                         anyOf:
                         - $ref: '#/components/schemas/JapaneseCard'
                         - $ref: '#/components/schemas/SelectedFields'
+              examples:
+                search:
+                  summary: GET /ja/v2/cards?q=name:リザードン set.id:SV3_ja&select=id,name
+                  value:
+                    data:
+                    - id: SV3_ja-66
+                      name: リザードンex
+                    - id: SV3_ja-125
+                      name: リザードンex
+                    - id: SV3_ja-134
+                      name: リザードンex
+                    - id: SV3_ja-139
+                      name: リザードンex
+                    page: 1
+                    pageSize: 250
+                    count: 4
+                    totalCount: 4
         '304':
           $ref: '#/components/responses/NotModified'
         '400':
           $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NoJapanese'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /ja/v2/cards/{id}:
     get:
       operationId: getJapaneseCard
@@ -324,13 +585,7 @@ paths:
       - $ref: '#/components/parameters/Select'
       responses:
         '200':
-          headers:
-            RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
-            RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
-            RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+          headers: *good
           description: The requested card.
           content:
             application/json:
@@ -343,12 +598,70 @@ paths:
                     - $ref: '#/components/schemas/SelectedFields'
                 required:
                 - data
+              examples:
+                one card:
+                  summary: GET /ja/v2/cards/SV3_ja-66
+                  value:
+                    data:
+                      id: SV3_ja-66
+                      name: リザードンex
+                      supertype: Pokémon
+                      subtypes:
+                      - Stage 2
+                      - ex
+                      hp: '330'
+                      types:
+                      - Darkness
+                      evolvesFrom: リザード
+                      abilities:
+                      - name: れんごくしはい
+                        text: 自分の番に、このカードを手札から出して進化させたとき、1回使える。自分の山札から「基本エネルギー」を3枚まで選び、自分のポケモンに好きなようにつける。そして山札を切る。
+                        type: Ability
+                      attacks:
+                      - name: バーニングダーク
+                        cost:
+                        - Fire
+                        - Fire
+                        convertedEnergyCost: 2
+                        damage: 180+
+                        text: 相手がすでにとったサイドの枚数×30ダメージ追加。
+                      weaknesses:
+                      - type: Grass
+                        value: ×2
+                      retreatCost:
+                      - Colorless
+                      - Colorless
+                      convertedRetreatCost: 2
+                      set:
+                        id: SV3_ja
+                        name: 黒炎の支配者
+                        series: ポケモンカードゲーム スカーレット&バイオレット
+                        printedTotal: 108
+                        total: 141
+                        legalities: {}
+                        releaseDate: 2023/07/28
+                        updatedAt: 2023/07/28 00:00:00
+                        images: {}
+                      number: '66'
+                      artist: 5ban Graphics
+                      rarity: Double Rare
+                      nationalPokedexNumbers:
+                      - 6
+                      legalities: {}
+                      regulationMark: G
+                      images:
+                        small: https://assets.tcgdex.net/ja/SV/SV3/066/low.png
+                        large: https://assets.tcgdex.net/ja/SV/SV3/066/high.png
         '304':
           $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /ja/v2/sets:
     get:
       operationId: listJapaneseSets
@@ -361,13 +674,7 @@ paths:
       - $ref: '#/components/parameters/Select'
       responses:
         '200':
-          headers:
-            RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
-            RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
-            RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+          headers: *good
           description: A page of matching sets.
           content:
             application/json:
@@ -382,12 +689,28 @@ paths:
                         anyOf:
                         - $ref: '#/components/schemas/JapaneseSet'
                         - $ref: '#/components/schemas/SelectedFields'
+              examples:
+                search:
+                  summary: GET /ja/v2/sets?q=id:SV3_ja&select=id,name,releaseDate
+                  value:
+                    data:
+                    - id: SV3_ja
+                      name: 黒炎の支配者
+                      releaseDate: 2023/07/28
+                    page: 1
+                    pageSize: 250
+                    count: 1
+                    totalCount: 1
         '304':
           $ref: '#/components/responses/NotModified'
         '400':
           $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NoJapanese'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /ja/v2/sets/{id}:
     get:
       operationId: getJapaneseSet
@@ -397,13 +720,7 @@ paths:
       - $ref: '#/components/parameters/Select'
       responses:
         '200':
-          headers:
-            RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
-            RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
-            RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+          headers: *good
           description: The requested set.
           content:
             application/json:
@@ -416,100 +733,801 @@ paths:
                     - $ref: '#/components/schemas/SelectedFields'
                 required:
                 - data
+              examples:
+                one set:
+                  summary: GET /ja/v2/sets/SV3_ja
+                  value:
+                    data:
+                      id: SV3_ja
+                      name: 黒炎の支配者
+                      series: ポケモンカードゲーム スカーレット&バイオレット
+                      printedTotal: 108
+                      total: 141
+                      legalities: {}
+                      releaseDate: 2023/07/28
+                      updatedAt: 2023/07/28 00:00:00
+                      images: {}
         '304':
           $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /ja/v2/types:
     get:
       operationId: listJapaneseTypes
       summary: List Japanese card types
       responses:
         '200':
-          headers:
-            RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
-            RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
-            RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+          headers: *good
           description: The available card types.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/StringList'
+              examples:
+                all types:
+                  summary: GET /ja/v2/types
+                  value:
+                    data:
+                    - Colorless
+                    - Darkness
+                    - Dragon
+                    - Fairy
+                    - Fighting
+                    - Fire
+                    - Grass
+                    - Lightning
+                    - Metal
+                    - Psychic
+                    - Water
         '304':
           $ref: '#/components/responses/NotModified'
+        '404':
+          $ref: '#/components/responses/NoJapanese'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /ja/v2/subtypes:
     get:
       operationId: listJapaneseSubtypes
       summary: List Japanese card subtypes
       responses:
         '200':
-          headers:
-            RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
-            RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
-            RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+          headers: *good
           description: The available card subtypes.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/StringList'
+              examples:
+                all subtypes:
+                  summary: GET /ja/v2/subtypes
+                  x-changes: true
+                  value:
+                    data:
+                    - BREAK
+                    - Basic
+                    - EX
         '304':
           $ref: '#/components/responses/NotModified'
+        '404':
+          $ref: '#/components/responses/NoJapanese'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /ja/v2/supertypes:
     get:
       operationId: listJapaneseSupertypes
       summary: List Japanese card supertypes
       responses:
         '200':
-          headers:
-            RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
-            RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
-            RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+          headers: *good
           description: The available card supertypes.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/StringList'
+              examples:
+                all supertypes:
+                  summary: GET /ja/v2/supertypes
+                  value:
+                    data:
+                    - Energy
+                    - Pokémon
+                    - Trainer
         '304':
           $ref: '#/components/responses/NotModified'
+        '404':
+          $ref: '#/components/responses/NoJapanese'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
   /ja/v2/rarities:
     get:
       operationId: listJapaneseRarities
       summary: List Japanese card rarities
       responses:
         '200':
+          headers: *good
+          description: The available card rarities.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StringList'
+              examples:
+                all rarities:
+                  summary: GET /ja/v2/rarities
+                  x-changes: true
+                  value:
+                    data:
+                    - ACE SPEC Rare
+                    - Amazing Rare
+                    - Black White Rare
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '404':
+          $ref: '#/components/responses/NoJapanese'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
+  /v1/cards:
+    get:
+      operationId: listCardsV1
+      deprecated: true
+      summary: Search cards, version 1
+      description: In v1 the numbers are in the headers, and a page that makes no sense is taken as the first. In a filter, a|b means either and a,b means both. Numbers can start with gt, gte, lt or lte. A filter that is not listed here finds nothing.
+      parameters:
+      - $ref: '#/components/parameters/PageV1'
+      - $ref: '#/components/parameters/PageSizeV1'
+      - name: name
+        in: query
+        schema:
+          type: string
+        example: charizard|blastoise
+      - name: id
+        in: query
+        schema:
+          type: string
+        example: base1-4
+      - name: nationalPokedexNumber
+        in: query
+        schema:
+          type: string
+        example: '6'
+      - name: types
+        in: query
+        schema:
+          type: string
+        example: fire
+      - name: supertype
+        in: query
+        schema:
+          type: string
+        example: pokémon
+      - name: subtype
+        in: query
+        schema:
+          type: string
+        example: Stage 2
+      - name: evolvesFrom
+        in: query
+        schema:
+          type: string
+        example: charmeleon
+      - name: level
+        in: query
+        schema:
+          type: string
+        example: '76'
+      - name: hp
+        in: query
+        schema:
+          type: string
+        example: gte300
+      - name: retreatCost
+        in: query
+        schema:
+          type: string
+        example: Colorless
+      - name: convertedRetreatCost
+        in: query
+        schema:
+          type: string
+        example: '0'
+      - name: number
+        in: query
+        schema:
+          type: string
+        example: '4'
+      - name: artist
+        in: query
+        schema:
+          type: string
+        example: arita
+      - name: rarity
+        in: query
+        schema:
+          type: string
+        example: Rare Holo
+      - name: series
+        in: query
+        schema:
+          type: string
+        example: base
+      - name: set
+        in: query
+        schema:
+          type: string
+        example: base
+      - name: setCode
+        in: query
+        schema:
+          type: string
+        example: base1|base2
+      - name: text
+        in: query
+        schema:
+          type: string
+        example: discard
+      - name: imageUrl
+        in: query
+        schema:
+          type: string
+        example: base1/4
+      - name: imageUrlHiRes
+        in: query
+        schema:
+          type: string
+        example: base1/4
+      - name: contains
+        in: query
+        schema:
+          type: string
+        example: ancientTrait
+      - name: attackDamage
+        in: query
+        schema:
+          type: string
+        example: gt200
+      - name: attackCost
+        in: query
+        schema:
+          type: string
+        example: fire
+      - name: attackName
+        in: query
+        schema:
+          type: string
+        example: fire spin
+      - name: attackText
+        in: query
+        schema:
+          type: string
+        example: discard
+      - name: abilityName
+        in: query
+        schema:
+          type: string
+        example: energy burn
+      - name: abilityText
+        in: query
+        schema:
+          type: string
+        example: fire energy
+      - name: abilityType
+        in: query
+        schema:
+          type: string
+        example: pokémon power
+      - name: weaknesses
+        in: query
+        schema:
+          type: string
+        example: water
+      - name: resistances
+        in: query
+        schema:
+          type: string
+        example: fighting
+      responses:
+        '200':
+          description: A page of matching cards.
+          headers: *goodV1List
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  cards:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/CardV1'
+                required:
+                - cards
+              examples:
+                search:
+                  summary: GET /v1/cards?name=charizard&setCode=base1
+                  value:
+                    cards:
+                    - id: base1-4
+                      name: Charizard
+                      nationalPokedexNumber: 6
+                      imageUrl: https://images.pokemontcg.io/base1/4.png
+                      imageUrlHiRes: https://images.pokemontcg.io/base1/4_hires.png
+                      types:
+                      - Fire
+                      supertype: Pokémon
+                      subtype: Stage 2
+                      evolvesFrom: Charmeleon
+                      ability:
+                        name: Energy Burn
+                        text: As often as you like during your turn (before your attack), you may turn all Energy attached to Charizard into Fire Energy for the rest of the turn. This power can't be used if Charizard is Asleep, Confused, or Paralyzed.
+                        type: Pokémon Power
+                      level: '76'
+                      hp: '120'
+                      retreatCost:
+                      - Colorless
+                      - Colorless
+                      - Colorless
+                      convertedRetreatCost: 3
+                      number: '4'
+                      artist: Mitsuhiro Arita
+                      rarity: Rare Holo
+                      series: Base
+                      set: Base
+                      setCode: base1
+                      attacks:
+                      - name: Fire Spin
+                        cost:
+                        - Fire
+                        - Fire
+                        - Fire
+                        - Fire
+                        convertedEnergyCost: 4
+                        damage: '100'
+                        text: Discard 2 Energy cards attached to Charizard in order to use this attack.
+                      resistances:
+                      - type: Fighting
+                        value: '-30'
+                      weaknesses:
+                      - type: Water
+                        value: ×2
+        '304':
+          $ref: '#/components/responses/NotModifiedV1List'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
+  /v1/cards/{id}:
+    get:
+      operationId: getCardV1
+      deprecated: true
+      summary: Get one card, version 1
+      parameters:
+      - $ref: '#/components/parameters/CardId'
+      responses:
+        '200':
+          description: The requested card.
+          headers: *good
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  card:
+                    $ref: '#/components/schemas/CardV1'
+                required:
+                - card
+              examples:
+                one card:
+                  summary: GET /v1/cards/base1-4
+                  value:
+                    card:
+                      id: base1-4
+                      name: Charizard
+                      nationalPokedexNumber: 6
+                      imageUrl: https://images.pokemontcg.io/base1/4.png
+                      imageUrlHiRes: https://images.pokemontcg.io/base1/4_hires.png
+                      types:
+                      - Fire
+                      supertype: Pokémon
+                      subtype: Stage 2
+                      evolvesFrom: Charmeleon
+                      ability:
+                        name: Energy Burn
+                        text: As often as you like during your turn (before your attack), you may turn all Energy attached to Charizard into Fire Energy for the rest of the turn. This power can't be used if Charizard is Asleep, Confused, or Paralyzed.
+                        type: Pokémon Power
+                      level: '76'
+                      hp: '120'
+                      retreatCost:
+                      - Colorless
+                      - Colorless
+                      - Colorless
+                      convertedRetreatCost: 3
+                      number: '4'
+                      artist: Mitsuhiro Arita
+                      rarity: Rare Holo
+                      series: Base
+                      set: Base
+                      setCode: base1
+                      attacks:
+                      - name: Fire Spin
+                        cost:
+                        - Fire
+                        - Fire
+                        - Fire
+                        - Fire
+                        convertedEnergyCost: 4
+                        damage: '100'
+                        text: Discard 2 Energy cards attached to Charizard in order to use this attack.
+                      resistances:
+                      - type: Fighting
+                        value: '-30'
+                      weaknesses:
+                      - type: Water
+                        value: ×2
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFoundV1'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
+  /v1/sets:
+    get:
+      operationId: listSetsV1
+      deprecated: true
+      summary: Search sets, version 1
+      description: In v1 the numbers are in the headers, and a page that makes no sense is taken as the first. In a filter, a|b means either and a,b means both. Numbers can start with gt, gte, lt or lte. A filter that is not listed here finds nothing.
+      parameters:
+      - $ref: '#/components/parameters/PageV1'
+      - $ref: '#/components/parameters/PageSizeV1'
+      - name: name
+        in: query
+        schema:
+          type: string
+        example: base
+      - name: code
+        in: query
+        schema:
+          type: string
+        example: base1
+      - name: ptcgoCode
+        in: query
+        schema:
+          type: string
+        example: BS
+      - name: series
+        in: query
+        schema:
+          type: string
+        example: base
+      - name: totalCards
+        in: query
+        schema:
+          type: string
+        example: gt200
+      - name: standardLegal
+        in: query
+        schema:
+          type: string
+        example: 'true'
+      - name: expandedLegal
+        in: query
+        schema:
+          type: string
+        example: 'true'
+      - name: releaseDate
+        in: query
+        schema:
+          type: string
+        example: '1999'
+      - name: symbolUrl
+        in: query
+        schema:
+          type: string
+        example: base1
+      - name: logoUrl
+        in: query
+        schema:
+          type: string
+        example: base1
+      - name: updatedAt
+        in: query
+        schema:
+          type: string
+        example: '2022'
+      responses:
+        '200':
+          description: A page of matching sets.
+          headers: *goodV1List
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sets:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SetV1'
+                required:
+                - sets
+              examples:
+                search:
+                  summary: GET /v1/sets?name=base&series=base&pageSize=1
+                  value:
+                    sets:
+                    - code: base1
+                      ptcgoCode: BS
+                      name: Base
+                      series: Base
+                      totalCards: 102
+                      standardLegal: false
+                      expandedLegal: false
+                      releaseDate: 01/09/1999
+                      symbolUrl: https://images.pokemontcg.io/base1/symbol.png
+                      logoUrl: https://images.pokemontcg.io/base1/logo.png
+                      updatedAt: 10/10/2022 15:12:00
+        '304':
+          $ref: '#/components/responses/NotModifiedV1List'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
+  /v1/sets/{id}:
+    get:
+      operationId: getSetV1
+      deprecated: true
+      summary: Get one set, version 1
+      parameters:
+      - $ref: '#/components/parameters/SetId'
+      responses:
+        '200':
+          description: The requested set.
+          headers: *good
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  set:
+                    $ref: '#/components/schemas/SetV1'
+                required:
+                - set
+              examples:
+                one set:
+                  summary: GET /v1/sets/base1
+                  value:
+                    set:
+                      code: base1
+                      ptcgoCode: BS
+                      name: Base
+                      series: Base
+                      totalCards: 102
+                      standardLegal: false
+                      expandedLegal: false
+                      releaseDate: 01/09/1999
+                      symbolUrl: https://images.pokemontcg.io/base1/symbol.png
+                      logoUrl: https://images.pokemontcg.io/base1/logo.png
+                      updatedAt: 10/10/2022 15:12:00
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFoundV1'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
+  /v1/types:
+    get:
+      operationId: listTypesV1
+      deprecated: true
+      summary: List card types, version 1
+      responses:
+        '200':
+          description: The available card types.
+          headers: *good
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  types:
+                    type: array
+                    items:
+                      type: string
+                required:
+                - types
+              examples:
+                all types:
+                  summary: GET /v1/types
+                  value:
+                    types:
+                    - Colorless
+                    - Darkness
+                    - Dragon
+                    - Fairy
+                    - Fighting
+                    - Fire
+                    - Grass
+                    - Lightning
+                    - Metal
+                    - Psychic
+                    - Water
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
+  /v1/subtypes:
+    get:
+      operationId: listSubtypesV1
+      deprecated: true
+      summary: List card subtypes, version 1
+      responses:
+        '200':
+          description: The available card subtypes.
+          headers: *good
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  subtypes:
+                    type: array
+                    items:
+                      type: string
+                required:
+                - subtypes
+              examples:
+                all subtypes:
+                  summary: GET /v1/subtypes
+                  x-changes: true
+                  value:
+                    subtypes:
+                    - ACE SPEC
+                    - Ancient
+                    - BREAK
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
+  /v1/supertypes:
+    get:
+      operationId: listSupertypesV1
+      deprecated: true
+      summary: List card supertypes, version 1
+      responses:
+        '200':
+          description: The available card supertypes.
+          headers: *good
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  supertypes:
+                    type: array
+                    items:
+                      type: string
+                required:
+                - supertypes
+              examples:
+                all supertypes:
+                  summary: GET /v1/supertypes
+                  value:
+                    supertypes:
+                    - Energy
+                    - Pokémon
+                    - Trainer
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
+  /prices/{shop}/{id}:
+    get:
+      operationId: openShop
+      summary: Go to a card in a shop
+      description: The address in the url of tcgplayer and cardmarket on a card.
+      parameters:
+      - $ref: '#/components/parameters/Shop'
+      - $ref: '#/components/parameters/CardId'
+      responses:
+        '302':
+          description: The browser goes on to the shop.
           headers:
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+            Vary:
+              $ref: '#/components/headers/Vary'
+            Cache-Control:
+              description: Only for the owner's own tests, and then no-store.
+              schema:
+                type: string
+            Location:
+              $ref: '#/components/headers/Location'
+            Access-Control-Expose-Headers:
+              $ref: '#/components/headers/Access-Control-Expose-Headers'
             RateLimit-Limit:
               $ref: '#/components/headers/RateLimit-Limit'
             RateLimit-Remaining:
               $ref: '#/components/headers/RateLimit-Remaining'
             RateLimit-Reset:
               $ref: '#/components/headers/RateLimit-Reset'
-          description: The available card rarities.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '431':
+          $ref: '#/components/responses/TooLong'
+  /health:
+    get:
+      operationId: getHealth
+      summary: Whether the server works, and how old its prices are
+      description: Never limited and never kept by a cache.
+      responses:
+        '200':
+          description: The server works.
+          headers:
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+            Vary:
+              $ref: '#/components/headers/Vary'
+            X-Content-Type-Options:
+              $ref: '#/components/headers/X-Content-Type-Options'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/StringList'
-        '304':
-          $ref: '#/components/responses/NotModified'
-        '429':
-          $ref: '#/components/responses/TooManyRequests'
+                $ref: '#/components/schemas/Health'
+              examples:
+                a healthy server:
+                  summary: GET /health
+                  x-changes: true
+                  value:
+                    ok: true
+                    version: 4a88bdc8e1f0
+                    sets: 206
+                    cards: 21673
+                    japanese:
+                      sets: 100
+                      cards: 11537
+                    history: false
+                    prices:
+                      tcgplayer:
+                        updatedAt: 2027/01/01
+                        stale: false
+                      cardmarket:
+                        updatedAt: 2027/01/01
+                        stale: false
+        '431':
+          $ref: '#/components/responses/TooLong'
 components:
   parameters:
     CardId:
@@ -519,6 +1537,7 @@ components:
       description: The full card ID, such as sv3-125.
       schema:
         type: string
+      example: sv3-125
     SetId:
       name: id
       in: path
@@ -526,6 +1545,7 @@ components:
       description: The set ID, such as sv3.
       schema:
         type: string
+      example: sv3
     JapaneseCardId:
       name: id
       in: path
@@ -533,6 +1553,7 @@ components:
       description: The full card ID, such as SV3_ja-66. Capitals matter.
       schema:
         type: string
+      example: SV3_ja-66
     JapaneseSetId:
       name: id
       in: path
@@ -540,12 +1561,14 @@ components:
       description: The set ID, such as SV3_ja. Capitals matter.
       schema:
         type: string
+      example: SV3_ja
     Query:
       name: q
       in: query
       description: Search expression. Omit it or use * to match every item.
       schema:
         type: string
+      example: name:pikachu
     Days:
       name: days
       in: query
@@ -554,6 +1577,7 @@ components:
         type: integer
         minimum: 1
         default: 90
+      example: 30
     Page:
       name: page
       in: query
@@ -562,6 +1586,7 @@ components:
         type: integer
         minimum: 1
         default: 1
+      example: 2
     PageSize:
       name: pageSize
       in: query
@@ -570,18 +1595,46 @@ components:
         type: integer
         minimum: 1
         default: 250
+      example: 50
     OrderBy:
       name: orderBy
       in: query
       description: Up to ten comma-separated fields. Prefix a field with - for descending order.
       schema:
         type: string
+      example: -name
     Select:
       name: select
       in: query
       description: Comma-separated response fields. Use dot paths for nested fields, such as set.name.
       schema:
         type: string
+      example: id,name
+    Shop:
+      name: shop
+      in: path
+      required: true
+      schema:
+        type: string
+        enum:
+        - tcgplayer
+        - cardmarket
+      example: tcgplayer
+    PageV1:
+      name: page
+      in: query
+      description: Page number, starting at one. Anything that is not a number is taken as 1.
+      schema:
+        type: integer
+        default: 1
+      example: 2
+    PageSizeV1:
+      name: pageSize
+      in: query
+      description: Requested page size. Values over 1000 are capped at 1000. By default 100 cards or 1000 sets.
+      schema:
+        type: integer
+      example: 50
   headers:
     RateLimit-Limit:
       description: Requests allowed per minute. Only sent when rate limiting is enabled, and not with a good answer that a shared cache may keep.
@@ -598,42 +1651,112 @@ components:
       schema:
         type: integer
         minimum: 0
+    Access-Control-Allow-Origin:
+      description: Always *, so a web page on any site may use the API.
+      required: true
+      schema:
+        type: string
+    Access-Control-Expose-Headers:
+      description: The headers of this answer that web pages may read. Only sent when there are any.
+      schema:
+        type: string
+    X-Content-Type-Options:
+      description: Always nosniff, so that browsers never take an answer for a page.
+      required: true
+      schema:
+        type: string
+    Vary:
+      description: Always Accept-Encoding, because an answer can be compressed or not.
+      required: true
+      schema:
+        type: string
+    Cache-Control:
+      description: public, max-age=300 on good answers, so they may be kept for 5 minutes. no-store on errors and on /health.
+      required: true
+      schema:
+        type: string
+    ETag:
+      description: Changes when the answer does. Send it back as If-None-Match to get a 304 without a body while nothing has changed.
+      required: true
+      schema:
+        type: string
+    Page-Size:
+      description: Cards or sets per page.
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 1000
+    Count:
+      description: Cards or sets on this page.
+      required: true
+      schema:
+        type: integer
+        minimum: 0
+    Total-Count:
+      description: Cards or sets on all pages together.
+      required: true
+      schema:
+        type: integer
+        minimum: 0
+    Location:
+      description: The address of the product in the shop.
+      required: true
+      schema:
+        type: string
+    Retry-After:
+      description: Seconds to wait before retrying.
+      schema:
+        type: integer
+        minimum: 1
   responses:
     NotModified:
       description: The representation is unchanged when If-None-Match matches its ETag.
-      headers:
-        RateLimit-Limit:
-          $ref: '#/components/headers/RateLimit-Limit'
-        RateLimit-Remaining:
-          $ref: '#/components/headers/RateLimit-Remaining'
-        RateLimit-Reset:
-          $ref: '#/components/headers/RateLimit-Reset'
+      headers: *good
+    NotModifiedV1List:
+      description: As NotModified, and it still says how many there are.
+      headers: *goodV1List
     BadRequest:
-      description: The query, page arguments, or sort fields are invalid.
-      headers:
-        RateLimit-Limit:
-          $ref: '#/components/headers/RateLimit-Limit'
-        RateLimit-Remaining:
-          $ref: '#/components/headers/RateLimit-Remaining'
-        RateLimit-Reset:
-          $ref: '#/components/headers/RateLimit-Reset'
+      description: The search, page or sort fields cannot be understood, or the search takes too long.
+      headers: *error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            a broken search:
+              summary: GET /v2/cards?q=name:(
+              value:
+                error:
+                  message: Bad Request. Your request is either malformed, or is missing one or more required fields.
+                  code: 400
+            page 0:
+              summary: GET /v2/cards?page=0
+              value:
+                error:
+                  message: Bad Request. Your request is either malformed, or is missing one or more required fields.
+                  code: 400
+    NoJapanese:
+      description: This server has no Japanese cards. /health says so too.
+      headers: *error
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
     NotFound:
-      description: No item has the requested ID.
-      headers:
-        RateLimit-Limit:
-          $ref: '#/components/headers/RateLimit-Limit'
-        RateLimit-Remaining:
-          $ref: '#/components/headers/RateLimit-Remaining'
-        RateLimit-Reset:
-          $ref: '#/components/headers/RateLimit-Reset'
+      description: Nothing has this ID.
+      headers: *error
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
+          examples:
+            no such card:
+              summary: GET /v2/cards/none
+              value:
+                error:
+                  message: The requested resource was not found.
+                  code: 404
     TooManyRequests:
       description: Request limit exceeded when rate limiting is enabled.
       content:
@@ -641,6 +1764,16 @@ components:
           schema:
             $ref: '#/components/schemas/Error'
       headers:
+        Access-Control-Allow-Origin:
+          $ref: '#/components/headers/Access-Control-Allow-Origin'
+        Vary:
+          $ref: '#/components/headers/Vary'
+        X-Content-Type-Options:
+          $ref: '#/components/headers/X-Content-Type-Options'
+        Cache-Control:
+          $ref: '#/components/headers/Cache-Control'
+        Access-Control-Expose-Headers:
+          $ref: '#/components/headers/Access-Control-Expose-Headers'
         RateLimit-Limit:
           $ref: '#/components/headers/RateLimit-Limit'
         RateLimit-Remaining:
@@ -648,10 +1781,33 @@ components:
         RateLimit-Reset:
           $ref: '#/components/headers/RateLimit-Reset'
         Retry-After:
-          description: Seconds to wait before retrying.
+          $ref: '#/components/headers/Retry-After'
+    TooLong:
+      description: The address and its headers are longer than 16 KB together. Split a long search into several.
+      headers:
+        Access-Control-Allow-Origin:
+          $ref: '#/components/headers/Access-Control-Allow-Origin'
+        X-Content-Type-Options:
+          $ref: '#/components/headers/X-Content-Type-Options'
+        Cache-Control:
+          $ref: '#/components/headers/Cache-Control'
+      content:
+        application/json:
           schema:
-            type: integer
-            minimum: 1
+            $ref: '#/components/schemas/Error'
+    NotFoundV1:
+      description: Nothing has this ID.
+      headers: *error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorV1'
+          examples:
+            no such card:
+              summary: GET /v1/cards/none
+              value:
+                status: 404
+                error: Not Found
   schemas:
     Legalities:
       type: object
@@ -701,6 +1857,7 @@ components:
       - id
       - name
       - series
+      - printedTotal
       - total
       - legalities
       - releaseDate
@@ -888,7 +2045,10 @@ components:
                 type: string
             required:
             - name
+            - cost
             - convertedEnergyCost
+            - damage
+            - text
         weaknesses:
           type: array
           items:
@@ -957,6 +2117,7 @@ components:
       - name
       - supertype
       - number
+      - legalities
       - images
       - set
     JapaneseSet:
@@ -1066,8 +2227,7 @@ components:
       - set
     SelectedFields:
       type: object
-      description: A partial card or set when select is supplied. Only requested fields that exist are
-        included.
+      description: A partial card or set when select is supplied. Only requested fields that exist are included.
     Page:
       type: object
       properties:
@@ -1114,3 +2274,194 @@ components:
           - message
       required:
       - error
+    ErrorV1:
+      type: object
+      properties:
+        status:
+          type: integer
+        error:
+          type: string
+      required:
+      - status
+      - error
+    CardV1:
+      type: object
+      description: A card in the shape of version 1. Fields a card does not have are left out.
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        nationalPokedexNumber:
+          type: integer
+        imageUrl:
+          type: string
+        imageUrlHiRes:
+          type: string
+        types:
+          type: array
+          items:
+            type: string
+        supertype:
+          type: string
+        subtype:
+          type: string
+          description: 'Only one: MEGA, or otherwise the most specific.'
+        evolvesFrom:
+          type: string
+        ability:
+          $ref: '#/components/schemas/Card/properties/abilities/items'
+        ancientTrait:
+          $ref: '#/components/schemas/Card/properties/ancientTrait'
+        level:
+          type: string
+        hp:
+          type: string
+        retreatCost:
+          type: array
+          items:
+            type: string
+        convertedRetreatCost:
+          $ref: '#/components/schemas/Card/properties/convertedRetreatCost'
+        number:
+          type: string
+        artist:
+          type: string
+        rarity:
+          type: string
+        series:
+          type: string
+        set:
+          type: string
+          description: The name of the set.
+        setCode:
+          type: string
+        text:
+          type: array
+          items:
+            type: string
+          description: The rules of the card.
+        attacks:
+          $ref: '#/components/schemas/Card/properties/attacks'
+        resistances:
+          $ref: '#/components/schemas/Card/properties/resistances'
+        weaknesses:
+          $ref: '#/components/schemas/Card/properties/weaknesses'
+      required:
+      - id
+      - name
+      - imageUrl
+      - supertype
+      - number
+      - series
+      - set
+      - setCode
+    SetV1:
+      type: object
+      description: A set in the shape of version 1.
+      properties:
+        code:
+          type: string
+        ptcgoCode:
+          type: string
+        name:
+          type: string
+        series:
+          type: string
+        totalCards:
+          type: integer
+          minimum: 0
+        standardLegal:
+          type: boolean
+        expandedLegal:
+          type: boolean
+        releaseDate:
+          type: string
+          description: Release date in MM/DD/YYYY format.
+        symbolUrl:
+          type: string
+        logoUrl:
+          type: string
+        updatedAt:
+          type: string
+          description: Update timestamp in MM/DD/YYYY HH:mm:ss format.
+      required:
+      - code
+      - name
+      - series
+      - totalCards
+      - standardLegal
+      - expandedLegal
+      - releaseDate
+      - symbolUrl
+      - logoUrl
+      - updatedAt
+    Health:
+      type: object
+      properties:
+        ok:
+          type: boolean
+        version:
+          type: string
+        sets:
+          type: integer
+        cards:
+          type: integer
+        japanese:
+          type:
+          - object
+          - 'null'
+          description: null when the server has no Japanese cards.
+          properties:
+            sets:
+              type: integer
+            cards:
+              type: integer
+          required:
+          - sets
+          - cards
+        history:
+          type: boolean
+          description: Whether the server keeps past prices.
+        prices:
+          type: object
+          properties:
+            tcgplayer:
+              type: object
+              properties:
+                updatedAt:
+                  type:
+                  - string
+                  - 'null'
+                  description: The day the prices are from, in YYYY/MM/DD format. null without prices.
+                stale:
+                  type: boolean
+                  description: True when there are no prices or they are more than 3 days old.
+              required:
+              - updatedAt
+              - stale
+            cardmarket:
+              type: object
+              properties:
+                updatedAt:
+                  type:
+                  - string
+                  - 'null'
+                  description: The day the prices are from, in YYYY/MM/DD format. null without prices.
+                stale:
+                  type: boolean
+                  description: True when there are no prices or they are more than 3 days old.
+              required:
+              - updatedAt
+              - stale
+          required:
+          - tcgplayer
+          - cardmarket
+      required:
+      - ok
+      - version
+      - sets
+      - cards
+      - japanese
+      - history
+      - prices

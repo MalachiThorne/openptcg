@@ -42,6 +42,7 @@ docker run -p 3000:3000 -v openptcg-data:/app/data -v openptcg-prices:/app/price
 | `ANSWER_MEMORY_MB` | `64` | Memory for finished answers, which are sent again until the prices change. That is what lets a small server stand a rush. `0` makes every answer anew |
 | `MAX_SEARCH_MS` | `1000` | A search that runs longer gets a 400, so that one search cannot hold up everybody else. `0` turns this limit off |
 | `DATA_SOURCE` | GitHub | Another address to download the card data from, such as your own copy of the source repository |
+| `TCGCSV_URL`, `CARDMARKET_URL` | the shops | Another address to download prices from, such as your own copy |
 | `PRICES_DIR` | `data` | Where the last prices are kept, so a restart has prices straight away |
 | `JAPANESE` | `on` | `off` leaves the [Japanese cards](#japanese-cards) out, which saves about 40 MB of memory |
 | `HISTORY` | `off` | `on` saves each day's prices in `history.db` in `PRICES_DIR`, about 6 MB a month, and serves them at `/v2/cards/<id>/prices` |
@@ -52,7 +53,7 @@ The server does not start when it cannot understand a setting, and says which on
 
 Using an SDK? See [`docs/sdks`](docs/sdks) for how to point it at your server.
 
-Use the [OpenAPI specification](docs/openapi.yaml) to explore the v2 endpoints or generate a client for your server.
+The [OpenAPI description](docs/openapi.yaml) has every address, parameter, field and header, with examples. Use it to look around or to generate a client. Our tests compare every answer with it.
 
 ### Request limit
 

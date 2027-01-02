@@ -1,4 +1,4 @@
-# Every change is tested. On main, a change that passes is also published as a Docker image and, once a host is set up, released.
+# Every change is tested, by the same parts that `npm run check` runs on your own computer. On main, a change that passes is also published as a Docker image and, once a host is set up, released.
 name: CI
 on:
   push: { branches: [main] }
@@ -13,13 +13,11 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm run data
       # The web server of deploy/oracle, for the tests of who may say where a visitor comes from.
       - run: docker cp "$(docker create caddy:2-alpine)":/usr/bin/caddy "$RUNNER_TEMP/caddy"
-      - run: npm test
+      # The same as on your own computer. scripts/check.ts says what is in it.
+      - run: npm run check -- code
         env: { CADDY: "${{ runner.temp }}/caddy" }
-      - run: npm run e2e
   # A short rush with the limits of docs/standards.md. The full one, a million people in five minutes, is `npm run load`.
   load:
     runs-on: ubuntu-latest
@@ -34,8 +32,7 @@ jobs:
           echo "$K6_SHA256  k6.tar.gz" | sha256sum --check
           mkdir "$RUNNER_TEMP/k6" && tar -xzf k6.tar.gz --strip-components=1 -C "$RUNNER_TEMP/k6"
           echo "$RUNNER_TEMP/k6" >> "$GITHUB_PATH"
-      - run: npm run data
-      - run: npm run load -- USERS=200000 SECONDS=30
+      - run: node scripts/check.ts load
   docker:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -44,15 +41,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
-      - run: docker build -t openptcg --build-arg VERSION=ci .
-      - run: docker run -d -p 3000:3000 -e PRICES=off -v prices:/app/prices --name api openptcg
-      - run: node scripts/smoke.ts http://localhost:3000 ci
-      - run: npm run e2e -- http://localhost:3000
-      - run: pip install pokemontcgsdk==3.4.0 && python e2e/python_sdk.py http://localhost:3000
-      - run: |
-          docker exec api sh -c 'touch /app/prices/test && rm /app/prices/test'
-          time docker stop api
-          test "$(docker inspect -f '{{.State.ExitCode}}' api)" = 0
+      - run: pip install pokemontcgsdk==3.4.0
+      - run: npm run check -- docker
 
   publish:
     if: github.event_name == 'push' && github.repository == 'MalachiThorne/openptcg'

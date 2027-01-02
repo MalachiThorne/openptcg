@@ -1,0 +1,3 @@
+# Changes to openapi.yaml that can break an app and are meant to be. Everything else of that kind fails `npm run contract`.
+# One per line: the change as `npm run contract` words it, then BECAUSE and the reason. Lines stay here as a record. Example:
+# GET /v2/types: api path removed without deprecation BECAUSE nobody asked for it in a year, and the list is in /v2/cards

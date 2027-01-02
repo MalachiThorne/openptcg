@@ -15,13 +15,14 @@ This project differs from pstack in three ways:
 ## Before you open a pull request
 
 ```bash
-npm run typecheck
-npm test
-npm run e2e
+npm run check    # everything GitHub checks that is possible here
 ```
 
+- Read [`docs/testing.md`](docs/testing.md): what each kind of test is for, and which ones a new address must bring.
 - Meet [`docs/standards.md`](docs/standards.md). If you changed how requests are answered, run `npm run load` too.
-- Write the failing test first. For a new address or field, describe it in `docs/openapi.yaml`, or `npm run e2e` fails.
+- Describe a new address or field in `docs/openapi.yaml` first, with an example. Then write the failing test, then the code.
+- `npm run contract` fails when a change would break an app. Change something else, and only if that is impossible give the reason in `docs/breaking-changes.txt`.
+- After a larger change to the tests, run `npm run faults`: it puts mistakes into the code and says which ones no test notices.
 - Fix a card in `corrections/`. Never edit `imported/` or `mapping/` by hand.
 - Follow the rules of the sites the data comes from. tcgcsv.com allows one request at a time, 100 ms apart, and one archive every 5 seconds.
 - Use plain words. Readers include people who have never programmed.

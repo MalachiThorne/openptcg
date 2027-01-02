@@ -18,10 +18,16 @@
     "collect-prices": "node scripts/collect-prices.ts",
     "backfill-prices": "node scripts/backfill-prices.ts",
     "e2e": "node scripts/e2e.ts",
+    "check": "node scripts/check.ts",
+    "contract": "node scripts/contract.ts",
+    "endurance": "node scripts/endurance.ts",
+    "faults": "node scripts/faults.ts",
+    "judge": "node scripts/judge.ts",
     "load": "node scripts/load.ts",
     "typecheck": "tsc"
   },
   "devDependencies": {
+    "@oasdiff/oasdiff": "1.46.0",
     "@types/node": "22.18.0",
     "ajv": "8.21.0",
     "typescript": "5.9.2",

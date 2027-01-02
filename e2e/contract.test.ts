@@ -1,79 +1,59 @@
-/** Every answer has the shape docs/openapi.yaml promises. Fields the description leaves out fail too, so it cannot fall behind. */
+/** docs/openapi.yaml tells the truth: its examples answer as written, and everything the API has looks as described. That each answer has the described fields is checked in client.ts. */
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
-import { Ajv2020 } from 'ajv/dist/2020.js'
-import { parse } from 'yaml'
 import { everything, get, json } from './client.ts'
+import { api, exampleOf, paths, resolved, type Example } from './contract.ts'
 
-const api = parse(await readFile(new URL('../docs/openapi.yaml', import.meta.url), 'utf8'))
+const health = await json('/health')
+/** Why this server cannot answer, if it cannot. */
+const missing = (path: string) => path.endsWith('/{id}/prices') && !health.history ? 'this server keeps no price history' : path.startsWith('/ja/') && !health.japanese ? 'this server has no Japanese cards' : false
 
-/** Refuses fields that are not described. "Page" is only half of an answer and "SelectedFields" is open on purpose. */
-function close(schema: any): void {
-  if (!schema || typeof schema !== 'object') return
-  if (schema.type === 'object' && schema.properties && schema.additionalProperties === undefined) schema.additionalProperties = false
-  for (const inner of Object.values(schema)) close(inner)
-}
-for (const [name, schema] of Object.entries(api.components.schemas)) if (name !== 'Page') close(schema)
-const ajv = new Ajv2020({ strict: false })
-ajv.addSchema({ $id: 'api', components: api.components })
-const validators = new Map(Object.keys(api.components.schemas).map((name) => [name, ajv.compile({ $ref: `api#/components/schemas/${name}` })]))
-function check(name: string, value: any, where: string): void {
-  const validate = validators.get(name)!
-  assert.ok(validate(value), `${where} is not a ${name}: ${ajv.errorsText(validate.errors)} ${JSON.stringify(validate.errors?.[0]?.params)}`)
+/** The same fields and kinds of values. What is null or empty on one side says nothing. Lists are compared by their first entry. */
+function sameShape(one: unknown, other: unknown, at = 'the answer'): void {
+  if (one == null || other == null) return
+  assert.equal(typeof one, typeof other, at)
+  if (Array.isArray(one) && Array.isArray(other)) { if (one.length && other.length) sameShape(one[0], other[0], `${at}[0]`); return }
+  if (typeof one !== 'object' || typeof other !== 'object') return
+  assert.deepEqual(Object.keys(one).sort(), Object.keys(other).sort(), at)
+  for (const [key, value] of Object.entries(one)) sameShape(value, (other as Record<string, unknown>)[key], `${at}.${key}`)
 }
 
-const cards = await everything('/v2/cards'), sets = await everything('/v2/sets')
+const examples = new Map<string, { status: string; example: Example; skip: string | false }>()
+for (const [path, { get: { responses } }] of Object.entries(api.paths)) for (const [status, response] of Object.entries(responses)) {
+  const described = Object.values(resolved(response).content?.['application/json'].examples ?? {})
+  if (status === '200') assert.ok(described.length > 0, `${path} has no example of a good answer`)
+  for (const example of described) examples.set(example.summary, { status, example, skip: missing(path) })
+}
+for (const [summary, { status, example, skip }] of examples) {
+  test(`example: ${summary}`, { skip }, async () => {
+    assert.match(summary, /^GET \//, 'the summary of an example says what was asked')
+    const response = await get(encodeURI(summary.slice(4))), body = await response.json()
+    assert.equal(response.status, Number(status))
+    if (example['x-changes']) sameShape(body, example.value)
+    else assert.deepEqual(body, example.value)
+  })
+}
 
-test('every card is as described', () => { for (const card of cards) check('Card', card, card.id) })
-test('every set is as described', () => { for (const set of sets) check('CardSet', set, set.id) })
+for (const path of paths) {
+  const optional = (api.paths[path]!.get.parameters ?? []).map((parameter) => resolved(parameter)).filter((parameter) => parameter.in === 'query')
+  if (!optional.length) continue
+  test(`${path} takes each of its parameters as in the example`, { skip: missing(path) }, async () => {
+    for (const { name, example } of optional) {
+      assert.ok(example !== undefined, `${name} has no example`)
+      const asked = `${exampleOf(path)}?${name}=${encodeURIComponent(example)}`, { status, headers } = await get(asked)
+      assert.equal(status, 200, asked)
+      if (headers.has('total-count')) assert.ok(Number(headers.get('total-count')) > 0, `${asked} finds nothing`)
+    }
+  })
+}
 
-const servesJapanese = Boolean((await json('/health')).japanese)
-test('every Japanese card and set is as described, and in the sets it says', async (t) => {
-  if (!servesJapanese) return t.skip('this server has no Japanese cards')
-  const [japaneseCards, japaneseSets] = [await everything('/ja/v2/cards'), await everything('/ja/v2/sets')]
-  assert.ok(japaneseCards.length > 11_000)
-  for (const card of japaneseCards) check('JapaneseCard', card, card.id)
-  for (const set of japaneseSets) {
-    check('JapaneseSet', set, set.id)
-    assert.equal(japaneseCards.filter((card) => card.set.id === set.id).length, set.total, set.id)
-  }
-  const known = new Set([...cards, ...sets].map((item) => item.id))
-  assert.deepEqual([...japaneseCards, ...japaneseSets].filter((item) => known.has(item.id)), [], 'an app may keep both in one list')
+test('every card and set there is looks as described', { concurrency: true }, async (t) => {
+  await Promise.all(['/v2/cards', '/v2/sets', '/ja/v2/cards', '/ja/v2/sets'].map((path) => t.test(path, { skip: missing(path) }, async () => { assert.ok((await everything(path)).length >= 100) })))
+  await Promise.all(['cards', 'sets'].map((name) => t.test(`/v1/${name}`, async () => {
+    for (let page = 1, got = 1000; got === 1000; page++) got = (await json(`/v1/${name}?pageSize=1000&page=${page}`))[name].length
+  })))
 })
 
-/** One request for each address in the description. */
-const EXAMPLES: Record<string, { path: string; check: (body: any) => void }> = {
-  '/v2/cards': { path: '/v2/cards?pageSize=1', check: (body) => check('Page', body, 'a page of cards') },
-  '/v2/sets': { path: '/v2/sets?pageSize=1', check: (body) => check('Page', body, 'a page of sets') },
-  '/v2/cards/{id}': { path: '/v2/cards/base1-4', check: (body) => check('Card', body.data, 'base1-4') },
-  '/v2/cards/{id}/prices': { path: '/v2/cards/sv3-125/prices', check: (body) => { check('PastPrices', body.data, 'past prices'); assert.ok(Object.keys(body.data.tcgplayer.prices).length > 0) } },
-  '/v2/sets/{id}': { path: '/v2/sets/base1', check: (body) => check('CardSet', body.data, 'base1') },
-  '/ja/v2/cards': { path: '/ja/v2/cards?pageSize=1', check: (body) => check('Page', body, 'a page of Japanese cards') },
-  '/ja/v2/sets': { path: '/ja/v2/sets?pageSize=1', check: (body) => check('Page', body, 'a page of Japanese sets') },
-  '/ja/v2/cards/{id}': { path: '/ja/v2/cards/SV3_ja-66', check: (body) => check('JapaneseCard', body.data, 'SV3_ja-66') },
-  '/ja/v2/sets/{id}': { path: '/ja/v2/sets/SV3_ja', check: (body) => check('JapaneseSet', body.data, 'SV3_ja') },
-  ...Object.fromEntries(['/v2', '/ja/v2'].flatMap((base) => ['types', 'subtypes', 'supertypes', 'rarities'].map((name) => [`${base}/${name}`, {
-    path: `${base}/${name}`,
-    check: (body: any) => { check('StringList', body, name); assert.ok(body.data.length > 0) },
-  }]))),
-}
-for (const path of Object.keys(api.paths)) {
-  test(`${path} answers as described`, async (t) => {
-    if (path.endsWith('/prices') && !(await json('/health')).history) return t.skip('this server keeps no price history')
-    if (path.startsWith('/ja/') && !servesJapanese) return t.skip('this server has no Japanese cards')
-    const example = EXAMPLES[path]
-    assert.ok(example, `${path} is in docs/openapi.yaml but has no example in this file`)
-    example.check(await json(example.path))
-  })
-}
-
-for (const [status, path] of [[400, '/v2/cards?q=name:('], [400, '/v2/cards?page=0'], [400, '/v2/sets?pageSize=x'], [404, '/v2/cards/none'], [404, '/v2/sets/none'], [404, '/v2/nothing']] as const) {
-  test(`${path} is a ${status}`, async () => {
-    const response = await get(path)
-    assert.equal(response.status, status)
-    const body = await response.json() as any
-    check('Error', body, path)
-    assert.equal(body.error.code, status)
-  })
-}
+test('an address that is not described does not exist', async () => {
+  for (const path of ['/', '/v2', '/v2/nothing', '/v3/cards', '/v2/cards/a/b/c', '/cards', '/favicon.ico', '/robots.txt', '/metrics', '/usage', '/v2/artists']) assert.equal((await get(path, { undescribed: 'address' })).status, 404, path)
+})

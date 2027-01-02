@@ -65,8 +65,25 @@ test('prices use the original shape and link to the shop', async () => {
   assert.equal(data.cardmarket.prices.reverseHoloSell, 9)
   assert.equal((await get('/v2/cards/a-10')).body.data.cardmarket.prices.reverseHoloSell, 0)
   assert.equal((await get('/prices/tcgplayer/a-2')).headers.get('location'), 'https://www.tcgplayer.com/product/1')
+  assert.equal((await get('/prices/cardmarket/a-2')).headers.get('location'), 'https://www.cardmarket.com/en/Pokemon/Products?idProduct=2')
   assert.equal((await get('/prices/tcgplayer/a-10')).status, 404)
   assert.deepEqual(await ids('tcgplayer.prices.holofoil.market:[2 TO 3]'), ['a-2'])
+})
+test("each of Cardmarket's numbers ends up under its own name", () => {
+  const row = { idProduct: 2, avg: 1, low: 2, trend: 3, avg1: 4, avg7: 5, avg30: 6, 'avg-holo': 7, 'low-holo': 8, 'trend-holo': 9, 'avg1-holo': 10, 'avg7-holo': 11, 'avg30-holo': 12 }
+  const priced = buildStore([base], { 'a-2': { cm: 2, reverse: 1 } })
+  applyPrices(priced, { cardmarket: { updatedAt: '2027/03/02', products: { 2: row } } }, '')
+  assert.deepEqual(priced.cardById.get('a-2')!.cardmarket!.prices, {
+    averageSellPrice: 1, lowPrice: 2, trendPrice: 3, germanProLow: 0, suggestedPrice: 0, reverseHoloSell: 7, reverseHoloLow: 8, reverseHoloTrend: 9, lowPriceExPlus: 2,
+    avg1: 4, avg7: 5, avg30: 6, reverseHoloAvg1: 10, reverseHoloAvg7: 11, reverseHoloAvg30: 12,
+  })
+})
+test('a price goes away when the shop no longer has the product', () => {
+  const changing = buildStore([base], { 'a-2': { tp: 1, cm: 2 } }), price = { low: 1, mid: 1, high: 1, market: 1, directLow: null }, updatedAt = '2027/03/02'
+  applyPrices(changing, { tcgplayer: { updatedAt, products: { 1: { normal: price } } }, cardmarket: { updatedAt, products: { 2: { idProduct: 2, avg: 1 } } } }, '')
+  assert.ok(changing.cardById.get('a-2')!.tcgplayer && changing.cardById.get('a-2')!.cardmarket)
+  applyPrices(changing, { tcgplayer: { updatedAt, products: {} }, cardmarket: { updatedAt, products: {} } }, '')
+  assert.deepEqual([changing.cardById.get('a-2')!.tcgplayer, changing.cardById.get('a-2')!.cardmarket], [undefined, undefined])
 })
 test("a Cardmarket trend that the card's other prices rule out is not shown", () => {
   const few = buildStore([base], { 'a-2': { cm: 1, reverse: 1 }, 'a-10': { cm: 2, reverse: 1 }, 'b-TG1': { cm: 3, reverse: 1 } })
@@ -92,6 +109,15 @@ test('later datasets correct earlier ones without losing cards', () => {
   const layered = buildStore([base, { sets: [], cards: { a: [card('a-2', 'Fixed')] } }], {})
   assert.equal(layered.cardById.get('a-2')?.name, 'Fixed')
   assert.equal(layered.cards.length, 3)
+})
+test('a correction by hand wins over what a script found', () => {
+  const corrected = buildStore([base], {}, 'original', [{ 'a-2': { artist: 'Script', rarity: 'Rare' } }, { 'a-2': { artist: 'Hand' } }])
+  const { artist, rarity } = corrected.cardById.get('a-2')!
+  assert.deepEqual([artist, rarity], ['Hand', 'Rare'])
+})
+test('v1 leaves out what a card does not have, also when the list is there but empty', async () => {
+  const empty = createApp(() => buildStore([{ ...base, cards: { a: [card('a-2', 'Potion', { attacks: [], rules: [], types: [] })] } }], {}))
+  assert.deepEqual(Object.keys(((await empty(new Request('http://x/v1/cards/a-2')).json()) as any).card), ['id', 'name', 'imageUrl', 'imageUrlHiRes', 'supertype', 'number', 'series', 'set', 'setCode'])
 })
 test('v1 keeps its own shape', async () => {
   const one = await get('/v1/cards/a-2')

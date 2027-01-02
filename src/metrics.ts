@@ -1,5 +1,5 @@
 import { hash, randomBytes } from 'node:crypto'
-import { mkdir, readFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { monitorEventLoopDelay } from 'node:perf_hooks'
 import { writeWhole } from './collect.ts'
 
@@ -169,7 +169,6 @@ export function keepDays(metrics: Metrics, folder: URL) {
   let last: Promise<void> = Promise.resolve()
   return {
     async load(): Promise<void> {
-      await mkdir(folder, { recursive: true })
       try {
         metrics.resume(JSON.parse(await readFile(file(metrics.today().date), 'utf8')))
       } catch (error) {

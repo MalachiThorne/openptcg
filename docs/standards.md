@@ -41,8 +41,14 @@ Only ever test a server of your own. A test like this against somebody else's is
 | | Standard | Checked by |
 |---|---|---|
 | **Same as the original** | No ID, field name or shape of `/v2` and `/v1` changes | Recorded answers in `npm test`; the official Python SDK in CI |
-| **Described** | Every address and field is in `docs/openapi.yaml` | `npm run e2e`. Some are still missing: [#63](https://github.com/MalachiThorne/openptcg/issues/63) |
+| **Described** | Every address, parameter, status, header and field is in `docs/openapi.yaml`, with examples that are true | `npm run e2e` compares every answer |
+| **Never breaks an app** | Nothing that is described goes away, gets another name or type, or stops being guaranteed. An exception has its reason in `docs/breaking-changes.txt` | `npm run contract` |
+| **The same everywhere** | Every answer keeps the rules in `e2e/rules.ts`: content type, use from web pages, 5 minutes in caches and errors never, one shape for errors, honest limits. Each address takes at most 500 ms of the server's time | `npm run e2e` |
 | **Tested** | A change comes with a test that fails without it. All tests pass | CI |
+| **A new address** | brings its description with examples, a suite for normal use and for what goes wrong, and two faults that its tests notice. [How](testing.md#add-a-test) | Review |
+| **Tests that notice** | No fault in `scripts/faults.ts` slips through without a reason | `npm run faults`, after larger changes to the tests |
+| **Reliable** | Bad downloads, a full disk, damaged files, sudden stops and visitors who leave do not stop the server. A polite stop finishes what was begun within 5 seconds | `npm test` |
+| **Lasting** | Memory and open connections stop growing | `npm run endurance`, a minute for every pull request |
 | **Fair** | A public server has `RATE_LIMIT` on. A 429 says when to come back, and no visitor can slow down the others | `npm test` |
 | **Up** | 99.5% of each month, which is at most 3.6 hours down | The check from outside. It runs too rarely to prove this: [#51](https://github.com/MalachiThorne/openptcg/issues/51) |
 | **Back quickly** | A release that does not work is put back within 10 minutes | The release itself |
@@ -60,7 +66,7 @@ Only ever test a server of your own. A test like this against somebody else's is
 
 ## Before a release
 
-1. CI is green.
+1. CI is green. `npm run check` tells you beforehand.
 2. The full load test passed since the last change to how requests are answered.
 3. No open issue says that prices or cards are wrong for more than 1 in 100 cards.
 4. The version before can be put back.

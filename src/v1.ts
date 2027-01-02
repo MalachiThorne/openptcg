@@ -67,8 +67,8 @@ const SPECIAL: Record<string, (card: V1Card) => unknown> = {
 }
 
 function list(key: string, items: V1Card[], params: URLSearchParams, defaultSize: number): Response {
-  const page = Math.max(1, Number(params.get('page')) || 1)
-  const pageSize = Math.min(MAX_PAGE_SIZE, Math.max(1, Number(params.get('pageSize')) || defaultSize))
+  const whole = (name: string, usual: number) => Math.max(1, Math.trunc(Number(params.get(name)) || usual))
+  const page = whole('page', 1), pageSize = Math.min(MAX_PAGE_SIZE, whole('pageSize', defaultSize))
   const filters = [...params].filter(([name, value]) => name !== 'page' && name !== 'pageSize' && value !== '')
   const read = (item: V1Card, name: string) => (Object.hasOwn(SPECIAL, name) ? SPECIAL[name]!(item) : Object.hasOwn(item, name) ? item[name] : undefined)
   const found = filterWithinLimit(items, (item) => filters.every(([name, wanted]) => (WHOLE_VALUE.has(name) ? equals(item[name], wanted) : matches(read(item, name), wanted))))
