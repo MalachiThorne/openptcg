@@ -46,16 +46,21 @@ function fieldsOf(items: readonly Item[]): Map<string, string[]> {
 }
 
 const quoted = (text: string) => `"${text.replace(/(["\\])/g, '\\$1')}"`
+/** The same word as other people would type it: in other capitals, without its accents, or with accents that are characters of their own. */
+const respelled = (text: string, { pick }: Dice) => pick([text.toUpperCase(), text.toLowerCase(), text.normalize('NFD').replace(/\p{M}/gu, ''), text.normalize('NFD'), text.normalize('NFKC'), text.replaceAll("'", '’')])
 const bare = (text: string) => text.replace(/([\s()"[\]{}\\])/g, '\\$1')
 /** What people search for most. Half of the made-up searches use these, the others any field. */
 const POPULAR = ['name', 'set.id', 'set.name', 'types', 'subtypes', 'supertype', 'rarity', 'hp', 'number', 'artist', 'nationalPokedexNumbers', 'attacks.name', 'set.releaseDate']
 const STRANGE = ['toString', '__proto__', 'constructor.name', 'nothing', 'name.length', 'set', 'attacks', 'Name']
 
 /** One condition, such as `hp:[60 TO 120]`, made from what the cards really say. */
-function condition(fields: Map<string, string[]>, names: readonly string[], { below, pick, chance }: Dice): string {
+function condition(fields: Map<string, string[]>, names: readonly string[], luck: Dice): string {
+  const { below, pick, chance } = luck
   const field = chance(3) ? pick(STRANGE) : pick(chance(50) ? names.filter((name) => POPULAR.includes(name)) : names)
   const values = fields.get(field)?.length ? fields.get(field)! : ['mew', '1']
-  const value = () => pick(values).slice(0, 60), word = () => pick(value().split(/\s+/)) || 'mew'
+  /** Words with accents are rare on cards, so they are looked for, or hardly any search would have one. */
+  const unusual = chance(15) ? values.filter((text) => /[^\x00-\x7F]/.test(text)) : []
+  const value = () => { const text = pick(unusual.length ? unusual : values).slice(0, 60); return chance(20) ? respelled(text, luck) : text }, word = () => pick(value().split(/\s+/)) || 'mew'
   const at = (text: string) => below(text.length) + 1
   const end = () => (chance(20) ? '*' : chance(50) ? quoted(value()) : bare(word()))
   return [
@@ -63,8 +68,8 @@ function condition(fields: Map<string, string[]>, names: readonly string[], { be
     () => { const text = word(); return `${field}:${bare(text.slice(0, at(text)))}*` }, () => `${field}:*${bare(word().slice(-3))}`,
     () => { const text = word(), cut = at(text); return `${field}:${bare(text.slice(0, cut - 1))}?${bare(text.slice(cut))}` },
     () => `${field}:${pick(['[', '{'])}${end()} TO ${end()}${pick([']', '}'])}`, () => `${field}:${pick(['>', '>=', '<', '<='])}${bare(word())}`,
-    () => `${field}:(${bare(word())} OR ${quoted(value())})`, () => `${field}:${word().toUpperCase()}`,
-  ][below(10)]!()
+    () => `${field}:(${bare(word())} OR ${quoted(value())})`,
+  ][below(9)]!()
 }
 function madeUpSearch(fields: Map<string, string[]>, names: readonly string[], luck: Dice): string {
   const { below, pick, chance } = luck
@@ -296,13 +301,14 @@ export async function compare(servers: readonly [URL, URL], questions: readonly 
 /** What would make every answer different, or stop half of them, is said before the first question. */
 async function checkSettings(servers: readonly [URL, URL]): Promise<void> {
   const addresses = await Promise.all(servers.map(async (server) => {
-    const { parts, body, failed } = await askUsual(server, usual('/v2/cards?q=tcgplayer.url:http*%20OR%20cardmarket.url:http*&pageSize=1&select=tcgplayer.url,cardmarket.url'))
+    const { body, failed } = await askUsual(server, usual('/v2/cards?q=tcgplayer.url:http*%20OR%20cardmarket.url:http*&pageSize=1&select=tcgplayer.url,cardmarket.url'))
     if (failed !== undefined) throw new Error(`${server.origin}: ${failed}`)
     const limited = (await fetch(new URL('/v2/types', server))).headers.has('ratelimit-limit')
     if (limited) throw new Error(`${server.origin} limits its visitors. Start it with RATE_LIMIT=0 MAX_VISITOR_MS=0`)
-    return /"url":"(.+?)\/prices\//.exec(body.toString())?.[1] ?? parts.get('status')
+    return /"url":"(.+?)\/prices\//.exec(body.toString())?.[1]
   }))
-  if (addresses[0] !== addresses[1]) throw new Error(`The links to the shops differ on every card: ${addresses.join(' and ')}. Start both servers with the same PUBLIC_URL and the same prices`)
+  // When only one has links, that is for the comparison to show.
+  if (addresses[0] && addresses[1] && addresses[0] !== addresses[1]) throw new Error(`The links to the shops differ on every card: ${addresses.join(' and ')}. Start both servers with the same PUBLIC_URL`)
 }
 
 const show = ({ question, part, one, other }: Difference) => `${question}\n    ${part}\n      1: ${one}\n      2: ${other}`
