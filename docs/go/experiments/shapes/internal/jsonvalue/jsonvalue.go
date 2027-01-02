@@ -28,6 +28,7 @@ func Object(members ...Member) Value              { panic("sketch") }
 func (v Value) Missing() bool                     { panic("sketch") }
 func (v Value) IsNull() bool                      { panic("sketch") }
 func (v Value) Len() int                          { panic("sketch") }
+func (v Value) IsList() bool                      { panic("sketch") }
 func (v Value) Get(key string) Value              { panic("sketch") }
 func (v Value) Members() iter.Seq2[string, Value] { panic("sketch") }
 func (v Value) Items() iter.Seq[Value]            { panic("sketch") }
