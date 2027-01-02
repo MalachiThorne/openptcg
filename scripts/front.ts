@@ -3,6 +3,7 @@ import { spawn, type ChildProcess } from 'node:child_process'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { createServer, type AddressInfo } from 'node:net'
 import { join } from 'node:path'
+import { connect } from 'node:tls'
 import { parse } from 'yaml'
 
 export type Front = { address: string; key: string; process: ChildProcess; stop(): Promise<void> }
@@ -18,6 +19,10 @@ export async function serverFile(name: string): Promise<string> {
 
 const freePort = () => new Promise<number>((resolve) => {
   const server = createServer().listen(0, () => { const { port } = server.address() as AddressInfo; server.close(() => resolve(port)) })
+})
+
+const opens = (port: number) => new Promise<boolean>((resolve) => {
+  const socket = connect({ port, host: 'localhost', servername: 'localhost', rejectUnauthorized: false }, () => { socket.destroy(); resolve(true) }).on('error', () => resolve(false))
 })
 
 /**
@@ -45,5 +50,10 @@ export async function startFront({ api, folder, cores, cloudflare = [] }: { api:
     child.once('error', () => reject(new Error('Caddy is missing. Get it from https://caddyserver.com/docs/install, or set CADDY to where it is')))
     child.once('exit', (code) => reject(new Error(`Caddy stopped with code ${code}:\n${log}`)))
   })
+  // It says so a moment before it can use the certificate.
+  for (let attempt = 1; !await opens(port); attempt++) {
+    if (attempt === 100) { child.kill(); throw new Error(`Caddy takes no connections:\n${log}`) }
+    await new Promise((resolve) => setTimeout(resolve, 100))
+  }
   return { address: `https://localhost:${port}`, key, process: child, stop: async () => { child.kill(); await closed } }
 }

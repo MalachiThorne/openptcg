@@ -85,7 +85,7 @@ const MAX_WAITING = 20
 const connections = new WeakMap<Duplex, { waiting: number; last: Promise<unknown> }>()
 /** Browsers open connections before they have anything to ask. */
 const unused = new Set<Socket>()
-let stopping = false
+let stopping = false, connected = 0
 async function takeTurn(socket: Socket, outgoing: ServerResponse): Promise<boolean> {
   unused.delete(socket)
   const line = connections.get(socket) ?? { waiting: 0, last: Promise.resolve() }
@@ -216,7 +216,7 @@ server.on('clientError', async (error: NodeJS.ErrnoException, socket) => {
 // Stops holding answers for visitors who do not read them. Progress starts the time again, so a slow line still gets everything.
 // The system reports progress only once its own buffer is partly empty, which can take a slow line a minute.
 server.timeout = numberSetting('MAX_STALL_MS', 120_000)
-server.on('connection', (socket) => { unused.add(socket); socket.once('close', () => unused.delete(socket)) })
+server.on('connection', (socket) => { connected++; unused.add(socket); socket.once('close', () => unused.delete(socket)) })
 server.listen(port, () => {
   const address = server.address()
   if (japanese) console.log(`Serving ${japanese.cards.length} Japanese cards at /ja/v2`)
@@ -245,13 +245,22 @@ if (refreshRegularly) {
   }
   void refresh()
 }
+/** Once the requests that are already here have been read. */
+const afterNextLook = (then: () => void) => { setImmediate(() => setImmediate(then)) }
+/** Once everybody who had connected is known. Linux lets them in one at a time, so this looks until nobody new appears, but not for long: on a busy day somebody always does. */
+function afterLastVisitor(then: () => void, giveUp = Date.now() + 2000): void {
+  const before = connected
+  afterNextLook(() => (connected === before || Date.now() > giveUp ? then() : afterLastVisitor(then, giveUp)))
+}
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.on(signal, () => {
     stopping = true
     const saved = days?.save()
-    server.close(async () => { await saved; process.exit(0) })
-    // Node waits for these too. A moment later, because a request may already be on its way.
-    setTimeout(() => { for (const socket of unused) socket.destroy() }, 500).unref()
+    afterLastVisitor(() => {
+      server.close(async () => { await saved; process.exit(0) })
+      // Node waits for these too. A moment later, because a request may already be on its way.
+      setTimeout(() => afterNextLook(() => { for (const socket of unused) socket.destroy() }), 500).unref()
+    })
     setTimeout(() => process.exit(0), 5000).unref()
   })
 }
