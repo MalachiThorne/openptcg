@@ -53,7 +53,7 @@ test('a server killed while it saves prices starts again with the ones before', 
 function read(port: number, path: string, began = () => {}): Promise<{ got: number; whole: number }> {
   return new Promise((resolve) => {
     let size = 0, head = '', whole = Infinity
-    const socket = connect(port, '127.0.0.1', () => socket.write(`GET ${path} HTTP/1.1\r\nHost: a\r\nConnection: close\r\n\r\n`))
+    const socket = connect(port, '127.0.0.1', () => socket.write(`GET ${path} HTTP/1.1\r\nHost: a\r\nAccept-Encoding: gzip\r\nConnection: close\r\n\r\n`))
     socket.once('data', began).on('data', (chunk) => {
       size += chunk.length
       if (whole === Infinity) {
@@ -72,15 +72,23 @@ test('a polite stop finishes every answer that was begun, and then ends', { skip
   const server = await start(t, { PRICES: 'off', RATE_LIMIT: '0' })
   // Connections that are open and ask nothing must not hold it up.
   const idle = connect(server.port, '127.0.0.1').on('error', () => {})
-  // The server makes one answer after the other, so when the first is here, most of the others are still to be made.
+  // Nor may people who ask again as soon as they have an answer.
+  let asked = 0
+  const keen = Array.from({ length: 5 }, () => {
+    const socket = connect(server.port, '127.0.0.1')
+    const ask = () => { socket.write(`GET /v2/cards?page=1&nothing=${asked++} HTTP/1.1\r\nHost: a\r\nAccept-Encoding: gzip\r\n\r\n`) }
+    return socket.on('connect', ask).on('data', (chunk) => { if (chunk.includes('HTTP/1.1 200')) ask() }).on('error', () => {})
+  })
+  // Compressing takes a while, so when the first answer is here, most of the others are still to be finished.
   let begun: ReturnType<typeof read>[] = []
-  await new Promise<void>((first) => { begun = Array.from({ length: 30 }, (_, i) => read(server.port, `/v2/cards?page=${i + 1}&orderBy=name`, first)) })
+  await new Promise<void>((first) => { begun = Array.from({ length: 30 }, (_, i) => read(server.port, `/v1/cards?pageSize=1000&page=${i % 20 + 1}&supertype=${i < 20 ? '' : 'energy'}`, first)) })
   server.stop()
   const started = performance.now(), answers = await Promise.all(begun)
   for (const [i, { got, whole }] of answers.entries()) assert.equal(got, whole, `answer ${i}`)
   assert.equal(await server.exited, 0)
   assert.ok(performance.now() - started < CUT_OFF, 'it did not have to be cut off')
   idle.destroy()
+  for (const socket of keen) socket.destroy()
 })
 
 const freePort = () => new Promise<number>((resolve) => { const server = createServer().listen(0, () => { const { port } = server.address() as { port: number }; server.close(() => resolve(port)) }) })

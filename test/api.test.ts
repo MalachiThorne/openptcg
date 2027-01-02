@@ -106,6 +106,10 @@ test('a correction by hand wins over what a script found', () => {
   const { artist, rarity } = corrected.cardById.get('a-2')!
   assert.deepEqual([artist, rarity], ['Hand', 'Rare'])
 })
+test('v1 leaves out what a card does not have, also when the list is there but empty', async () => {
+  const empty = createApp(() => buildStore([{ ...base, cards: { a: [card('a-2', 'Potion', { attacks: [], rules: [], types: [] })] } }], {}))
+  assert.deepEqual(Object.keys(((await empty(new Request('http://x/v1/cards/a-2')).json()) as any).card), ['id', 'name', 'imageUrl', 'imageUrlHiRes', 'supertype', 'number', 'series', 'set', 'setCode'])
+})
 test('v1 keeps its own shape', async () => {
   const one = await get('/v1/cards/a-2')
   assert.equal(one.body.card.setCode, 'a')

@@ -1,6 +1,6 @@
 /**
  * Tests the tests: puts small faults into copies of the code, one at a time, and says which ones no test notices. Your own folder is never changed.
- * Usage: npm run faults              all of them, in about five minutes
+ * Usage: npm run faults              all of them, in about ten minutes
  *        npm run faults -- limit     only those with "limit" in their file or description
  * A fault that slips through means that a test is missing. Add one, or give the fault a `harmless` with the reason.
  * To add a fault, write what it does, and a piece of code that is in the file exactly once.
@@ -118,7 +118,7 @@ const FAULTS: Fault[] = [
     ['copies of our own tests are left behind', "if (ourTest) headers['cache-control'] = 'no-store'", ''],
     ['visitors can choose the address they are counted under', ".split(',').at(-1)!", ".split(',').at(0)!"],
     ['answers that were taken still count as unread', "outgoing.once('close', () => limiter.release(client))", ''],
-    ['a stop cuts off answers under way', 'server.close(async () => { await saved; process.exit(0) })', 'void saved; process.exit(0)'],
+    ['a stop cuts off answers under way', '    stopping = true\n', '    process.exit(0)\n'],
     ['people who keep asking hold a stop up', '    stopping = true\n', ''],
     ['a stop waits for connections that ask nothing', 'for (const socket of unused) socket.destroy()', ''],
     ['new prices do not reach finished answers', '  answers.clear()\n', ''],
