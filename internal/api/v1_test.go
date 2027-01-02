@@ -150,6 +150,49 @@ func TestV1FiltersHaveTheTimeOfASearch(t *testing.T) {
 	}
 }
 
+// A filter reads the values of a card once, however many pieces it has: otherwise a full address costs far more work, and its garbage even more.
+func TestV1FiltersReadACardOnce(t *testing.T) {
+	c := cardsOf(t).English.Cards()
+	for _, search := range manyPieces {
+		garbage := func(pieces int) float64 {
+			fits := filterV1(search[0], strings.Repeat(search[1]+"|", pieces)+search[1], v1CardFilters)
+			return testing.AllocsPerRun(5, func() {
+				for i, card := range c.All() {
+					if i == 300 {
+						break
+					}
+					fits(card)
+				}
+			})
+		}
+		if few, many := garbage(2), garbage(200); many > few+30 {
+			t.Errorf("%s=%s: %v pieces of memory for 300 cards, and %v with a hundred times the filter", search[0], search[1], few, many)
+		}
+	}
+}
+
+// Nothing fits, so that every piece is tried.
+var manyPieces = [][2]string{{"attackText", "gt1"}, {"attackText", "zz"}, {"hp", "gt999"}, {"hp", "x"}, {"contains", "x"}, {"abilityText", "zz"}}
+
+// Filters as long as an address can be, and 1,000 cards. Compare with: node scripts/golden/v1.ts speed
+func BenchmarkV1ManyPieces(b *testing.B) {
+	c := cardsOf(b).English.Cards()
+	for _, search := range manyPieces {
+		b.Run(search[0]+" "+search[1], func(b *testing.B) {
+			b.ReportAllocs()
+			for b.Loop() {
+				fits := filterV1(search[0], strings.Repeat(search[1]+"|", 15000/(len(search[1])+1)), v1CardFilters)
+				for i, card := range c.All() {
+					if i == 1000 {
+						break
+					}
+					fits(card)
+				}
+			}
+		})
+	}
+}
+
 // Compare with: node scripts/golden/v1.ts speed
 func BenchmarkV1(b *testing.B) {
 	c, a := cardsOf(b), newAPI(&bytes.Buffer{})

@@ -54,6 +54,7 @@ const MADE_UP = [
   { id: 'x1-3', name: 'Gaps', images: {}, set: SET, subtypes: ['Star'], abilities: [{}], attacks: [{}, { name: 'A', cost: [] }], weaknesses: [{}], resistances: [{ type: 'Fire' }], evolvesFrom: null },
   { id: 'x1-4', name: 'Star', images: {}, set: SET, subtypes: ['Basic', 'Star'], hp: ' ', level: 'X', convertedRetreatCost: 0, abilities: [{ name: 'B' }, { name: 'C' }], weaknesses: [{ type: 'Water' }] },
   { id: 'x1-5', name: 'Mega', images: {}, set: SET, subtypes: ['MEGA', 'EX'], hp: '1e2', level: 'Infinity', attacks: [{ name: 'A', damage: '' }, { damage: '20', cost: ['Fire'] }] },
+  { id: 'x1-6', name: 'Null', images: {}, set: SET, hp: null, rarity: null, artist: null, level: null, convertedRetreatCost: null, retreatCost: ['', 'Fire'], types: [null] },
 ]
 if (process.argv[2] === 'made-up') {
   const values = ['', ',', '|', 'x', 'a', 'undefined', 'null', 'object', 'star', 'gte0', 'lte0', 'gt10', 'lt999', 'fire', 'water', 'ability', 'attacks', 'text', 'weaknesses', 'resistances', 'ancientTrait']
@@ -72,6 +73,12 @@ if (process.argv[2] === 'speed') {
     for (let i = 0; i < 30; i++) await ask(`/v1/cards?${search}`).text()
     const rounds = Array.from({ length: 6 }, () => { const started = performance.now(); for (let i = 0; i < 20; i++) ask(`/v1/cards?${search}`); return ((performance.now() - started) / 20).toFixed(2) })
     console.log(name, rounds.join(' '), 'ms')
+  }
+  const some = { cardsByNumber: store.cardsByNumber.slice(0, 1000) } as unknown as Store
+  for (const [name, piece] of [['attackText', 'gt1'], ['attackText', 'zz'], ['hp', 'gt999'], ['hp', 'x'], ['contains', 'x'], ['abilityText', 'zz']] as const) {
+    const params = new URLSearchParams([[name, `${piece}|`.repeat(15_000 / (piece.length + 1))]])
+    const rounds = Array.from({ length: 6 }, () => { const started = performance.now(); handleV1(some, 'cards', undefined, params); return Math.round(performance.now() - started) })
+    console.log(`${name}=${piece}|${piece}|…, 1,000 cards`, rounds.join(' '), 'ms')
   }
 } else {
   for (const address of addresses()) {

@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"math"
 	"net/http"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -109,34 +110,30 @@ func inV1(fields []v1Field, item jsonvalue.Value) jsonvalue.Value {
 
 func isEmptyList(v jsonvalue.Value) bool { return v.IsList() && v.Len() == 0 }
 
-// reads goes through the values that a filter looks at, until one fits.
-type reads func(item jsonvalue.Value, fits func(jsonvalue.Value) bool) bool
+// reads adds the values that a filter looks at to a list.
+type reads func(item jsonvalue.Value, to []jsonvalue.Value) []jsonvalue.Value
 
 // each reads a field, and of a list each item: one that fits is enough.
 func each(of func(jsonvalue.Value) jsonvalue.Value) reads {
-	return func(item jsonvalue.Value, fits func(jsonvalue.Value) bool) bool {
+	return func(item jsonvalue.Value, to []jsonvalue.Value) []jsonvalue.Value {
 		value := of(item)
-		if !value.IsList() {
-			return !value.Missing() && fits(value)
+		if value.IsList() {
+			return slices.AppendSeq(to, value.Items())
 		}
-		for one := range value.Items() {
-			if fits(one) {
-				return true
-			}
+		if !value.Missing() {
+			to = append(to, value)
 		}
-		return false
+		return to
 	}
 }
 
 // inside reads one field of each object in a list. An object without it counts as "undefined", which a visitor can search for.
 func inside(list, name string) reads {
-	return func(card jsonvalue.Value, fits func(jsonvalue.Value) bool) bool {
+	return func(card jsonvalue.Value, to []jsonvalue.Value) []jsonvalue.Value {
 		for one := range card.Get(list).Items() {
-			if fits(one.Get(name)) {
-				return true
-			}
+			to = append(to, one.Get(name))
 		}
-		return false
+		return to
 	}
 }
 
@@ -170,27 +167,23 @@ func filtersOf(fields []v1Field, more map[string]reads) map[string]reads {
 }
 
 // containedIn reads the names of what a card has.
-func containedIn(card jsonvalue.Value, fits func(jsonvalue.Value) bool) bool {
+func containedIn(card jsonvalue.Value, to []jsonvalue.Value) []jsonvalue.Value {
 	for _, f := range v1Card {
 		switch f.name {
 		case "ability", "ancientTrait", "text", "attacks", "weaknesses", "resistances":
-			if value := f.of(card); !value.Missing() && !isEmptyList(value) && fits(jsonvalue.Text(f.name)) {
-				return true
+			if value := f.of(card); !value.Missing() && !isEmptyList(value) {
+				to = append(to, jsonvalue.Text(f.name))
 			}
 		}
 	}
-	return false
+	return to
 }
 
-func energies(card jsonvalue.Value, fits func(jsonvalue.Value) bool) bool {
+func energies(card jsonvalue.Value, to []jsonvalue.Value) []jsonvalue.Value {
 	for attack := range card.Get("attacks").Items() {
-		for energy := range attack.Get("cost").Items() {
-			if fits(energy) {
-				return true
-			}
-		}
+		to = slices.AppendSeq(to, attack.Get("cost").Items())
 	}
-	return false
+	return to
 }
 
 // wholeInV1 are the filters that want the whole value. For all others a part is enough.
@@ -226,26 +219,33 @@ func readWanted(typed string) wanted {
 }
 
 // filterV1 makes the test for one filter. "a|b" means either and "a,b" both. A filter for the whole value takes both signs as either.
+// The test keeps its room from item to item, so only one search may use it.
 func filterV1(name, typed string, filters map[string]reads) func(jsonvalue.Value) bool {
 	read, known := filters[name]
 	if !known {
-		read = func(jsonvalue.Value, func(jsonvalue.Value) bool) bool { return false }
+		read = func(_ jsonvalue.Value, to []jsonvalue.Value) []jsonvalue.Value { return to }
 	}
 	whole := wholeInV1[name]
 	either := whole || strings.Contains(typed, "|")
 	isSign := func(c rune) bool { return c == '|' || c == ',' && (whole || !either) }
-	var parts []func(jsonvalue.Value) bool
+	var pieces []wanted
 	for begin := 0; begin <= len(typed); {
 		end := strings.IndexFunc(typed[begin:], isSign)
 		if end < 0 {
 			end = len(typed) - begin
 		}
-		parts = append(parts, oneOfV1(read, readWanted(typed[begin:begin+end]), whole))
+		pieces = append(pieces, readWanted(typed[begin:begin+end]))
 		begin += end + 1
 	}
+	var raw []jsonvalue.Value
+	var values []v1Value
 	return func(item jsonvalue.Value) bool {
-		for _, fits := range parts {
-			if fits(item) == either {
+		raw, values = read(item, raw[:0]), values[:0]
+		for _, v := range raw {
+			values = append(values, v1Value{raw: v})
+		}
+		for _, w := range pieces {
+			if w.fitsOne(values, whole, len(pieces) > 1) == either {
 				return either
 			}
 		}
@@ -253,25 +253,61 @@ func filterV1(name, typed string, filters map[string]reads) func(jsonvalue.Value
 	}
 }
 
-func oneOfV1(read reads, w wanted, whole bool) func(jsonvalue.Value) bool {
-	switch {
-	case w.limit != nil:
-		fits := func(v jsonvalue.Value) bool {
-			n, ok := numberInV1(v)
-			return ok && w.limit(n)
-		}
-		return func(item jsonvalue.Value) bool { return read(item, fits) }
-	case whole && w.text == text.Folded{}:
+// fitsOne says whether one of the values fits, as a whole or in a part.
+func (w wanted) fitsOne(values []v1Value, whole, hasMore bool) bool {
+	if whole && w.limit == nil && len(values) == 0 {
 		// "hp=|" finds what has no HP.
-		return func(item jsonvalue.Value) bool {
-			return !read(item, func(v jsonvalue.Value) bool { return textInV1(v) != "" })
-		}
-	case whole:
-		fits := func(v jsonvalue.Value) bool { return text.Fold(textInV1(v)) == w.text }
-		return func(item jsonvalue.Value) bool { return read(item, fits) }
+		return w.text == text.Folded{}
 	}
-	fits := func(v jsonvalue.Value) bool { return w.text.IsPartOf(textInV1(v)) }
-	return func(item jsonvalue.Value) bool { return read(item, fits) }
+	for i := range values {
+		v := &values[i]
+		switch {
+		case w.limit != nil:
+			if n, ok := v.number(); ok && w.limit(n) {
+				return true
+			}
+		case whole:
+			// A null counts as a field that is not there.
+			var have text.Folded
+			if !v.raw.IsNull() {
+				have = v.folded()
+			}
+			if have == w.text {
+				return true
+			}
+		case hasMore:
+			if strings.Contains(v.folded().String(), w.text.String()) {
+				return true
+			}
+		// For a single piece, this needs no memory.
+		case w.text.IsPartOf(textInV1(v.raw)):
+			return true
+		}
+	}
+	return false
+}
+
+// v1Value is a value that a filter looks at. It is folded and read as a number once, however many pieces the filter has.
+type v1Value struct {
+	raw                          jsonvalue.Value
+	text                         text.Folded
+	n                            float64
+	isFolded, isRead, hasANumber bool
+}
+
+func (v *v1Value) folded() text.Folded {
+	if !v.isFolded {
+		v.text, v.isFolded = text.Fold(textInV1(v.raw)), true
+	}
+	return v.text
+}
+
+func (v *v1Value) number() (n float64, ok bool) {
+	if !v.isRead {
+		v.n, v.hasANumber = numberInV1(v.raw)
+		v.isRead = true
+	}
+	return v.n, v.hasANumber
 }
 
 // textInV1 writes a value as JavaScript's String does. No list is in a list here.
