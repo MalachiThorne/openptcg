@@ -1,6 +1,6 @@
 /**
  * Tests the comparison: puts a small mistake into a copy of this server, as a new server could have it, and sees whether scripts/compare.ts finds it. Your own folder is never changed.
- * Usage: npm run compare-mistakes             all of them, in about two minutes
+ * Usage: npm run compare-mistakes             all of them, in about three minutes
  *        npm run compare-mistakes -- gzip     only those with "gzip" in their file or description
  * It asks only the questions that are always the same, and for a mistake in sorting the order of that field. It needs neither Go nor the shops: the prices are made up.
  * The first 18 once passed a whole comparison without being seen. To add one, write what it does, and a piece of code that is in the file exactly once.
@@ -44,6 +44,36 @@ const MISTAKES: Mistake[] = [
   ...inFile('server', [
     ['every fiftieth question on a connection in use gets no answer', '  const connection = open.get(incoming.socket)\n', '  const connection = open.get(incoming.socket)\n  if (connection?.used && ((globalThis as any).asked = ((globalThis as any).asked ?? 0) + 1) % 50 === 0) { incoming.socket.resetAndDestroy(); return }\n'],
   ]),
+  // Found later, by changing one thing after the other in src/ and seeing which changes no question noticed.
+  ...inFile('http', [['"W/" in front of an ETag makes it another one', String.raw`tag.trim().replace(/^W\//, '')`, 'tag.trim()']]),
+  ...inFile('server', [
+    ['answers of exactly 1024 bytes are packed too', 'body.length > 1024', 'body.length >= 1024'],
+    ['TRACE is a method like POST', 'method: incoming.method,', "method: incoming.method === 'TRACE' ? 'POST' : incoming.method,"],
+    ['what came too long is called a mistake like any other', "error.code === 'HPE_HEADER_OVERFLOW' ? 431", "error.code === 'HPE_HEADER_OVERFLOW' ? 400"],
+  ]),
+  ...inFile('app', [
+    ['two neighbours deep in the order of one field change places', '  return rows.map(({ item }) => item)\n', '  if (rows.length > 20_000) [rows[9_000], rows[9_001]] = [rows[9_001]!, rows[9_000]!]\n  return rows.map(({ item }) => item)\n', 'name'],
+    ['numbers such as TG04 are sorted as text', "path[0] === 'number' ? digits(value) : comparable(value)", 'comparable(value)'],
+    ['cards without the sort field stand under "undefined"', '      if (y === undefined) return -1\n', ''],
+    ['a + or - inside a sort field is left out too', "key.replace(/^[-+]/, '')", "key.replace(/[-+]/, '')"],
+    ['asking for something inside a missing price fails', "v && typeof v === 'object'", "typeof v === 'object'"],
+    ['past prices show a reverse holo that was never printed', 'if (link?.reverse !== 1) delete cardmarket.prices.reverseHoloTrend', ''],
+    ['a card that one shop does not have is asked for there', 'product === undefined ? {} : ', ''],
+    ['/v2/sets/<card>/prices has the prices of that card', "version === 'v2' && resource === 'cards' && extra", "version === 'v2' && extra"],
+  ]),
+  ...inFile('query', [
+    ['[* TO *] finds only numbers', 'if (from.value === null && to.value === null) return () => true', ''],
+    ['"" as the end of a range is 0', "(v !== '' && Number.isFinite(Number(v)))", 'Number.isFinite(Number(v))'],
+    ['an attack without damage does 0', "within(v) && (typeof raw === 'number' || /^\\d+(\\.\\d+)?$/.test(String(raw)))", 'within(v)'],
+    ['whatever stands before TO is skipped', String.raw`/^\s+TO\s/`, String.raw`/\s+TO\s/`],
+    ['a T between date and time finds nothing', ".replace('t', ' ')", ''],
+    ['only the first ‘ becomes another quote', "/[’‘]/g", '/[’‘]/'],
+  ]),
+  ...inFile('v1', [
+    ['a card without an ability has one called "undefined"', 'value !== undefined && fold', 'fold'],
+    ['"xgte100" means at least 100', String.raw`/^(gte|gt|lte|lt)(\d+)$/`, String.raw`/(gte|gt|lte|lt)(\d+)$/`],
+    ['a part of a retreat cost is enough', "'hp', 'retreatCost', ", "'hp', "],
+  ]),
 ]
 
 const wanted = process.argv.slice(2).join(' ').toLowerCase(), chosen = MISTAKES.filter(({ file, what }) => `${file} ${what}`.toLowerCase().includes(wanted))
@@ -52,13 +82,19 @@ const sources = new Map(await Promise.all([...new Set(MISTAKES.map(({ file }) =>
 const lost = chosen.filter(({ file, find }) => sources.get(file)!.split(find).length !== 2)
 if (lost.length) throw new Error(`The code has changed, so these mistakes need a new place, where "find" is there exactly once:\n${lost.map(({ file, what }) => `${file}: ${what}`).join('\n')}`)
 
+/** Made-up prices for a card with a reverse holo, two without, and the one that TCGplayer's made-up shop has. */
+const links = JSON.parse(await readFile(join(root, 'mapping/links.json'), 'utf8')) as Record<string, { cm?: number }>
+const FAKE_CARDMARKET = JSON.stringify(['base2-45', 'base1-4', 'xy7-54', 'sv3-125'].map((id) => ({ idProduct: links[id]!.cm, avg: 7, low: 1, trend: 5, 'avg-holo': 9, 'low-holo': 2, 'trend-holo': 8 })))
+
 /** Starts the server of that folder, lets `use` have its address, and stops it. */
 async function withServer<T>(folder: string, use: (address: URL) => Promise<T>): Promise<T> {
   const ends: (() => unknown)[] = [], { start } = await import(pathToFileURL(join(folder, 'test/server.ts')).href) as typeof import('../test/server.ts')
   try {
-    const { port, until } = await start({ after: (end: () => unknown) => { ends.push(end) } } as Parameters<typeof start>[0], { FAKE_SHOPS: 'good', HISTORY: 'on', RATE_LIMIT: '0', MAX_VISITOR_MS: '0' })
-    await until(/prices/i)
-    return await use(new URL(`http://127.0.0.1:${port}`))
+    const { port } = await start({ after: (end: () => unknown) => { ends.push(end) } } as Parameters<typeof start>[0], { FAKE_SHOPS: 'good', FAKE_CARDMARKET, HISTORY: 'on', RATE_LIMIT: '0', MAX_VISITOR_MS: '0' })
+    const address = new URL(`http://127.0.0.1:${port}`), read = readFrom(address)
+    // Saving the past prices is the last thing that happens after the start.
+    for (let i = 0; !('trendPrice' in (await read('/v2/cards/base2-45/prices')).data.cardmarket.prices); i++) { if (i > 100) throw new Error('The made-up prices did not arrive'); await new Promise((resolve) => setTimeout(resolve, 50)) }
+    return await use(address)
   } finally { for (const end of ends) await end() }
 }
 
