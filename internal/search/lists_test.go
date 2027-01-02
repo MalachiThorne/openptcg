@@ -8,6 +8,7 @@ import (
 	"sync"
 	"testing"
 	"time"
+	"unicode/utf16"
 
 	"github.com/malachithorne/openptcg"
 	"github.com/malachithorne/openptcg/internal/cards"
@@ -42,6 +43,7 @@ func TestWhatAValueFits(t *testing.T) {
 		// A wildcard fits the whole value or one of its words.
 		{`"Dark Charizard"`, `x:char*`, yes},
 		{`"Dark Charizard"`, `x:*rk*iz*d`, yes},
+		{`"Mew"`, `x:mew**`, yes},
 		{`"Dark Charizard"`, `x:d*z`, no},
 		{`"Dark Charizard"`, `x:cha?`, no},
 		{`"aab"`, `x:*ab`, yes},
@@ -87,6 +89,8 @@ func TestWhatAValueFits(t *testing.T) {
 		{`"2020/08/14"`, `x:<=2020/08`, yes},
 		{`"2020/08/14"`, `x:<2020-08-14`, no},
 		{`"2020/08/14 09:35:00"`, `x:>="2020/08/14 09:36"`, no},
+		{`"2020/08/14 09:35:00"`, `x:>=2020-08-14t09:35`, yes},
+		{`"2020/08/14 09:35:00"`, `x:>=2020-08-14t09:36`, no},
 		{`"2020/08/14"`, `x:[* TO *]`, yes},
 		// A wrong date is noticed only when it meets a date.
 		{`"2020/08/14"`, `x:>yesterday`, badDate},
@@ -164,6 +168,36 @@ func TestWordListsOnlySaveTime(t *testing.T) {
 	}
 }
 
+// Searches for many cards at once take a shorter way, which must not change what they find.
+func TestEitherFindsWhatBothFind(t *testing.T) {
+	p := placesOf(t)["/v2/cards"]
+	for _, parts := range [][]string{
+		{`id:base1-4`, `id:swsh4-25`, `id:nothing-1`, `id:base1-4`}, {`name:"charizard ex"`, `name:"charizard v"`, `name:mew`}, {`types:fire`, `artist:arita`}, {`name:mew`, `id:base1-4`, `name:abra`},
+		{`name:mew`, `name:char*`}, {`name:mew`, `name:"!"`}, {`name:mew`, `!name:abra`}, {`name:mew`, `-types:fire`}, {`attacks.text:asleep`, `attacks.text:"flip a coin"`},
+	} {
+		var want []int
+		for _, part := range parts {
+			want = append(want, p.find(t, part)...)
+		}
+		slices.Sort(want)
+		want = slices.Compact(want)
+		if got := p.find(t, strings.Join(parts, " OR ")); !slices.Equal(got, want) || len(got) == 0 {
+			t.Errorf("%v finds %d together and %d one by one", parts, len(got), len(want))
+		}
+	}
+}
+
+func TestTextsStandAsInJavaScript(t *testing.T) {
+	texts := []string{"", "a", "ab", "b", "é", "ー", "ｱ", "ﬁ", "\uE000", "\uFFFD", "😀", "😁", "a😀", "aﬁ", "a😀b", "aｱb", "𠀀", "\U0010FFFF"}
+	for _, a := range texts {
+		for _, b := range texts {
+			if got, want := compareAsJS(a, b), slices.Compare(utf16.Encode([]rune(a)), utf16.Encode([]rune(b))); got != want {
+				t.Errorf("%q and %q: %d, not %d", a, b, got, want)
+			}
+		}
+	}
+}
+
 // reads counts what Find has to look at.
 func (p place) reads(t *testing.T, typed string) int {
 	t.Helper()
@@ -197,7 +231,7 @@ func TestTheUsualSearchesReadFewCards(t *testing.T) {
 			t.Fatal(err)
 		}
 		if (source{items: p.items, lists: p.lists}).candidates(q.root, r); r.left >= 0 {
-			t.Errorf("%.60s... has room for %d more, so it does not show whether joining stops", typed, r.left)
+			t.Errorf("%.60s... has room for %d more places, so it does not show that joining stops", typed, r.left)
 		}
 	}
 }
