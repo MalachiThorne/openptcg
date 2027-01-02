@@ -149,6 +149,8 @@ Go keeps about twice of what it uses, unless told otherwise. All 33,210 cards of
 
 **Chosen:** `GOMEMLIMIT` is set in the image to 700 MB, and can be changed. Repeated texts are stored once. [Issue 10](https://github.com/malachithorne/openptcg/issues/100) has a limit of its own: all cards, both languages, in at most 150 MB.
 
+**Measured since:** with rough versions of the missing parts, Go needed as much as TypeScript, 432 and 433 MB. With a limit of 300 MB it stayed at 300 to 307 MB and did 15 to 18% more work. The 700 MB are too high to show that Go can do with less. They stay until the real parts [are measured](https://github.com/malachithorne/openptcg/issues/121), see [the numbers](benchmarks.md#go-beside-typescript-after-phase-3).
+
 **What would change it:** the free server becomes the small one with 1 GB. Then the trial copy cannot run beside the live one, see [cutover](cutover.md).
 
 ## 12. The store of finished answers, and the same question asked twice at once
