@@ -1,6 +1,6 @@
 /**
  * Tests the tests: puts small faults into copies of the code, one at a time, and says which ones no test notices. Your own folder is never changed.
- * Usage: npm run faults              all of them, in about ten minutes
+ * Usage: npm run faults              all of them, in about fifteen minutes
  *        npm run faults -- limit     only those with "limit" in their file or description
  * A fault that slips through means that a test is missing. Add one, or give the fault a `harmless` with the reason.
  * To add a fault, write what it does, and a piece of code that is in the file exactly once.
