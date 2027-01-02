@@ -28,6 +28,8 @@ const PARTS: Record<string, Part> = {
   test: { args: ['--test', '--test-reporter=spec', ...readdirSync('test').filter((name) => name.endsWith('.test.ts')).map((name) => `test/${name}`)] },
   e2e: { args: ['scripts/e2e.ts'] },
   endurance: { args: ['scripts/endurance.ts'] },
+  // Nobody needs Go to correct a card.
+  go: { args: ['scripts/go.ts'], missing: () => !works(process.env.GO || 'go', 'version') && 'Go is not installed, and only the Go code needs it. Get it from https://go.dev/dl' },
   docker: { args: ['scripts/image.ts'], missing: () => !works('docker', 'info') && 'Docker does not run' },
   load: {
     args: ['scripts/load.ts', 'USERS=200000', 'SECONDS=30'], alone: true,
@@ -86,7 +88,7 @@ for (const name of chosen) {
   else left.push(`LEFT OUT ${name}: ${reason}. GitHub checks it.`)
 }
 const started = performance.now()
-if (todo.some((name) => name !== 'docker')) await ensureData()
+if (todo.some((name) => name !== 'docker' && name !== 'go')) await ensureData()
 let fine = !(await Promise.all(todo.filter((name) => !PARTS[name]!.alone).map(run))).includes(false)
 // After a failure there is no need to wait for these.
 for (const name of todo.filter((name) => PARTS[name]!.alone)) fine &&= await run(name)
