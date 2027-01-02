@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"slices"
 	"strings"
-	"sync"
 
 	"github.com/malachithorne/openptcg/internal/cards"
 	"github.com/malachithorne/openptcg/internal/jsonvalue"
@@ -21,42 +20,55 @@ func Sort(items cards.List, found []int, orderBy string) ([]int, error) {
 	if len(fields) > maxSortFields {
 		return nil, fmt.Errorf("%w: sort by at most %d fields", ErrBadQuery, maxSortFields)
 	}
-	var by []func() sortKeys
-	known := map[string]bool{}
+	sorted, known := slices.Clone(found), map[string]bool{}
+	// open are the parts of sorted whose items are equal in all fields so far. Only they are looked at for the next field.
+	open := [][]int{sorted}
 	for _, typed := range fields {
 		path, down := strings.CutPrefix(typed, "-")
 		if !down {
 			path = strings.TrimPrefix(typed, "+")
 		}
 		// What is equal in a field is still equal when it is asked for again, also the other way round.
-		if known[path] {
-			continue
+		if !known[path] {
+			known[path] = true
+			open = sortParts(items, open, strings.Split(path, "."), down)
 		}
-		known[path] = true
-		// The keys of a later field are only made when two items are equal in all fields before it.
-		by = append(by, sync.OnceValue(func() sortKeys {
-			k := sortKeysOf(items, found, strings.Split(path, "."))
-			k.down = down
-			return k
-		}))
 	}
-	// What is sorted are places in found, because the keys stand at the same places.
-	order := make([]int, len(found))
+	return sorted, nil
+}
+
+// sortParts sorts each part for itself by one field, and gives those smaller parts that are still equal.
+func sortParts(items cards.List, parts [][]int, path []string, down bool) (equal [][]int) {
+	places := slices.Concat(parts...)
+	keys := sortKeysOf(items, places, path)
+	keys.down = down
+	order := make([]int, len(places))
 	for i := range order {
 		order[i] = i
 	}
-	slices.SortStableFunc(order, func(a, b int) int {
-		for _, keys := range by {
-			if c := keys().compare(a, b); c != 0 {
-				return c
+	for _, part := range parts {
+		mine := order[:len(part)]
+		order = order[len(part):]
+		slices.SortStableFunc(mine, keys.compare)
+		begin := 0
+		for i, at := range mine {
+			part[i] = places[at]
+			if i > 0 && keys.compare(mine[i-1], at) != 0 {
+				equal = appendSeveral(equal, part[begin:i])
+				begin = i
 			}
 		}
-		return 0
-	})
-	for i, at := range order {
-		order[i] = found[at]
+		equal = appendSeveral(equal, part[begin:])
 	}
-	return order, nil
+	return equal
+}
+
+// appendSeveral leaves out a part with a single item, which needs no more sorting.
+func appendSeveral(parts [][]int, part []int) [][]int {
+	if len(part) < 2 {
+		return parts
+	}
+	return append(parts, part)
 }
 
 // listIn reads a list such as "name, -hp". Nothing between two commas does not count.

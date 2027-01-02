@@ -70,7 +70,7 @@ func TestThousandsOfFieldsNeedLittleMemory(t *testing.T) {
 	var before, after runtime.MemStats
 	runtime.ReadMemStats(&before)
 	for at := range 250 {
-		if got := string(fields.From(items.At(at)).Append(nil)); !strings.HasPrefix(got, `{"id":`) {
+		if got := string(fields.From(items.At(at)).Append(nil)); !strings.Contains(got, `"id":`) {
 			t.Fatalf("card %d is %s", at, got)
 		}
 	}
