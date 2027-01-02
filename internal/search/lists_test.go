@@ -171,7 +171,7 @@ func (p place) reads(t *testing.T, typed string) int {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if few, ok := (source{p.items, p.lists}).candidates(q.root, &room{p.items.Len()}); ok {
+	if few, ok := (source{items: p.items, lists: p.lists}).candidates(q.root, &room{p.items.Len()}); ok {
 		return len(few)
 	}
 	return p.items.Len()
@@ -196,9 +196,28 @@ func TestTheUsualSearchesReadFewCards(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if (source{p.items, p.lists}).candidates(q.root, r); r.left >= 0 {
+		if (source{items: p.items, lists: p.lists}).candidates(q.root, r); r.left >= 0 {
 			t.Errorf("%.60s... has room for %d more, so it does not show whether joining stops", typed, r.left)
 		}
+	}
+}
+
+// Each condition remembers texts, and a visitor can write hundreds of them.
+func TestManyConditionsDoNotFillTheMemory(t *testing.T) {
+	p := placesOf(t)["/v2/cards"]
+	q, err := Parse(strings.Repeat(`-attacks.text:nobody `, 300))
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := source{p.items, p.lists, &room{1000}}
+	fits := s.condition(q.root)
+	for at := range p.items.Len() / 20 {
+		if ok, err := fits(at); !ok || err != nil {
+			t.Fatalf("card %d: %v, %v", at, ok, err)
+		}
+	}
+	if s.memory.left != 0 {
+		t.Errorf("there is room for %d more texts, so this does not show that it ends", s.memory.left)
 	}
 }
 

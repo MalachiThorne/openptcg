@@ -22,7 +22,7 @@ func Find(ctx context.Context, items cards.List, lists *Lists, q Query) ([]int, 
 	if lists != nil && lists.items != items.Len() {
 		panic(fmt.Sprintf("search: lists of %d items for %d", lists.items, items.Len()))
 	}
-	s := source{items, lists}
+	s := source{items, lists, &room{items.Len()}}
 	fits := s.condition(q.root)
 	var found []int
 	try := func(nth, at int) error {
@@ -55,6 +55,8 @@ func Find(ctx context.Context, items cards.List, lists *Lists, q Query) ([]int, 
 type source struct {
 	items cards.List
 	lists *Lists
+	// memory is for how many texts a search may still remember what it has said about them, however many conditions it has. Otherwise a visitor could fill the server's memory with them.
+	memory *room
 }
 
 func (s source) column(path string) *column {
@@ -64,7 +66,7 @@ func (s source) column(path string) *column {
 	return s.lists.columns[path]
 }
 
-// room is how many places may still be joined in one search, however it is nested. Beyond that, reading every item is faster.
+// room is how much a whole search may still do of something, however it is nested. For joining places it is as many as there are items: beyond that, reading every item is faster.
 type room struct{ left int }
 
 // candidates gives, in order, every item that can fit and some that do not. ok is false when it could be any.
@@ -182,6 +184,7 @@ func (s source) has(path string, t test) condition {
 	names := strings.Split(path, ".")
 	// The same text stands on many cards: of 32,000 attacks, only 10,000 are different. So this search remembers what it has said about each.
 	said := map[string]bool{}
+	var v value
 	var ok bool
 	var err error
 	ask := func(json jsonvalue.Value) bool {
@@ -192,9 +195,11 @@ func (s source) has(path string, t test) condition {
 				return !ok
 			}
 		}
-		ok, err = t.passes(&value{json: json})
-		if isText && err == nil {
+		v = value{json: json}
+		ok, err = t.passes(&v)
+		if isText && err == nil && s.memory.left > 0 {
 			said[typed] = ok
+			s.memory.left--
 		}
 		return !ok && err == nil
 	}
